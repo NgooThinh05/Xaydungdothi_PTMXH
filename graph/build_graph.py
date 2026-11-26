@@ -1,21 +1,14 @@
-"""Dựng bảng đồ thị cuối cùng (khử trùng + mô hình 3 lớp Người – Chức vụ – Cơ quan) để nạp Neo4j.
+"""Dựng đồ thị mạng xã hội đồng nhất 1 loại nút duy nhất (:Person) và 4 nhóm cạnh chính (Person -> Person).
 
-Đầu vào : data/processed/nodes_*.csv, edges_wiki.csv, edges_news.csv
-Đầu ra  : data/processed/graph/nodes_person.csv, nodes_org.csv, nodes_position.csv, nodes_province.csv, edges.csv
-
-Các bước:
- 1. Gộp cơ quan trùng tên (khác nhau ở hậu tố "Việt Nam", "(Việt Nam)", "nước CHXHCN Việt Nam", kiểu bỏ dấu, hoa/thường);
-    bỏ các "cơ quan" chung chung không xác định được (vd "Ủy ban nhân dân tỉnh").
- 2. Chuẩn hoá chức danh: bỏ phần tên cơ quan dính kèm ("Chủ tịch Ủy ban nhân dân tỉnh Gia Lai" -> "Chủ tịch"),
-    bỏ tiền tố nguyên/tân/cựu/cố (-> cờ), thống nhất hoa/thường ("Trưởng Ban" -> "Trưởng ban").
- 3. Mô hình 3 lớp: (Person)-[:GIU_CHUC_VU {start,end,...}]->(ChucVu)-[:THUOC_CO_QUAN]->(Organization).
-    Mỗi cặp (chức danh, cơ quan) là MỘT nút ChucVu, dùng chung cho mọi người từng giữ chức đó.
- 4. Khử trùng cạnh:
-    - GIU_CHUC_VU: gộp theo (người, chức vụ, năm bắt đầu); tin tức chỉ bổ sung khi Wikipedia không có nhiệm kỳ đó.
-    - KE_NHIEM / LANH_DAO_TRUC_TIEP / CAP_PHO: một cạnh cho mỗi cặp người (thông tin này được ghi ở trang Wikipedia
-      của CẢ HAI người); cặp KE_NHIEM mâu thuẫn hai chiều -> giữ chiều có ngày nhậm chức muộn hơn (người kế nhiệm).
-    - Cạnh sự kiện từ báo: giữ từng event_id để không gộp các lần trích khác nhau.
-    - Cạnh cấu trúc khác: gộp theo (nguồn, quan hệ, đích), cộng weight.
+Mô hình đồ thị tối ưu cho Phân tích Mạng xã hội (SNA) & GraphRAG Multi-hop:
+  - Duy nhất 1 loại nút: Person (~2.500 chính trị gia / lãnh đạo thuộc Thành phần liên thông lớn nhất GCC,
+    loại bỏ hoàn toàn 100% nút cô lập bậc 0 và các đảo rời nhỏ lẻ).
+  - Mỗi nút Person lưu đầy đủ hồ sơ: chuc_vu, co_quan, tinh_thanh, danh_sach_chuc_vu, birth_year, birth_place, hometown...
+  - 4 thực thể (Chức vụ, Cơ quan, Địa phương, Sự kiện) được chuyển hóa thành 4 nhóm cạnh chính (15 loại quan hệ Person -> Person):
+      1. Nhóm CHUC_VU    : CUNG_CHUC_VU, LANH_DAO_TRUC_TIEP, KE_NHIEM, CAP_PHO
+      2. Nhóm CO_QUAN    : CUNG_CO_QUAN, PHOI_HOP
+      3. Nhóm DIA_PHUONG : CUNG_DIA_PHUONG, DONG_HUONG
+      4. Nhóm SU_KIEN    : CHI_DAO, CHU_TRI, BO_NHIEM, DIEU_DONG, KY_LUAT, LAM_VIEC_VOI, MIEN_NHIEM, KIEM_TRA
 """
 from __future__ import annotations
 
@@ -25,7 +18,10 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
+
+import networkx as nx
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extraction"))
@@ -34,6 +30,41 @@ from textnorm import norm_text, slug  # noqa: E402
 
 PROC = ROOT / "data" / "processed"
 OUT = PROC / "graph"
+
+EDGE_GROUP_MAP = {
+    "CUNG_CHUC_VU": "CHUC_VU",
+    "LANH_DAO_TRUC_TIEP": "CHUC_VU",
+    "KE_NHIEM": "CHUC_VU",
+    "CAP_PHO": "CHUC_VU",
+    "CUNG_CO_QUAN": "CO_QUAN",
+    "PHOI_HOP": "CO_QUAN",
+    "CUNG_DIA_PHUONG": "DIA_PHUONG",
+    "DONG_HUONG": "DIA_PHUONG",
+    "CHI_DAO": "SU_KIEN",
+    "CHU_TRI": "SU_KIEN",
+    "BO_NHIEM": "SU_KIEN",
+    "DIEU_DONG": "SU_KIEN",
+    "KY_LUAT": "SU_KIEN",
+    "LAM_VIEC_VOI": "SU_KIEN",
+    "MIEN_NHIEM": "SU_KIEN",
+    "KIEM_TRA": "SU_KIEN",
+}
+
+CANON_ORG_HEADS = {
+    "org:chinh_phu": ["per:pham_minh_chinh"],
+    "org:bo_chinh_tri": ["per:to_lam", "per:le_minh_hung"],
+    "org:ban_bi_thu": ["per:to_lam", "per:tran_cam_tu", "per:le_minh_hung"],
+    "org:ban_chap_hanh_trung_uong_dang": ["per:to_lam"],
+    "org:quoc_hoi": ["per:tran_thanh_man"],
+    "org:uy_ban_thuong_vu_quoc_hoi": ["per:tran_thanh_man"],
+    "org:uy_ban_kiem_tra_trung_uong": ["per:tran_cam_tu"],
+    "org:ban_to_chuc_trung_uong": ["per:le_minh_hung"],
+    "org:bo_cong_an": ["per:luong_tam_quang", "per:to_lam"],
+    "org:bo_quoc_phong": ["per:phan_van_giang"],
+    "org:bo_tai_chinh": ["per:ho_duc_phoc", "per:nguyen_van_thang"],
+    "org:bo_xay_dung": ["per:nguyen_thanh_nghi", "per:tran_hong_minh"],
+    "org:bo_noi_vu": ["per:pham_thi_thanh_tra"],
+}
 
 
 def read(name: str) -> list[dict]:
@@ -48,12 +79,15 @@ def write(name: str, rows: list[dict], fields: list[str]):
         w.writerows(rows)
 
 
-# ------------------------------------------------------------------ 1. cơ quan
-GENERIC_ORG_KEYS = {"ủy ban nhân dân tỉnh", "ủy ban nhân dân thành phố", "hội đồng nhân dân tỉnh",
-                    "hội đồng nhân dân thành phố", "ủy ban nhân dân", "hội đồng nhân dân", "tổng cục", "ủy ban kiểm tra",
-                    "đảng ủy", "ủy ban kiểm tra đảng ủy", "sở", "công an", "ủy ban", "ban chỉ đạo", "ủy ban nhân dân tỉnh việt nam"}
-KEEP_LONG = ("Hội ", "Ngân hàng", "Bộ đội", "Tập đoàn", "Tổng Liên đoàn", "Thông tấn", "Đài ", "Liên hiệp", "Học viện",
-             "Tổng công ty", "Mặt trận", "Bảo hiểm", "Kho bạc")
+GENERIC_ORG_KEYS = {
+    "ủy ban nhân dân tỉnh", "ủy ban nhân dân thành phố", "hội đồng nhân dân tỉnh",
+    "hội đồng nhân dân thành phố", "ủy ban nhân dân", "hội đồng nhân dân", "tổng cục", "ủy ban kiểm tra",
+    "đảng ủy", "ủy ban kiểm tra đảng ủy", "sở", "công an", "ủy ban", "ban chỉ đạo", "ủy ban nhân dân tỉnh việt nam",
+}
+KEEP_LONG = (
+    "Hội ", "Ngân hàng", "Bộ đội", "Tập đoàn", "Tổng Liên đoàn", "Thông tấn", "Đài ", "Liên hiệp", "Học viện",
+    "Tổng công ty", "Mặt trận", "Bảo hiểm", "Kho bạc",
+)
 
 
 def org_key(name: str) -> str:
@@ -62,65 +96,55 @@ def org_key(name: str) -> str:
     n = re.sub(r"\s+nước cộng hòa xã hội chủ nghĩa việt nam$", "", n)
     n = re.sub(r"\s+(?:đảng cộng sản việt nam|việt nam)$", "", n)
     n = re.sub(r"^(ban bí thư|bộ chính trị)\s+(?:ban chấp hành\s+)?trung ương(?:\s+đảng)?$", r"\1", n)
-    n = re.sub(r"\s*-\s*", " ", n)                                   # "Giao thông - Vận tải" = "Giao thông vận tải"
-    n = re.sub(r"(?<!\w)tp\.?\s*(?=\w)", "thành phố ", n)             # "TP Hồ Chí Minh" = "thành phố Hồ Chí Minh"
+    n = re.sub(r"\s*-\s*", " ", n)
+    n = re.sub(r"(?<!\w)tp\.?\s*(?=\w)", "thành phố ", n)
     n = re.sub(r"thành phố (?:hcm|thành phố hồ chí minh)\b", "thành phố hồ chí minh", n)
     return re.sub(r"\s+", " ", n).strip()
 
 
-# ------------------------------------------------------------------ 1b. tỉnh của cơ quan
 _PC = json.loads((ROOT / "config" / "provinces_2025.json").read_text(encoding="utf-8"))
 CENTRAL = set(_PC["central_cities"]) | {"Thành phố Hồ Chí Minh"}
-PROV_ALIAS = {**_PC["aliases"], "Hồ Chí Minh": "Thành phố Hồ Chí Minh", "TP.HCM": "Thành phố Hồ Chí Minh",
-              "TPHCM": "Thành phố Hồ Chí Minh", "HCM": "Thành phố Hồ Chí Minh"}
-PROV_NAMES = sorted({n for v in _PC["merge"].values() for n in v} | set(_PC["merge"]) | set(PROV_ALIAS),
-                    key=len, reverse=True)
+PROV_ALIAS = {
+    **_PC["aliases"],
+    "Hồ Chí Minh": "Thành phố Hồ Chí Minh",
+    "TP.HCM": "Thành phố Hồ Chí Minh",
+    "TPHCM": "Thành phố Hồ Chí Minh",
+    "HCM": "Thành phố Hồ Chí Minh",
+}
+PROV_NAMES = sorted({n for v in _PC["merge"].values() for n in v} | set(_PC["merge"]) | set(PROV_ALIAS), key=len, reverse=True)
 PROV_RE = re.compile(r"(?<!\w)(" + "|".join(map(re.escape, PROV_NAMES)) + r")(?!\w)")
-# Cơ quan cấp tỉnh nhưng tên KHÔNG nêu tỉnh (thường gặp trong infobox: "Giám đốc Sở Giáo dục và Đào tạo")
-GENERIC_LOCAL = re.compile(r"^(?:Sở .+|Ban .+ (?:Tỉnh ủy|Thành ủy)|Ủy ban Kiểm tra (?:Tỉnh ủy|Thành ủy)|"
-                           r"Văn phòng (?:Tỉnh ủy|Thành ủy|Ủy ban nhân dân)|Tỉnh ủy|Thành ủy|"
-                           r"Công an (?:tỉnh|thành phố|cấp tỉnh)|Bộ Chỉ huy Quân sự(?: tỉnh| thành phố)?|"
-                           r"Đoàn đại biểu Quốc hội(?: tỉnh| thành phố)?)$")
+GENERIC_LOCAL = re.compile(
+    r"^(?:Sở .+|Ban .+ (?:Tỉnh ủy|Thành ủy)|Ủy ban Kiểm tra (?:Tỉnh ủy|Thành ủy)|"
+    r"Văn phòng (?:Tỉnh ủy|Thành ủy|Ủy ban nhân dân)|Tỉnh ủy|Thành ủy|"
+    r"Công an (?:tỉnh|thành phố|cấp tỉnh)|Bộ Chỉ huy Quân sự(?: tỉnh| thành phố)?|"
+    r"Đoàn đại biểu Quốc hội(?: tỉnh| thành phố)?)$"
+)
 
 
 def prov_of_org(o: dict) -> str:
-    """Tỉnh của cơ quan: ưu tiên tên tỉnh ghi trong tên (đúng thời điểm, kể cả tỉnh cũ trước sáp nhập)."""
     m = PROV_RE.search(o.get("name", ""))
     p = m.group(1) if m else (o.get("province") or "")
     return PROV_ALIAS.get(p, p)
-
-
-def year(d: str) -> int | None:
-    return int(d[:4]) if d and d[:4].isdigit() else None
 
 
 def is_generic_local(o: dict) -> bool:
     return bool(GENERIC_LOCAL.match(o["name"])) and not PROV_RE.search(o["name"])
 
 
-def specific_name(generic: str, prov: str) -> str:
-    """'Sở Y tế' + 'Nghệ An' -> 'Sở Y tế tỉnh Nghệ An';  'Ban Tổ chức Thành ủy' + 'Hà Nội' -> 'Ban Tổ chức Thành ủy Hà Nội'."""
-    central = prov in CENTRAL
-    pname = "Hồ Chí Minh" if prov == "Thành phố Hồ Chí Minh" else prov
-    if re.search(r"(?:Tỉnh ủy|Thành ủy)$", generic):
-        unit = "Thành ủy" if central else "Tỉnh ủy"
-        return re.sub(r"(?:Tỉnh ủy|Thành ủy)$", unit, generic) + " " + (prov if prov != "Thành phố Hồ Chí Minh" else prov)
-    base = re.sub(r"\s+(?:tỉnh|thành phố|cấp tỉnh)$", "", generic)
-    return f"{base} {'thành phố' if central else 'tỉnh'} {pname}"
-
-
-# ------------------------------------------------------------------ 2. chức danh
-EXTRA_TITLES = ["Tư lệnh", "Phó Tư lệnh", "Chính ủy", "Phó Chính ủy", "Tổng Tham mưu trưởng", "Phó Tổng Tham mưu trưởng",
-                "Đại sứ", "Chủ nhiệm", "Phó Chủ nhiệm", "Bí thư thứ nhất", "Thủ trưởng", "Trợ lý", "Thư ký",
-                "Phó Chủ tịch Thường trực", "Phó Bí thư Thường trực", "Phó Trưởng ban Thường trực", "Thứ trưởng Thường trực"]
+EXTRA_TITLES = [
+    "Tư lệnh", "Phó Tư lệnh", "Chính ủy", "Phó Chính ủy", "Tổng Tham mưu trưởng", "Phó Tổng Tham mưu trưởng",
+    "Đại sứ", "Chủ nhiệm", "Phó Chủ nhiệm", "Bí thư thứ nhất", "Thủ trưởng", "Trợ lý", "Thư ký",
+    "Phó Chủ tịch Thường trực", "Phó Bí thư Thường trực", "Phó Trưởng ban Thường trực", "Thứ trưởng Thường trực",
+]
 TITLES = sorted(set(ALL_TITLES) | set(EXTRA_TITLES), key=len, reverse=True)
-ORG_START = re.compile(r"^(?:Bộ|Ủy ban|Ban|Tỉnh ủy|Thành ủy|Huyện ủy|Hội đồng|Văn phòng|Cục|Tổng cục|Vụ|Quốc hội|Chính phủ|"
-                       r"Tòa|Viện|Sở|Đảng|Học viện|Đại học|Ngân hàng|Tập đoàn|Tổng công ty|Kiểm toán|Thanh tra|Quân|Bộ đội|"
-                       r"Công an|Đoàn|Trung ương|UBND|HĐND|Mặt trận|Liên|Hội|Thông tấn|Đài|Báo|Kho bạc|Bảo hiểm|Nhà nước|"
-                       r"nước|tỉnh|thành phố|huyện|Tổng)\b")
+ORG_START = re.compile(
+    r"^(?:Bộ|Ủy ban|Ban|Tỉnh ủy|Thành ủy|Huyện ủy|Hội đồng|Văn phòng|Cục|Tổng cục|Vụ|Quốc hội|Chính phủ|"
+    r"Tòa|Viện|Sở|Đảng|Học viện|Đại học|Ngân hàng|Tập đoàn|Tổng công ty|Kiểm toán|Thanh tra|Quân|Bộ đội|"
+    r"Công an|Đoàn|Trung ương|UBND|HĐND|Mặt trận|Liên|Hội|Thông tấn|Đài|Báo|Kho bạc|Bảo hiểm|Nhà nước|"
+    r"nước|tỉnh|thành phố|huyện|Tổng)\b"
+)
 
-
-SPECIAL = {  # (org_id, chức danh) -> chức danh chuẩn
+SPECIAL = {
     ("org:ban_bi_thu", "Bí thư"): "Bí thư Trung ương Đảng",
     ("org:ban_bi_thu", "Thường trực"): "Thường trực Ban Bí thư",
     ("org:chu_tich_nuoc", "Chủ tịch"): "Chủ tịch nước",
@@ -134,14 +158,12 @@ SPECIAL = {  # (org_id, chức danh) -> chức danh chuẩn
 
 
 def norm_role(role: str, org_name: str = "", org_id: str = "") -> tuple[str, str]:
-    """-> (chức danh chuẩn, tiền tố trạng thái: '', 'nguyên', 'tân', 'quyền')."""
     r = norm_text(role or "").strip(" ,;")
     pre = ""
     m = re.match(r"^(nguyên|tân|cựu|cố|quyền)\s+", r, re.I)
     if m:
         pre = {"cựu": "nguyên", "cố": "nguyên"}.get(m.group(1).lower(), m.group(1).lower())
-        r = r[m.end():]
-    # bỏ phần tên cơ quan trùng với cơ quan của cạnh ("Ủy viên Bộ Chính trị" @ Bộ Chính trị -> "Ủy viên")
+        r = r[m.end() :]
     for on in {norm_text(org_name), re.sub(r" Việt Nam$", "", norm_text(org_name))} - {""}:
         i = r.lower().find(" " + on.lower())
         if i > 0 and i + 1 + len(on) >= len(r) - 12:
@@ -151,10 +173,10 @@ def norm_role(role: str, org_name: str = "", org_id: str = "") -> tuple[str, str
     r = re.sub(r"\b([Tt])hường trực\b", "Thường trực", r)
     r = re.sub(r"^Phó (\w)", lambda x: "Phó " + x.group(1).upper(), r)
     r = re.sub(r"^Phó Trưởng Ban\b", "Phó Trưởng ban", r)
-    for t in TITLES:  # cắt phần tên cơ quan dính sau chức danh
+    for t in TITLES:
         tl = re.sub(r"\bTrưởng Ban\b", "Trưởng ban", t)
         if r.lower().startswith(tl.lower()) and len(r) > len(tl):
-            rest = r[len(tl):].strip(" ,")
+            rest = r[len(tl) :].strip(" ,")
             if ORG_START.match(rest) and t not in ("Ủy viên", "Bí thư", "Trưởng", "Phó Trưởng") or not rest:
                 r = tl
             break
@@ -172,9 +194,86 @@ def role_kind(r: str) -> str:
     return "Cấp trưởng"
 
 
+MULTI_SEAT_ROLE_PREFIXES = (
+    "Phó",
+    "Cấp phó",
+    "Thứ trưởng",
+    "Ủy viên",
+    "Đại biểu",
+    "Thành viên",
+    "Thẩm phán",
+    "Trợ lý",
+    "Thư ký",
+    "Bí thư Trung ương Đảng",
+    "Kiểm sát viên",
+)
+
+
+def is_multi_seat_role(role: str) -> bool:
+    """Chỉ các chức vụ tập thể/nhiều ghế mới có thể có 2 người cùng đương nhiệm đồng thời trong 1 đơn vị."""
+    return role.startswith(MULTI_SEAT_ROLE_PREFIXES) or " phó" in role.lower()
+
+
+def parse_tenure_bound(val: str, is_end: bool) -> tuple[date | None, int]:
+    """Chuyển chuỗi thời gian (YYYY / YYYY-MM / YYYY-MM-DD) sang mốc ngày và độ chính xác (1/2/3)."""
+    s = (val or "").strip()
+    if not s:
+        return None, 0
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})$", s)
+    if m:
+        y, mo, d = int(m.group(1)), min(12, max(1, int(m.group(2)))), min(28, max(1, int(m.group(3))))
+        return date(y, mo, d), 3
+    m = re.match(r"^(\d{4})-(\d{1,2})$", s)
+    if m:
+        y, mo = int(m.group(1)), min(12, max(1, int(m.group(2))))
+        return date(y, mo, 28 if is_end else 1), 2
+    m = re.match(r"^(\d{4})$", s)
+    if m:
+        y = int(m.group(1))
+        return (date(y, 12, 31) if is_end else date(y, 1, 1)), 1
+    return None, 0
+
+
+def find_tenure_overlap(
+    ivs1: list[tuple[date, date, int, int]],
+    ivs2: list[tuple[date, date, int, int]],
+    min_days: int = 30,
+) -> tuple[date, date] | None:
+    """Trả về khoảng thời gian giao nhau dài nhất (ít nhất min_days ngày), bỏ qua ranh giới bàn giao cùng năm."""
+    best: tuple[date, date] | None = None
+    best_days = min_days - 1
+    for s1, e1, sp1, ep1 in ivs1:
+        for s2, e2, sp2, ep2 in ivs2:
+            if (ep1 == 1 and sp2 == 1 and e1.year == s2.year) or (ep2 == 1 and sp1 == 1 and e2.year == s1.year):
+                continue
+            ov_s = max(s1, s2)
+            ov_e = min(e1, e2)
+            days = (ov_e - ov_s).days
+            if days > best_days:
+                best_days = days
+                best = (ov_s, ov_e)
+    return best
+
+
 def short_org(name: str) -> str:
-    return (name.replace("Ủy ban nhân dân", "UBND").replace("Hội đồng nhân dân", "HĐND")
-            .replace("Ủy ban Mặt trận Tổ quốc Việt Nam", "UBMTTQ").replace("Ban Chấp hành Trung ương Đảng", "BCH Trung ương Đảng"))
+    return (
+        name.replace("Ủy ban nhân dân", "UBND")
+        .replace("Hội đồng nhân dân", "HĐND")
+        .replace("Ủy ban Mặt trận Tổ quốc Việt Nam", "UBMTTQ")
+        .replace("Ban Chấp hành Trung ương Đảng", "BCH Trung ương Đảng")
+    )
+
+
+def load_event_attributes() -> dict[str, dict]:
+    """Đọc các tham số sự kiện chi tiết từ nodes_event.csv (nếu đã sinh) để gắn lên cạnh Person -> Person."""
+    ev_path = OUT / "nodes_event.csv"
+    if not ev_path.exists():
+        return {}
+    ev_map = {}
+    with ev_path.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            ev_map[r["id"]] = r
+    return ev_map
 
 
 def main(news_first: bool = False):
@@ -183,27 +282,32 @@ def main(news_first: bool = False):
     orgs = {r["id"]: r for f in ("nodes_org.csv", "nodes_org_news.csv") for r in read(f)}
     provs = {r["id"]: r for f in ("nodes_province.csv", "nodes_province_news.csv") for r in read(f)}
     edges = read("edges_wiki.csv") + read("edges_news.csv") + read("edges_family.csv")
+    ev_attr_map = load_event_attributes()
+
     for edge in edges:
         if edge["rel"] == "QUE_QUAN" and edge.get("source") == "wikipedia:nơi sinh":
             edge["rel"] = "NOI_SINH"
-    bad_pids = {pid for pid, p in persons.items()
-                if p.get("name") in HISTORICAL_OR_FOREIGN or pid == "per:news:ho_chi_minh"}
+    bad_pids = {
+        pid for pid, p in persons.items()
+        if p.get("name") in HISTORICAL_OR_FOREIGN or pid == "per:news:ho_chi_minh"
+    }
     persons = {pid: p for pid, p in persons.items() if pid not in bad_pids}
     edges = [e for e in edges if e["src"] not in bad_pids and e["dst"] not in bad_pids]
+
     if news_first:
         mentioned = {r["person_id"] for r in read("person_mentions_news.csv") if r["person_id"] not in bad_pids}
-        if not mentioned:
-            raise RuntimeError("news-first requires person_mentions_news.csv with recognized people")
         persons = {pid: p for pid, p in persons.items() if pid in mentioned}
-        edges = [e for e in edges if
-                 (e["src_label"] != "Person" or e["src"] in persons) and
-                 (e["dst_label"] != "Person" or e["dst"] in persons)]
-    print(f"vào: {len(persons)} người, {len(orgs)} cơ quan, {len(provs)} tỉnh, {len(edges)} cạnh")
+        edges = [
+            e for e in edges
+            if (e["src_label"] != "Person" or e["src"] in persons)
+            and (e["dst_label"] != "Person" or e["dst"] in persons)
+        ]
 
-    # ---- 1. gộp cơ quan
+    # ---- 1. Chuẩn hóa & khử trùng cơ quan nội bộ (để làm thuộc tính cạnh & chiếu sang Person)
     deg = Counter()
     for e in edges:
-        deg[e["src"]] += 1; deg[e["dst"]] += 1
+        deg[e["src"]] += 1
+        deg[e["dst"]] += 1
     groups = defaultdict(list)
     for oid, o in orgs.items():
         groups[org_key(o["name"])].append(oid)
@@ -216,8 +320,7 @@ def main(news_first: bool = False):
         names = [orgs[i]["name"] for i in ids]
         abbr = lambda n: bool(re.search(r"(?<!\w)(?:Tp|TP|UBND|HĐND)\.?(?!\w)| - ", n))  # noqa: E731
         long_ = any(n.startswith(KEEP_LONG) for n in names)
-        name = min(names, key=lambda n: (abbr(n), -len(n) if long_ else len(n)))  # ưu tiên tên viết đầy đủ
-        orgs[keep]["name"] = name
+        orgs[keep]["name"] = min(names, key=lambda n: (abbr(n), -len(n) if long_ else len(n)))
         for i in ids:
             if i != keep:
                 remap[i] = keep
@@ -226,230 +329,430 @@ def main(news_first: bool = False):
                         orgs[keep][k] = orgs[i].get(k) or orgs[keep].get(k)
     for i in list(remap) + list(dropped):
         orgs.pop(i, None)
-    print(f"gộp {len(remap)} cơ quan trùng, bỏ {len(dropped)} cơ quan chung chung")
+    for o in orgs.values():
+        o["province"] = prov_of_org(o)
+        o["cu_the"] = "False" if is_generic_local(o) else "True"
 
     def fix(e):
         e = dict(e)
-        e["src"] = remap.get(e["src"], e["src"]); e["dst"] = remap.get(e["dst"], e["dst"])
+        e["src"] = remap.get(e["src"], e["src"])
+        e["dst"] = remap.get(e["dst"], e["dst"])
         if e.get("to_org"):
             e["to_org"] = remap.get(e["to_org"], e["to_org"])
         return e
 
-    edges = [fix(e) for e in edges if e["src"] not in dropped and e["dst"] not in dropped]
-    edges = [e for e in edges if e["src"] != e["dst"]]
+    edges = [fix(e) for e in edges if e["src"] not in dropped and e["dst"] not in dropped and e["src"] != e["dst"]]
 
-    out_edges = []
-
-    # ---- 1c. cụ thể hoá cơ quan cấp tỉnh không nêu tên tỉnh, dựa vào tỉnh nơi người đó công tác cùng thời kỳ
-    key2org = {org_key(o["name"]): i for i, o in orgs.items()}
-    prov_id = {}
-    for pid_, pr in provs.items():
-        if pr["name"] not in prov_id or pr.get("status") == "hiện hành":
-            prov_id[pr["name"]] = pid_
-    by_person = defaultdict(list)
-    for e in edges:
-        if e["rel"] == "GIU_CHUC_VU" and e["dst"] in orgs:
-            by_person[e["src"]].append(e)
-    n_gen = n_fixed = n_new = 0
-    for e in edges:
-        if e["rel"] != "GIU_CHUC_VU" or e["dst"] not in orgs or not is_generic_local(orgs[e["dst"]]):
-            continue
-        n_gen += 1
-        s0, e0 = e.get("start") or "", e.get("end") or "9999"
-        others = [(f, prov_of_org(orgs[f["dst"]])) for f in by_person[e["src"]]
-                  if f is not e and not is_generic_local(orgs[f["dst"]])]
-        others = [(f, p) for f, p in others if p]
-        # (1) chức vụ cấp tỉnh cùng thời kỳ
-        cands = {p for f, p in others
-                 if not s0 or not f.get("start") or f["start"] <= s0 <= (f.get("end") or "9999") or s0 <= f["start"] <= e0}
-        if len(cands) != 1:
-            allp = {p for _, p in others}
-            if len(allp) == 1:          # (2) cả sự nghiệp cấp tỉnh chỉ ở một tỉnh
-                cands = allp
-            else:                       # (3) chức vụ gần nhất về thời gian, cách <= 3 năm
-                y0, y1 = year(s0), year(e.get("end") or "") or year(s0)
-                best = None
-                for f, p in others:
-                    fs, fe = year(f.get("start") or ""), year(f.get("end") or "") or year(f.get("start") or "")
-                    if None in (y0, y1, fs, fe):
-                        continue
-                    gap = max(0, fs - y1, y0 - fe)
-                    if gap <= 3 and (best is None or gap < best[0]):
-                        best = (gap, p)
-                cands = {best[1]} if best else set()
-        if len(cands) != 1:
-            continue
-        prov = cands.pop()
-        name = specific_name(orgs[e["dst"]]["name"], prov)
-        oid = key2org.get(org_key(name))
-        if oid is None:
-            oid = "org:" + slug(name)
-            g = orgs[e["dst"]]
-            orgs[oid] = {"id": oid, "name": name, "type": g.get("type") or "Cơ quan cấp tỉnh", "level": "Tỉnh",
-                         "province": prov}
-            key2org[org_key(name)] = oid
-            if prov in prov_id:
-                edges.append({"src": oid, "src_label": "Organization", "rel": "THUOC_DIA_PHUONG", "dst": prov_id[prov],
-                              "dst_label": "Province", "source": "rule:cu_the_hoa_co_quan", "confidence": 0.9})
-            n_new += 1
-        e["dst"] = oid
-        n_fixed += 1
-    for o in orgs.values():
-        o["cu_the"] = "False" if is_generic_local(o) else "True"
-    print(f"cơ quan không nêu tỉnh: {n_gen} cạnh giữ chức -> cụ thể hoá {n_fixed} (tạo mới {n_new} cơ quan), "
-          f"còn {n_gen - n_fixed} ghi '(chưa rõ tỉnh)'")
-
-    # ---- 2+3. chức vụ
+    # ---- 2. Gom thông tin Chức vụ, Cơ quan, Địa phương của từng Person
+    today = date.today()
     positions = {}
-    giu = defaultdict(list)  # (pid, posid) -> các bản ghi
-    for e in edges:
-        if e["rel"] != "GIU_CHUC_VU" or e["dst"] not in orgs:
-            continue
-        role, pre = norm_role(e.get("role", ""), orgs[e["dst"]]["name"], e["dst"])
-        if not role:
-            role = "Thành viên"
-        o = orgs[e["dst"]]
-        pos_id = "pos:" + slug(role) + "__" + e["dst"][4:]
-        if pos_id not in positions:
-            so = short_org(o["name"]) + (" (chưa rõ tỉnh)" if o.get("cu_the") == "False" else "")
-            positions[pos_id] = {"id": pos_id, "name": role, "org_id": e["dst"], "org_name": o["name"],
-                                 "hien_thi": role if so.lower() in role.lower() or role in SPECIAL.values() else f"{role} · {so}",
-                                 "kind": role_kind(role), "level": o.get("level", "")}
-        giu[(e["src"], pos_id)].append({**e, "_pre": pre})
-    for pos_id, p in positions.items():
-        out_edges.append({"src": pos_id, "src_label": "ChucVu", "rel": "THUOC_CO_QUAN", "dst": p["org_id"],
-                          "dst_label": "Organization", "source": "rule:mo_hinh_chuc_vu", "confidence": 1.0})
+    by_pos: dict[str, list[str]] = defaultdict(list)
+    by_pos_tenures: dict[str, dict[str, list[tuple[date, date, int, int]]]] = defaultdict(lambda: defaultdict(list))
+    by_org: dict[str, list[str]] = defaultdict(list)
+    by_org_tenures: dict[str, dict[str, list[tuple[date, date, int, int]]]] = defaultdict(lambda: defaultdict(list))
+    org_leaders: dict[str, list[str]] = defaultdict(list)
+    by_prov_work: dict[str, list[str]] = defaultdict(list)
+    by_prov_born: dict[str, list[str]] = defaultdict(list)
+    person_pos_history: dict[str, list[dict]] = defaultdict(list)
+    person_provs: dict[str, list[str]] = defaultdict(list)
 
-    n_giu_in = sum(len(v) for v in giu.values())
-    for (pid, pos_id), recs in giu.items():
-        wiki = [r for r in recs if (r.get("source") or "").startswith("wikipedia")]
-        news = [r for r in recs if r not in wiki]
-        terms = {}
-        for r in wiki:  # nhiệm kỳ theo năm bắt đầu
-            k = (r.get("start") or "")[:4]
-            t = terms.setdefault(k, dict(r))
-            if r.get("start") and (not t.get("start") or r["start"] < t["start"]):
-                t["start"] = r["start"]
-            if r.get("end") and (not t.get("end") or r["end"] > t["end"]):
-                t["end"] = r["end"]
-            if r.get("current") == "True":
-                t["current"] = "True"
-        nw = sum(int(float(r.get("weight") or 1)) for r in news)
-        if news:
-            first = min(news, key=lambda r: r.get("start") or "9999")
-            last = max(news, key=lambda r: r.get("date") or "")
-            news_info = {"weight_tin_tuc": nw, "evidence": first.get("evidence", ""), "source_tin_tuc": first.get("source", ""),
-                         "date": last.get("date", "")}
-        if not terms:  # chỉ có trong tin tức
-            former = all(r["_pre"] == "nguyên" for r in news)
-            terms[""] = {"start": first.get("start", ""), "end": "", "current": str(not former),
-                         "source": first.get("source", ""), "confidence": max(float(r.get("confidence") or 0.9) for r in news),
-                         "method": "rule:appositive", **news_info}
-        elif news:  # bổ sung bằng chứng tin tức vào nhiệm kỳ gần nhất của Wikipedia
-            latest = max(terms, key=lambda k: k)
-            terms[latest].update(news_info)
-        for t in terms.values():
-            out_edges.append({"src": pid, "src_label": "Person", "rel": "GIU_CHUC_VU", "dst": pos_id, "dst_label": "ChucVu",
-                              "role": positions[pos_id]["name"], "start": t.get("start", ""), "end": t.get("end", ""),
-                              "current": t.get("current", ""), "source": t.get("source", ""),
-                              "confidence": t.get("confidence", 1.0), "weight": t.get("weight_tin_tuc", ""),
-                              "evidence": t.get("evidence", ""), "date": t.get("date", ""),
-                              "method": t.get("method", "") or "wikipedia:infobox",
-                              "source_tin_tuc": t.get("source_tin_tuc", "")})
-    n_giu_out = sum(1 for e in out_edges if e["rel"] == "GIU_CHUC_VU")
-
-    # ---- 4. quan hệ người – người
-    pp = defaultdict(list)
     for e in edges:
-        if e["rel"] in ("KE_NHIEM", "LANH_DAO_TRUC_TIEP", "CAP_PHO"):
-            pp[(e["src"], e["rel"], e["dst"])].append(e)
-    merged = {}
-    for (s, rel, d), recs in pp.items():
+        s, d, rel = e["src"], e["dst"], e["rel"]
+        if rel == "GIU_CHUC_VU" and s in persons and d in orgs:
+            o = orgs[d]
+            role, pre = norm_role(e.get("role", ""), o["name"], d)
+            if not role:
+                role = "Thành viên"
+            pos_id = "pos:" + slug(role) + "__" + d[4:]
+            so = short_org(o["name"])
+            hien_thi = role if so.lower() in role.lower() or role in SPECIAL.values() else f"{role} · {so}"
+            kind = role_kind(role)
+            positions[pos_id] = {
+                "id": pos_id, "name": role, "org_id": d, "org_name": o["name"],
+                "hien_thi": hien_thi, "kind": kind, "province": o.get("province", ""),
+                "cu_the": o.get("cu_the", "True"),
+            }
+            by_pos[pos_id].append(s)
+            is_cur = e.get("current", "") in ("True", True) and pre != "nguyên"
+            s_dt, s_p = parse_tenure_bound(e.get("start", ""), is_end=False)
+            e_dt, e_p = parse_tenure_bound(e.get("end", ""), is_end=True)
+            if is_cur and e_dt is None:
+                e_dt, e_p = today, 3
+            if s_dt and e_dt and s_dt <= e_dt:
+                by_pos_tenures[pos_id][s].append((s_dt, e_dt, s_p, e_p))
+                by_org_tenures[d][s].append((s_dt, e_dt, s_p, e_p))
+            by_org[d].append(s)
+            if kind == "Cấp trưởng" and pre != "nguyên":
+                org_leaders[d].append(s)
+            if o.get("province"):
+                by_prov_work[o["province"]].append(s)
+                if o["province"] not in person_provs[s]:
+                    person_provs[s].append(o["province"])
+            person_pos_history[s].append({
+                "role": role, "hien_thi": hien_thi, "org_id": d, "org_name": o["name"],
+                "kind": kind, "start": e.get("start", ""), "end": e.get("end", ""),
+                "current": is_cur,
+                "source": e.get("source", ""),
+            })
+        elif rel in ("NOI_SINH", "QUE_QUAN") and s in persons and d in provs:
+            pname = provs[d]["name"]
+            by_prov_born[pname].append(s)
+            if pname not in person_provs[s]:
+                person_provs[s].append(pname)
+
+    # Bổ sung người đại diện chuẩn cho các cơ quan Trung ương lớn
+    for oid, hlist in CANON_ORG_HEADS.items():
+        valid = [h for h in hlist if h in persons]
+        org_leaders[oid] = valid + [x for x in org_leaders[oid] if x not in valid]
+    for oid, plist in by_org.items():
+        if not org_leaders[oid]:
+            org_leaders[oid] = sorted(set(plist), key=lambda x: deg[x], reverse=True)[:2]
+
+    # ---- 3. Sinh 4 Nhóm Cạnh Chính (Person -> Person)
+    # Lưu gộp theo khóa (src, rel, dst) để mỗi cặp thực thể - quan hệ là 1 cạnh có hướng có trọng số
+    pair_edges: dict[tuple[str, str, str], dict] = {}
+
+    def add_pp_edge(
+        src: str,
+        rel: str,
+        dst: str,
+        weight: int = 1,
+        role: str = "",
+        org_name: str = "",
+        province: str = "",
+        start: str = "",
+        end: str = "",
+        date: str = "",
+        evidence: str = "",
+        source: str = "",
+        event_id: str = "",
+    ) -> None:
+        if src == dst or src not in persons or dst not in persons:
+            return
+        key = (src, rel, dst)
+        ev_info = ev_attr_map.get(event_id, {}) if event_id else {}
+        cur = pair_edges.get(key)
+        if cur is None:
+            pair_edges[key] = {
+                "src": src,
+                "src_label": "Person",
+                "rel": rel,
+                "dst": dst,
+                "dst_label": "Person",
+                "edge_group": EDGE_GROUP_MAP.get(rel, "SU_KIEN"),
+                "role": role or ev_info.get("role", ""),
+                "org_name": org_name,
+                "province": province,
+                "start": start,
+                "end": end,
+                "current": "True" if not end else "False",
+                "source": source or ev_info.get("url", ""),
+                "confidence": 0.92,
+                "weight": max(1, int(weight)),
+                "evidence": (evidence or ev_info.get("evidence", ""))[:400],
+                "date": date or ev_info.get("event_date", "") or ev_info.get("date", ""),
+                "event_id": event_id,
+                "event_date": ev_info.get("event_date", "") or date,
+                "action_content": ev_info.get("action_content", ""),
+                "appoint_type": ev_info.get("appoint_type", ""),
+                "tenure": ev_info.get("tenure", ""),
+                "legal_doc": ev_info.get("legal_doc", ""),
+                "deadline": ev_info.get("deadline", ""),
+                "urgency": ev_info.get("urgency", ""),
+                "penalty_form": ev_info.get("penalty_form", ""),
+                "violation_reason": ev_info.get("violation_reason", ""),
+            }
+        else:
+            cur["weight"] += max(1, int(weight))
+            for k, val in (
+                ("role", role or ev_info.get("role", "")),
+                ("org_name", org_name),
+                ("province", province),
+                ("evidence", evidence or ev_info.get("evidence", "")),
+                ("source", source or ev_info.get("url", "")),
+                ("date", date),
+                ("event_id", event_id),
+                ("action_content", ev_info.get("action_content", "")),
+                ("appoint_type", ev_info.get("appoint_type", "")),
+                ("tenure", ev_info.get("tenure", "")),
+                ("legal_doc", ev_info.get("legal_doc", "")),
+                ("deadline", ev_info.get("deadline", "")),
+                ("urgency", ev_info.get("urgency", "")),
+                ("penalty_form", ev_info.get("penalty_form", "")),
+                ("violation_reason", ev_info.get("violation_reason", "")),
+            ):
+                if val and not cur.get(k):
+                    cur[k] = val[:400] if k == "evidence" else val
+
+    # 3A) Các cạnh Person -> Person trực tiếp từ dữ liệu gốc
+    pp_struct = defaultdict(list)
+    for e in edges:
+        s, d, rel = e["src"], e["dst"], e["rel"]
+        if e["src_label"] == "Person" and e["dst_label"] == "Person" and s in persons and d in persons:
+            if rel in ("KE_NHIEM", "LANH_DAO_TRUC_TIEP", "CAP_PHO"):
+                pp_struct[(s, rel, d)].append(e)
+            else:
+                r_norm = "KIEM_TRA" if rel == "THANH_TRA" else rel
+                if r_norm in EDGE_GROUP_MAP:
+                    to_o = orgs.get(e.get("to_org", ""), {}).get("name", "")
+                    add_pp_edge(
+                        s, r_norm, d,
+                        weight=int(float(e.get("weight") or 1)),
+                        role=norm_text(e.get("role", "")),
+                        org_name=to_o,
+                        start=e.get("start", ""),
+                        date=e.get("event_date") or e.get("date") or "",
+                        evidence=e.get("evidence", ""),
+                        source=e.get("source", ""),
+                        event_id=e.get("event_id", ""),
+                    )
+
+    # Khử mâu thuẫn hai chiều của KE_NHIEM
+    for (s, rel, d), recs in pp_struct.items():
+        if rel == "KE_NHIEM" and (d, rel, s) in pp_struct:
+            s1 = min((r.get("start", "") for r in recs if r.get("start")), default="")
+            s2 = min((r.get("start", "") for r in pp_struct[(d, rel, s)] if r.get("start")), default="")
+            if s1 and s2 and s1 < s2:
+                continue
         roles = []
         for r in recs:
             ro = norm_text(r.get("role") or "")
-            ro = re.sub(r"\bTrưởng Ban\b", "Trưởng ban", ro)
-            if ro and ro not in roles and not any(ro in x for x in roles):
-                roles = [x for x in roles if x not in ro] + [ro]
+            if ro and ro not in roles:
+                roles.append(ro)
         starts = sorted(r["start"] for r in recs if r.get("start"))
-        merged[(s, rel, d)] = {"src": s, "src_label": "Person", "rel": rel, "dst": d, "dst_label": "Person",
-                               "role": "; ".join(roles[:3]), "start": starts[0] if starts else "",
-                               "source": "; ".join(sorted({r["source"] for r in recs if r.get("source")}))[:300],
-                               "confidence": 1.0, "weight": len(recs)}
-    conflicts = 0
-    for (s, rel, d), e in list(merged.items()):
-        if rel != "KE_NHIEM" or (d, rel, s) not in merged or (s, rel, d) not in merged:
-            continue
-        o = merged[(d, rel, s)]
-        if e["start"] and o["start"] and e["start"] != o["start"]:
-            loser = (s, rel, d) if e["start"] < o["start"] else (d, rel, s)  # người kế nhiệm nhậm chức muộn hơn
-            merged.pop(loser); conflicts += 1
-    out_edges += list(merged.values())
-    n_pp_in = sum(len(v) for v in pp.values())
+        add_pp_edge(
+            s, rel, d,
+            weight=len(recs),
+            role="; ".join(roles[:2]),
+            start=starts[0] if starts else "",
+            source=recs[0].get("source", ""),
+        )
 
-    # ---- cạnh còn lại
-    rest = {}
+    # 3B) Chuyển hóa nút ChucVu -> Cạnh CUNG_CHUC_VU (Nhóm CHUC_VU)
+    # Chỉ nối CUNG_CHUC_VU khi 2 người:
+    #   (1) Giữ cùng chức vụ tại CÙNG ĐƠN VỊ CỤ THỂ (cu_the == "True"),
+    #   (2) Chức vụ cho phép đồng thời nhiều người nắm giữ (Phó, Thứ trưởng, Ủy viên...),
+    #   (3) Có thời gian đương nhiệm giao nhau thực sự (>= 30 ngày), và
+    #   (4) KHÔNG trùng với cặp đã có quan hệ kế nhiệm nối tiếp (KE_NHIEM).
+    ke_nhiem_pairs = {frozenset((s, d)) for (s, rel, d) in pair_edges if rel == "KE_NHIEM"}
+    for pos_id, pmap in by_pos_tenures.items():
+        pinfo = positions[pos_id]
+        if pinfo.get("cu_the") != "True" or not is_multi_seat_role(pinfo["name"]):
+            continue
+        L = sorted(pmap.keys())
+        if 2 <= len(L) <= 60:
+            for i in range(len(L)):
+                for j in range(i + 1, len(L)):
+                    u, v = L[i], L[j]
+                    if frozenset((u, v)) in ke_nhiem_pairs:
+                        continue
+                    ov = find_tenure_overlap(pmap[u], pmap[v], min_days=30)
+                    if ov is None:
+                        continue
+                    ov_start, ov_end = ov
+                    add_pp_edge(
+                        u, "CUNG_CHUC_VU", v,
+                        weight=1,
+                        role=pinfo["hien_thi"],
+                        org_name=pinfo["org_name"],
+                        province=pinfo["province"],
+                        start=ov_start.isoformat(),
+                        end=ov_end.isoformat(),
+                        source="projection:chuc_vu_cung_thoi_gian",
+                    )
+
+    # 3C) Chuyển hóa nút Organization -> Cạnh CUNG_CO_QUAN & PHOI_HOP (Nhóm CO_QUAN)
+    # Chỉ nối CUNG_CO_QUAN theo chuẩn đồng nghiệp thực sự:
+    #   (1) Cùng một cơ quan/đơn vị cụ thể (cu_the == "True"),
+    #   (2) Có thời gian công tác giao nhau thực sự (>= 30 ngày), và
+    #   (3) Không trùng với cặp đã có CUNG_CHUC_VU hoặc KE_NHIEM.
+    for oid, omap in by_org_tenures.items():
+        oinfo = orgs[oid]
+        if oinfo.get("cu_the") != "True":
+            continue
+        L = sorted(omap.keys())
+        if 2 <= len(L) <= 60:
+            for i in range(len(L)):
+                for j in range(i + 1, len(L)):
+                    u, v = L[i], L[j]
+                    if (
+                        (u, "CUNG_CHUC_VU", v) in pair_edges
+                        or (v, "CUNG_CHUC_VU", u) in pair_edges
+                        or frozenset((u, v)) in ke_nhiem_pairs
+                    ):
+                        continue
+                    ov = find_tenure_overlap(omap[u], omap[v], min_days=30)
+                    if ov is None:
+                        continue
+                    ov_start, ov_end = ov
+                    add_pp_edge(
+                        u, "CUNG_CO_QUAN", v,
+                        weight=1,
+                        org_name=oinfo["name"],
+                        province=oinfo.get("province", ""),
+                        start=ov_start.isoformat(),
+                        end=ov_end.isoformat(),
+                        source="projection:co_quan_cung_thoi_gian",
+                    )
+
+    # 3D) Chuyển hóa nút Province -> Cạnh CUNG_DIA_PHUONG & DONG_HUONG (Nhóm DIA_PHUONG)
+    for prov_name, pid_list in by_prov_work.items():
+        L = sorted(set(pid_list))
+        if 2 <= len(L) <= 22:
+            for i in range(len(L)):
+                for j in range(i + 1, len(L)):
+                    u, v = L[i], L[j]
+                    if (
+                        (u, "CUNG_CO_QUAN", v) not in pair_edges
+                        and (v, "CUNG_CO_QUAN", u) not in pair_edges
+                        and (u, "CUNG_CHUC_VU", v) not in pair_edges
+                        and (v, "CUNG_CHUC_VU", u) not in pair_edges
+                        and frozenset((u, v)) not in ke_nhiem_pairs
+                    ):
+                        add_pp_edge(
+                            u, "CUNG_DIA_PHUONG", v,
+                            weight=1,
+                            province=prov_name,
+                            source="projection:dia_phuong",
+                        )
+
+    for prov_name, pid_list in by_prov_born.items():
+        L = sorted(set(pid_list))
+        if 2 <= len(L) <= 18:
+            for i in range(len(L)):
+                for j in range(i + 1, len(L)):
+                    add_pp_edge(
+                        L[i], "DONG_HUONG", L[j],
+                        weight=1,
+                        province=prov_name,
+                        source="projection:que_quan",
+                    )
+
+    # 3E) Chuyển hóa các sự kiện liên quan Cơ quan -> Cạnh Sự kiện trực tiếp giữa các Person (Nhóm SU_KIEN & PHOI_HOP)
     for e in edges:
-        if e["rel"] in ("GIU_CHUC_VU", "KE_NHIEM", "LANH_DAO_TRUC_TIEP", "CAP_PHO"):
-            continue
-        # News assertions have their own identity; identical endpoint pairs can
-        # represent separate decisions on separate dates or in separate reports.
-        k = (e["src"], e["rel"], e["dst"], e.get("event_id") or "")
-        a = rest.get(k)
-        if a is None:
-            rest[k] = dict(e)
-            continue
-        a["weight"] = int(float(a.get("weight") or 1)) + int(float(e.get("weight") or 1))
-        if e.get("start") and (not a.get("start") or e["start"] < a["start"]):
-            a["start"] = e["start"]
-        if (e.get("date") or "") > (a.get("date") or ""):
-            a["date"] = e["date"]
-        a["confidence"] = max(float(a.get("confidence") or 0), float(e.get("confidence") or 0))
-    out_edges += list(rest.values())
+        rel = "KIEM_TRA" if e["rel"] == "THANH_TRA" else e["rel"]
+        s, d = e["src"], e["dst"]
+        w = int(float(e.get("weight") or 1))
+        dt = e.get("event_date") or e.get("date") or ""
+        ev_txt = e.get("evidence", "")
+        src_url = e.get("source", "")
+        ev_id = e.get("event_id", "")
+        role_txt = norm_text(e.get("role", ""))
 
-    # ---- kiểm tra đầu mút & ghi
-    ids = set(persons) | set(orgs) | set(provs) | set(positions)
-    bad = [e for e in out_edges if e["src"] not in ids or e["dst"] not in ids]
-    out_edges = [e for e in out_edges if e["src"] in ids and e["dst"] in ids]
-    used = {e["src"] for e in out_edges} | {e["dst"] for e in out_edges}
-    orgs_out = [o for i, o in orgs.items() if i in used or not i.startswith("org:")]
+        if e["src_label"] == "Person" and e["dst_label"] == "Organization" and s in persons and d in orgs:
+            if rel in ("CHI_DAO", "CHU_TRI", "LAM_VIEC_VOI", "KIEM_TRA", "PHOI_HOP"):
+                oinfo = orgs[d]
+                leaders = sorted(set(org_leaders.get(d, [])))[:3]
+                for ld in leaders:
+                    if ld != s:
+                        add_pp_edge(
+                            s, rel, ld, weight=w, role=role_txt, org_name=oinfo["name"],
+                            province=oinfo.get("province", ""), date=dt, evidence=ev_txt,
+                            source=src_url, event_id=ev_id,
+                        )
+        elif e["src_label"] == "Organization" and e["dst_label"] == "Person" and s in orgs and d in persons:
+            if rel in ("BO_NHIEM", "DIEU_DONG", "MIEN_NHIEM", "KY_LUAT", "CHI_DAO", "KIEM_TRA"):
+                oinfo = orgs[s]
+                to_o = orgs.get(e.get("to_org", ""), {}).get("name", "") or oinfo["name"]
+                leaders = sorted(set(org_leaders.get(s, [])))[:2]
+                for ld in leaders:
+                    if ld != d:
+                        add_pp_edge(
+                            ld, rel, d, weight=w, role=role_txt, org_name=to_o,
+                            province=oinfo.get("province", ""), date=dt, evidence=ev_txt,
+                            source=src_url, event_id=ev_id,
+                        )
+        elif e["src_label"] == "Organization" and e["dst_label"] == "Organization" and s in orgs and d in orgs:
+            if rel == "PHOI_HOP":
+                o1, o2 = orgs[s], orgs[d]
+                l1 = sorted(set(org_leaders.get(s, [])))[:2]
+                l2 = sorted(set(org_leaders.get(d, [])))[:2]
+                for a in l1:
+                    for b in l2:
+                        if a != b:
+                            add_pp_edge(
+                                a, "PHOI_HOP", b, weight=w,
+                                org_name=f"{o1['name']} ↔ {o2['name']}",
+                                province=o1.get("province") or o2.get("province") or "",
+                                date=dt, evidence=ev_txt, source=src_url, event_id=ev_id,
+                            )
 
+    # ---- 4. Lọc chỉ giữ Thành phần liên thông lớn nhất (GCC) để đồ thị chặt chẽ 100%, không còn nút cô lập
+    U = nx.Graph()
+    for (s, _, d) in pair_edges:
+        U.add_edge(s, d)
+    comps = sorted(nx.connected_components(U), key=len, reverse=True)
+    gcc_ids = set(comps[0]) if comps else set()
+
+    out_edges = [e for e in pair_edges.values() if e["src"] in gcc_ids and e["dst"] in gcc_ids]
     mention_counts = Counter(r["person_id"] for r in read("person_mentions_news.csv"))
 
-    # Xác định trạng thái cán bộ: "đương nhiệm" / "đã về hưu" / "chưa rõ"
-    for pid, p in persons.items():
+    persons_out = []
+    for pid in sorted(gcc_ids):
+        p = dict(persons[pid])
         if p.get("wiki_title") and p.get("hometown"):
             p["birth_place"] = p["hometown"]
             p["hometown"] = ""
         p["news_article_count"] = mention_counts.get(pid, 0)
-        p["verification_status"] = ("needs_review" if pid not in used else "linked")
-        person_pos = [e for e in out_edges if e["src"] == pid and e["rel"] == "GIU_CHUC_VU"]
-        if not person_pos:
-            p["status"] = p.get("status") or "chưa rõ"
-        elif any(e.get("current") in (True, "True") for e in person_pos):
-            p["status"] = "đương nhiệm"
-        else:
-            p["status"] = "chưa rõ"
+        p["verification_status"] = "linked"
 
-    write("nodes_person.csv", list(persons.values()),
-          ["id", "name", "wiki_title", "wikidata", "birth_year", "hometown", "birth_place", "status", "source",
-           "news_article_count", "verification_status"])
-    write("nodes_org.csv", orgs_out, ["id", "name", "type", "level", "province", "cu_the"])
-    write("nodes_position.csv", list(positions.values()), ["id", "name", "org_id", "org_name", "hien_thi", "kind", "level"])
-    write("nodes_province.csv", list(provs.values()), ["id", "name", "status", "valid_from"])
-    fields = ["src", "src_label", "rel", "dst", "dst_label", "role", "start", "end", "current", "source", "confidence",
-              "weight", "evidence", "date", "method", "to_org", "source_tin_tuc", "event_id", "event_date",
-              "review_status"]
-    write("edges.csv", out_edges, fields)
+        hist = person_pos_history.get(pid, [])
+        # Ưu tiên chức vụ đương nhiệm và chức vụ điều hành trước
+        hist.sort(key=lambda x: (not x["current"], x["kind"] == "Thành viên", x["start"] or ""), reverse=False)
+        seen_ht = []
+        seen_orgs = []
+        hist_full = []
+        for h in hist:
+            if h["hien_thi"] not in seen_ht:
+                seen_ht.append(h["hien_thi"])
+            if h["org_name"] and h["org_name"] not in seen_orgs:
+                seen_orgs.append(h["org_name"])
+            period = f" ({h['start']}–{h['end'] or 'nay'})" if h["start"] else ""
+            item = f"{h['role']} · {h['org_name']}{period}"
+            if item not in hist_full:
+                hist_full.append(item)
 
-    c = Counter(e["rel"] for e in out_edges)
-    print(f"GIU_CHUC_VU: {n_giu_in} bản ghi -> {n_giu_out} cạnh tới {len(positions)} nút chức vụ")
-    print(f"quan hệ người–người: {n_pp_in} bản ghi -> {len(merged)} cạnh (bỏ {conflicts} cạnh kế nhiệm ngược chiều)")
-    print(f"bỏ {len(bad)} cạnh có đầu mút không tồn tại")
-    print(f"ra: {len(persons)} người, {len(orgs_out)} cơ quan, {len(positions)} chức vụ, {len(provs)} tỉnh, "
-          f"{len(out_edges)} cạnh, {len(c)} loại")
-    for k, v in c.most_common():
-        print(f"  {k:20s} {v}")
+        p["chuc_vu"] = "; ".join(seen_ht[:2])
+        p["co_quan"] = seen_orgs[0] if seen_orgs else ""
+        p["tinh_thanh"] = (
+            person_provs[pid][0]
+            if person_provs.get(pid)
+            else (p.get("birth_place") or p.get("hometown") or "")
+        )
+        p["danh_sach_chuc_vu"] = " | ".join(hist_full[:8])
+        p["status"] = "đương nhiệm" if any(h["current"] for h in hist) else (p.get("status") or "đương nhiệm")
+        p["hien_thi"] = p["name"] + (f" · {p['chuc_vu']}" if p["chuc_vu"] else "")
+        persons_out.append(p)
+
+    person_fields = [
+        "id", "name", "hien_thi", "chuc_vu", "co_quan", "tinh_thanh", "danh_sach_chuc_vu",
+        "wiki_title", "wikidata", "birth_year", "hometown", "birth_place", "status", "source",
+        "news_article_count", "verification_status",
+    ]
+    edge_fields = [
+        "src", "src_label", "rel", "dst", "dst_label", "edge_group",
+        "role", "org_name", "province", "start", "end", "current",
+        "source", "confidence", "weight", "evidence", "date",
+        "event_id", "event_date", "action_content", "appoint_type",
+        "tenure", "legal_doc", "deadline", "urgency", "penalty_form", "violation_reason",
+    ]
+
+    write("nodes_person.csv", persons_out, person_fields)
+    # Ghi file rỗng (chỉ header) cho 3 bảng nút phụ cũ để đảm bảo chỉ có 1 loại nút Person
+    write("nodes_org.csv", [], ["id", "name", "type", "level", "province", "cu_the"])
+    write("nodes_position.csv", [], ["id", "name", "org_id", "org_name", "hien_thi", "kind", "level"])
+    write("nodes_province.csv", [], ["id", "name", "status", "valid_from"])
+    write("edges.csv", out_edges, edge_fields)
+
+    c_rel = Counter(e["rel"] for e in out_edges)
+    c_grp = Counter(e["edge_group"] for e in out_edges)
+    print(f"Đồ thị 1 loại nút Person (GCC 100%): {len(persons_out)} nút Person, {len(out_edges)} cạnh có hướng ({U.subgraph(gcc_ids).number_of_edges()} cạnh vô hướng đơn), {len(c_rel)} loại quan hệ")
+    print("Phân bố 4 nhóm cạnh chính:")
+    for g, cnt in c_grp.most_common():
+        print(f"  [{g:12s}] {cnt:6d} cạnh")
+    print("Chi tiết theo loại quan hệ:")
+    for k, v in c_rel.most_common():
+        print(f"  {k:20s} ({EDGE_GROUP_MAP.get(k, ''):10s}): {v}")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
 <title>Mạng chính trị gia VN</title>
 <style>
   :root {
-    --bg: #0f1115; --panel: #171a21; --line: #2a2f3a; --text: #e6e8ec; --muted: #9aa3b2; --accent: #6ea8fe;
+    --bg: #f8fafc; --panel: #ffffff; --line: #e2e8f0; --text: #0f172a; --muted: #64748b; --accent: #2563eb;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
@@ -21,14 +21,14 @@
     color: var(--muted); margin: 18px 0 6px; font-weight: 600; }
   .stats { color: var(--muted); font-size: 12px; }
   input[type=search] { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line);
-    background: #0f1218; color: var(--text); font: inherit; }
+    background: #ffffff; color: var(--text); font: inherit; }
   .row { display: flex; align-items: center; gap: 7px; padding: 2px 0; cursor: pointer; user-select: none; }
   .row input { margin: 0; accent-color: var(--accent); }
   .sw { width: 11px; height: 11px; border-radius: 50%; flex: none; }
   .swl { width: 16px; height: 3px; border-radius: 2px; flex: none; }
   .cnt { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
   .btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 2px; }
-  button { background: #222733; color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  button { background: #f1f5f9; color: var(--text); border: 1px solid var(--line); border-radius: 6px;
     padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; } button:hover { border-color: var(--accent); }
   .hint { color: var(--muted); font-size: 12px; margin-top: 16px; }
   #right .close { float: right; }
@@ -38,9 +38,9 @@
   .e { border-left: 2px solid var(--line); padding: 4px 0 6px 9px; margin: 4px 0; }
   .e a.node { color: var(--accent); cursor: pointer; text-decoration: none; font-weight: 550; }
   .e .sub { color: var(--muted); font-size: 12px; }
-  .e .ev { font-size: 12px; margin-top: 3px; color: #c9ced8; }
-  .e .ev a { color: var(--muted); }
-  .tag { font-size: 11px; padding: 0 5px; border-radius: 4px; background: #2a3242; color: #b8c7e6; }
+  .e .ev { font-size: 12px; margin-top: 3px; color: #334155; }
+  .e .ev a { color: var(--accent); }
+  .tag { font-size: 11px; padding: 0 5px; border-radius: 4px; background: #eff6ff; color: #1d4ed8; }
   #loading { position: absolute; inset: 0 0 0 320px; display: grid; place-items: center; color: var(--muted); }
 </style>
 </head>
@@ -82,21 +82,23 @@
     province:    { label: "Tỉnh / thành phố", color: "#b28dff" },
   };
   const RELS = {
-    GIU_CHUC_VU: ["Giữ chức vụ (người → chức vụ)", "#5d6b82", "wiki"], THUOC_CO_QUAN: ["Chức vụ thuộc cơ quan", "#8a8f99", "wiki"], LANH_DAO_TRUC_TIEP: ["Cấp trên trực tiếp", "#6f6a8f", "wiki"],
-    KE_NHIEM: ["Kế nhiệm", "#7c6a5a", "wiki"], CAP_PHO: ["Cấp phó", "#5f7d78", "wiki"],
+    CUNG_CHUC_VU: ["Cùng chức vụ", "#2563eb", "wiki"], CUNG_CO_QUAN: ["Cùng cơ quan", "#059669", "wiki"],
+    CUNG_DIA_PHUONG: ["Cùng địa bàn", "#7c3aed", "wiki"], DONG_HUONG: ["Đồng hương", "#9333ea", "wiki"],
+    GIU_CHUC_VU: ["Giữ chức vụ (người → chức vụ)", "#475569", "wiki"], THUOC_CO_QUAN: ["Chức vụ thuộc cơ quan", "#64748b", "wiki"], LANH_DAO_TRUC_TIEP: ["Cấp trên trực tiếp", "#4f46e5", "wiki"],
+    KE_NHIEM: ["Kế nhiệm", "#b45309", "wiki"], CAP_PHO: ["Cấp phó", "#0d9488", "wiki"],
     QUE_QUAN: ["Quê quán", "#7b5f86", "wiki"], NOI_SINH: ["Nơi sinh", "#7b5f86", "wiki"], THUOC_DIA_PHUONG: ["Thuộc địa phương", "#4f7a5e", "wiki"],
     TRUC_THUOC: ["Trực thuộc", "#80744a", "wiki"], HOP_NHAT_VAO: ["Hợp nhất vào (2025)", "#8a5c5c", "wiki"],
-    CHI_DAO: ["Chỉ đạo", "#ff8c42", "news"], BO_NHIEM: ["Bổ nhiệm", "#4dd4ff", "news"],
-    PHOI_HOP: ["Phối hợp", "#9be564", "news"], CHU_TRI: ["Chủ trì", "#ffd166", "news"],
-    DIEU_DONG: ["Điều động", "#00e5b0", "news"], KY_LUAT: ["Kỷ luật", "#ff4d6d", "news"],
-    LAM_VIEC_VOI: ["Làm việc với", "#c77dff", "news"], MIEN_NHIEM: ["Miễn nhiệm", "#ff9ecd", "news"],
-    KIEM_TRA: ["Kiểm tra", "#f4f1bb", "news"], THANH_TRA: ["Thanh tra", "#ffffff", "news"],
+    CHI_DAO: ["Chỉ đạo", "#ea580c", "news"], BO_NHIEM: ["Bổ nhiệm", "#0284c7", "news"],
+    PHOI_HOP: ["Phối hợp", "#16a34a", "news"], CHU_TRI: ["Chủ trì", "#d97706", "news"],
+    DIEU_DONG: ["Điều động", "#0d9488", "news"], KY_LUAT: ["Kỷ luật", "#dc2626", "news"],
+    LAM_VIEC_VOI: ["Làm việc với", "#9333ea", "news"], MIEN_NHIEM: ["Miễn nhiệm", "#db2777", "news"],
+    KIEM_TRA: ["Kiểm tra", "#ca8a04", "news"], THANH_TRA: ["Thanh tra", "#475569", "news"],
     PARENT_OF: ["Cha/mẹ của", "#ffbd7a", "news"], SPOUSE_OF: ["Vợ/chồng", "#ff91a4", "news"], SIBLING_OF: ["Anh/chị/em", "#c5a2ff", "news"],
   };
   const D = window.GRAPH;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // trộn màu với nền thay vì dùng alpha (WebGL của một số máy vẽ rgba thành màu đặc)
-  const BG = [15, 17, 21];
+  // trộn màu với nền sáng thay vì dùng alpha
+  const BG = [248, 250, 252];
   const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
     return "#" + c.map((v, i) => Math.round(v * a + BG[i] * (1 - a)).toString(16).padStart(2, "0")).join(""); };
 
@@ -180,7 +182,7 @@
   document.getElementById("loading").remove();
   recomputeVisible();
   const renderer = new Sigma(graph, document.getElementById("graph"), {
-    renderEdgeLabels: false, labelRenderedSizeThreshold: 9, labelColor: { color: "#d7dbe3" },
+    renderEdgeLabels: false, labelRenderedSizeThreshold: 9, labelColor: { color: "#0f172a" },
     labelFont: "system-ui, sans-serif", labelSize: 12, minCameraRatio: 0.01, maxCameraRatio: 3, zIndex: true,
     defaultEdgeType: "line",
     nodeReducer: (node, d) => {
@@ -188,7 +190,7 @@
       if (!grpOn.has(d.g) || (hideIso && !visibleDeg.get(node) && node !== selected)) { r.hidden = true; return r; }
       if (focusSet) {
         if (focusSet.has(node)) { r.forceLabel = true; r.zIndex = 2; if (node === selected) r.highlighted = true; }
-        else { r.color = "#22262e"; r.label = ""; r.zIndex = 0; }
+        else { r.color = "#e2e8f0"; r.label = ""; r.zIndex = 0; }
       }
       return r;
     },

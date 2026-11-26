@@ -11,7 +11,7 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path("E:/MXH/ck")
+ROOT = Path(__file__).resolve().parents[1]
 INTERIM = ROOT / "data" / "interim"
 EVAL = ROOT / "data" / "eval"
 EVAL.mkdir(parents=True, exist_ok=True)

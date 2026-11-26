@@ -8,13 +8,15 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path("E:/MXH/ck")
-GRAPH_DIR = ROOT / "data" / "processed" / "graph"
-
+from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "mxh-password")
+ROOT = Path(__file__).resolve().parents[1]
+GRAPH_DIR = ROOT / "data" / "processed" / "graph"
+load_dotenv(ROOT / ".env")
+
+URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+AUTH = (os.getenv("NEO4J_USER", "neo4j"), os.getenv("NEO4J_PASSWORD", "mxh-password"))
 BATCH = 2000
 
 
@@ -70,7 +72,7 @@ def load_events():
                 MATCH (s {id: row.src})
                 MATCH (e:Event {id: row.dst})
                 MERGE (s)-[r:KHOI_TAO_SU_KIEN]->(e)
-                ON CREATE SET r.event_type = row.event_type, r.weight = toFloat(row.weight)
+                ON CREATE SET r.event_type = row.event_type, r.weight = coalesce(toFloat(row.weight), 1.0)
             """, batch=batch)
 
         print(f"  -> Event -> Target edges: {len(event_to_target)}")
@@ -80,7 +82,7 @@ def load_events():
                 MATCH (e:Event {id: row.src})
                 MATCH (t {id: row.dst})
                 MERGE (e)-[r:TAC_DONG_TOI]->(t)
-                ON CREATE SET r.event_type = row.event_type, r.weight = toFloat(row.weight)
+                ON CREATE SET r.event_type = row.event_type, r.weight = coalesce(toFloat(row.weight), 1.0)
             """, batch=batch)
 
         # Count

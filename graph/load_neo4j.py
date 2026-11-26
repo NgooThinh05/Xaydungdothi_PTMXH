@@ -1,12 +1,8 @@
-"""Nạp nút & cạnh (CSV trong data/processed/) vào Neo4j.
+"""Nạp đồ thị đồng nhất 1 loại nút (:Person) và 4 nhóm cạnh chính (Person -> Person) vào Neo4j.
 
 Cách dùng:
-  python graph/build_graph.py             # (trước đó) dựng bảng đồ thị cuối -> data/processed/graph/
-  python graph/load_neo4j.py              # nạp (MERGE, chạy lại không bị trùng)
-  python graph/load_neo4j.py --reset      # xoá toàn bộ đồ thị rồi nạp lại
-
-Đọc mọi file edges_*.csv (edges_wiki.csv, edges_news.csv ...) nên các bước
-trích xuất quan hệ từ tin tức chỉ cần ghi thêm file cùng định dạng.
+  python graph/build_graph.py             # dựng bảng đồ thị Person-only -> data/processed/graph/
+  python graph/load_neo4j.py --reset      # xoá toàn bộ đồ thị cũ rồi nạp đồ thị Person-only
 """
 from __future__ import annotations
 
@@ -22,23 +18,22 @@ from neo4j import GraphDatabase
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
+GRAPH_DIR = PROC / "graph"
 load_dotenv(ROOT / ".env")
 
-# Bảng đồ thị cuối do graph/build_graph.py sinh ra (đã khử trùng, mô hình Người – Chức vụ – Cơ quan)
-GRAPH_DIR = PROC / "graph"
-NODE_FILES = {"Person": ["nodes_person.csv"], "Organization": ["nodes_org.csv"],
-              "ChucVu": ["nodes_position.csv"], "Province": ["nodes_province.csv"]}
 BATCH = 2000
 
 
 def read(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
     with path.open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
 def chunks(rows, n=BATCH):
     for i in range(0, len(rows), n):
-        yield rows[i:i + n]
+        yield rows[i : i + n]
 
 
 def clean_props(r: dict, drop=()) -> dict:
@@ -48,7 +43,7 @@ def clean_props(r: dict, drop=()) -> dict:
             continue
         if v in ("True", "False"):
             v = v == "True"
-        elif k in ("birth_year", "news_article_count") and v.isdigit():
+        elif k in ("birth_year", "news_article_count") and str(v).isdigit():
             v = int(v)
         elif k == "confidence":
             v = float(v)
@@ -59,52 +54,63 @@ def clean_props(r: dict, drop=()) -> dict:
 
 
 def run_cypher_file(session, path: Path):
-    """Chạy lần lượt các câu lệnh (kết thúc bằng ';' ở cuối dòng) trong file .cypher, bỏ dòng chú thích //."""
-    text = "\n".join(l for l in path.read_text(encoding="utf-8").splitlines() if not l.strip().startswith("//"))
-    for stmt in re.split(r";[ \t]*$", text, flags=re.M):  # chỉ tách ở ';' cuối dòng (chuỗi có thể chứa ';')
-        stmt = stmt.strip()
-        if stmt:
-            session.run(stmt).consume()
+    text = re.sub(r"//.*", "", path.read_text(encoding="utf-8"))
+    for stmt in (s.strip() for s in text.split(";") if s.strip()):
+        session.run(stmt).consume()
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reset", action="store_true")
+    ap.add_argument("--reset", action="store_true", help="Xoá toàn bộ nút và cạnh cũ trước khi nạp")
     args = ap.parse_args()
-    drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
-                               auth=(os.getenv("NEO4J_USER", "neo4j"), os.getenv("NEO4J_PASSWORD", "mxh-password")))
-    with drv.session() as s:
+
+    uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+    user = os.getenv("NEO4J_USER", "neo4j")
+    pw = os.getenv("NEO4J_PASSWORD", "mxh-password")
+    driver = GraphDatabase.driver(uri, auth=(user, pw))
+
+    with driver.session() as s:
         if args.reset:
             s.run("MATCH (n) CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS").consume()
         run_cypher_file(s, ROOT / "graph" / "cypher" / "schema.cypher")
 
-        for label, fnames in NODE_FILES.items():
-            rows = [clean_props(r) for f in fnames if (GRAPH_DIR / f).exists() for r in read(GRAPH_DIR / f)]
-            for ch in chunks(rows):
-                s.run(f"UNWIND $rows AS r MERGE (n:{label} {{id: r.id}}) SET n += r", rows=ch).consume()
-            print(f"  {label:13s} {len(rows)}")
+        # 1. Nạp duy nhất 1 loại nút :Person
+        rows = read(GRAPH_DIR / "nodes_person.csv")
+        props = [clean_props(r) for r in rows if r.get("id")]
+        for b in chunks(props):
+            s.run("UNWIND $rows AS r MERGE (n:Person {id: r.id}) SET n += r", rows=b).consume()
+        print(f"  Person        {len(props)} nút")
 
-        for ef in sorted(GRAPH_DIR.glob("edges*.csv")):
-            groups = defaultdict(list)
-            for r in read(ef):
-                groups[(r["src_label"], r["rel"], r["dst_label"], bool(r.get("event_id")))].append(
-                    {"src": r["src"], "dst": r["dst"], "props": clean_props(r, drop=("src", "dst", "src_label", "dst_label", "rel"))})
-            for (sl, rel, dl, has_event_id), rows in groups.items():
-                key = ("event_id: r.props.event_id" if has_event_id else
-                       "role: coalesce(r.props.role, ''), start: coalesce(r.props.start, '')")
-                q = (f"UNWIND $rows AS r MATCH (a:{sl} {{id: r.src}}) MATCH (b:{dl} {{id: r.dst}}) "
-                     f"MERGE (a)-[e:{rel} {{{key}}}]->(b) SET e += r.props")
-                for ch in chunks(rows):
-                    s.run(q, rows=ch).consume()
-            print(f"  {ef.name}: {sum(len(v) for v in groups.values())} cạnh, {len({k[1] for k in groups})} loại")
+        # 2. Nạp 4 nhóm cạnh chính (Person -> Person)
+        by_rel = defaultdict(list)
+        all_edges = read(GRAPH_DIR / "edges.csv")
+        for r in all_edges:
+            if r.get("src") and r.get("dst") and r.get("rel"):
+                by_rel[r["rel"]].append(
+                    {"src": r["src"], "dst": r["dst"], "p": clean_props(r, drop=("src", "dst", "src_label", "dst_label", "rel"))}
+                )
+        for rel, items in by_rel.items():
+            q = (
+                f"UNWIND $rows AS r "
+                f"MATCH (a:Person {{id: r.src}}), (b:Person {{id: r.dst}}) "
+                f"MERGE (a)-[e:{rel}]->(b) SET e += r.p"
+            )
+            for b in chunks(items):
+                s.run(q, rows=b).consume()
+        print(f"  edges.csv: {len(all_edges)} cạnh (Person -> Person), {len(by_rel)} loại quan hệ")
 
-        run_cypher_file(s, ROOT / "graph" / "cypher" / "display.cypher")  # nhãn hiển thị cho Browser
-        print("  thuộc tính hiển thị: hien_thi (nút), nhan (cạnh)")
+        # 3. Sinh thuộc tính hiển thị trên Neo4j Browser
+        disp = ROOT / "graph" / "cypher" / "display.cypher"
+        if disp.exists():
+            run_cypher_file(s, disp)
+            print("  thuộc tính hiển thị: hien_thi (nút Person), nhan (cạnh)")
 
-        n = s.run("MATCH (n) RETURN count(n) AS c").single()["c"]
-        m = s.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
-        print(f"Neo4j: {n} nút, {m} cạnh")
-    drv.close()
+        n_cnt = s.run("MATCH (n) RETURN count(n) AS c").single()["c"]
+        e_cnt = s.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
+        lbls = s.run("MATCH (n) RETURN DISTINCT labels(n) AS l").data()
+        print(f"Neo4j: {n_cnt} nút (nhãn: {lbls}), {e_cnt} cạnh")
+
+    driver.close()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đề tài 19 — Nền tảng Phân tích Mạng xã hội & GraphRAG Multi-hop</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/vendor/cytoscape.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">Đề tài 19</div>
+      <div>
+        <h1>Mạng lưới Chính trị gia &amp; Cơ quan Quản lý Nhà nước Việt Nam</h1>
+        <p class="subtitle">Knowledge Graph (Neo4j 5.26) · Social Network Analysis · Hybrid GraphRAG Multi-hop (SLM &le; 9B)</p>
+      </div>
+    </div>
+    <div class="status-pills" id="status-pills">
+      <span class="pill pill-muted" id="pill-neo4j">Neo4j: ...</span>
+      <span class="pill pill-muted" id="pill-vec">Vector Store: ...</span>
+      <span class="pill pill-muted" id="pill-slm">SLM: ...</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="overview">1. Toàn cảnh Mạng lưới (SNA)</button>
+    <button class="tab-btn" data-tab="profile">2. Chân dung Toàn cảnh 360° Node</button>
+    <button class="tab-btn" data-tab="chat">3. Trợ lý Hỏi đáp Multi-hop (GraphRAG)</button>
+    <button class="tab-btn" data-tab="simulator">4. Mô phỏng Thuật toán (Live Simulator)</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: NETWORK OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Chứng minh Tính chất Thế giới nhỏ (Small-World)</h2>
+            <span class="tag tag-green" id="sw-badge">σ = ...</span>
+          </div>
+          <p class="muted small">So sánh Đường đi ngắn nhất trung bình (L) và Hệ số phân cụm (C) trên Thành phần liên thông lớn nhất (GCC) với mô hình ngẫu nhiên Erdős–Rényi G(N, p).</p>
+          <div class="table-wrap" id="sw-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Phân bố Top 12 Loại Quan hệ</h2>
+            <span class="tag">19 loại chi tiết</span>
+          </div>
+          <div class="chart-box"><canvas id="chart-relations"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Bảng Xếp hạng Trung tâm (SNA Ranking)</h2>
+            <div class="seg-group" id="rank-switcher">
+              <button class="seg active" data-key="person_pagerank">PageRank (Vô hướng)</button>
+              <button class="seg" data-key="person_pagerank_dir">PageRank (Có hướng)</button>
+              <button class="seg" data-key="person_betweenness">Cầu nối (Betweenness)</button>
+              <button class="seg" data-key="person_out_degree">Out-Degree (Ra chỉ đạo)</button>
+              <button class="seg" data-key="person_in_degree">In-Degree (Tiếp nhận)</button>
+            </div>
+          </div>
+          <p class="muted small">Nhấp vào bất kỳ thực thể nào để mở ngay <strong>Chân dung Toàn cảnh 360°</strong> ở Tab 2.</p>
+          <div class="table-wrap" id="ranking-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Phân rã Hạt nhân (k-Core) &amp; Lõi điều hành Trung tâm</h2>
+            <span class="tag tag-amber" id="kcore-badge">k_max = ...</span>
+          </div>
+          <div class="chart-box short"><canvas id="chart-kcore"></canvas></div>
+          <h3 class="subhead">Hạt nhân sâu nhất (Innermost Core)</h3>
+          <div class="chip-list" id="core-chips"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Phát hiện Cộng đồng (Louvain)</h2>
+            <span class="tag tag-blue" id="modularity-badge">Q = ...</span>
+          </div>
+          <p class="muted small">Chọn một cộng đồng để xem sơ đồ Hubs và tóm tắt vai trò.</p>
+          <div class="table-wrap" id="community-table"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 id="comm-graph-title">Sơ đồ Hubs Cộng đồng</h2>
+            <span class="muted small" id="comm-graph-sub">Chọn cộng đồng bên trái</span>
+          </div>
+          <div id="comm-summary-box" class="summary-box"></div>
+          <div id="cy-community" class="cy-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NODE 360 PROFILE ==================== -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="card search-bar-card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <input type="text" id="node-search" placeholder="Tìm kiếm Chính trị gia theo tên, chức vụ, cơ quan hoặc tỉnh/thành (VD: Phạm Minh Chính, Tô Lâm, Bộ Tài chính, Hà Nội)...">
+            <div class="dropdown" id="search-dropdown"></div>
+          </div>
+          <select id="ego-depth">
+            <option value="1">Ego-Network: 1-hop (Person ↔ Person)</option>
+            <option value="2">Ego-Network: 2-hop (Person ↔ Person)</option>
+          </select>
+        </div>
+        <div class="quick-picks">
+          <span class="muted small">Gợi ý nhanh:</span>
+          <button class="chip-btn" data-nid="per:pham_minh_chinh">Phạm Minh Chính</button>
+          <button class="chip-btn" data-nid="per:to_lam">Tô Lâm</button>
+          <button class="chip-btn" data-nid="per:tran_thanh_man">Trần Thanh Mẫn</button>
+          <button class="chip-btn" data-nid="per:le_minh_hung">Lê Minh Hưng</button>
+          <button class="chip-btn" data-nid="per:tran_hong_ha_chinh_khach">Trần Hồng Hà</button>
+          <button class="chip-btn" data-nid="per:luong_tam_quang">Lương Tam Quang</button>
+          <button class="chip-btn" data-nid="per:phan_van_giang">Phan Văn Giang</button>
+          <button class="chip-btn" data-nid="per:phan_van_mai">Phan Văn Mãi</button>
+          <button class="chip-btn" data-nid="per:tran_sy_thanh">Trần Sỹ Thanh</button>
+        </div>
+      </div>
+
+      <div class="grid-3-profile">
+        <div class="card" id="profile-card">
+          <div class="card-head">
+            <h2 id="p-name">Đang tải...</h2>
+            <span class="tag" id="p-label">Person</span>
+          </div>
+          <div id="p-meta" class="meta-block"></div>
+          <div class="mini-kpi-grid" id="p-sna-kpis"></div>
+          <h3 class="subhead" id="p-pos-title">Chức vụ &amp; Quá trình công tác</h3>
+          <ul class="pos-list" id="p-positions"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Radar Chỉ số SNA cá nhân vs Toàn mạng</h2>
+            <span class="muted small">Chuẩn hóa thang log 0–100</span>
+          </div>
+          <div class="chart-box"><canvas id="chart-radar"></canvas></div>
+          <div id="p-rank-note" class="muted small center-text"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Cơ cấu Quan hệ &amp; Tần suất Hoạt động</h2>
+            <span class="muted small">Theo tháng &amp; loại cạnh</span>
+          </div>
+          <div class="chart-box short"><canvas id="chart-node-rels"></canvas></div>
+          <div class="chart-box short"><canvas id="chart-timeline"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2-ego">
+        <div class="card">
+          <div class="card-head">
+            <h2>Đồ thị lân cận tương tác (Interactive Ego-Network)</h2>
+            <div class="legend-inline">
+              <span><i class="dot dot-person"></i>Người</span>
+              <span><i class="dot dot-org"></i>Cơ quan</span>
+              <span><i class="dot dot-pos"></i>Chức vụ</span>
+              <span><i class="dot dot-prov"></i>Tỉnh</span>
+            </div>
+          </div>
+          <p class="muted small">Kéo thả để di chuyển · cuộn để phóng to · <strong>nhấp đúp vào nút láng giềng</strong> để mở Chân dung 360° của nút đó.</p>
+          <div id="cy-ego" class="cy-box tall"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Dòng thời gian Sự kiện &amp; Bằng chứng Báo chí</h2>
+            <span class="tag" id="p-event-count">0 sự kiện</span>
+          </div>
+          <div class="event-feed" id="p-events"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MULTI-HOP GRAPHRAG CHATBOT ==================== -->
+    <section id="tab-chat" class="tab-panel">
+      <div class="chat-layout">
+        <div class="card chat-left">
+          <div class="card-head">
+            <h2>Trợ lý Hỏi đáp Multi-hop GraphRAG</h2>
+            <label class="toggle-inline">
+              <input type="checkbox" id="chk-compare" checked>
+              <span>So sánh với Vector RAG thường</span>
+            </label>
+          </div>
+
+          <div class="sample-questions">
+            <span class="muted small">Câu hỏi Demo Multi-hop &amp; Global:</span>
+            <div class="sample-btns">
+              <button class="sample-q">Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Ủy ban nhân dân thành phố Hồ Chí Minh.</button>
+              <button class="sample-q">Những cơ quan nào nhận chỉ đạo từ Phạm Minh Chính và các cơ quan đó phối hợp với đơn vị nào?</button>
+              <button class="sample-q">Tìm đường đi kết nối giữa Hà Nội và Bộ Xây dựng trong mạng lưới quản lý nhà nước.</button>
+              <button class="sample-q">Bộ Chính trị đã bổ nhiệm hoặc điều động những lãnh đạo nào và họ giữ chức vụ ở đâu?</button>
+              <button class="sample-q">Các sự kiện kỷ luật liên quan tới Ban Bí thư hoặc Ủy ban Kiểm tra Trung ương là gì?</button>
+              <button class="sample-q">Những cộng đồng lớn nhất trong mạng lưới chính trị - hành chính Việt Nam là gì?</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-system">
+              <strong>Hướng dẫn:</strong> Nhập câu hỏi đa bước (2-hop / 3-hop) hoặc câu hỏi toàn cục. Hệ thống sẽ:
+              (1) Liên kết thực thể neo về Neo4j → (2) Truy xuất đa bước &amp; Text-to-Cypher → (3) Giải thích từng bước <em>Hop 1 → Hop 2 → Kết luận</em> kèm nguồn báo → (4) Vẽ và tô sáng đường đi suy luận ở khung đồ thị bên phải.
+            </div>
+          </div>
+
+          <form class="chat-form" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Nhập câu hỏi suy luận Multi-hop (VD: Mối liên hệ giữa Tô Lâm và Bộ Công an là gì?)..." autocomplete="off">
+            <button type="submit" class="btn-primary" id="chat-send">Hỏi GraphRAG</button>
+          </form>
+        </div>
+
+        <div class="card chat-right">
+          <div class="card-head">
+            <h2>Đồ thị Đường đi Suy luận (Reasoning Subgraph)</h2>
+            <div class="legend-inline">
+              <span><i class="dot dot-hop0"></i>Thực thể neo (Hop 0)</span>
+              <span><i class="dot dot-hop1"></i>Hop 1</span>
+              <span><i class="dot dot-hop2"></i>Hop 2+</span>
+            </div>
+          </div>
+          <div id="cy-rag" class="cy-box tall"></div>
+          <div class="rag-inspector" id="rag-inspector">
+            <div class="muted small">Bấm vào bất kỳ nút hoặc cạnh nào trên đồ thị suy luận để xem câu bằng chứng báo chí gốc.</div>
+          </div>
+          <details class="cypher-box" id="cypher-box">
+            <summary>Xem câu lệnh Cypher &amp; Chuỗi Hop đã thực thi</summary>
+            <pre id="cypher-code"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ALGORITHM SIMULATOR ==================== -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="card sim-controls-card">
+        <div class="card-head">
+          <h2>Phòng Thí nghiệm Mô phỏng Thuật toán Đồ thị (Chạy từng bước trên dữ liệu thật)</h2>
+          <div class="seg-group" id="sim-algo-switcher">
+            <button class="seg active" data-algo="bfs">1. BFS / Đường đi ngắn nhất</button>
+            <button class="seg" data-algo="pagerank">2. PageRank (Power Iteration)</button>
+            <button class="seg" data-algo="kcore">3. k-Core (Bóc vỏ hạt nhân)</button>
+            <button class="seg" data-algo="louvain">4. Louvain (Cộng đồng Q)</button>
+            <button class="seg" data-algo="betweenness">5. Betweenness (Cầu nối)</button>
+          </div>
+        </div>
+
+        <div class="sim-params-row">
+          <div class="sim-param" id="param-bfs-pair">
+            <label>Nút Nguồn (Start):</label>
+            <select id="sim-source">
+              <option value="per:pham_minh_chinh">Phạm Minh Chính</option>
+              <option value="per:to_lam">Tô Lâm</option>
+              <option value="per:le_minh_hung">Lê Minh Hưng</option>
+              <option value="per:tran_thanh_man">Trần Thanh Mẫn</option>
+              <option value="per:phan_van_giang">Phan Văn Giang</option>
+              <option value="per:news:tran_sy_thanh">Trần Sỹ Thanh</option>
+            </select>
+            <label>Nút Đích (Target):</label>
+            <select id="sim-target">
+              <option value="per:be_thanh_tinh">Bế Thanh Tịnh (Cao Bằng — 3 bước)</option>
+              <option value="per:phan_van_mai">Phan Văn Mãi (TP.HCM)</option>
+              <option value="per:nguyen_thanh_nghi">Nguyễn Thanh Nghị</option>
+              <option value="per:luong_tam_quang">Lương Tam Quang</option>
+              <option value="per:nguyen_kim_son">Nguyễn Kim Sơn</option>
+              <option value="per:news:tran_sy_thanh">Trần Sỹ Thanh (Hà Nội)</option>
+            </select>
+          </div>
+
+          <div class="sim-param" id="param-damping" style="display:none">
+            <label>Hệ số tắt dần d = <strong id="sim-damping-val">0.85</strong>:</label>
+            <input type="range" id="sim-damping" min="0.50" max="0.95" step="0.05" value="0.85">
+          </div>
+
+          <div class="sim-param">
+            <label>Số nút tiểu đồ thị: <strong id="sim-size-val">34</strong></label>
+            <input type="range" id="sim-size" min="20" max="48" step="2" value="34">
+          </div>
+
+          <button class="btn-primary" id="sim-run-btn">Khởi tạo &amp; Chạy Mô phỏng</button>
+        </div>
+
+        <div class="sim-player-bar">
+          <div class="player-btns">
+            <button class="chip-btn" id="sim-reset">⏮ Đầu</button>
+            <button class="chip-btn" id="sim-prev">◀ Lùi bước</button>
+            <button class="btn-primary" id="sim-play">▶ Tự động chạy</button>
+            <button class="chip-btn" id="sim-next">Tiến bước ▶</button>
+            <button class="chip-btn" id="sim-end">Cuối ⏭</button>
+          </div>
+          <div class="player-progress">
+            <span class="muted small" id="sim-step-counter">Bước 0 / 0</span>
+            <input type="range" id="sim-scrubber" min="0" max="0" value="0">
+          </div>
+          <div class="player-speed">
+            <label class="muted small">Tốc độ:</label>
+            <select id="sim-speed">
+              <option value="1800">Chậm (1.8s/bước)</option>
+              <option value="1100" selected>Vừa (1.1s/bước)</option>
+              <option value="550">Nhanh (0.55s/bước)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="sim-title">Mô phỏng Thuật toán</h2>
+            <span class="tag tag-blue" id="sim-formula-tag">Công thức</span>
+          </div>
+          <div class="formula-banner" id="sim-formula"></div>
+          <div id="cy-sim" class="cy-box tall"></div>
+          <div class="summary-box" id="sim-step-desc" style="margin-top:10px;margin-bottom:0">
+            Nhấn <strong>Khởi tạo &amp; Chạy Mô phỏng</strong> hoặc <strong>▶ Tự động chạy</strong> để quan sát thuật toán hoạt động từng bước.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 id="sim-step-title">Trạng thái Bước hiện tại</h2>
+          </div>
+          <div class="mini-kpi-grid sim-kpis" id="sim-metrics"></div>
+          <h3 class="subhead">Bảng Cập nhật Trực tiếp theo Bước</h3>
+          <div class="table-wrap" id="sim-table"></div>
+          <h3 class="subhead">Nhật ký Các bước đã chạy (Click để nhảy tới bước)</h3>
+          <div class="sim-step-list" id="sim-step-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

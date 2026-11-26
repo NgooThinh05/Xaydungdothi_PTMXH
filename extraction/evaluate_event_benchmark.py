@@ -23,7 +23,7 @@ from typing import Dict, List, Tuple
 
 from event_extractor import extract_event_arguments
 
-ROOT = Path("E:/MXH/ck")
+ROOT = Path(__file__).resolve().parents[1]
 EVAL_DIR = ROOT / "data" / "eval"
 BENCHMARK_FILE = EVAL_DIR / "event_benchmark_gold.jsonl"
 REPORT_MD = ROOT / "report" / "eval_event_benchmark.md"

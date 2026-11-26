@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from collections import defaultdict
 
-ROOT = Path("E:/MXH/ck")
+ROOT = Path(__file__).resolve().parents[1]
 INTERIM = ROOT / "data" / "interim"
 GRAPH_DIR = ROOT / "data" / "processed" / "graph"
 GRAPH_DIR.mkdir(parents=True, exist_ok=True)
