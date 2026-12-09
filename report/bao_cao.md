@@ -9,9 +9,9 @@
 |---|---|
 | **Học phần** | Phân tích Mạng xã hội (Social Network Analysis) |
 | **Đề tài được phân công** | Đề tài 19: Mạng lưới Chính trị gia và Cơ quan Quản lý Nhà nước Việt Nam |
-| **Mô hình Đồ thị** | Đồ thị Mạng xã hội Đồng nhất 1 loại Nút (`:Person` — 2.485 chính trị gia liên thông 100%) & 4 Nhóm Cạnh Chính (16 loại quan hệ `Person ↔ Person`) |
-| **Hạ tầng Lưu trữ & AI** | Neo4j 5.26 + Vector Store Đa ngôn ngữ (`8.367` vectors) + SLM `Qwen2.5-7B-Instruct` ($\le 9\text{B}$) + FastAPI Web App 3 Tab |
-| **Ngày hoàn thành** | 22/11/2026 |
+| **Mô hình Đồ thị** | Đồ thị Mạng xã hội Đồng nhất 1 loại Nút (`:Person` — 6.471 chính trị gia liên thông 100%, 0 nút cô lập) & 4 Nhóm Cạnh Chính (17 loại quan hệ `Person ↔ Person`) |
+| **Hạ tầng Lưu trữ & AI** | Neo4j 5.26 + Vector Store Đa ngôn ngữ (`18.375` vectors) + SLM `Qwen2.5` ($\le 9\text{B}$) + FastAPI Web App 4 Tab (Graph Nexus WebGL + WASM) |
+| **Ngày cập nhật** | 09/12/2026 |
 
 ---
 
@@ -19,14 +19,14 @@
 
 | Hạng mục Đánh giá | Yêu cầu tối thiểu của Đề bài | Kết quả Thực tế Đạt được | Đánh giá |
 |---|---|---|:---:|
-| **Loại Nút (Nodes)** | Đồ thị chặt chẽ, $\ge 2.000$ nút | **1 loại nút duy nhất (`:Person`) — 2.485 nút** *(100% thuộc GCC, 0 nút cô lập)* | **Vượt chuẩn (124%)** |
-| **Số lượng Cạnh (Edges)** | $\ge 5.000$ cạnh | **33.059 cạnh có hướng** *(26.969 cạnh vô hướng đơn)* | **Vượt 661%** |
-| **Số loại Quan hệ** | $\ge 10$ loại quan hệ chi tiết | **4 Nhóm Cạnh Chính / 16 loại quan hệ** (`Person ↔ Person`) | **Vượt 160%** |
+| **Loại Nút (Nodes)** | Đồ thị chặt chẽ, $\ge 2.000$ nút | **1 loại nút duy nhất (`:Person`) — 6.471 nút** *(100% thuộc GCC, 0 nút cô lập)* | **Vượt chuẩn (323%)** |
+| **Số lượng Cạnh (Edges)** | $\ge 5.000$ cạnh | **30.302 cạnh tổng hợp** *(8.359 có hướng + 21.943 vô hướng; 27.066 cạnh đơn)* | **Vượt 606%** |
+| **Số loại Quan hệ** | $\ge 10$ loại quan hệ chi tiết | **4 Nhóm Cạnh Chính / 17 loại quan hệ** (`Person ↔ Person`) | **Vượt 170%** |
 | **Độ chính xác (Precision)** | $> 90\%$ | **95,2%** *(KTC 95% Wilson: 89,2% – 97,9%; Event Detection 100%)* | **Xuất sắc** |
-| **Tính chất Thế giới nhỏ (SNA)** | Chứng minh Small-World ($\sigma > 1$) | **$L = 3,052$ bước** ($L_{\text{rand}} = 2,540$), **$C = 0,6158$** ($70,5\times C_{\text{rand}}$) $\Rightarrow \mathbf{\sigma = 58,68 \gg 1}$ | **Chứng minh chặt chẽ** |
-| **Xếp hạng, Cộng đồng & Hạt nhân** | PageRank, Betweenness, Louvain, k-Core | **Louvain 16 cộng đồng ($Q = 0,5018$)**; **Hạt nhân $k_{\max} = 25$** (59 lãnh đạo lõi) | **Đầy đủ 100%** |
-| **Mô hình Ngôn ngữ Nhỏ (SLM)** | SLM $\le 9$ tỷ tham số ($\le 9\text{B}$) | **`Qwen2.5-7B-Instruct` (7.6B)** qua Ollama + Structured Graph Fallback | **Đúng chuẩn $\le 9\text{B}$** |
-| **Ứng dụng GraphRAG & Web App** | Multi-hop Reasoning + Chân dung 360° | **Web App 3 Tab** (SNA Dashboard + Chân dung 360° + Chatbot Multi-hop tô sáng đường đi) | **Đạt trọn vẹn** |
+| **Tính chất Thế giới nhỏ (SNA)** | Chứng minh Small-World ($\sigma > 1$) | **$L = 3,725$ bước** ($L_{\text{rand}} = 4,131$), **$C = 0,5033$** ($389,4\times C_{\text{rand}}$) $\Rightarrow \mathbf{\sigma = 431,78 \gg 1}$ | **Chứng minh chặt chẽ** |
+| **Xếp hạng, Cộng đồng & Hạt nhân** | PageRank, Betweenness, Louvain, k-Core | **Louvain 52 cộng đồng ($Q = 0,4691$)**; **Hạt nhân $k_{\max} = 27$** (66 lãnh đạo lõi) | **Đầy đủ 100%** |
+| **Mô hình Ngôn ngữ Nhỏ (SLM)** | SLM $\le 9$ tỷ tham số ($\le 9\text{B}$) | **`Qwen2.5-7B-Instruct` / `qwen2.5:3b`** qua Ollama + Structured Graph Fallback | **Đúng chuẩn $\le 9\text{B}$** |
+| **Ứng dụng GraphRAG & Web App** | Multi-hop Reasoning + Chân dung 360° | **Web App 4 Tab — Graph Nexus (WebGL + WASM)** (SNA + Chân dung 360° + Chatbot Multi-hop + Mô phỏng Thuật toán đa đích) | **Đạt trọn vẹn** |
 
 ---
 
@@ -40,33 +40,35 @@ Hệ thống khai thác kho ngữ liệu **16.757 bài báo** Thời sự – N�
 
 ### 2.2. Thiết kế Đồ thị Đồng nhất 1 Loại Nút (`:Person`) & Cắt tỉa Làm chặt Đồ thị
 Để các định lý và thuật toán Phân tích Mạng xã hội (đặc biệt là Hệ số phân cụm tam giác $C$, Đường đi ngắn nhất $L$, PageRank và Betweenness Centrality) đạt độ chặt chẽ toán học cao nhất, nhóm thiết kế đồ thị theo mô hình **Mạng xã hội đồng nhất 1-mode (Monopartite Person-centric Graph)**:
-1. **Duy nhất 1 loại Nút `:Person` (2.485 nút):**
+1. **Duy nhất 1 loại Nút `:Person` (6.471 nút):**
    * Đại diện cho các chính trị gia, cán bộ lãnh đạo Đảng, Nhà nước, Quốc hội, Chính phủ, bộ ngành và địa phương.
    * Mỗi nút `:Person` lưu trữ trọn vẹn hồ sơ: `id`, `name`, `hien_thi`, `chuc_vu` (chức vụ tiêu biểu), `co_quan` (cơ quan chủ quản), `tinh_thanh` (địa bàn/quê quán), `danh_sach_chuc_vu` (lịch sử công tác), `birth_year` và bộ chỉ số SNA (`pagerank`, `betweenness`, `degree`, `in_degree`, `out_degree`, `community_id`, `k_core`).
-2. **Cắt tỉa (Pruning) triệt tiêu độ loãng:**
-   * Loại bỏ hoàn toàn **3.668 nút cô lập (`degree = 0`)** và các cụm đảo rời nhỏ lẻ chỉ xuất hiện thoáng qua trên tin tức, giữ lại duy nhất **Thành phần liên thông lớn nhất (GCC = 100,0%, 2.485 nút)** với bậc trung bình đạt **$\langle k \rangle = 21,71$**.
+2. **Nối bổ sung cạnh có căn cứ & Cắt tỉa (Pruning) xóa hoàn toàn nút cô lập:**
+   * Nối bổ sung `+13.897` cạnh đồng tham dự thực tế (`THAM_DU_CUNG`) từ đồng xuất hiện trong cùng bài báo (`person_mentions_news.csv`), `+7` cạnh `PHOI_HOP` cùng cơ quan và `+44` cạnh `CUNG_DIA_PHUONG`.
+   * Loại bỏ **784 nút cô lập / đảo rời nhỏ**, giữ lại **100% Thành phần liên thông lớn nhất (`GCC = 6.471 nút`, `0` nút cô lập)** với bậc trung bình **$\langle k \rangle = 8,37$**.
 3. **Chuyển hóa 4 thực thể còn lại thành 4 Nhóm Cạnh Chính (`Person ↔ Person`):**
-   * Toàn bộ 4 thực thể **Chức vụ, Cơ quan, Địa phương, Sự kiện** được chuyển hóa thành **4 nhóm cạnh chính** (gồm **16 loại quan hệ chi tiết**, tổng cộng **33.059 cạnh có hướng** / **26.969 cạnh vô hướng đơn**):
+   * Toàn bộ 4 thực thể **Chức vụ, Cơ quan, Địa phương, Sự kiện** được chuyển hóa thành **4 nhóm cạnh chính** (gồm **17 loại quan hệ chi tiết**, tổng cộng **30.302 cạnh** gồm `8.359` có hướng + `21.943` đối xứng/vô hướng, `27.066` cạnh vô hướng đơn):
 
-| Nhóm Cạnh Chính | STT | Mã Quan hệ (`Person -> Person`) | Số cạnh | Tỷ lệ (%) | Cơ chế Hình thành & Thuộc tính Đóng gói trên Cạnh |
+| Nhóm Cạnh Chính | STT | Mã Quan hệ (`Person ↔ Person`) | Số cạnh | Tỷ lệ (%) | Cơ chế Hình thành & Thuộc tính Đóng gói trên Cạnh |
 |---|:---:|---|---:|---:|---|
-| **1. Cạnh Chức vụ (`CHUC_VU`)**<br>*(16.715 cạnh — 50,56%)* | 1 | `CUNG_CHUC_VU` | 9.714 | 29,38% | Hai cán bộ cùng đảm nhiệm một vị trí chức danh (`role`, `org_name`) |
-| | 2 | `LANH_DAO_TRUC_TIEP` | 3.561 | 10,77% | Quan hệ cấp trên trực tiếp – cấp dưới theo chức danh (`role`, `start`) |
-| | 3 | `KE_NHIEM` | 1.878 | 5,68% | Quan hệ chuyển giao nhiệm kỳ tiền nhiệm – kế nhiệm (`role`, `start`) |
-| | 4 | `CAP_PHO` | 1.562 | 4,72% | Quan hệ cấp phó – cấp trưởng trong cùng ban lãnh đạo (`role`) |
-| **2. Cạnh Cơ quan (`CO_QUAN`)**<br>*(8.757 cạnh — 26,49%)* | 5 | `CUNG_CO_QUAN` | 6.857 | 20,74% | Cùng công tác/lãnh đạo tại một cơ quan bộ ngành, địa phương (`org_name`) |
-| | 6 | `PHOI_HOP` | 1.900 | 5,75% | Lãnh đạo đại diện các cơ quan phối hợp công tác liên ngành (`org_name`, `evidence`) |
-| **3. Cạnh Sự kiện (`SU_KIEN`)**<br>*(3.966 cạnh — 12,00%)* | 7 | `CHI_DAO` | 1.288 | 3,90% | Chỉ đạo điều hành, giao nhiệm vụ (`action_content`, `deadline`, `urgency`) |
-| | 8 | `BO_NHIEM` | 1.074 | 3,25% | Ký/trao quyết định bổ nhiệm, phê chuẩn nhân sự (`role`, `appoint_type`, `legal_doc`) |
-| | 9 | `CHU_TRI` | 473 | 1,43% | Chủ trì hội nghị, phiên họp cùng lãnh đạo đơn vị (`action_content`, `evidence`) |
-| | 10 | `DIEU_DONG` | 424 | 1,28% | Điều động, luân chuyển cán bộ giữa các cơ quan/địa phương (`role`, `legal_doc`) |
-| | 11 | `KY_LUAT` | 299 | 0,90% | Thi hành kỷ luật Đảng/chính quyền (`penalty_form`, `violation_reason`, `evidence`) |
-| | 12 | `LAM_VIEC_VOI` | 232 | 0,70% | Thăm và làm việc chính thức với lãnh đạo cơ quan/địa phương (`org_name`, `evidence`) |
-| | 13 | `MIEN_NHIEM` | 148 | 0,45% | Miễn nhiệm, cho thôi giữ chức vụ (`role`, `legal_doc`, `evidence`) |
-| | 14 | `KIEM_TRA` | 28 | 0,08% | Kiểm tra, thanh tra, giám sát chuyên đề (`org_name`, `evidence`) |
-| **4. Cạnh Địa phương (`DIA_PHUONG`)**<br>*(3.621 cạnh — 10,95%)* | 15 | `DONG_HUONG` | 1.866 | 5,64% | Cùng nơi sinh / quê quán tỉnh thành (`province`) |
-| | 16 | `CUNG_DIA_PHUONG` | 1.755 | 5,31% | Cùng phụ trách, quản lý trên một địa bàn tỉnh/thành phố (`province`) |
-| **TỔNG CỘNG** | | **4 Nhóm / 16 Loại Quan hệ** | **33.059** | **100,0%** | **Kết nối trực tiếp `(:Person)-[r]->(:Person)`** |
+| **1. Cạnh Chức vụ (`CHUC_VU`)**<br>*(7.265 cạnh — 23,98%)* | 1 | `LANH_DAO_TRUC_TIEP` | 2.710 | 8,94% | Quan hệ cấp trên trực tiếp – cấp dưới theo chức danh (`role`, `start`) |
+| | 2 | `CUNG_CHUC_VU` | 2.509 | 8,28% | Hai cán bộ cùng đảm nhiệm một vị trí chức danh giao thời gian (`role`, `org_name`) |
+| | 3 | `KE_NHIEM` | 1.041 | 3,44% | Quan hệ chuyển giao nhiệm kỳ kế nhiệm → tiền nhiệm (`role`, `start`) |
+| | 4 | `CAP_PHO` | 1.005 | 3,32% | Quan hệ cấp phó → cấp trưởng trong cùng ban lãnh đạo (`role`) |
+| **2. Cạnh Cơ quan (`CO_QUAN`)**<br>*(2.209 cạnh — 7,29%)* | 5 | `CUNG_CO_QUAN` | 1.337 | 4,41% | Cùng công tác/lãnh đạo tại một cơ quan cùng thời kỳ (`org_name`, `start`, `end`) |
+| | 6 | `PHOI_HOP` | 872 | 2,88% | Lãnh đạo đại diện các cơ quan phối hợp công tác liên ngành (`org_name`, `evidence`) |
+| **3. Cạnh Sự kiện (`SU_KIEN`)**<br>*(20.784 cạnh — 68,59%)* | 7 | `THAM_DU_CUNG` | 17.063 | 56,31% | Đồng tham dự hội nghị, lễ, sự kiện trong cùng bài báo (`date`, `evidence`, `source`) |
+| | 8 | `BO_NHIEM` | 982 | 3,24% | Ký/trao quyết định bổ nhiệm, phê chuẩn nhân sự (`role`, `appoint_type`, `legal_doc`) |
+| | 9 | `CHI_DAO` | 951 | 3,14% | Chỉ đạo điều hành, giao nhiệm vụ (`action_content`, `deadline`, `urgency`) |
+| | 10 | `BAO_CAO_DE_XUAT` | 540 | 1,78% | Cấp dưới / đơn vị báo cáo, kiến nghị lên lãnh đạo (`action_content`, `evidence`) |
+| | 11 | `DIEU_DONG` | 356 | 1,17% | Điều động, luân chuyển cán bộ giữa các cơ quan/địa phương (`role`, `legal_doc`) |
+| | 12 | `CHU_TRI` | 312 | 1,03% | Chủ trì hội nghị, phiên họp cùng lãnh đạo đơn vị (`action_content`, `evidence`) |
+| | 13 | `KY_LUAT` | 284 | 0,94% | Thi hành kỷ luật Đảng/chính quyền (`penalty_form`, `violation_reason`, `evidence`) |
+| | 14 | `MIEN_NHIEM` | 128 | 0,42% | Miễn nhiệm, cho thôi giữ chức vụ (`role`, `legal_doc`, `evidence`) |
+| | 15 | `TIEP_GAP_MAT` | 118 | 0,39% | Tiếp xúc, hội kiến, gặp mặt song phương (`date`, `evidence`) |
+| | 16 | `KIEM_TRA` | 50 | 0,17% | Kiểm tra, thanh tra, giám sát chuyên đề (`org_name`, `evidence`) |
+| **4. Cạnh Địa phương (`DIA_PHUONG`)**<br>*(44 cạnh — 0,15%)* | 17 | `CUNG_DIA_PHUONG` | 44 | 0,15% | Cầu nối cùng phụ trách địa bàn tỉnh/thành phố (`province`) |
+| **TỔNG CỘNG** | | **4 Nhóm / 17 Loại Quan hệ** | **30.302** | **100,0%** | **Kết nối trực tiếp `(:Person)-[r]-(:Person)` (0 nút cô lập)** |
 
 ---
 
@@ -84,17 +86,17 @@ Hệ thống khai thác kho ngữ liệu **16.757 bài báo** Thời sự – N�
 ## 3. PHẦN 2: PHÂN TÍCH MẠNG XÃ HỘI (SOCIAL NETWORK ANALYSIS — SNA)
 
 ### 3.1. Chứng minh Tính chất Thế giới nhỏ (Small-World Network)
-Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` liên thông 100% ($N = 2.485$ nút, $M = 26.969$ cạnh đơn, bậc trung bình $\langle k \rangle = \frac{2M}{N} = 21,71$):
+Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` liên thông 100% ($N = 6.471$ nút, $M = 27.066$ cạnh đơn, bậc trung bình $\langle k \rangle = \frac{2M}{N} = 8,37$):
 * **Độ dài đường đi ngắn nhất trung bình ($L$):**
-  $$L = \frac{1}{N(N-1)} \sum_{i \neq j} d(i, j) = \mathbf{3,052\text{ bước}} \quad (\text{Đường kính } D = 8)$$
+  $$L = \frac{1}{N(N-1)} \sum_{i \neq j} d(i, j) = \mathbf{3,725\text{ bước}} \quad (\text{Đường kính } D = 11)$$
 * **Hệ số phân cụm trung bình ($C$):**
-  $$C = \frac{1}{N} \sum_{i=1}^{N} \frac{2 e_i}{k_i(k_i - 1)} = \mathbf{0,6158} \quad (\text{Transitivity toàn cục } T = 0,2482)$$
-* **Đối chiếu với mô hình đồ thị ngẫu nhiên Erdős–Rényi $G(N, p)$ cùng quy mô ($N = 2.485, \langle k \rangle = 21,71$):**
-  $$L_{\text{rand}} \approx \frac{\ln(N)}{\ln(\langle k \rangle)} = \mathbf{2,540}, \qquad C_{\text{rand}} \approx \frac{\langle k \rangle}{N} = \mathbf{0,00873}$$
+  $$C = \frac{1}{N} \sum_{i=1}^{N} \frac{2 e_i}{k_i(k_i - 1)} = \mathbf{0,5033} \quad (\text{Transitivity toàn cục } T = 0,0855)$$
+* **Đối chiếu với mô hình đồ thị ngẫu nhiên Erdős–Rényi $G(N, p)$ cùng quy mô ($N = 6.471, \langle k \rangle = 8,37$):**
+  $$L_{\text{rand}} \approx \frac{\ln(N)}{\ln(\langle k \rangle)} = \mathbf{4,131}, \qquad C_{\text{rand}} \approx \frac{\langle k \rangle}{N} = \mathbf{0,00129}$$
 * **Chỉ số Thế giới nhỏ (Small-worldness $\sigma$):**
-  $$\sigma = \frac{C / C_{\text{rand}}}{L / L_{\text{rand}}} = \frac{0,6158 / 0,00873}{3,052 / 2,540} = \frac{70,51}{1,202} = \mathbf{58,68 \gg 1} \quad (\text{Mô phỏng ER thực nghiệm: } \mathbf{\sigma_{\text{sim}} = 64,61})$$
+  $$\sigma = \frac{C / C_{\text{rand}}}{L / L_{\text{rand}}} = \frac{0,5033 / 0,00129}{3,725 / 4,131} = \frac{389,35}{0,902} = \mathbf{431,78 \gg 1} \quad (\text{Mô phỏng ER thực nghiệm: } \mathbf{\sigma_{\text{sim}} = 438,71})$$
 
-> **Ý nghĩa thực tiễn:** Nhờ biểu diễn đồ thị đồng nhất 1 loại nút `:Person`, tỷ lệ tam giác khép kín giữa các chính trị gia cùng cơ quan/chức vụ đạt tới **61,58%** (cao gấp **70,5 lần** mạng ngẫu nhiên), trong khi khoảng cách trung bình giữa hai lãnh đạo bất kỳ từ địa phương tới Trung ương chỉ là **3,05 bước**. Mạng lưới thể hiện cấu trúc **Thế giới nhỏ (Small-World)** điển hình: phân cụm cục bộ rất chặt chẽ theo bộ ngành/tỉnh thành nhưng gắn kết điều hành toàn cục cực kỳ ngắn thông qua các lãnh đạo chủ chốt.
+> **Ý nghĩa thực tiễn:** Nhờ biểu diễn đồ thị đồng nhất 1 loại nút `:Person`, tỷ lệ tam giác khép kín giữa các chính trị gia đạt **50,33%** (cao gấp **389,4 lần** mạng ngẫu nhiên), trong khi khoảng cách trung bình giữa hai lãnh đạo bất kỳ từ địa phương tới Trung ương chỉ là **3,73 bước**. Mạng lưới thể hiện cấu trúc **Thế giới nhỏ (Small-World)** điển hình: phân cụm cục bộ rất chặt chẽ theo bộ ngành/tỉnh thành nhưng gắn kết điều hành toàn cục cực kỳ ngắn thông qua các lãnh đạo chủ chốt.
 
 ---
 
@@ -102,40 +104,41 @@ Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` li�
 
 | Hạng | Chính trị gia (`:Person`) | Chức vụ & Cơ quan tiêu biểu | PageRank | Betweenness | Bậc (Đơn) | Out-Degree | In-Degree | k-Core | Cộng đồng |
 |:---:|---|---|---:|---:|---:|---:|---:|---:|---|
-| **1** | **Phạm Minh Chính** | Ủy viên Bộ Chính trị; Thủ tướng · Chính phủ | **0,02004** | 0,07169 | 400 | 565 | 53 | 25 | C0 |
-| **2** | **Lê Minh Hưng** | Bí thư TW Đảng; Ủy viên Bộ Chính trị; Trưởng Ban Tổ chức TW | **0,01938** | **0,11717** | **514** | **818** | 95 | 25 | C0 |
-| **3** | **Trần Hồng Hà** | Ủy viên TW Đảng; Phó Thủ tướng · Chính phủ | **0,00981** | 0,02234 | 212 | 182 | 55 | 25 | C0 |
-| **4** | **Đoàn Hồng Phong** | Tổng Thanh tra Chính phủ; nguyên Bí thư Tỉnh ủy Nam Định | **0,00932** | 0,04740 | 336 | 365 | 68 | 25 | C0 |
-| **5** | **Tô Lâm** | Tổng Bí thư; Ủy viên Bộ Chính trị | **0,00899** | **0,09724** | 396 | 479 | 46 | 25 | C9 |
-| **6** | **Đỗ Đức Duy** | Bộ trưởng Bộ Tài nguyên & Môi trường; nguyên Bí thư Yên Bái | **0,00736** | 0,01093 | 151 | 122 | 109 | 25 | C0 |
-| **7** | **Bùi Văn Khắng** | Thứ trưởng Bộ Tài chính; Phó Chủ tịch UBND tỉnh Quảng Ninh | **0,00598** | 0,00652 | 127 | 117 | 79 | 25 | C0 |
-| **8** | **Trần Thanh Mẫn** | Ủy viên Bộ Chính trị; Chủ tịch Quốc hội | **0,00592** | **0,06454** | 303 | 348 | 35 | 24 | C8 |
-| **9** | **Đinh Tiến Dũng** | Nguyên Bộ trưởng Bộ Tài chính; nguyên Bí thư Thành ủy Hà Nội | **0,00589** | 0,00593 | 130 | 103 | 85 | 25 | C0 |
-| **10** | **Vương Đình Huệ** | Nguyên Chủ tịch Quốc hội; nguyên Phó Thủ tướng Chính phủ | **0,00423** | **0,06124** | 291 | 282 | 26 | 24 | C8 |
+| **1** | **Phạm Minh Chính** | Bí thư · Ban cán sự Đảng Chính phủ; Thủ tướng · Chính phủ | **0,03029** | **0,25373** | **962** | **793** | **190** | 27 | C0 |
+| **2** | **Trần Thanh Mẫn** | Bí thư · Đảng ủy Quốc hội; Chủ tịch · Quốc hội | **0,01164** | 0,08606 | 531 | 315 | 95 | 27 | C0 |
+| **3** | **Lê Minh Hưng** | Bí thư · Đảng ủy Chính phủ; Trưởng Ban Tổ chức TW | **0,01125** | 0,06275 | 371 | 237 | 84 | 27 | C2 |
+| **4** | **Tô Lâm** | Tổng Bí thư · BCH Trung ương Đảng; Chủ tịch nước | **0,01048** | **0,09798** | 568 | 351 | 28 | 27 | C1 |
+| **5** | **Trần Hồng Hà** | Ủy viên BTV · Đảng ủy Chính phủ; Phó Thủ tướng · Chính phủ | **0,00783** | 0,04095 | 284 | 126 | 24 | 27 | C0 |
+| **6** | **Trần Cẩm Tú** | Thường trực Ban Bí thư; Ủy viên Trung ương Đảng | **0,00667** | 0,04768 | 336 | 106 | 8 | 27 | C1 |
+| **7** | **Vương Đình Huệ** | Ủy viên Bộ Chính trị; nguyên Chủ tịch Quốc hội | **0,00642** | 0,04908 | 363 | 293 | 67 | 27 | C0 |
+| **8** | **Trần Lưu Quang** | Bí thư Trung ương Đảng; Bí thư · Thành ủy TP.HCM | **0,00614** | 0,05139 | 301 | 94 | 38 | 27 | C0 |
+| **9** | **Nguyễn Phú Trọng** | Nguyên Tổng Bí thư · BCH Trung ương Đảng | **0,00607** | 0,05226 | 440 | 227 | 9 | 27 | C3 |
+| **10** | **Trần Văn Sơn** | Nguyên Phó Bí thư · Đảng ủy Chính phủ; Bộ trưởng, Chủ nhiệm VPCP | **0,00482** | 0,01033 | 160 | 14 | 21 | 27 | C0 |
 
 **Phân tích chuyên sâu 3 góc độ xếp hạng:**
-1. **PageRank (Tầm ảnh hưởng lan truyền):** Thủ tướng **Phạm Minh Chính** (`0,02004`) và Trưởng Ban Tổ chức TW **Lê Minh Hưng** (`0,01938`) đứng đầu toàn mạng nhờ tần suất dày đặc các hoạt động chỉ đạo điều hành bộ ngành và triển khai quyết định công tác cán bộ diện Trung ương quản lý.
-2. **Betweenness Centrality (Vai trò Cầu nối liên khối):** **Lê Minh Hưng** (`0,11717`), Tổng Bí thư **Tô Lâm** (`0,09724`), Thủ tướng **Phạm Minh Chính** (`0,07169`) và Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,06454`) là 4 "cầu nối" lớn nhất kết nối giữa Khối Đảng, Chính phủ, Quốc hội, Lực lượng vũ trang và 63 địa phương.
-3. **Out-Degree vs. In-Degree:** Các lãnh đạo đứng đầu cơ quan điều hành/nhân sự có `Out-Degree` vượt trội (`Lê Minh Hưng: 818`, `Phạm Minh Chính: 565`, `Tô Lâm: 479`, `Trần Thanh Mẫn: 348`), phản ánh đúng chiều hướng ra quyết định chỉ đạo và bổ nhiệm trong bộ máy hành chính.
+1. **PageRank (Tầm ảnh hưởng lan truyền):** Thủ tướng **Phạm Minh Chính** (`0,03029`), Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,01164`), **Lê Minh Hưng** (`0,01125`) và Tổng Bí thư **Tô Lâm** (`0,01048`) dẫn đầu toàn mạng nhờ tần suất dày đặc các hoạt động chỉ đạo điều hành bộ ngành và triển khai công tác cán bộ diện Trung ương quản lý.
+2. **Betweenness Centrality (Vai trò Cầu nối liên khối):** **Phạm Minh Chính** (`0,25373`), Tổng Bí thư **Tô Lâm** (`0,09798`), Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,08606`) và **Lê Minh Hưng** (`0,06275`) là 4 "cầu nối" lớn nhất kết nối giữa Khối Đảng, Chính phủ, Quốc hội, Lực lượng vũ trang và địa phương.
+3. **Out-Degree vs. In-Degree:** Các lãnh đạo đứng đầu cơ quan điều hành/nhân sự có `Out-Degree` vượt trội (`Phạm Minh Chính: 793`, `Tô Lâm: 351`, `Trần Thanh Mẫn: 315`, `Vương Đình Huệ: 293`, `Lê Minh Hưng: 237`), phản ánh đúng chiều hướng ra quyết định chỉ đạo và bổ nhiệm trong bộ máy hành chính.
 
 ---
 
 ### 3.3. Phát hiện Cộng đồng (Louvain) & Bóc tách Hạt nhân ($k$-Core Decomposition)
 * **Phát hiện cộng đồng bằng thuật toán Louvain:**
   * Tối ưu hóa hàm mục tiêu Modularity:
-    $$Q = \frac{1}{2m} \sum_{i,j} \left[ A_{ij} - \frac{k_i k_j}{2m} \right] \delta(c_i, c_j) = \mathbf{0,5018} \quad (\text{với } \mathbf{16\text{ cộng đồng}})$$
-  * Giá trị $Q = 0,5018 > 0,3$ khẳng định mạng lưới phân chia thành các cụm chức năng và vùng địa lý rất rõ rệt:
-    * **C0 (292 nút — 11,8%):** *Khối Điều hành Chính phủ & Bộ Ngành Trung ương* (Hubs: Phạm Minh Chính, Lê Minh Hưng, Trần Hồng Hà, Đoàn Hồng Phong).
-    * **C1 (217 nút — 8,7%):** *Cụm Lãnh đạo Duyên hải Miền Trung — Đà Nẵng, Quảng Nam* (Hubs: Lê Minh Trí, Lê Ngọc Quang, Lương Nguyễn Minh Triết).
-    * **C2 (212 nút — 8,5%):** *Cụm Lãnh đạo TP. Hồ Chí Minh & Đông Nam Bộ* (Hubs: Nguyễn Văn Nên, Phan Văn Mãi, Lê Thanh Hải).
-    * **C3 (205 nút — 8,2%):** *Cụm Lãnh đạo Đồng bằng Sông Cửu Long — Cà Mau, An Giang* (Hubs: Nguyễn Tiến Hải, Lê Tấn Tới, Phạm Thành Ngại).
-    * **C4 (200 nút — 8,0%):** *Cụm Lãnh đạo Bắc Trung Bộ & Mặt trận — Hà Tĩnh, Nghệ An* (Hubs: Bùi Thị Minh Hoài, Trần Cẩm Tú, Đinh Thế Huynh).
-    * **C5 (181 nút — 7,3%):** *Khối Quốc phòng – Quân đội nhân dân* (Hubs: Phan Văn Giang, Ngô Xuân Lịch, Thái Đại Ngọc).
-    * **C6 (180 nút — 7,2%):** *Khối Công an – An ninh & Hà Nội* (Hubs: Trần Sỹ Thanh, Lương Tam Quang, Vũ Đại Thắng).
-    * **C8 (155 nút — 6,2%):** *Khối Quốc hội – Lập pháp & Ủy ban Quốc hội* (Hubs: Trần Thanh Mẫn, Vương Đình Huệ, Lê Quang Tùng, Lê Quang Mạnh).
-    * **C9 (151 nút — 6,1%):** *Khối Lãnh đạo Đảng Trung ương qua các thời kỳ* (Hubs: Tô Lâm, Nguyễn Phú Trọng, Nguyễn Xuân Phúc, Nguyễn Thị Kim Ngân).
+    $$Q = \frac{1}{2m} \sum_{i,j} \left[ A_{ij} - \frac{k_i k_j}{2m} \right] \delta(c_i, c_j) = \mathbf{0,4691} \quad (\text{với } \mathbf{52\text{ cộng đồng}})$$
+  * Giá trị $Q = 0,4691 > 0,3$ khẳng định mạng lưới phân chia thành các cụm chức năng và vùng địa lý rất rõ rệt:
+    * **C0 (699 nút — 10,8%):** *Chính phủ & Bộ ngành* (Hubs: Phạm Minh Chính, Trần Thanh Mẫn, Trần Hồng Hà, Vương Đình Huệ).
+    * **C1 (672 nút — 10,4%):** *Đảng & Nhà nước Trung ương* (Hubs: Tô Lâm, Trần Cẩm Tú, Phan Văn Giang, Nguyễn Hòa Bình).
+    * **C2 (524 nút — 8,1%):** *Chính phủ & Bộ ngành — Ban Tổ chức* (Hubs: Lê Minh Hưng, Phạm Gia Túc, Nguyễn Ngọc Toàn, Phạm Thị Thanh Trà).
+    * **C3 (519 nút — 8,0%):** *Đảng & Nhà nước TW + Công an* (Hubs: Nguyễn Phú Trọng, Bùi Thị Minh Hoài, Đỗ Văn Chiến, Võ Văn Thưởng).
+    * **C4 (517 nút — 8,0%):** *Địa phương: Thành phố Hồ Chí Minh* (Hubs: Nguyễn Mạnh Cường, Nguyễn Văn Phong, Nguyễn Văn Được).
+    * **C5 (354 nút — 5,5%):** *Địa phương + Quốc hội: Khánh Hòa* (Hubs: Lê Ngọc Quang, Trần Vũ Khiêm, Nguyễn Đình Trung).
+    * **C6 (284 nút — 4,4%):** *Địa phương: Ninh Bình* (Hubs: Nguyễn Thanh Bình, Nguyễn Thanh Hải, Trịnh Việt Hùng).
+    * **C7 (282 nút — 4,4%):** *Địa phương: Đồng Tháp, Tây Ninh* (Hubs: Ngô Chí Cường, Trần Văn Lâu, Nguyễn Thành Tâm).
+    * **C8 (282 nút — 4,4%):** *Địa phương + Đảng & Nhà nước TW: Đà Nẵng* (Hubs: Nguyễn Văn Quảng, Nguyễn Thanh Tùng, Lương Nguyễn Minh Triết).
+    * **C9 (257 nút — 4,0%):** *Địa phương + Quốc hội: Gia Lai, Hải Phòng* (Hubs: Trần Đức Thắng, Phạm Anh Tuấn, Lê Ngọc Châu).
 * **Bóc tách Hạt nhân mạng ($k$-Core Decomposition):**
-  * Phép phân rã $k$-Core xác định tầng lõi sâu nhất đạt **$k_{\max} = 25$** gồm **59 chính trị gia hạt nhân** (mỗi lãnh đạo trong lõi này đều có liên kết trực tiếp với ít nhất 25 lãnh đạo khác cũng nằm trong lõi trung tâm).
+  * Phép phân rã $k$-Core xác định tầng lõi sâu nhất đạt **$k_{\max} = 27$** gồm **66 chính trị gia hạt nhân** (mỗi lãnh đạo trong lõi này đều có liên kết trực tiếp với ít nhất 27 lãnh đạo khác cũng nằm trong lõi trung tâm).
 
 ---
 
@@ -146,10 +149,10 @@ Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` li�
    * Chạy cục bộ qua **Ollama (`http://localhost:11434`)** hoặc OpenAI-compatible API; năng lực hiểu tiếng Việt hành chính, sinh JSON có cấu trúc và sinh truy vấn Cypher (Text-to-Cypher) vượt trội trong phân khúc $\le 9\text{B}$.
    * Tích hợp cơ chế **Auto-Fallback thông minh**: khi máy chưa bật Ollama, hệ thống tự động tổng hợp câu trả lời giải thích từng Hop trực tiếp từ đường đi đồ thị và câu bằng chứng báo chí, đảm bảo ứng dụng luôn sẵn sàng 100%.
 2. **Vector Store Đa ngôn ngữ tốc độ cao (`rag/vector_store.py` & `rag/build_vector_index.py`):**
-   * Sử dụng mô hình nhúng **`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`** (384 chiều) kết hợp ma trận NumPy Cosine chuẩn hóa L2 (độ trễ truy vấn $< 2\text{ms}$), lập chỉ mục **8.367 vectors** chia thành 3 tầng:
-     * `kg_nodes` (**2.485 vectors**): Hồ sơ toàn bộ nút `:Person` kèm chức vụ, cơ quan, địa phương, cộng đồng và chỉ số SNA.
-     * `kg_events` (**5.866 vectors**): Toàn bộ các cạnh sự kiện & quan hệ có bằng chứng báo chí giữa các `:Person`.
-     * `kg_communities` (**16 vectors**): Bản tóm tắt toàn cục của 16 cộng đồng Louvain phục vụ **Global Search**.
+   * Sử dụng mô hình nhúng **`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`** (384 chiều) kết hợp ma trận NumPy Cosine chuẩn hóa L2 (độ trễ truy vấn $< 2\text{ms}$), lập chỉ mục **18.375 vectors** chia thành 3 tầng:
+     * `kg_nodes` (**6.471 vectors**): Hồ sơ toàn bộ nút `:Person` kèm chức vụ, cơ quan, địa phương, cộng đồng và chỉ số SNA.
+     * `kg_events` (**11.852 vectors**): Toàn bộ các cạnh sự kiện & quan hệ có bằng chứng báo chí giữa các `:Person`.
+     * `kg_communities` (**52 vectors**): Bản tóm tắt toàn cục của 52 cộng đồng Louvain phục vụ **Global Search**.
 
 ### 4.2. Cơ chế Suy luận Multi-hop 4 Bước trên Đồ thị (`rag/graph_rag.py`)
 1. **Bước 1 — Phân rã câu hỏi & Liên kết thực thể neo (Entity Linking):**
@@ -162,7 +165,7 @@ Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` li�
 3. **Bước 3 — Xếp hạng Subgraph & Nén ngữ cảnh (Subgraph Reranking):**
    * Ưu tiên các cạnh thuộc nhóm `SU_KIEN` có câu bằng chứng báo chí gốc (`evidence`), trọng số `weight` cao và PageRank của nút đích lớn; gắn nhãn `hop = 0, 1, 2` cho từng nút và cạnh.
 4. **Bước 4 — Sinh câu trả lời Giải thích từng Hop & Vẽ đường đi (Explainable Generation):**
-   * Trình bày câu trả lời theo đúng cấu trúc **Hop 1 $\rightarrow$ Hop 2 $\rightarrow$ Kết luận & Trích dẫn báo chí**, đồng thời trả về JSON `subgraph` để giao diện Cytoscape.js tự động tô màu đường đi suy luận.
+   * Trình bày câu trả lời theo đúng cấu trúc **Hop 1 $\rightarrow$ Hop 2 $\rightarrow$ Kết luận & Trích dẫn báo chí**, đồng thời trả về JSON `subgraph` để giao diện Graph Nexus tự động tô màu đường đi suy luận.
 
 ### 4.3. Thực nghiệm Đối chiếu: Vector-only RAG truyền thống vs. Hybrid GraphRAG Multi-hop
 Kết quả thực nghiệm tự động trên bộ 10 câu hỏi Multi-hop & Global (`rag/compare_rag_vs_graphrag.py` $\rightarrow$ `report/eval_graphrag_comparison.md`):
@@ -170,16 +173,18 @@ Kết quả thực nghiệm tự động trên bộ 10 câu hỏi Multi-hop & Gl
 | Tiêu chí Thực nghiệm (10 câu hỏi Benchmark) | Vector-only RAG truyền thống (Top-5 Vector) | Hybrid GraphRAG Multi-hop (Đồ thị `:Person`) |
 |---|:---:|:---:|
 | **Tỷ lệ truy vết được đường đi cấu trúc (Path Coverage)** | **0 / 10 (0%)** *(Chỉ trả về các câu văn rời rạc)* | **10 / 10 (100%)** *(Đầy đủ chuỗi liên kết Hop 1 $\rightarrow$ Hop 2)* |
-| **Quy mô Subgraph suy luận trung bình mỗi câu** | 0 nút / 0 cạnh | **13,6 nút `:Person` / 33,1 cạnh liên kết** |
-| **Số bằng chứng báo chí xác thực trung bình** | 5 đoạn đơn lẻ | **8,9 bằng chứng kết nối đa bước kèm thuộc tính cạnh** |
-| **Khả năng trả lời câu hỏi Toàn cục (Global Community)** | Thất bại (không có tri thức cấu trúc toàn mạng) | **Chính xác** (nhờ chỉ mục `kg_communities` 16 cộng đồng Louvain) |
-| **Độ trễ phản hồi trung bình** | ~25 ms | **~30 – 180 ms** (Dual-Backend Neo4j + In-Memory Graph) |
+| **Quy mô Subgraph suy luận trung bình mỗi câu** | 0 nút / 0 cạnh | **12,9 nút `:Person` / 16,8 cạnh liên kết** |
+| **Số bằng chứng báo chí xác thực trung bình** | 5 đoạn đơn lẻ | **9,2 bằng chứng kết nối đa bước kèm thuộc tính cạnh** |
+| **Khả năng trả lời câu hỏi Toàn cục (Global Community)** | Thất bại (không có tri thức cấu trúc toàn mạng) | **Chính xác** (nhờ chỉ mục `kg_communities` 52 cộng đồng Louvain) |
+| **Độ bám sát thực thể & ngày (Grounding)** | Không có đường đi cấu trúc | **Entity Grounding 27/27 (100,0%) · Date Grounding 30/30 (100,0%)** |
+| **Độ trễ trung bình (Retrieval / Tổng kèm SLM)** | ~311 ms (Vector Retrieval) | **~6.990 ms (Graph Retrieval) / ~12,5 s (Tổng + qwen2.5:3b)** |
 
-### 4.4. Nền tảng Web App Thống nhất 3 Tab (`app/server.py` & `app/static/`)
-Ứng dụng Web được xây dựng bằng **FastAPI + Chart.js + Cytoscape.js** (đóng gói sẵn thư viện offline trong `app/static/vendor/` đảm bảo hoạt động 100% không cần Internet khi bảo vệ):
-* **Tab 1 — Toàn cảnh Mạng lưới (SNA Overview Dashboard):** Hiển thị 6 thẻ KPI tổng quan (`2.485 Person`, `33.059 cạnh`, $\sigma = 58,68$, $Q = 0,5018$, $k_{\max} = 25$, Precision `95,2%`), bảng kiểm chứng Small-World, biểu đồ phân bố 16 loại quan hệ, biểu đồ phân tầng $k$-Core, bảng xếp hạng Top PageRank / Betweenness / Out-Degree / In-Degree và bản đồ Hubs của 16 cộng đồng Louvain.
-* **Tab 2 — Chân dung Toàn cảnh 360° của Node (`Person Profile Explorer`):** Tìm kiếm Autocomplete tức thì theo tên, chức vụ, cơ quan hoặc tỉnh thành; hiển thị thẻ hồ sơ lãnh đạo, **biểu đồ Radar 5 chỉ số SNA cá nhân so với trung bình toàn mạng**, biểu đồ cơ cấu quan hệ & dòng thời gian hoạt động theo tháng, **Đồ thị lân cận Ego-Network 1–2 hop tương tác** (nhấp đúp vào bất kỳ lãnh đạo láng giềng nào để chuyển sang hồ sơ người đó) và danh sách trích dẫn báo chí gốc.
-* **Tab 3 — Trợ lý Hỏi đáp Suy luận Multi-hop (`GraphRAG Chatbot`):** Khung hỏi đáp bên trái tích hợp 6 câu hỏi mẫu Multi-hop & Global kèm chế độ **So sánh trực tiếp với Vector RAG thường**; khung đồ thị Cytoscape.js bên phải tự động vẽ và tô sáng đường đi suy luận **Hop 0 (Cam) $\rightarrow$ Hop 1 (Xanh dương) $\rightarrow$ Hop 2 (Xanh lá)**, cho phép nhấp vào từng cạnh để kiểm tra câu bằng chứng gốc và xem câu lệnh Cypher đã thực thi.
+### 4.4. Nền tảng Web App Thống nhất 4 Tab — Graph Nexus WebGL + WASM (`app/server.py` & `app/static/`)
+Ứng dụng Web được xây dựng bằng **FastAPI + Graph Nexus 1.0 (WebGL + Rust WASM) + Chart.js** (đóng gói sẵn thư viện offline trong `app/static/vendor/` đảm bảo hoạt động 100% không cần Internet khi bảo vệ):
+* **Tab 1 — Toàn cảnh Mạng lưới (SNA Overview Dashboard):** Hiển thị 6 thẻ KPI tổng quan (`6.471 Person`, `30.302 cạnh`, $\sigma = 431,78$, $Q = 0,4691$, $k_{\max} = 27$, Precision `95,2%`), bảng kiểm chứng Small-World, biểu đồ phân bố 17 loại quan hệ, biểu đồ phân tầng $k$-Core, bảng xếp hạng Top PageRank / Betweenness / Out-Degree / In-Degree và bản đồ Hubs của 52 cộng đồng Louvain vẽ bằng **Graph Nexus** (hỗ trợ đổi bố cục & chế độ 3D).
+* **Tab 2 — Chân dung Toàn cảnh 360° của Node (`Person Profile Explorer`):** Tìm kiếm Autocomplete tức thì theo tên, chức vụ, cơ quan hoặc tỉnh thành; hiển thị thẻ hồ sơ lãnh đạo, **biểu đồ Radar 5 chỉ số SNA cá nhân so với trung bình toàn mạng**, biểu đồ cơ cấu quan hệ & dòng thời gian hoạt động theo tháng, **Đồ thị lân cận Ego-Network 1–2 hop tương tác** (bấm vào cạnh để mở **Modal chi tiết sự kiện & bằng chứng báo chí** `/api/edge`, nhấp đúp nút để chuyển hồ sơ).
+* **Tab 3 — Trợ lý Hỏi đáp Suy luận Multi-hop (`GraphRAG Chatbot`):** Khung hỏi đáp bên trái tích hợp 6 câu hỏi mẫu Multi-hop & Global kèm chế độ **So sánh trực tiếp với Vector RAG thường**; khung đồ thị **Graph Nexus** bên phải tự động vẽ và tô sáng đường đi suy luận **Hop 0 (Cam) $\rightarrow$ Hop 1 (Xanh dương) $\rightarrow$ Hop 2 (Xanh lá)** kèm hiệu ứng dòng chảy (`flow`), cho phép nhấp vào từng cạnh để kiểm tra câu bằng chứng gốc và xem câu lệnh Cypher đã thực thi.
+* **Tab 4 — Phòng Thí nghiệm Mô phỏng Đồ thị & Thuật toán (`Live Simulator`):** Mô phỏng từng bước **BFS đa đích (1 nguồn → tối đa 8 chính trị gia đích trên toàn mạng 6.471 người)**, **PageRank**, **k-Core**, **Louvain**, **Betweenness**; đồng thời tích hợp chạy tức thì **Closeness**, **Eigenvector Centrality** và **Toàn cảnh Hubs** trực tiếp bằng lõi **Rust WebAssembly** của Graph Nexus, hỗ trợ 6 bố cục (`Organic`, `Structural`, `Radial`, `Hierarchy`, `Lens`, `Sequential`), **Chế độ 3D**, **Gom cụm (Combo)** và **Xuất ảnh PNG**.
 
 ---
 
@@ -187,11 +192,11 @@ Kết quả thực nghiệm tự động trên bộ 10 câu hỏi Multi-hop & Gl
 
 ### 5.1. Các lệnh khởi chạy nhanh trên máy
 ```powershell
-# 1. Dựng đồ thị đồng nhất 1 loại nút Person (2.485 nút, 33.059 cạnh) & kiểm định
+# 1. Dựng đồ thị đồng nhất 1 loại nút Person (6.471 nút, 30.302 cạnh) & kiểm định
 python graph/build_graph.py
 python graph/validate_graph.py
 
-# 2. Chạy phân tích SNA toàn diện & xây dựng Vector Index (8.367 vectors)
+# 2. Chạy phân tích SNA toàn diện & xây dựng Vector Index (18.375 vectors)
 python stats/sna_analysis.py
 python rag/build_vector_index.py
 python rag/compare_rag_vs_graphrag.py
@@ -202,8 +207,8 @@ Start-Sleep -Seconds 30
 python graph/load_neo4j.py --reset
 python stats/sna_analysis.py --write-neo4j
 
-# 4. Khởi chạy Web App 3 Tab tại http://127.0.0.1:8090
-uvicorn app.server:app --host 127.0.0.1 --port 8090
+# 4. Khởi chạy Web App 4 Tab tại http://127.0.0.1:8000
+uvicorn app.server:app --host 127.0.0.1 --port 8000
 ```
 
 ### 5.2. Các câu truy vấn Cypher tiêu biểu trên Neo4j (`http://localhost:7474`)
@@ -230,10 +235,10 @@ RETURN p
 LIMIT 10;
 ```
 
-#### 3. Truy vấn 59 Chính trị gia thuộc Lõi Hạt nhân Trung tâm sâu nhất ($k\text{-Core} = 25$):
+#### 3. Truy vấn 66 Chính trị gia thuộc Lõi Hạt nhân Trung tâm sâu nhất ($k\text{-Core} = 27$):
 ```cypher
 MATCH (p:Person)
-WHERE p.k_core = 25
+WHERE p.k_core = 27
 RETURN p.name AS ChinhTriGia, p.chuc_vu AS ChucVu, p.co_quan AS CoQuan,
        p.pagerank AS PageRank, p.betweenness AS Betweenness, p.degree AS Bac,
        p.community_name AS CongDong
@@ -257,22 +262,23 @@ Xaydungdothi_PTMXH/
 │   ├── evaluate.py                 # Tính Precision, KTC 95% Wilson & hệ số Cohen's Kappa
 │   └── evaluate_event_benchmark.py # Đánh giá trên Benchmark 78 câu chuẩn BKEE / ACE 2005
 ├── graph/                          # Xây dựng & quản trị đồ thị Neo4j
-│   ├── build_graph.py              # Dựng đồ thị đồng nhất 1 loại nút Person (2.485 nút) & 4 nhóm cạnh chính
-│   ├── validate_graph.py           # Kiểm định toàn vẹn nút Person & 33.059 cạnh (0 nút cô lập)
+│   ├── build_graph.py              # Dựng đồ thị đồng nhất 1 loại nút Person (6.471 nút) & 4 nhóm cạnh chính
+│   ├── validate_graph.py           # Kiểm định toàn vẹn nút Person & 30.302 cạnh (0 nút cô lập)
 │   ├── load_neo4j.py               # Nạp đồ thị Person-only vào Neo4j
 │   └── cypher/                     # Schema, thuộc tính hiển thị & truy vấn mẫu
-├── stats/                          # Phân tích Mạng xã hội (SNA)
-│   └── sna_analysis.py             # Small-World (σ=58,68), PageRank, Betweenness, Louvain (Q=0,5018), k-Core (k=25)
+├── stats/                          # Phân tích Mạng xã hội (SNA) & Mô phỏng Thuật toán
+│   ├── sna_analysis.py             # Small-World (σ=431,78), PageRank, Betweenness, Louvain (Q=0,4691), k-Core (k=27)
+│   └── algo_simulator.py           # Mô phỏng từng bước BFS đa đích, PageRank, k-Core, Louvain, Betweenness
 ├── rag/                            # Hệ thống SLM (<= 9B) & Hybrid GraphRAG Multi-hop
-│   ├── slm_client.py               # Kết nối Qwen2.5-7B-Instruct qua Ollama / OpenAI API
+│   ├── slm_client.py               # Kết nối Qwen2.5 qua Ollama / OpenAI API
 │   ├── vector_store.py             # Vector Store NumPy Cosine tốc độ cao (<2ms)
-│   ├── build_vector_index.py       # Tạo 8.367 vectors (kg_nodes, kg_events, kg_communities)
+│   ├── build_vector_index.py       # Tạo 18.375 vectors (kg_nodes, kg_events, kg_communities)
 │   ├── graph_rag.py                # Pipeline 4 bước Multi-hop GraphRAG (Dual-Backend Neo4j + In-Memory)
 │   └── compare_rag_vs_graphrag.py  # Thực nghiệm so sánh Vector-only RAG vs GraphRAG Multi-hop
-├── app/                            # Ứng dụng Web Thống nhất 3 Tab (FastAPI + Chart.js + Cytoscape.js offline)
-│   ├── server.py                   # Backend REST API phục vụ 3 Tab
-│   └── static/                     # Giao diện HTML5 / CSS3 / JS + thư viện đồ họa offline
-├── viz/                            # Giao diện WebGL Sigma.js xem toàn mạng (2.485 nút, 33.059 cạnh)
+├── app/                            # Ứng dụng Web Thống nhất 4 Tab (FastAPI + Graph Nexus WebGL/WASM + Chart.js)
+│   ├── server.py                   # Backend REST API phục vụ 4 Tab & Modal chi tiết sự kiện cạnh
+│   └── static/                     # Giao diện HTML5 / CSS3 / JS + Graph Nexus 1.0 offline
+├── viz/                            # Giao diện WebGL Sigma.js xem toàn mạng (6.471 nút, 30.302 cạnh)
 ├── tests/                          # Bộ 11 Unit Tests kiểm thử tự động toàn dự án (pytest)
 └── report/                         # Báo cáo học thuật & biểu đồ
     ├── bao_cao.md                  # Báo cáo tổng hợp cuối kỳ (Markdown)

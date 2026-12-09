@@ -1,32 +1,54 @@
-/* Frontend điều khiển 3 Tab: Network Overview, Chân dung 360° Node & GraphRAG Multi-hop */
+/* Frontend điều khiển 4 Tab bằng Graph Nexus (WebGL + Rust WASM) & Edge Detail Modal */
+if (window.GraphNexus) {
+  GraphNexus.paths({ assets: "/static/vendor/graph-nexus/assets/" });
+}
+
+const NEXUS_PALETTE = [
+  "#2563eb", "#059669", "#d97706", "#7c3aed", "#dc2626",
+  "#0891b2", "#db2777", "#4f46e5", "#16a34a", "#ea580c",
+];
+
 const state = {
   overview: null,
   rankKey: "person_pagerank",
   currentNodeId: "per:pham_minh_chinh",
   charts: {},
-  cyComm: null,
-  cyEgo: null,
-  cyRag: null,
-  cySim: null,
+  nexus: { comm: null, ego: null, rag: null, sim: null },
+  nexus3d: { comm: false, ego: false, rag: false, sim: false },
+  nexusLayout: { comm: "organic", ego: "radial", rag: "organic", sim: "organic" },
+  pendingRender: {},
   simAlgo: "bfs",
+  simSource: { id: "per:pham_minh_chinh", name: "Phạm Minh Chính" },
+  simTargets: [
+    { id: "per:be_thanh_tinh", name: "Bế Thanh Tịnh" },
+    { id: "per:phan_van_mai", name: "Phan Văn Mãi" },
+  ],
   simData: null,
   simStepIdx: 0,
   simTimer: null,
+  simSpinTimer: null,
+  simComboIds: [],
+  simNodesMeta: {},
   nodeCache: {},
 };
 
 const NODE_COLORS = {
-  Person: "#3b82f6",
-  Organization: "#f59e0b",
-  ChucVu: "#94a3b8",
-  Province: "#a855f7",
-  Event: "#10b981",
+  Person: "#2563eb",
+  Organization: "#d97706",
+  ChucVu: "#64748b",
+  Province: "#7c3aed",
+  Event: "#059669",
 };
 
-const HOP_COLORS = { 0: "#f59e0b", 1: "#3b82f6", 2: "#10b981", 3: "#8b5cf6" };
+const HOP_COLORS = { 0: "#d97706", 1: "#2563eb", 2: "#059669", 3: "#7c3aed" };
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function shortText(s, maxLen = 24) {
+  const str = String(s || "");
+  return str.length > maxLen ? str.slice(0, maxLen - 1) + "…" : str;
 }
 
 function mdToHtml(md) {
@@ -61,13 +83,20 @@ function mdToHtml(md) {
 function switchTab(tabName) {
   document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
-  setTimeout(() => {
-    if (tabName === "profile" && state.cyEgo) state.cyEgo.resize().fit();
-    if (tabName === "chat" && state.cyRag) state.cyRag.resize().fit();
-    if (tabName === "overview" && state.cyComm) state.cyComm.resize().fit();
-    if (tabName === "simulator") {
-      if (!state.simData) loadSimulation(false);
-      else if (state.cySim) state.cySim.resize().fit();
+  setTimeout(async () => {
+    window.dispatchEvent(new Event("resize"));
+    if (tabName === "overview") {
+      if (state.pendingRender.comm) await state.pendingRender.comm();
+      else fitChart("comm");
+    } else if (tabName === "profile") {
+      if (state.pendingRender.ego) await state.pendingRender.ego();
+      else fitChart("ego");
+    } else if (tabName === "chat") {
+      if (state.pendingRender.rag) await state.pendingRender.rag();
+      else fitChart("rag");
+    } else if (tabName === "simulator") {
+      if (!state.nexus.sim) await loadSimulation(false);
+      else fitChart("sim");
     }
   }, 60);
 }
@@ -78,8 +107,27 @@ function openNodeProfile(nid) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ==================== HEALTH ==================== */
+/* ==================== HEALTH & GRAPH NEXUS INFO ==================== */
+function initNexusBadge() {
+  const pill = document.getElementById("pill-nexus");
+  if (!pill) return;
+  if (!window.GraphNexus) {
+    pill.textContent = "Graph Nexus: Chưa nạp";
+    pill.className = "pill pill-warn";
+    return;
+  }
+  const info = GraphNexus.info();
+  const engineTxt = `${info.webgl ? "WebGL" : "Canvas"}${info.wasm ? " + WASM" : ""}`;
+  pill.textContent = `${info.version || "GraphNexus 1.0"} (${engineTxt})`;
+  pill.className = "pill pill-nexus";
+  const wStatus = document.getElementById("wasm-status");
+  if (wStatus) {
+    wStatus.textContent = info.wasm ? "WASM sẵn sàng" : "JS Engine sẵn sàng";
+  }
+}
+
 async function loadHealth() {
+  initNexusBadge();
   try {
     const d = await (await fetch("/api/health")).json();
     const n = document.getElementById("pill-neo4j");
@@ -198,14 +246,12 @@ async function loadCommunityGraph(cid) {
   document.getElementById("comm-graph-title").textContent = `Cộng đồng C${cid}: ${d.name}`;
   document.getElementById("comm-graph-sub").textContent = `${d.nodes.length} Top Hubs · ${d.edges.length} liên kết`;
   document.getElementById("comm-summary-box").textContent = d.summary || `Cộng đồng C${cid} gồm các lãnh đạo và cơ quan liên kết chặt chẽ.`;
-  state.cyComm = renderCytoscape(
-    "cy-community",
-    d.nodes,
-    d.edges,
-    false,
-    (nid) => openNodeProfile(nid),
-    (kind, item, cyInst) => handleGraphSelection("comm-inspector", kind, item, cyInst)
-  );
+  await renderNexusGraph("comm", "cy-community", d.nodes, d.edges, {
+    colorByHop: false,
+    defaultLayout: "organic",
+    onDblClickNode: (nid) => openNodeProfile(nid),
+    onSelectElement: (kind, item, chartInst) => handleGraphSelection("comm-inspector", kind, item, chartInst),
+  });
 }
 
 function renderBarChart(canvasId, labels, values, color, horizontal = false, logScale = false) {
@@ -326,17 +372,15 @@ async function loadNodeProfile(nid) {
     },
   });
 
-  // Ego-network Cytoscape
-  state.cyEgo = renderCytoscape(
-    "cy-ego",
-    d.ego_network.nodes,
-    d.ego_network.edges,
-    false,
-    (clickedId) => {
+  // Ego-network bằng Graph Nexus
+  await renderNexusGraph("ego", "cy-ego", d.ego_network.nodes, d.ego_network.edges, {
+    colorByHop: false,
+    defaultLayout: "radial",
+    onDblClickNode: (clickedId) => {
       if (clickedId !== state.currentNodeId) loadNodeProfile(clickedId);
     },
-    (kind, item, cyInst) => handleGraphSelection("ego-inspector", kind, item, cyInst)
-  );
+    onSelectElement: (kind, item, chartInst) => handleGraphSelection("ego-inspector", kind, item, chartInst),
+  });
   const egoInsp = document.getElementById("ego-inspector");
   if (egoInsp) {
     egoInsp.innerHTML = `<div class="muted small">Bấm vào <strong>nút</strong> để xem danh sách quan hệ, hoặc bấm vào <strong>cạnh</strong> để mở giao diện chi tiết toàn bộ sự kiện giữa 2 nhân vật.</div>`;
@@ -387,107 +431,231 @@ async function loadNodeProfile(nid) {
     : `<div class="muted small">Chưa trích được hoạt động có bằng chứng.</div>`;
 }
 
-/* ==================== CYTOSCAPE RENDERER ==================== */
-function renderCytoscape(containerId, nodes, edges, colorByHop = false, onDblClickNode = null, onSelectElement = null) {
-  const elements = [];
+/* ==================== GRAPH NEXUS RENDERER ==================== */
+function destroyNexusChart(key, containerId) {
+  if (key === "sim") stopSimSpin();
+  const prev = state.nexus[key];
+  if (prev) {
+    try { prev.destroy(); } catch (_e) {}
+    state.nexus[key] = null;
+  }
+  const el = document.getElementById(containerId);
+  if (el) el.innerHTML = "";
+}
+
+function getLayoutOpts(layoutName, topId, is3d = false) {
+  const opts = {
+    animate: true,
+    time: 400,
+    fit: true,
+    dimensions: is3d ? 3 : 2,
+  };
+  if (layoutName === "organic") {
+    opts.tightness = 4.5;
+    opts.consistent = true;
+    opts.packing = "circle";
+  } else if (layoutName === "radial" || layoutName === "hierarchy") {
+    if (topId) opts.top = topId;
+    opts.orientation = "down";
+  } else if (layoutName === "sequential") {
+    opts.orientation = "down";
+  } else if (layoutName === "structural") {
+    opts.tightness = 4;
+  }
+  return opts;
+}
+
+async function createNexusInstance(key, containerId, extraOpts = {}) {
+  destroyNexusChart(key, containerId);
+  const el = document.getElementById(containerId);
+  if (!el || !window.GraphNexus) return null;
+
+  const is3d = !!state.nexus3d[key];
+  const chart = await GraphNexus.create({
+    container: el,
+    options: {
+      backColour: "#f8fafc",
+      fontFamily: "Segoe UI, system-ui, -apple-system, sans-serif",
+      arrows: "normal",
+      handMode: true,
+      minZoom: 0.04,
+      maxItemZoom: 2.5,
+      selectionColour: "#dc2626",
+      navigation: { shown: true, p: "se" },
+      overview: { shown: false, icon: true, p: "sw", size: 120, backColour: "rgba(255,255,255,0.92)", borderColour: "#cbd5e1" },
+      truncateLabels: { maxLength: 26, showOnHover: true },
+      view3d: is3d ? { fog: true, shading: true } : false,
+      logo: { u: "" },
+      ...extraOpts,
+    },
+  });
+  state.nexus[key] = chart;
+  if (is3d) chart.camera({ yaw: 0.55, pitch: -0.35 });
+  return chart;
+}
+
+async function renderNexusGraph(key, containerId, nodes, edges, config = {}) {
+  const el = document.getElementById(containerId);
+  if (!el) return null;
+  if (el.clientWidth === 0 || el.clientHeight === 0) {
+    state.pendingRender[key] = () => renderNexusGraph(key, containerId, nodes, edges, config);
+    return null;
+  }
+  delete state.pendingRender[key];
+
+  const {
+    colorByHop = false,
+    defaultLayout = "organic",
+    flowEdges = false,
+    onDblClickNode = null,
+    onSelectElement = null,
+  } = config;
+
+  state.nexusLayout[key] = defaultLayout;
+  const chart = await createNexusInstance(key, containerId);
+  if (!chart) return null;
+
+  const items = [];
   const nodeIds = new Set();
-  for (const n of nodes) {
+  let topId = null;
+
+  for (const n of nodes || []) {
     nodeIds.add(n.id);
-    const bg = colorByHop ? (HOP_COLORS[Math.min(3, n.hop ?? 1)] || "#3b82f6") : (NODE_COLORS[n.label] || "#64748b");
-    const size = n.hop === 0 ? 42 : Math.max(22, Math.min(36, 18 + Math.log1p(n.degree || 1) * 3.5));
-    elements.push({
-      data: { ...n, bg, size, shortLabel: n.name.length > 26 ? n.name.slice(0, 24) + "…" : n.name },
+    if (n.hop === 0 && !topId) topId = n.id;
+    const bg = colorByHop
+      ? (HOP_COLORS[Math.min(3, n.hop ?? 1)] || "#2563eb")
+      : (n.hop === 0 ? "#d97706" : (NODE_COLORS[n.label] || "#2563eb"));
+    const scale = n.hop === 0
+      ? 1.5
+      : Math.max(0.78, Math.min(1.36, 0.72 + Math.log1p(n.degree || 1) * 0.14));
+
+    const glyphs = [];
+    if (n.hop === 0) {
+      glyphs.push({ p: "ne", c: "#b45309", b: "#ffffff", fc: "#ffffff", t: "★", e: 0.88 });
+    } else if (colorByHop && typeof n.hop === "number") {
+      glyphs.push({ p: "ne", c: bg, b: "#ffffff", fc: "#ffffff", t: `H${n.hop}`, w: true, e: 0.85 });
+    }
+
+    items.push({
+      type: "node",
+      id: n.id,
+      t: shortText(n.name, 26),
+      c: bg,
+      b: n.hop === 0 ? "#92400e" : "#ffffff",
+      bw: n.hop === 0 ? 3 : 1.5,
+      e: scale,
+      fs: n.hop === 0 ? 12 : 10.5,
+      fc: "#0f172a",
+      fbc: "rgba(255,255,255,0.88)",
+      fb: n.hop === 0,
+      g: glyphs,
+      d: { ...n, itemKind: "node" },
     });
   }
-  for (const e of edges) {
-    if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) continue;
+
+  const seenLinks = new Set();
+  let linkSeq = 0;
+  for (const e of edges || []) {
+    if (!nodeIds.has(e.source) || !nodeIds.has(e.target) || e.source === e.target) continue;
+    let lid = e.id || `${e.source}__${e.rel || "rel"}__${e.target}`;
+    if (seenLinks.has(lid)) lid = `${lid}__${++linkSeq}`;
+    seenLinks.add(lid);
+
     const isDir = e.directed !== false;
-    const baseColor = isDir
+    const lineColor = isDir
       ? (e.hop === 1 ? "#2563eb" : (e.hop === 2 ? "#059669" : "#64748b"))
       : (e.hop === 1 ? "#0f766e" : "#14b8a6");
-    elements.push({
-      data: { ...e, directed: isDir, lineColor: baseColor },
+    const width = Math.min(4.6, 1.4 + Math.log1p(e.event_count || e.weight || 1) * 0.75);
+
+    items.push({
+      type: "link",
+      id: lid,
+      id1: e.source,
+      id2: e.target,
+      c: lineColor,
+      w: width,
+      a2: isDir,
+      t: e.label ? shortText(e.label, 24) : "",
+      fs: 9,
+      fc: "#334155",
+      fbc: "rgba(255,255,255,0.9)",
+      flow: flowEdges && e.hop === 1 ? { velocity: 1.8 } : false,
+      d: { ...e, directed: isDir, itemKind: "edge" },
     });
   }
-  const cy = cytoscape({
-    container: document.getElementById(containerId),
-    elements,
-    style: [
-      {
-        selector: "node",
-        style: {
-          "background-color": "data(bg)",
-          "label": "data(shortLabel)",
-          "color": "#0f172a",
-          "font-size": "10.5px",
-          "font-weight": "600",
-          "text-valign": "bottom",
-          "text-margin-y": "5px",
-          "text-background-color": "#ffffff",
-          "text-background-opacity": 0.88,
-          "text-background-padding": "2px",
-          "width": "data(size)",
-          "height": "data(size)",
-          "border-width": (ele) => (ele.data("hop") === 0 ? 3.5 : 1.5),
-          "border-color": (ele) => (ele.data("hop") === 0 ? "#d97706" : "#ffffff"),
-        },
-      },
-      {
-        selector: "node:selected",
-        style: {
-          "border-width": 4,
-          "border-color": "#dc2626",
-        },
-      },
-      {
-        selector: "edge",
-        style: {
-          "width": (ele) => Math.min(5, 1.5 + Math.log1p(ele.data("event_count") || ele.data("weight") || 1) * 0.85),
-          "line-color": "data(lineColor)",
-          "target-arrow-color": "data(lineColor)",
-          "target-arrow-shape": (ele) => (ele.data("directed") === false ? "none" : "triangle"),
-          "arrow-scale": 0.95,
-          "curve-style": "bezier",
-          "label": "data(label)",
-          "font-size": "9px",
-          "color": "#334155",
-          "text-rotation": "autorotate",
-          "text-background-color": "#ffffff",
-          "text-background-opacity": 0.92,
-          "text-background-padding": "1px",
-        },
-      },
-      {
-        selector: "edge:selected",
-        style: {
-          "line-color": "#dc2626",
-          "target-arrow-color": "#dc2626",
-          "width": 4.5,
-          "color": "#991b1b",
-          "font-weight": "700",
-        },
-      },
-    ],
-    layout: { name: "cose", animate: false, padding: 28, nodeRepulsion: 9000, idealEdgeLength: 105 },
+
+  chart._topId = topId || (nodes?.[0]?.id ?? null);
+  await chart.load({ type: "LinkChart", items });
+  await chart.layout(defaultLayout, getLayoutOpts(defaultLayout, chart._topId, state.nexus3d[key]));
+
+  chart.on("click", ({ id }) => {
+    if (!id) {
+      chart.foreground(() => true);
+      return;
+    }
+    const item = chart.getItem(id);
+    if (!item) return;
+
+    if (item.type === "node") {
+      const nb = chart.graph().neighbours(id);
+      const keepNodes = new Set([id, ...nb.nodes]);
+      const keepLinks = new Set(nb.links);
+      chart.foreground((it) => (it.type === "node" ? keepNodes.has(it.id) : keepLinks.has(it.id)));
+      if (onSelectElement) onSelectElement("node", item.d || item, chart);
+    } else if (item.type === "link") {
+      const keepNodes = new Set([item.id1, item.id2]);
+      chart.foreground((it) => (it.type === "node" ? keepNodes.has(it.id) : it.id === id));
+      if (onSelectElement) onSelectElement("edge", item.d || item, chart);
+    }
   });
 
-  let lastTap = 0;
-  let lastId = null;
-  cy.on("tap", "node", (evt) => {
-    const d = evt.target.data();
-    const now = Date.now();
-    if (onDblClickNode && lastId === d.id && now - lastTap < 350) {
-      onDblClickNode(d.id);
-    }
-    lastTap = now;
-    lastId = d.id;
-    if (onSelectElement) onSelectElement("node", d, cy);
+  chart.on("double-click", ({ id }) => {
+    if (!id || !onDblClickNode) return;
+    const item = chart.getItem(id);
+    if (item && item.type === "node") onDblClickNode(id);
   });
-  cy.on("tap", "edge", (evt) => {
-    const d = evt.target.data();
-    if (onSelectElement) onSelectElement("edge", d, cy);
-  });
-  return cy;
+
+  return chart;
+}
+
+async function relayoutChart(key, layoutName) {
+  const chart = state.nexus[key];
+  if (!chart) return;
+  state.nexusLayout[key] = layoutName;
+  if (key === "sim") {
+    const sel = document.getElementById("sim-layout-select");
+    if (sel) sel.value = layoutName;
+  }
+  await chart.layout(layoutName, getLayoutOpts(layoutName, chart._topId, state.nexus3d[key]));
+}
+
+async function toggleChart3D(key) {
+  const chart = state.nexus[key];
+  state.nexus3d[key] = !state.nexus3d[key];
+  const is3d = state.nexus3d[key];
+
+  const btnMap = { comm: "btn-comm-3d", ego: "btn-ego-3d", rag: "btn-rag-3d", sim: "sim-btn-3d" };
+  const btn = document.getElementById(btnMap[key]);
+  if (btn) {
+    btn.classList.toggle("active", is3d);
+    if (key === "sim") btn.textContent = is3d ? "3D ✓" : "3D";
+  }
+  if (key === "sim") {
+    const spinBtn = document.getElementById("sim-btn-spin");
+    if (spinBtn) spinBtn.style.display = is3d ? "inline-block" : "none";
+    if (!is3d) stopSimSpin();
+  }
+
+  if (!chart) return;
+  await chart.options({ view3d: is3d ? { fog: true, shading: true } : false });
+  if (is3d) chart.camera({ yaw: 0.55, pitch: -0.35 }, { animate: true, time: 350 });
+  const lay = state.nexusLayout[key] || "organic";
+  await chart.layout(lay, getLayoutOpts(lay, chart._topId, is3d));
+}
+
+function fitChart(key) {
+  const chart = state.nexus[key];
+  if (chart) chart.zoom("fit", { animate: true, time: 260 });
 }
 
 /* ==================== INSPECTOR & EDGE DETAIL MODAL ==================== */
@@ -500,11 +668,15 @@ async function fetchNodeSummary(nid) {
   return data;
 }
 
-async function handleGraphSelection(inspectorId, kind, item, cyInst) {
+async function handleGraphSelection(inspectorId, kind, item, chartInst) {
   const insp = document.getElementById(inspectorId);
   if (!insp) return;
   if (kind === "node") {
-    const connEdges = cyInst ? cyInst.getElementById(item.id).connectedEdges().map((e) => e.data()) : [];
+    const connEdges = chartInst && chartInst.graph
+      ? (chartInst.graph().neighbours(item.id)?.links || [])
+          .map((lid) => chartInst.getItem(lid)?.d)
+          .filter(Boolean)
+      : [];
     const renderNodeCard = (profData) => {
       const p = profData?.profile || {};
       const sna = profData?.sna || {};
@@ -735,16 +907,15 @@ async function sendChat(question) {
       ${evHtml ? `<div style="margin-top:8px"><strong class="small" style="color:#1d4ed8">Trích dẫn báo chí gốc:</strong>${evHtml}</div>` : ""}
       ${cmpHtml}`;
 
-    // Render reasoning subgraph
+    // Render reasoning subgraph bằng Graph Nexus
     document.getElementById("cypher-code").textContent = (g.cypher_queries || []).join("\n\n") || "(Global Vector + Community Graph)";
-    state.cyRag = renderCytoscape(
-      "cy-rag",
-      g.subgraph.nodes,
-      g.subgraph.edges,
-      true,
-      (nid) => openNodeProfile(nid),
-      (kind, item, cyInst) => handleGraphSelection("rag-inspector", kind, item, cyInst)
-    );
+    await renderNexusGraph("rag", "cy-rag", g.subgraph.nodes, g.subgraph.edges, {
+      colorByHop: true,
+      defaultLayout: "organic",
+      flowEdges: true,
+      onDblClickNode: (nid) => openNodeProfile(nid),
+      onSelectElement: (kind, item, chartInst) => handleGraphSelection("rag-inspector", kind, item, chartInst),
+    });
   } catch (err) {
     document.getElementById(loadingId).innerHTML = `<span style="color:#fca5a5">Lỗi truy vấn: ${esc(err.message)}</span>`;
   } finally {
@@ -805,7 +976,69 @@ function initEvents() {
   });
   document.querySelectorAll(".sample-q").forEach((b) => b.addEventListener("click", () => sendChat(b.textContent.trim())));
 
-  // Tab 4: Algorithm Simulator events
+  // Tab 4: Algorithm Simulator events (Graph Nexus + Multi-target Autocomplete)
+  renderSimTargetChips();
+
+  const srcInp = document.getElementById("sim-source-input");
+  const srcDd = document.getElementById("sim-source-dd");
+  let srcTimer = null;
+  async function searchSimSource() {
+    const q = srcInp.value.trim();
+    const rows = await (await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=12`)).json();
+    srcDd.innerHTML = rows.map((r) => `
+      <div class="drop-item" data-nid="${esc(r.id)}" data-name="${esc(r.name)}">
+        <span><strong>${esc(r.name)}</strong> <span class="muted small">${esc(r.tinh_thanh || r.co_quan || r.chuc_vu || "")}</span></span>
+        <span class="muted small">bậc ${r.degree}</span>
+      </div>`).join("");
+    srcDd.classList.toggle("open", rows.length > 0);
+    srcDd.querySelectorAll(".drop-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.simSource = { id: el.dataset.nid, name: el.dataset.name };
+        srcInp.value = el.dataset.name;
+        srcDd.classList.remove("open");
+        state.simTargets = state.simTargets.filter((t) => t.id !== state.simSource.id);
+        renderSimTargetChips();
+      });
+    });
+  }
+  srcInp.addEventListener("input", () => { clearTimeout(srcTimer); srcTimer = setTimeout(searchSimSource, 160); });
+  srcInp.addEventListener("focus", searchSimSource);
+
+  const tgtInp = document.getElementById("sim-target-input");
+  const tgtDd = document.getElementById("sim-target-dd");
+  let tgtTimer = null;
+  async function searchSimTarget() {
+    const q = tgtInp.value.trim();
+    const rows = await (await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=14`)).json();
+    const filtered = rows.filter((r) => r.id !== state.simSource.id && !state.simTargets.some((t) => t.id === r.id));
+    tgtDd.innerHTML = filtered.map((r) => `
+      <div class="drop-item" data-nid="${esc(r.id)}" data-name="${esc(r.name)}">
+        <span><strong>${esc(r.name)}</strong> <span class="muted small">${esc(r.tinh_thanh || r.co_quan || r.chuc_vu || "")}</span></span>
+        <span class="muted small">+ Thêm</span>
+      </div>`).join("");
+    tgtDd.classList.toggle("open", filtered.length > 0);
+    tgtDd.querySelectorAll(".drop-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        addSimTarget(el.dataset.nid, el.dataset.name);
+        tgtInp.value = "";
+        tgtDd.classList.remove("open");
+      });
+    });
+  }
+  tgtInp.addEventListener("input", () => { clearTimeout(tgtTimer); tgtTimer = setTimeout(searchSimTarget, 160); });
+  tgtInp.addEventListener("focus", searchSimTarget);
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".sim-picker-wrap")) srcDd.classList.remove("open");
+    if (!e.target.closest(".sim-target-input-wrap")) tgtDd.classList.remove("open");
+  });
+
+  document.getElementById("sim-add-preset-targets").addEventListener("click", addPresetTargets);
+  document.getElementById("sim-clear-targets").addEventListener("click", () => {
+    state.simTargets = [];
+    renderSimTargetChips();
+  });
+
   document.querySelectorAll("#sim-algo-switcher .seg").forEach((b) => {
     b.addEventListener("click", () => {
       document.querySelectorAll("#sim-algo-switcher .seg").forEach((x) => x.classList.remove("active"));
@@ -813,7 +1046,8 @@ function initEvents() {
       state.simAlgo = b.dataset.algo;
       document.getElementById("param-bfs-pair").style.display = state.simAlgo === "bfs" ? "flex" : "none";
       document.getElementById("param-damping").style.display = state.simAlgo === "pagerank" ? "flex" : "none";
-      loadSimulation(true);
+      const isInstant = state.simAlgo === "nexus_hubs" || state.simAlgo === "wasm_closeness" || state.simAlgo === "wasm_eigen";
+      loadSimulation(!isInstant);
     });
   });
   document.getElementById("sim-damping").addEventListener("input", (e) => {
@@ -822,13 +1056,24 @@ function initEvents() {
   document.getElementById("sim-size").addEventListener("input", (e) => {
     document.getElementById("sim-size-val").textContent = e.target.value;
   });
-  document.getElementById("sim-run-btn").addEventListener("click", () => loadSimulation(true));
+  document.getElementById("sim-run-btn").addEventListener("click", () => {
+    const isInstant = state.simAlgo === "nexus_hubs" || state.simAlgo === "wasm_closeness" || state.simAlgo === "wasm_eigen";
+    loadSimulation(!isInstant);
+  });
   document.getElementById("sim-reset").addEventListener("click", () => { stopSimPlay(); renderSimStep(0); });
   document.getElementById("sim-prev").addEventListener("click", () => { stopSimPlay(); renderSimStep(Math.max(0, state.simStepIdx - 1)); });
   document.getElementById("sim-next").addEventListener("click", () => { stopSimPlay(); renderSimStep(Math.min((state.simData?.steps?.length || 1) - 1, state.simStepIdx + 1)); });
   document.getElementById("sim-end").addEventListener("click", () => { stopSimPlay(); renderSimStep((state.simData?.steps?.length || 1) - 1); });
   document.getElementById("sim-play").addEventListener("click", toggleSimPlay);
   document.getElementById("sim-scrubber").addEventListener("input", (e) => { stopSimPlay(); renderSimStep(Number(e.target.value)); });
+
+  // Graph Nexus Toolbar events
+  document.getElementById("sim-layout-select").addEventListener("change", (e) => relayoutChart("sim", e.target.value));
+  document.getElementById("sim-btn-3d").addEventListener("click", () => toggleChart3D("sim"));
+  document.getElementById("sim-btn-spin").addEventListener("click", toggleSimSpin);
+  document.getElementById("sim-btn-combo").addEventListener("click", () => toggleSimCombos(null));
+  document.getElementById("sim-btn-fit").addEventListener("click", () => fitChart("sim"));
+  document.getElementById("sim-btn-export").addEventListener("click", exportSimPng);
 
   // Edge Detail Modal close handlers
   const edModal = document.getElementById("edge-detail-modal");
@@ -837,7 +1082,7 @@ function initEvents() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEdgeDetail(); });
 }
 
-/* ==================== TAB 4: ALGORITHM SIMULATOR ==================== */
+/* ==================== TAB 4: ALGORITHM SIMULATOR (GRAPH NEXUS) ==================== */
 function stopSimPlay() {
   if (state.simTimer) {
     clearInterval(state.simTimer);
@@ -847,35 +1092,281 @@ function stopSimPlay() {
   if (btn) btn.textContent = "▶ Tự động chạy";
 }
 
-function toggleSimPlay() {
-  if (!state.simData) { loadSimulation(true); return; }
-  if (state.simTimer) {
-    stopSimPlay();
-    return;
+function stopSimSpin() {
+  if (state.simSpinTimer) {
+    clearInterval(state.simSpinTimer);
+    state.simSpinTimer = null;
   }
+  const btn = document.getElementById("sim-btn-spin");
+  if (btn) {
+    btn.classList.remove("active");
+    btn.textContent = "Xoay";
+  }
+}
+
+function toggleSimSpin() {
+  const chart = state.nexus.sim;
+  if (!chart || !state.nexus3d.sim) return;
+  if (state.simSpinTimer) { stopSimSpin(); return; }
+  const btn = document.getElementById("sim-btn-spin");
+  if (btn) { btn.classList.add("active"); btn.textContent = "Dừng"; }
+  state.simSpinTimer = setInterval(() => {
+    const c = state.nexus.sim;
+    if (!c || !state.nexus3d.sim) { stopSimSpin(); return; }
+    c.camera({ yaw: c.camera().yaw + 0.012 });
+  }, 30);
+}
+
+function renderSimTargetChips() {
+  const wrap = document.getElementById("sim-target-chips");
+  if (!wrap) return;
+  wrap.innerHTML = state.simTargets
+    .map((t) => `<span class="target-chip">${esc(t.name)} <button type="button" title="Bỏ đích này" onclick="removeSimTarget('${esc(t.id)}')">×</button></span>`)
+    .join("");
+}
+
+function addSimTarget(id, name) {
+  if (!id || id === state.simSource.id) return;
+  if (state.simTargets.some((t) => t.id === id)) return;
+  if (state.simTargets.length >= 8) state.simTargets.shift();
+  state.simTargets.push({ id, name });
+  renderSimTargetChips();
+}
+
+function removeSimTarget(id) {
+  state.simTargets = state.simTargets.filter((t) => t.id !== id);
+  renderSimTargetChips();
+}
+
+async function addPresetTargets() {
+  const presets = [
+    { id: "per:be_thanh_tinh", name: "Bế Thanh Tịnh" },
+    { id: "per:phan_van_mai", name: "Phan Văn Mãi" },
+    { id: "per:tran_sy_thanh", name: "Trần Sỹ Thanh" },
+    { id: "per:nguyen_kim_son", name: "Nguyễn Kim Sơn" },
+    { id: "per:luong_tam_quang", name: "Lương Tam Quang" },
+  ];
+  let added = 0;
+  for (const p of presets) {
+    if (p.id !== state.simSource.id && !state.simTargets.some((t) => t.id === p.id)) {
+      state.simTargets.push(p);
+      added++;
+      if (added >= 3 || state.simTargets.length >= 8) break;
+    }
+  }
+  renderSimTargetChips();
+  if (state.simAlgo === "bfs") await loadSimulation(true);
+}
+
+function toggleSimPlay() {
+  if (!state.simData || !state.simData.steps?.length) { loadSimulation(true); return; }
+  if (state.simTimer) { stopSimPlay(); return; }
   const total = state.simData.steps.length;
   if (state.simStepIdx >= total - 1) renderSimStep(0);
   document.getElementById("sim-play").textContent = "⏸ Tạm dừng";
   const delay = Number(document.getElementById("sim-speed").value || 1100);
   state.simTimer = setInterval(() => {
-    if (state.simStepIdx < total - 1) {
-      renderSimStep(state.simStepIdx + 1);
-    } else {
-      stopSimPlay();
-    }
+    if (state.simStepIdx < total - 1) renderSimStep(state.simStepIdx + 1);
+    else stopSimPlay();
   }, delay);
+}
+
+async function clearSimCombos() {
+  const chart = state.nexus.sim;
+  if (chart && state.simComboIds.length) {
+    try { await chart.combo().uncombine(state.simComboIds, { full: true, animate: false }); } catch (_e) {}
+  }
+  state.simComboIds = [];
+  const btn = document.getElementById("sim-btn-combo");
+  if (btn) { btn.classList.remove("active"); btn.textContent = "Combo"; }
+}
+
+async function toggleSimCombos(customClusters = null) {
+  const chart = state.nexus.sim;
+  if (!chart) return;
+  if (!customClusters && state.simComboIds.length) {
+    await clearSimCombos();
+    await relayoutChart("sim", state.nexusLayout.sim || "organic");
+    return;
+  }
+  await clearSimCombos();
+  let groups = [];
+  if (Array.isArray(customClusters) && customClusters.length) {
+    groups = customClusters.filter((g) => g.length >= 2);
+  } else {
+    const byComm = {};
+    chart.each({ type: "node" }, (n) => {
+      const cid = n.d?.community_id ?? -1;
+      if (cid >= 0) (byComm[cid] ||= []).push(n.id);
+    });
+    groups = Object.values(byComm).filter((g) => g.length >= 2);
+    if (groups.length < 2) groups = chart.graph().clusters().filter((g) => g.length >= 2);
+  }
+  if (!groups.length) return;
+  const defs = groups.slice(0, 10).map((ids, idx) => {
+    const col = NEXUS_PALETTE[idx % NEXUS_PALETTE.length];
+    return {
+      ids,
+      label: `Cụm #${idx + 1} (${ids.length})`,
+      open: true,
+      style: { c: col, b: "#ffffff", bw: 2, fc: "#ffffff", fb: true },
+      openStyle: { c: `${col}18`, b: col, bw: 2, bs: "dashed", t: `Cụm #${idx + 1} (${ids.length})` },
+    };
+  });
+  state.simComboIds = await chart.combo().combine(defs, { arrange: "concentric", animate: true, time: 360 });
+  await chart.layout(state.nexusLayout.sim || "organic", getLayoutOpts(state.nexusLayout.sim || "organic", chart._topId, state.nexus3d.sim));
+  const btn = document.getElementById("sim-btn-combo");
+  if (btn) { btn.classList.add("active"); btn.textContent = "Tách cụm"; }
+}
+
+async function exportSimPng() {
+  const chart = state.nexus.sim;
+  if (!chart) return;
+  try {
+    const res = await chart.export({ type: "png", extents: "chart" });
+    const a = document.createElement("a");
+    a.href = res.url;
+    a.download = `graph_nexus_${state.simAlgo}_${Date.now()}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch (err) {
+    console.error("Export PNG lỗi:", err);
+  }
+}
+
+async function buildSimChart(nodes, edges, topId = null) {
+  state.simComboIds = [];
+  state.simNodesMeta = {};
+  const items = [];
+  const nodeIds = new Set();
+
+  for (const n of nodes) {
+    nodeIds.add(n.id);
+    const shortLbl = shortText(n.name, 22);
+    const meta = { ...n, shortLabel: shortLbl, itemKind: "node" };
+    state.simNodesMeta[n.id] = meta;
+    const commCol = n.community_id >= 0 ? NEXUS_PALETTE[n.community_id % NEXUS_PALETTE.length] : "#2563eb";
+    items.push({
+      type: "node",
+      id: n.id,
+      t: shortLbl,
+      c: commCol,
+      b: "#ffffff",
+      bw: 2,
+      e: Math.max(0.8, Math.min(1.5, 0.78 + Math.log1p(n.degree || 1) * 0.14)),
+      fs: 10.5,
+      fc: "#0f172a",
+      fbc: "rgba(255,255,255,0.9)",
+      fb: false,
+      bg: false,
+      g: [],
+      d: meta,
+    });
+  }
+
+  const seenEdges = new Set();
+  for (const e of edges) {
+    if (!nodeIds.has(e.source) || !nodeIds.has(e.target) || e.source === e.target) continue;
+    if (seenEdges.has(e.id)) continue;
+    seenEdges.add(e.id);
+    items.push({
+      type: "link",
+      id: e.id,
+      id1: e.source,
+      id2: e.target,
+      c: "#94a3b8",
+      w: 1.4,
+      bg: false,
+      flow: false,
+      d: { ...e, itemKind: "edge" },
+    });
+  }
+
+  const chart = await createNexusInstance("sim", "cy-sim", {
+    arrows: "none",
+    overview: { shown: true, icon: true, p: "sw", size: 115, backColour: "rgba(255,255,255,0.92)", borderColour: "#cbd5e1" },
+  });
+  if (!chart) return null;
+
+  chart._topId = topId || nodes[0]?.id || null;
+  await chart.load({ type: "LinkChart", items });
+
+  const chosenLayout = state.nexusLayout.sim || "organic";
+  await chart.layout(chosenLayout, getLayoutOpts(chosenLayout, chart._topId, state.nexus3d.sim));
+
+  // Click nút/cạnh -> mở Inspector & Modal chi tiết sự kiện; Double-click nút -> Chân dung 360°
+  chart.on("click", ({ id }) => {
+    if (!id) return;
+    const it = chart.getItem(id);
+    if (!it) return;
+    if (it.type === "node" && state.simNodesMeta[id]) {
+      handleGraphSelection("sim-inspector", "node", it.d || state.simNodesMeta[id], chart);
+    } else if (it.type === "link" && it.d) {
+      handleGraphSelection("sim-inspector", "edge", it.d, chart);
+    }
+  });
+  chart.on("double-click", ({ id }) => {
+    if (!id) return;
+    const it = chart.getItem(id);
+    if (it && it.type === "node" && state.simNodesMeta[id]) openNodeProfile(id);
+  });
+
+  return chart;
 }
 
 async function loadSimulation(autoPlay = false) {
   stopSimPlay();
+  await clearSimCombos();
+
+  const simBox = document.getElementById("cy-sim");
+  if (!simBox || simBox.clientWidth === 0) return;
+
+  const sizeVal = Number(document.getElementById("sim-size").value || 38);
+  const playerBar = document.getElementById("sim-player-bar");
+  const isWasmInstant = state.simAlgo === "nexus_hubs" || state.simAlgo === "wasm_closeness" || state.simAlgo === "wasm_eigen";
+
+  if (isWasmInstant) {
+    playerBar.style.display = "none";
+    document.getElementById("sim-step-desc").textContent = "Đang nạp đồ thị vào Graph Nexus (WebGL + WASM)...";
+    const limit = state.simAlgo === "nexus_hubs" ? Math.max(50, Math.min(200, sizeVal * 2)) : Math.max(24, Math.min(100, sizeVal));
+    const res = await fetch(`/api/graph/sample?limit=${limit}`);
+    const data = await res.json();
+
+    state.simData = { algorithm: state.simAlgo, nodes: data.nodes, edges: data.edges, steps: [] };
+    document.getElementById("sim-title").textContent =
+      state.simAlgo === "wasm_closeness"
+        ? `Closeness Centrality (${data.nodes.length} nút) — Graph Nexus WASM`
+        : state.simAlgo === "wasm_eigen"
+          ? `Eigenvector Centrality (${data.nodes.length} nút) — Graph Nexus WASM`
+          : data.title;
+    document.getElementById("sim-formula").textContent =
+      state.simAlgo === "wasm_closeness"
+        ? "C_C(u) = (N - 1) / Σ_{v ≠ u} d(u, v)   (Lõi Rust WebAssembly — Graph Nexus)"
+        : state.simAlgo === "wasm_eigen"
+          ? "x_i = (1 / λ) · Σ_{j ∈ N(i)} x_j   (Eigenvector Centrality — Graph Nexus WASM)"
+          : "Graph Nexus Native Engine: WebGL 2D/3D · 6 Layouts · Combos · Rust WASM PageRank";
+    document.getElementById("sim-step-list").innerHTML =
+      `<div class="sim-step-item active">Chế độ chạy tức thì bằng lõi Rust WASM của Graph Nexus. Bấm vào nút/cạnh để xem chi tiết sự kiện hoặc bật 3D / Combo ở góc trên.</div>`;
+
+    await buildSimChart(data.nodes, data.edges, data.nodes[0]?.id);
+    const wasmKey = state.simAlgo === "wasm_closeness" ? "closeness" : (state.simAlgo === "wasm_eigen" ? "eigenCentrality" : "pageRank");
+    await runNexusWasmAlgo(wasmKey);
+    return;
+  }
+
+  playerBar.style.display = "flex";
+  const targetIds = state.simTargets.map((t) => t.id);
   const payload = {
     algorithm: state.simAlgo,
-    source_id: document.getElementById("sim-source").value,
-    target_id: document.getElementById("sim-target").value,
+    source_id: state.simSource.id,
+    target_id: targetIds[0] || "per:be_thanh_tinh",
+    target_ids: targetIds,
     damping: Number(document.getElementById("sim-damping").value || 0.85),
-    subgraph_size: Number(document.getElementById("sim-size").value || 34),
+    subgraph_size: sizeVal,
   };
-  document.getElementById("sim-step-desc").textContent = "Đang dựng tiểu đồ thị và mô phỏng thuật toán trên dữ liệu thật...";
+  document.getElementById("sim-step-desc").textContent = "Đang dựng tiểu đồ thị và mô phỏng thuật toán trên Graph Nexus...";
+
   const res = await fetch("/api/simulate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -891,96 +1382,26 @@ async function loadSimulation(autoPlay = false) {
   scrub.max = Math.max(0, data.steps.length - 1);
   scrub.value = 0;
 
-  // Dựng đồ thị Cytoscape cố định layout để các bước chỉ đổi màu/kích thước cực mượt
-  const elements = [];
-  for (const n of data.nodes) {
-    elements.push({
-      data: {
-        id: n.id,
-        name: n.name,
-        shortLabel: n.name.length > 22 ? n.name.slice(0, 20) + "…" : n.name,
-        displayLabel: n.name.length > 22 ? n.name.slice(0, 20) + "…" : n.name,
-        bg: "#3b82f6",
-        size: 28,
-        op: 1.0,
-      },
-    });
-  }
-  for (const e of data.edges) {
-    elements.push({
-      data: { id: e.id, source: e.source, target: e.target, lineColor: "#94a3b8", lineWidth: 1.4, op: 0.5 },
-    });
-  }
-  state.cySim = cytoscape({
-    container: document.getElementById("cy-sim"),
-    elements,
-    style: [
-      {
-        selector: "node",
-        style: {
-          "background-color": "data(bg)",
-          "width": "data(size)",
-          "height": "data(size)",
-          "opacity": "data(op)",
-          "label": "data(displayLabel)",
-          "color": "#0f172a",
-          "font-size": "10.5px",
-          "font-weight": "600",
-          "text-valign": "bottom",
-          "text-margin-y": "4px",
-          "text-background-color": "#ffffff",
-          "text-background-opacity": 0.9,
-          "text-background-padding": "2px",
-          "border-width": 2,
-          "border-color": "#ffffff",
-          "transition-property": "background-color, width, height, opacity",
-          "transition-duration": "0.35s",
-        },
-      },
-      {
-        selector: "edge",
-        style: {
-          "line-color": "data(lineColor)",
-          "width": "data(lineWidth)",
-          "opacity": "data(op)",
-          "curve-style": "bezier",
-          "transition-property": "line-color, width, opacity",
-          "transition-duration": "0.35s",
-        },
-      },
-    ],
-    layout: { name: "cose", animate: false, padding: 26, nodeRepulsion: 10000, idealEdgeLength: 95 },
-  });
+  const topId = state.simAlgo === "bfs" ? payload.source_id : (data.nodes[0]?.id || null);
+  await buildSimChart(data.nodes, data.edges, topId);
 
-  // Gắn tương tác bấm nút & cạnh cho Simulator (Tab 4)
-  let simLastTap = 0;
-  let simLastId = null;
-  state.cySim.on("tap", "node", (evt) => {
-    const d = evt.target.data();
-    const now = Date.now();
-    if (simLastId === d.id && now - simLastTap < 350) {
-      openNodeProfile(d.id);
-    }
-    simLastTap = now;
-    simLastId = d.id;
-    handleGraphSelection("sim-inspector", "node", d, state.cySim);
-  });
-  state.cySim.on("tap", "edge", (evt) => {
-    const d = evt.target.data();
-    handleGraphSelection("sim-inspector", "edge", d, state.cySim);
-  });
+  const wStatus = document.getElementById("wasm-status");
+  if (wStatus && state.nexus.sim) {
+    const t0 = performance.now();
+    state.nexus.sim.graph().pageRank();
+    wStatus.textContent = `WASM · ${data.nodes.length} nút · ${(performance.now() - t0).toFixed(2)} ms`;
+  }
 
-  // Render danh sách bước có thể click
   document.getElementById("sim-step-list").innerHTML = data.steps
     .map((s, idx) => `<div class="sim-step-item" data-idx="${idx}" onclick="jumpSimStep(${idx})">${idx}. ${esc(s.title)}</div>`)
     .join("");
 
-  renderSimStep(0);
+  await renderSimStep(0);
   if (autoPlay && data.steps.length > 1) toggleSimPlay();
 }
 
-function renderSimStep(idx) {
-  if (!state.simData || !state.simData.steps.length) return;
+async function renderSimStep(idx) {
+  if (!state.simData || !state.simData.steps?.length) return;
   const steps = state.simData.steps;
   idx = Math.max(0, Math.min(steps.length - 1, idx));
   state.simStepIdx = idx;
@@ -1008,35 +1429,151 @@ function renderSimStep(idx) {
     el.classList.toggle("active", Number(el.dataset.idx) === idx);
   });
 
-  if (state.cySim) {
-    state.cySim.batch(() => {
-      state.cySim.nodes().forEach((n) => {
-        const cfg = st.node_states[n.id()];
-        if (cfg) {
-          n.data("bg", cfg.color);
-          n.data("size", cfg.size);
-          n.data("op", cfg.opacity);
-          n.data("displayLabel", cfg.badge ? `${n.data("shortLabel")} [${cfg.badge}]` : n.data("shortLabel"));
-        }
-      });
-      state.cySim.edges().forEach((e) => {
-        const cfg = st.edge_states[e.id()];
-        if (cfg) {
-          e.data("lineColor", cfg.color);
-          e.data("lineWidth", cfg.width);
-          e.data("op", cfg.opacity);
-        }
-      });
+  const chart = state.nexus.sim;
+  if (!chart) return;
+  if (state.simComboIds.length) await clearSimCombos();
+
+  const updates = [];
+  const pingIds = [];
+  const isFinalStep = idx === steps.length - 1;
+
+  for (const [nid, cfg] of Object.entries(st.node_states || {})) {
+    const meta = state.simNodesMeta[nid];
+    if (!meta) continue;
+    const isDimmed = (cfg.opacity ?? 1) < 0.45;
+    const scale = Math.max(0.62, Math.min(2.05, Number(cfg.size || 28) / 26));
+    const badge = cfg.badge ? String(cfg.badge) : "";
+    const isHighlight = !isDimmed && (
+      badge.includes("ĐÍCH") ||
+      badge.includes("Cầu nối") ||
+      badge.includes("Lõi k=") ||
+      badge.startsWith("Start") ||
+      badge.startsWith("Nguồn")
+    );
+    if (isHighlight) pingIds.push(nid);
+
+    updates.push({
+      id: nid,
+      c: cfg.color || "#2563eb",
+      b: isHighlight ? "#0f172a" : "#ffffff",
+      bw: isHighlight ? 3 : 1.8,
+      e: scale,
+      bg: isDimmed,
+      fb: isHighlight || scale >= 1.35,
+      t: meta.shortLabel,
+      g: badge
+        ? [{ p: "ne", c: cfg.color || "#2563eb", b: "#ffffff", fc: "#ffffff", t: badge.slice(0, 22), w: true, e: 0.92 }]
+        : [],
+      ha0: isHighlight ? { c: `${cfg.color || "#2563eb"}44`, r: 34, w: 6 } : null,
     });
+  }
+
+  for (const [eid, cfg] of Object.entries(st.edge_states || {})) {
+    const isDimmed = (cfg.opacity ?? 1) < 0.32;
+    const isStrongPath = !isDimmed && Number(cfg.width || 1) >= 3.2;
+    updates.push({
+      id: eid,
+      c: cfg.color || "#94a3b8",
+      w: Math.max(0.8, Number(cfg.width || 1.3)),
+      bg: isDimmed,
+      flow: isStrongPath ? { velocity: 2.4 } : false,
+    });
+  }
+
+  await chart.animateProperties(updates, { time: 320, easing: "cubic" });
+
+  if (pingIds.length && pingIds.length <= 8 && (isFinalStep || state.simAlgo === "bfs" || state.simAlgo === "betweenness")) {
+    try { chart.ping(pingIds.slice(0, 6), { c: "#f59e0b", r: 46, time: 650, repeat: 1 }); } catch (_e) {}
   }
 }
 
-window.jumpSimStep = (idx) => { stopSimPlay(); renderSimStep(idx); };
+async function runNexusWasmAlgo(algoName) {
+  const activeChart = state.nexus.sim;
+  if (!activeChart) return;
+  stopSimPlay();
+  await clearSimCombos();
 
+  const g = activeChart.graph();
+  const statusEl = document.getElementById("wasm-status");
+  const t0 = performance.now();
+  let values = {};
+  let labelVi = algoName;
+
+  if (algoName === "pageRank") {
+    values = g.pageRank();
+    labelVi = "PageRank";
+  } else if (algoName === "closeness") {
+    values = await g.closeness({ normalization: "component" });
+    labelVi = "Closeness Centrality";
+  } else if (algoName === "eigenCentrality") {
+    values = g.eigenCentrality();
+    labelVi = "Eigenvector Centrality";
+  }
+
+  const elapsed = (performance.now() - t0).toFixed(2);
+  const entries = Object.entries(values).sort((a, b) => b[1] - a[1]);
+  const nums = entries.map(([, v]) => v);
+  const maxV = nums.length ? Math.max(...nums) : 1;
+  const minV = nums.length ? Math.min(...nums) : 0;
+  const topIds = entries.slice(0, 3).map(([id]) => id);
+  const updates = [];
+
+  for (const [nid, val] of entries) {
+    const norm = maxV > minV ? (val - minV) / (maxV - minV) : 0.5;
+    const scale = 0.72 + norm * 1.25;
+    const col = norm >= 0.75 ? "#dc2626" : (norm >= 0.45 ? "#d97706" : (norm >= 0.2 ? "#2563eb" : "#64748b"));
+    const badgeTxt = val >= 0.001 ? val.toFixed(3) : val.toExponential(1);
+    updates.push({
+      id: nid,
+      c: col,
+      b: norm >= 0.75 ? "#0f172a" : "#ffffff",
+      bw: norm >= 0.75 ? 2.8 : 1.6,
+      e: scale,
+      bg: norm < 0.08 && maxV > minV,
+      fb: norm >= 0.55,
+      ha0: norm >= 0.75 ? { c: `${col}44`, r: 34, w: 6 } : null,
+      g: norm >= 0.25 ? [{ p: "ne", c: col, b: "#ffffff", fc: "#ffffff", t: badgeTxt, w: true, e: 0.9 }] : [],
+    });
+  }
+  activeChart.each({ type: "link" }, (lnk) => {
+    updates.push({ id: lnk.id, c: "#94a3b8", w: 1.3, bg: false, flow: false });
+  });
+
+  await activeChart.animateProperties(updates, { time: 360, easing: "cubic" });
+  if (topIds.length) {
+    try { activeChart.ping(topIds, { c: "#dc2626", r: 46, time: 700, repeat: 1 }); } catch (_e) {}
+  }
+
+  const top1 = entries[0];
+  const top2 = entries[1];
+  if (statusEl) statusEl.textContent = `WASM ${labelVi}: ${elapsed} ms`;
+  document.getElementById("sim-step-title").textContent = `Graph Nexus WASM: ${labelVi}`;
+  document.getElementById("sim-step-desc").textContent =
+    `Tính trực tiếp trên trình duyệt bằng lõi Rust WebAssembly của Graph Nexus trên ${entries.length} nút trong ${elapsed} ms.`;
+  document.getElementById("sim-metrics").innerHTML = Object.entries({
+    "Động cơ": "Graph Nexus WASM",
+    "Thời gian thực thi": `${elapsed} ms`,
+    "Hạng #1": top1 ? `${state.simNodesMeta[top1[0]]?.name || top1[0]} (${top1[1].toFixed(4)})` : "-",
+    "Hạng #2": top2 ? `${state.simNodesMeta[top2[0]]?.name || top2[0]} (${top2[1].toFixed(4)})` : "-",
+  }).map(([k, v]) => `<div class="mini-kpi"><div class="k">${esc(k)}</div><div class="v" style="font-size:13.5px">${esc(v)}</div></div>`).join("");
+  document.getElementById("sim-table").innerHTML = `
+    <table>
+      <thead><tr><th>Hạng</th><th>Chính trị gia</th><th>Chỉ số (WASM)</th></tr></thead>
+      <tbody>
+        ${entries.slice(0, 12).map(([nid, val], i) => `<tr><td><strong>#${i + 1}</strong></td><td>${esc(state.simNodesMeta[nid]?.name || nid)}</td><td class="small muted">${val.toFixed(5)}</td></tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+window.jumpSimStep = (idx) => { stopSimPlay(); renderSimStep(idx); };
+window.removeSimTarget = removeSimTarget;
 window.openNodeProfile = openNodeProfile;
 window.loadCommunityGraph = loadCommunityGraph;
 window.openEdgeDetail = openEdgeDetail;
 window.closeEdgeDetail = closeEdgeDetail;
+window.relayoutChart = relayoutChart;
+window.toggleChart3D = toggleChart3D;
+window.fitChart = fitChart;
 
 document.addEventListener("DOMContentLoaded", async () => {
   initEvents();

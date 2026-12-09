@@ -1,0 +1,113 @@
+[
+ {
+  "idx": 1,
+  "type": "Multi-hop Pair (1-hop)",
+  "question": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Ủy ban nhân dân thành phố Hồ Chí Minh.",
+  "anchors": [
+   "Phạm Minh Chính",
+   "Hoàng Nguyên Dinh"
+  ],
+  "mode": "multi_hop_pair",
+  "slm_used": true,
+  "answer": "Hop 1 -> Hoàng Nguyên Dinh (Chức vụ: Chủ tịch · Ủy ban nhân dân thành phố Hồ Chí Minh; Phó Chủ tịch · Ủy ban nhân dân thành phố Hồ Chí Minh) (2026-06-22–nay) -> Phạm Minh Chính (Chức vụ: Bí thư · Ban cán sự Đảng Chính phủ; Bí thư Ban cán sự đảng · Ban cán sự Đảng Chính phủ) (2022-07-15–nay) (không đủ dữ liệu)"
+ },
+ {
+  "idx": 2,
+  "type": "Multi-hop Pair (1-hop)",
+  "question": "Mối liên hệ giữa Tô Lâm và Bộ Công an thông qua các vị trí và sự kiện trong đồ thị là gì?",
+  "anchors": [
+   "Tô Lâm",
+   "Lương Tam Quang"
+  ],
+  "mode": "multi_hop_pair",
+  "slm_used": true,
+  "answer": "Hop 1: Tô Lâm và Lương Tam Quang có mối liên hệ qua vị trí chỉ đạo Đảng ủy Công an Trung ương. \n\nTrích dẫn báo chí: [CHI_DAO | 2024-06-06] Đảng ủy Công an Trung ương :: Chủ tịch nước cũng đề nghị Thượng tướng Lương Tam Quang cùng với tập thể Đảng ủy, Ban Thường vụ Đảng ủy Công an Trung ương kế thừa, phát huy truyền thống vẻ vang của lực lượng Công an nhân dân Việt Nam anh hùng, lãnh đạo toàn lực lượng tiếp tục gương mẫu, đi đầu trong công tác."
+ },
+ {
+  "idx": 3,
+  "type": "Multi-hop Pair (2-hop)",
+  "question": "Tìm đường đi kết nối ngắn nhất giữa Lê Minh Hưng và Trần Hồng Hà trong mạng lưới lãnh đạo.",
+  "anchors": [
+   "Lê Minh Hưng",
+   "Trần Hồng Hà"
+  ],
+  "mode": "multi_hop_pair",
+  "slm_used": false,
+  "answer": "### Phân tích liên kết Multi-hop (`Person ↔ Person`) giữa **Lê Minh Hưng** và **Trần Hồng Hà**\n\n**Bước suy luận Hop 1 (Person ↔ Person):**\n- **Lê Minh Hưng** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Tô Lâm** (2026-11-06)\n- **Lê Minh Hưng** —[`TIEP_GAP_MAT` / tiếp / gặp mặt]→ **Tô Lâm** (2026-05-07)\n- **Lê Minh Hưng** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Trần Thanh Mẫn** (2026-11-06)\n- **Lê Minh Hưng** —[`BAO_CAO_DE_XUAT` / báo cáo / đề xuất · Chính phủ → Quốc hội]→ **Trần Thanh Mẫn** (2026-11-05)\n- **Bùi Thị Minh Hoài** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Lê Minh Hưng** (2026-11-06)\n- **Lê Minh Hưng** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Phan Đình Trạc** (2025-02-25)\n\n**Bước suy luận Hop 2 (Person ↔ Person):**\n- **Tô Lâm** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Trần Hồng Hà** (2024-03-26)\n- **Tô Lâm** —[`LANH_DAO_TRUC_TIEP` / lãnh đạo trực tiếp · Tổng Bí thư -> Ủy viên]→ **Trần Hồng Hà**\n- **Trần Hồng Hà** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Trần Thanh Mẫn** (2024-05-05)\n- **Trần Thanh Mẫn** —[`LANH_DAO_TRUC_TIEP` / lãnh đạo trực tiếp · Chủ tịch Quốc hội -> Đại biểu Quốc hội]→ **Trần Hồng Hà**\n- **Bùi Thị Minh Hoài** —[`THAM_DU_CUNG` / đồng tham dự sự kiện]→ **Trần Hồng Hà** (2026-04-01)\n- **Trần Hồng Hà** —[`CHI_DAO` / chỉ đạo · Ủy ban Dân tộc]→ **Bùi Thị Minh Hoài** (2023-12-12)\n\n**Kết luận & Bằng chứng báo chí tiêu biểu:**\n-  (`THAM_DU_CUNG`, 2026-11-06): “Dự lễ kỷ niệm có Tổng Bí thư, Chủ tịch nước Tô Lâm; các ủy viên Bộ Chính trị: Thủ tướng Chính phủ Lê Minh Hưng; Chủ tịch Quốc hội Trần Thanh Mẫn; Thường trực Ban Bí thư Trung ương Đảng Trần Cẩm Tú; Bí thư Trung ương Đảng, Chủ tịch Ủy ban Tr”\n-  (`TIEP_GAP_MAT`, 2026-05-07): “Vui mừng được gặp Thủ tướng Chính phủ Lê Minh Hưng, Quốc vương Brunei Haji Hassanal Bolkiah gửi lời chào và thăm hỏi thân thiết tới Tổng Bí thư, Chủ tịch nước Tô Lâm và các nhà lãnh đạo Việt Nam, đồng thời nhiệt liệt chúc mừng Thủ tướng Chí”\n-  (`THAM_DU_CUNG`, 2024-03-26): “Cùng tham dự phiên họp có: Ủy viên Bộ Chính trị, Phó Chủ tịch Thường trực Quốc hội Trần Thanh Mẫn; Ủy viên Bộ Chính trị, Bộ trưởng Bộ Công an, Đại tướng Tô Lâm; Bí thư Trung ương Đảng, Chủ tịch Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam Đỗ”\n-  (`BAO_CAO_DE_XUAT`, 2026-11-05) — *Chính phủ → Quốc hội*: “Căn cứ kết quả thực hiện Chương trình giai đoạn 2026-2030, tình hình thực tiễn công tác phòng, chống ma túy và tội phạm, Chính phủ sẽ báo cáo Quốc hội kết quả thực hiện các mục tiêu, nhiệm vụ, đồng thời đề xuất nguồn lực cần huy động cho gi”"
+ },
+ {
+  "idx": 4,
+  "type": "Multi-hop Pair (2-hop)",
+  "question": "Đoàn Hồng Phong và Trần Sỹ Thanh liên kết với nhau qua những lãnh đạo trung gian và sự kiện nào?",
+  "anchors": [
+   "Đoàn Hồng Phong",
+   "Trần Sỹ Thanh"
+  ],
+  "mode": "multi_hop_pair",
+  "slm_used": true,
+  "answer": "Hop 1 -> (không có Hop 2) (Đoàn Hồng Phong và Trần Sỹ Thanh liên kết với nhau qua việc phối hợp giữa Thanh tra Chính phủ và Kiểm toán Nhà nước, được xác định thông qua sự kiện ngày 2025-05-21.)\n\nKết luận: Theo thông tin từ báo chí, Đoàn Hồng Phong và Trần Sỹ Thanh liên kết với nhau qua việc phối hợp giữa Thanh tra Chính phủ và Kiểm toán Nhà nước, được xác định thông qua sự kiện ngày 2025-05-21."
+ },
+ {
+  "idx": 5,
+  "type": "Multi-hop Chain (2-hop)",
+  "question": "Những cơ quan nào nhận chỉ đạo từ Phạm Minh Chính và các cơ quan đó phối hợp với đơn vị nào?",
+  "anchors": [
+   "Phạm Minh Chính"
+  ],
+  "mode": "multi_hop_chain",
+  "slm_used": true,
+  "answer": "Hop 1: **Phạm Minh Chính** —[`CHI_DAO` (SU_KIEN) · Chính phủ]→ **Trần Hồng Hà** · 2022-07-15–nay\n\nHop 2: **Phạm Minh Chính** —[`CHI_DAO` (SU_KIEN) · Văn phòng Chính phủ]→ **Trần Văn Sơn** · 2026-03-08\n\nKết luận: Phạm Minh Chính nhận chỉ đạo từ Văn phòng Chính phủ thông qua Trần Văn Sơn. Các cơ quan nhận chỉ đạo từ Phạm Minh Chính bao gồm Chính phủ và Văn phòng Chính phủ. Các cơ quan phối hợp với đơn vị này bao gồm Chính phủ và Văn phòng Chính phủ."
+ },
+ {
+  "idx": 6,
+  "type": "Multi-hop Chain (2-hop)",
+  "question": "Trần Thanh Mẫn giữ những chức vụ gì và liên kết tới những cơ quan, lãnh đạo nào?",
+  "anchors": [
+   "Trần Thanh Mẫn"
+  ],
+  "mode": "multi_hop_chain",
+  "slm_used": true,
+  "answer": "Trần Thanh Mẫn giữ chức vụ Bí thư Đảng ủy Quốc hội và Bí thư Đảng ủy Quốc hội từ năm 2025 đến nay. Ông cũng giữ chức Chủ tịch Quốc hội từ năm 2024 đến nay và Ủy viên Bộ Chính trị từ năm 2022 đến nay."
+ },
+ {
+  "idx": 7,
+  "type": "Multi-hop Chain (2-hop)",
+  "question": "Bộ Chính trị đã bổ nhiệm hoặc điều động những lãnh đạo nào và họ giữ chức vụ ở đâu?",
+  "anchors": [
+   "Tô Lâm"
+  ],
+  "mode": "multi_hop_chain",
+  "slm_used": true,
+  "answer": "Bộ Chính trị đã bổ nhiệm hoặc điều động các lãnh đạo như sau:\n\n- **Tô Lâm** giữ chức Bộ trưởng Bộ Ngoại giao (không đủ dữ liệu về thời gian cụ thể).\n- **Tô Ân Xô** giữ chức Đảng ủy Công an Trung ương (không đủ dữ liệu về thời gian cụ thể).\n- **Lương Tam Quang** giữ chức Bộ trưởng Bộ Công an (2024-06-11).\n- **Nguyễn Hải Trâm** giữ chức Phó chánh án (2026-04-09).\n- **Lê Ngọc Quang** giữ chức Bí thư Tỉnh ủy Quảng Bình (2024-11-01).\n\nTrích dẫn từ báo chí:\n- [BO_NHIEM | 2024-06-11] Đảng ủy Công an Trung ương :: (Chinhphu.vn) - Ngày 11/6, Đảng ủy Công an Trung ương phối hợp Văn phòng Trung ương Đảng và Ban Tổ chức Trung ương tổ chức Lễ công bố Quyết định của Bộ Chính trị chỉ định đồng chí Thượng tướng Lương Tam Quang, Ủy viên Trung ương Đảng, Bộ trưởng Bộ Công an giữ chức vụ.\n- [DIEU_DONG | 2024-11-01] Tỉnh ủy Quảng Bình :: * Trước đó, ông Lê Ngọc Quang, Ủy viên Ban Chấp hành Trung ương Đảng, Tổng Giám đốc Đài Truyền hình Việt Nam được Bộ Chính trị điều động, phân công giữ chức Bí thư Tỉnh ủy Quảng Bình nhiệm kỳ 2020-2025."
+ },
+ {
+  "idx": 8,
+  "type": "Multi-hop Chain (2-hop)",
+  "question": "Các sự kiện kỷ luật liên quan tới Ban Bí thư hoặc Ủy ban Kiểm tra Trung ương là gì?",
+  "anchors": [
+   "Trần Cẩm Tú",
+   "Nghiêm Xuân Thành"
+  ],
+  "mode": "multi_hop_chain",
+  "slm_used": true,
+  "answer": "Hop 1: Từ thông tin cung cấp, các sự kiện kỷ luật liên quan đến Ban Bí thư hoặc Ủy ban Kiểm tra Trung ương bao gồm:\n- Ông Trần Cẩm Tú, Ủy viên Ban Bí thư, đã bị Ban Bí thư thi hành kỷ luật khai trừ ra khỏi Đảng.\n- Ông Trần Văn Cần, nguyên Chủ tịch UBND tỉnh Long An, đã bị Ủy ban Kiểm tra Trung ương thi hành kỷ luật cảnh cáo.\n- Ông Lại Thanh Sơn, nguyên Phó Chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh, đã bị Ủy ban Kiểm tra Trung ương thi hành kỷ luật khiển trách.\n- Ông Lê Ô Pích, nguyên Phó Chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh, đã bị Ủy ban Kiểm tra Trung ương thi hành kỷ luật khiển trách.\n\nKết luận: Các sự kiện kỷ luật liên quan đến Ban Bí thư hoặc Ủy ban Kiểm tra Trung ương được ghi nhận trong các thông tin báo chí như trên."
+ },
+ {
+  "idx": 9,
+  "type": "Global Search",
+  "question": "Những cộng đồng lớn nhất trong mạng lưới chính trị - hành chính Việt Nam là gì?",
+  "anchors": [],
+  "mode": "global_summary",
+  "slm_used": true,
+  "answer": "Hop 1 -> Khác (không đủ dữ liệu) Kết luận: Từ dữ liệu cung cấp, không thể xác định được những cộng đồng chính trị - hành chính lớn nhất trong mạng xã hội Việt Nam."
+ },
+ {
+  "idx": 10,
+  "type": "Global Search",
+  "question": "Các nhóm cơ quan khối Chính phủ và Quốc hội có vai trò trung tâm ra sao trong mạng lưới?",
+  "anchors": [],
+  "mode": "global_summary",
+  "slm_used": true,
+  "answer": "C37 -> C30 (C37 và C30 đều liên quan đến các nhóm cơ quan khối Chính phủ và Quốc hội) -> Kết luận: Các nhóm cơ quan khối Chính phủ và Quốc hội như Quốc hội, Ủy ban Văn hóa, Giáo dục, Thanh thiếu niên, Công an, Bộ Công an, Bộ Tài chính, Cục Hải quan có vai trò trung tâm trong mạng lưới bởi họ thường xuyên tham dự các sự kiện và hội nghị, thể hiện vai trò lãnh đạo và quản lý. (Trích dẫn: [THAM_DU_CUNG | 2026-11-07], [BO_NHIEM | 2022-01-06], [THAM_DU_CUNG | 2026-11-04], [TIEP_GAP_MAT | 2025-10-15])"
+ }
+]

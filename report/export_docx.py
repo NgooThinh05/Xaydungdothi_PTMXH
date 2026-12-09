@@ -257,7 +257,7 @@ def convert_md_to_docx(md_path: Path, docx_path: Path):
         ("sna_small_world.png", "Hình 1: Kiểm chứng tính chất Thế giới nhỏ (Small-World) trên đồ thị 1 loại nút Person."),
         ("sna_top_rankings.png", "Hình 2: Top 10 Chính trị gia theo PageRank, Betweenness Centrality, Out-Degree và In-Degree."),
         ("sna_communities_kcore.png", "Hình 3: Top 10 Cộng đồng Chính trị gia (Louvain) và phân rã hạt nhân k-Core."),
-        ("sna_degree_distribution.png", "Hình 4: Phân phối bậc mạng lưới (Log-Log) và phân bố 16 loại quan hệ Person -> Person."),
+        ("sna_degree_distribution.png", "Hình 4: Phân phối bậc mạng lưới (Log-Log) và phân bố 17 loại quan hệ Person <-> Person."),
     ]
     existing_figs = [(fig_dir / fn, cap) for fn, cap in figs if (fig_dir / fn).exists()]
     if existing_figs:

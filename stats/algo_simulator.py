@@ -28,8 +28,8 @@ def _pick_representative_subgraph(
     target_size: int = 36,
     include_periphery: bool = False,
 ) -> nx.Graph:
-    """Trích tiểu đồ thị liên thông thực tế (25–45 nút :Person) đủ gọn để quan sát từng bước mượt mà."""
-    target_size = max(16, min(55, int(target_size)))
+    """Trích tiểu đồ thị liên thông thực tế (16–120 nút :Person) đủ gọn để quan sát từng bước mượt mà trên Graph Nexus."""
+    target_size = max(16, min(120, int(target_size)))
     if include_periphery:
         # Chọn trộn các nút lõi + trung gian + rìa để k-Core bóc được nhiều lớp vỏ đẹp
         by_k = defaultdict(list)
@@ -120,43 +120,76 @@ def _edge_id(u: str, v: str) -> str:
     return f"{u}__{v}" if u < v else f"{v}__{u}"
 
 
+PATH_COLORS = ["#059669", "#7c3aed", "#db2777", "#0891b2", "#ea580c", "#16a34a", "#4f46e5", "#dc2626"]
+
+
 def simulate_bfs(
     U: nx.Graph,
     person_props: dict[str, dict],
     pair_edges_mem: dict,
     source_id: str,
     target_id: str,
-    subgraph_size: int = 34,
+    subgraph_size: int = 36,
+    target_ids: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Mô phỏng duyệt loang BFS theo từng lớp khoảng cách & tìm đường đi ngắn nhất giữa 2 Chính trị gia."""
+    """Mô phỏng duyệt loang BFS theo từng lớp khoảng cách & tìm đường đi ngắn nhất từ 1 nguồn tới 1 hoặc NHIỀU đích."""
     if source_id not in U:
         source_id = "per:pham_minh_chinh" if "per:pham_minh_chinh" in U else next(iter(U.nodes()))
-    if target_id not in U or target_id == source_id:
-        # Chọn một lãnh đạo địa phương cách 2–3 bước để thấy rõ BFS nhiều lớp
+
+    # Chuẩn hóa danh sách đích (hỗ trợ 1 đến 8 chính trị gia đích cùng lúc)
+    raw_targets: list[str] = []
+    if target_ids:
+        for tid in target_ids:
+            if tid in U and tid != source_id and tid not in raw_targets:
+                raw_targets.append(tid)
+    if not raw_targets and target_id in U and target_id != source_id:
+        raw_targets.append(target_id)
+    if not raw_targets:
         dists_all = nx.single_source_shortest_path_length(U, source_id, cutoff=4)
-        cands = [n for n, d in dists_all.items() if d == 3] or [n for n, d in dists_all.items() if d == 2]
-        target_id = cands[0] if cands else next(n for n in U.nodes() if n != source_id)
+        cands = [n for n, d in dists_all.items() if d == 3][:2] or [n for n, d in dists_all.items() if d == 2][:2]
+        raw_targets = cands if cands else [next(n for n in U.nodes() if n != source_id)]
+    raw_targets = raw_targets[:8]
 
-    try:
-        sp = nx.shortest_path(U, source_id, target_id)
-    except nx.NetworkXNoPath:
-        sp = [source_id]
+    # Tìm đường đi ngắn nhất cho từng đích trên toàn mạng lưới U
+    paths_by_target: dict[str, list[str]] = {}
+    all_sp_nodes: set[str] = {source_id}
+    for tid in raw_targets:
+        try:
+            sp = nx.shortest_path(U, source_id, tid)
+        except nx.NetworkXNoPath:
+            sp = [source_id]
+        paths_by_target[tid] = sp
+        all_sp_nodes.update(sp)
+        all_sp_nodes.add(tid)
 
-    # Dựng tiểu đồ thị chứa toàn bộ đường đi ngắn nhất + các nhánh lân cận ở mỗi lớp để thấy sóng BFS loang ra
-    chosen = set(sp)
-    q = deque(sp)
-    while q and len(chosen) < max(22, min(42, subgraph_size)):
+    # Dựng tiểu đồ thị chứa toàn bộ đường đi ngắn nhất tới tất cả các đích + láng giềng xung quanh để thấy sóng BFS
+    chosen = set(all_sp_nodes)
+    q = deque(all_sp_nodes)
+    bfs_cap = max(len(chosen) + 8, min(100, int(subgraph_size)))
+    while q and len(chosen) < bfs_cap:
         u = q.popleft()
         nbs = sorted(U.neighbors(u), key=lambda x: person_props.get(x, {}).get("pagerank", 0.0), reverse=True)
-        for v in nbs[:6]:
+        for v in nbs[:7]:
             if v not in chosen:
                 chosen.add(v)
                 q.append(v)
-                if len(chosen) >= max(22, min(42, subgraph_size)):
+                if len(chosen) >= bfs_cap:
                     break
 
     sub = U.subgraph(chosen).copy()
     nodes, edges = _serialize_base_graph(sub, person_props, pair_edges_mem)
+
+    # Tính lại đường đi ngắn nhất chính xác trên sub cho từng đích
+    sub_paths: dict[str, list[str]] = {}
+    max_d_to_targets = 1
+    for tid in raw_targets:
+        try:
+            sp = nx.shortest_path(sub, source_id, tid)
+        except nx.NetworkXNoPath:
+            sp = [source_id]
+        sub_paths[tid] = sp
+        if len(sp) - 1 > max_d_to_targets:
+            max_d_to_targets = len(sp) - 1
 
     # Chạy BFS theo từng lớp trên sub
     layers: dict[int, list[str]] = defaultdict(list)
@@ -164,11 +197,10 @@ def simulate_bfs(
     parent_edge: dict[str, str] = {}
     layers[0].append(source_id)
     queue = deque([source_id])
-    max_d_to_target = len(sp) - 1
 
     while queue:
         u = queue.popleft()
-        if dist[u] >= max_d_to_target + 1:
+        if dist[u] >= max_d_to_targets + 1:
             continue
         for v in sub.neighbors(u):
             if v not in dist:
@@ -177,121 +209,202 @@ def simulate_bfs(
                 layers[dist[v]].append(v)
                 queue.append(v)
 
+    target_set = set(raw_targets)
+    s_name = person_props[source_id]["name"]
     steps = []
     visited: set[str] = set()
     visited_edges: set[str] = set()
+    found_targets: set[str] = set()
 
     for layer_idx in sorted(layers.keys()):
-        if layer_idx > max_d_to_target + 1:
+        if layer_idx > max_d_to_targets:
             break
         frontier = set(layers[layer_idx])
         for v in frontier:
             if v in parent_edge:
                 visited_edges.add(parent_edge[v])
+        newly_found = [t for t in raw_targets if t in frontier]
+        found_targets.update(newly_found)
+
         node_states = {}
         for nid in sub.nodes():
             if nid == source_id:
-                node_states[nid] = {"color": "#d97706", "size": 42, "opacity": 1.0, "badge": "Start (d=0)"}
-            elif nid == target_id and nid in frontier:
+                node_states[nid] = {"color": "#d97706", "size": 44, "opacity": 1.0, "badge": "Nguồn (d=0)"}
+            elif nid in target_set and nid in frontier:
                 node_states[nid] = {"color": "#dc2626", "size": 42, "opacity": 1.0, "badge": f"ĐÍCH! (d={layer_idx})"}
-            elif nid == target_id:
-                node_states[nid] = {"color": "#dc2626", "size": 38, "opacity": 1.0, "badge": "Đích"}
+            elif nid in target_set and nid in found_targets:
+                node_states[nid] = {"color": "#dc2626", "size": 38, "opacity": 1.0, "badge": f"Đích (d={dist.get(nid, '?')})"}
+            elif nid in target_set:
+                node_states[nid] = {"color": "#f43f5e", "size": 36, "opacity": 0.95, "badge": "Đích"}
             elif nid in frontier:
                 node_states[nid] = {"color": "#2563eb", "size": 32, "opacity": 1.0, "badge": f"Lớp d={layer_idx}"}
             elif nid in visited:
-                node_states[nid] = {"color": "#93c5fd", "size": 26, "opacity": 0.9, "badge": f"Đã thăm"}
+                node_states[nid] = {"color": "#93c5fd", "size": 26, "opacity": 0.9, "badge": "Đã thăm"}
             else:
-                node_states[nid] = {"color": "#cbd5e1", "size": 22, "opacity": 0.45, "badge": ""}
+                node_states[nid] = {"color": "#cbd5e1", "size": 21, "opacity": 0.4, "badge": ""}
 
         edge_states = {}
         for e in edges:
             if e["id"] in visited_edges:
                 edge_states[e["id"]] = {"color": "#3b82f6", "width": 2.4, "opacity": 0.9}
             else:
-                edge_states[e["id"]] = {"color": "#cbd5e1", "width": 1.0, "opacity": 0.25}
+                edge_states[e["id"]] = {"color": "#cbd5e1", "width": 1.0, "opacity": 0.22}
 
         visited.update(frontier)
-        found_now = target_id in frontier
-        s_name = person_props[source_id]["name"]
-        t_name = person_props[target_id]["name"]
+        newly_names = ", ".join(person_props[t]["name"] for t in newly_found)
+        all_found = len(found_targets) == len(raw_targets)
+
         steps.append({
             "step": len(steps),
             "title": (
-                f"Khởi tạo BFS tại nút nguồn: {s_name}"
+                f"Khởi tạo BFS tại nguồn {s_name} → Tìm tới {len(raw_targets)} đích"
                 if layer_idx == 0
                 else (
-                    f"Lớp d = {layer_idx}: Đã chạm nút đích {t_name}!"
-                    if found_now
+                    f"Lớp d = {layer_idx}: Chạm đích {newly_names} ({len(found_targets)}/{len(raw_targets)} đích)"
+                    if newly_found
                     else f"Lớp d = {layer_idx}: Mở rộng {len(frontier)} nút láng giềng mới"
                 )
             ),
             "description": (
-                f"Đặt khoảng cách d({s_name}) = 0, đưa vào hàng đợi FIFO để bắt đầu lan truyền."
+                f"Đặt d({s_name}) = 0, bắt đầu duyệt loang theo từng lớp khoảng cách để tìm đường đi ngắn nhất tới {len(raw_targets)} chính trị gia đích."
                 if layer_idx == 0
-                else f"Duyệt đồng thời {len(frontier)} chính trị gia cách {s_name} đúng {layer_idx} bước. Tổng số nút đã thăm: {len(visited)}/{sub.number_of_nodes()}."
+                else (
+                    f"Đã chạm {newly_names} tại khoảng cách d = {layer_idx} bước. Tổng nút đã thăm: {len(visited)}/{sub.number_of_nodes()}."
+                    if newly_found
+                    else f"Duyệt đồng thời {len(frontier)} chính trị gia cách {s_name} đúng {layer_idx} bước. Tổng nút đã thăm: {len(visited)}/{sub.number_of_nodes()}."
+                )
             ),
             "metrics": {
                 "Khoảng cách hiện tại (d)": layer_idx,
+                "Đích đã chạm": f"{len(found_targets)} / {len(raw_targets)}",
                 "Nút mới trong lớp": len(frontier),
                 "Tổng nút đã thăm": f"{len(visited)} / {sub.number_of_nodes()}",
-                "Trạng thái": "Đã tìm thấy đích!" if found_now else "Đang loang BFS...",
             },
             "node_states": node_states,
             "edge_states": edge_states,
             "table": [
-                {"Cột 1": person_props[n]["name"], "Cột 2": f"d = {layer_idx}", "Cột 3": person_props[n].get("co_quan") or person_props[n].get("chuc_vu") or "Person"}
-                for n in list(frontier)[:10]
+                {
+                    "Cột 1": person_props[n]["name"] + (" ★ ĐÍCH" if n in target_set else ""),
+                    "Cột 2": f"d = {layer_idx}",
+                    "Cột 3": person_props[n].get("co_quan") or person_props[n].get("chuc_vu") or "Person",
+                }
+                for n in sorted(frontier, key=lambda x: (0 if x in target_set else 1, -sub.degree(x)))[:10]
             ],
         })
-        if found_now:
+        if all_found:
             break
 
-    # Bước cuối: Tô sáng rực rỡ đường đi ngắn nhất vừa truy ngược được
-    sp_edges = {_edge_id(sp[i], sp[i + 1]) for i in range(len(sp) - 1)}
-    sp_set = set(sp)
+    # Bước cuối: Tô sáng tất cả các đường đi ngắn nhất tới mọi đích với bảng màu phân biệt
+    edge_color_map: dict[str, str] = {}
+    node_hop_map: dict[str, int] = {source_id: 0}
+    node_color_map: dict[str, str] = {source_id: "#d97706"}
+    all_path_nodes: set[str] = {source_id}
+    path_summaries: list[str] = []
+    valid_lens: list[int] = []
+
+    for t_idx, tid in enumerate(raw_targets):
+        sp = sub_paths[tid]
+        p_col = PATH_COLORS[t_idx % len(PATH_COLORS)]
+        if len(sp) > 1:
+            valid_lens.append(len(sp) - 1)
+            for i in range(len(sp) - 1):
+                eid = _edge_id(sp[i], sp[i + 1])
+                edge_color_map.setdefault(eid, p_col)
+            for hop_i, nid in enumerate(sp):
+                all_path_nodes.add(nid)
+                if nid != source_id and nid not in target_set:
+                    node_hop_map[nid] = min(node_hop_map.get(nid, 99), hop_i)
+                    node_color_map.setdefault(nid, p_col)
+            node_color_map[tid] = "#dc2626"
+            node_hop_map[tid] = len(sp) - 1
+            path_summaries.append(f"{person_props[tid]['name']} ({len(sp)-1} bước)")
+        else:
+            path_summaries.append(f"{person_props[tid]['name']} (không nối)")
+
     final_ns = {}
     for nid in sub.nodes():
         if nid == source_id:
             final_ns[nid] = {"color": "#d97706", "size": 44, "opacity": 1.0, "badge": "Nguồn (0)"}
-        elif nid == target_id:
-            final_ns[nid] = {"color": "#dc2626", "size": 44, "opacity": 1.0, "badge": f"Đích ({len(sp)-1})"}
-        elif nid in sp_set:
-            idx = sp.index(nid)
-            final_ns[nid] = {"color": "#059669", "size": 38, "opacity": 1.0, "badge": f"Hop {idx}"}
+        elif nid in target_set:
+            d_t = node_hop_map.get(nid)
+            final_ns[nid] = {
+                "color": "#dc2626",
+                "size": 43,
+                "opacity": 1.0,
+                "badge": f"Đích ({d_t} bước)" if d_t is not None else "Không nối",
+            }
+        elif nid in all_path_nodes:
+            final_ns[nid] = {
+                "color": node_color_map.get(nid, "#059669"),
+                "size": 36,
+                "opacity": 1.0,
+                "badge": f"Hop {node_hop_map.get(nid, 1)}",
+            }
         else:
-            final_ns[nid] = {"color": "#cbd5e1", "size": 20, "opacity": 0.28, "badge": ""}
+            final_ns[nid] = {"color": "#cbd5e1", "size": 20, "opacity": 0.25, "badge": ""}
 
     final_es = {}
     for e in edges:
-        if e["id"] in sp_edges:
-            final_es[e["id"]] = {"color": "#059669", "width": 5.0, "opacity": 1.0}
+        if e["id"] in edge_color_map:
+            final_es[e["id"]] = {"color": edge_color_map[e["id"]], "width": 4.8, "opacity": 1.0}
         else:
-            final_es[e["id"]] = {"color": "#cbd5e1", "width": 0.9, "opacity": 0.18}
+            final_es[e["id"]] = {"color": "#cbd5e1", "width": 0.9, "opacity": 0.16}
 
-    path_str = " → ".join(person_props[n]["name"] for n in sp)
+    avg_len = round(sum(valid_lens) / len(valid_lens), 2) if valid_lens else 0
+    if len(raw_targets) == 1:
+        sp0 = sub_paths[raw_targets[0]]
+        final_desc = (
+            f"Chuỗi kết nối ngắn nhất: {' → '.join(person_props[n]['name'] for n in sp0)}. "
+            f"Minh họa tính chất Thế giới nhỏ (Small-World): toàn mạng 2.485 người chỉ cần trung bình L = 3.05 bước."
+        )
+        final_table = [
+            {"Cột 1": f"Bước {i}", "Cột 2": person_props[n]["name"], "Cột 3": person_props[n].get("chuc_vu") or person_props[n].get("co_quan") or ""}
+            for i, n in enumerate(sp0)
+        ]
+        table_headers = ["Bước / Thực thể", "Chính trị gia", "Chức vụ / Cơ quan"]
+    else:
+        final_desc = (
+            f"Đã truy ngược đồng thời {len(valid_lens)}/{len(raw_targets)} đường đi ngắn nhất từ {s_name}: "
+            f"{' · '.join(path_summaries)}. Độ dài trung bình: {avg_len} bước (so với L = 3.05 toàn mạng)."
+        )
+        final_table = [
+            {
+                "Cột 1": person_props[tid]["name"],
+                "Cột 2": f"{len(sub_paths[tid]) - 1} bước" if len(sub_paths[tid]) > 1 else "Không có",
+                "Cột 3": " → ".join(person_props[n]["name"] for n in sub_paths[tid]) if len(sub_paths[tid]) > 1 else "Khác thành phần",
+            }
+            for tid in raw_targets
+        ]
+        table_headers = ["Chính trị gia đích", "Khoảng cách", "Đường đi ngắn nhất"]
+
     steps.append({
         "step": len(steps),
-        "title": f"Kết quả: Truy ngược Đường đi ngắn nhất ({len(sp) - 1} bước)",
-        "description": f"Chuỗi kết nối ngắn nhất: {path_str}. Điều này minh họa trực quan tính chất Thế giới nhỏ (Small-World): trung bình toàn mạng 2.485 người chỉ cần L = 3.05 bước.",
+        "title": (
+            f"Kết quả: Đường đi ngắn nhất tới {len(raw_targets)} đích (TB {avg_len} bước)"
+            if len(raw_targets) > 1
+            else f"Kết quả: Đường đi ngắn nhất ({valid_lens[0] if valid_lens else 0} bước)"
+        ),
+        "description": final_desc,
         "metrics": {
-            "Độ dài đường đi ngắn nhất": f"{len(sp) - 1} bước",
-            "Số nút trên đường đi": len(sp),
-            "So với L trung bình toàn mạng": "3.05 bước",
-            "Trạng thái": "Hoàn tất",
+            "Số đích đã tìm": f"{len(valid_lens)} / {len(raw_targets)}",
+            "Độ dài TB / Ngắn nhất": f"{avg_len} / {min(valid_lens) if valid_lens else 0} bước",
+            "Đường dài nhất": f"{max(valid_lens) if valid_lens else 0} bước",
+            "L trung bình toàn mạng": "3.05 bước",
         },
         "node_states": final_ns,
         "edge_states": final_es,
-        "table": [
-            {"Cột 1": f"Bước {i}", "Cột 2": person_props[n]["name"], "Cột 3": person_props[n].get("chuc_vu") or person_props[n].get("co_quan") or ""}
-            for i, n in enumerate(sp)
-        ],
+        "table": final_table,
     })
 
     return {
         "algorithm": "bfs",
-        "title": "Mô phỏng BFS & Tìm Đường đi ngắn nhất (Shortest Path)",
+        "title": (
+            f"BFS & Đường đi ngắn nhất đa đích ({s_name} → {len(raw_targets)} người)"
+            if len(raw_targets) > 1
+            else "BFS & Tìm Đường đi ngắn nhất (Shortest Path)"
+        ),
         "formula": "d(v) = d(u) + 1  khi duyệt theo lớp FIFO;   L = 1/[N(N-1)] · Σ d(i, j)",
-        "table_headers": ["Thực thể / Bước", "Khoảng cách / Tên", "Chức vụ / Cơ quan"],
+        "table_headers": table_headers,
         "nodes": nodes,
         "edges": edges,
         "steps": steps,
@@ -730,10 +843,11 @@ def run_simulation(
     target_id: str = "per:phan_van_mai",
     damping: float = 0.85,
     subgraph_size: int = 34,
+    target_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     algo = (algorithm or "bfs").strip().lower()
     if algo == "bfs":
-        return simulate_bfs(U, person_props, pair_edges_mem, source_id, target_id, subgraph_size)
+        return simulate_bfs(U, person_props, pair_edges_mem, source_id, target_id, subgraph_size, target_ids=target_ids)
     if algo == "pagerank":
         return simulate_pagerank(U, person_props, pair_edges_mem, damping, subgraph_size)
     if algo == "kcore":

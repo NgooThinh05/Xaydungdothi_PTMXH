@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đề tài 19 — Nền tảng Phân tích Mạng xã hội & GraphRAG Multi-hop</title>
-  <link rel="stylesheet" href="/static/styles.css?v=2">
+  <link rel="stylesheet" href="/static/styles.css?v=3">
   <script src="/static/vendor/chart.umd.min.js"></script>
-  <script src="/static/vendor/cytoscape.min.js"></script>
+  <script src="/static/vendor/graph-nexus/graph-nexus.umd.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -14,10 +14,11 @@
       <div class="brand-badge">Đề tài 19</div>
       <div>
         <h1>Mạng lưới Chính trị gia &amp; Cơ quan Quản lý Nhà nước Việt Nam</h1>
-        <p class="subtitle">Knowledge Graph (Neo4j 5.26) · Social Network Analysis · Hybrid GraphRAG Multi-hop (SLM &le; 9B)</p>
+        <p class="subtitle">Knowledge Graph (Neo4j 5.26) · Graph Nexus (WebGL/WASM) · Social Network Analysis · Hybrid GraphRAG Multi-hop</p>
       </div>
     </div>
     <div class="status-pills" id="status-pills">
+      <span class="pill pill-nexus" id="pill-nexus">Graph Nexus: ...</span>
       <span class="pill pill-muted" id="pill-neo4j">Neo4j: ...</span>
       <span class="pill pill-muted" id="pill-vec">Vector Store: ...</span>
       <span class="pill pill-muted" id="pill-slm">SLM: ...</span>
@@ -93,8 +94,15 @@
         </div>
         <div class="card">
           <div class="card-head">
-            <h2 id="comm-graph-title">Sơ đồ Hubs Cộng đồng</h2>
-            <span class="muted small" id="comm-graph-sub">Chọn cộng đồng bên trái</span>
+            <h2 id="comm-graph-title">Sơ đồ Hubs Cộng đồng (Graph Nexus)</h2>
+            <div class="nexus-toolbar-group">
+              <span class="muted small" id="comm-graph-sub">Chọn cộng đồng bên trái</span>
+              <button class="nx-btn" onclick="relayoutChart('comm','organic')">Organic</button>
+              <button class="nx-btn" onclick="relayoutChart('comm','structural')">Structural</button>
+              <button class="nx-btn" onclick="relayoutChart('comm','radial')">Radial</button>
+              <button class="nx-btn" id="btn-comm-3d" onclick="toggleChart3D('comm')">3D</button>
+              <button class="nx-btn" onclick="fitChart('comm')">Fit</button>
+            </div>
           </div>
           <div id="comm-summary-box" class="summary-box"></div>
           <div id="cy-community" class="cy-box"></div>
@@ -166,10 +174,16 @@
       <div class="grid-2-ego">
         <div class="card">
           <div class="card-head">
-            <h2>Đồ thị lân cận tương tác (Interactive Ego-Network)</h2>
-            <div class="legend-inline">
-              <span><i class="edge-line-dir"></i>Có hướng (→)</span>
-              <span><i class="edge-line-undir"></i>Vô hướng (↔)</span>
+            <h2>Đồ thị lân cận tương tác — Graph Nexus</h2>
+            <div class="nexus-toolbar-group">
+              <div class="legend-inline">
+                <span><i class="edge-line-dir"></i>Có hướng (→)</span>
+                <span><i class="edge-line-undir"></i>Vô hướng (↔)</span>
+              </div>
+              <button class="nx-btn" onclick="relayoutChart('ego','radial')">Radial</button>
+              <button class="nx-btn" onclick="relayoutChart('ego','organic')">Organic</button>
+              <button class="nx-btn" id="btn-ego-3d" onclick="toggleChart3D('ego')">3D</button>
+              <button class="nx-btn" onclick="fitChart('ego')">Fit</button>
             </div>
           </div>
           <p class="muted small">Kéo thả · cuộn phóng to · <strong>bấm nút</strong> để xem danh sách quan hệ · <strong>bấm cạnh</strong> để mở trang chi tiết toàn bộ sự kiện · <strong>nhấp đúp nút</strong> để mở Chân dung 360°.</p>
@@ -228,11 +242,17 @@
 
         <div class="card chat-right">
           <div class="card-head">
-            <h2>Đồ thị Đường đi Suy luận (Reasoning Subgraph)</h2>
-            <div class="legend-inline">
-              <span><i class="dot dot-hop0"></i>Thực thể neo (Hop 0)</span>
-              <span><i class="dot dot-hop1"></i>Hop 1</span>
-              <span><i class="dot dot-hop2"></i>Hop 2+</span>
+            <h2>Đồ thị Đường đi Suy luận — Graph Nexus</h2>
+            <div class="nexus-toolbar-group">
+              <div class="legend-inline">
+                <span><i class="dot dot-hop0"></i>Hop 0</span>
+                <span><i class="dot dot-hop1"></i>Hop 1</span>
+                <span><i class="dot dot-hop2"></i>Hop 2+</span>
+              </div>
+              <button class="nx-btn" onclick="relayoutChart('rag','organic')">Organic</button>
+              <button class="nx-btn" onclick="relayoutChart('rag','sequential')">Sequential</button>
+              <button class="nx-btn" id="btn-rag-3d" onclick="toggleChart3D('rag')">3D</button>
+              <button class="nx-btn" onclick="fitChart('rag')">Fit</button>
             </div>
           </div>
           <div id="cy-rag" class="cy-box tall"></div>
@@ -247,74 +267,75 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: ALGORITHM SIMULATOR ==================== -->
+    <!-- ==================== TAB 4: ALGORITHM SIMULATOR (GRAPH NEXUS) ==================== -->
     <section id="tab-simulator" class="tab-panel">
       <div class="card sim-controls-card">
         <div class="card-head">
-          <h2>Phòng Thí nghiệm Mô phỏng Thuật toán Đồ thị (Chạy từng bước trên dữ liệu thật)</h2>
+          <h2>Mô phỏng Đồ thị &amp; Thuật toán — Graph Nexus</h2>
           <div class="seg-group" id="sim-algo-switcher">
-            <button class="seg active" data-algo="bfs">1. BFS / Đường đi ngắn nhất</button>
-            <button class="seg" data-algo="pagerank">2. PageRank (Power Iteration)</button>
-            <button class="seg" data-algo="kcore">3. k-Core (Bóc vỏ hạt nhân)</button>
-            <button class="seg" data-algo="louvain">4. Louvain (Cộng đồng Q)</button>
-            <button class="seg" data-algo="betweenness">5. Betweenness (Cầu nối)</button>
+            <button class="seg active" data-algo="bfs">1. BFS / Đường đi đa đích</button>
+            <button class="seg" data-algo="pagerank">2. PageRank</button>
+            <button class="seg" data-algo="kcore">3. k-Core</button>
+            <button class="seg" data-algo="louvain">4. Louvain</button>
+            <button class="seg" data-algo="betweenness">5. Betweenness</button>
+            <button class="seg seg-wasm" data-algo="wasm_closeness">⚡ Closeness</button>
+            <button class="seg seg-wasm" data-algo="wasm_eigen">⚡ EigenCentrality</button>
+            <button class="seg seg-wasm" data-algo="nexus_hubs">⚡ Toàn cảnh Hubs</button>
           </div>
         </div>
 
         <div class="sim-params-row">
-          <div class="sim-param" id="param-bfs-pair">
-            <label>Nút Nguồn (Start):</label>
-            <select id="sim-source">
-              <option value="per:pham_minh_chinh">Phạm Minh Chính</option>
-              <option value="per:to_lam">Tô Lâm</option>
-              <option value="per:le_minh_hung">Lê Minh Hưng</option>
-              <option value="per:tran_thanh_man">Trần Thanh Mẫn</option>
-              <option value="per:phan_van_giang">Phan Văn Giang</option>
-              <option value="per:news:tran_sy_thanh">Trần Sỹ Thanh</option>
-            </select>
-            <label>Nút Đích (Target):</label>
-            <select id="sim-target">
-              <option value="per:be_thanh_tinh">Bế Thanh Tịnh (Cao Bằng — 3 bước)</option>
-              <option value="per:phan_van_mai">Phan Văn Mãi (TP.HCM)</option>
-              <option value="per:nguyen_thanh_nghi">Nguyễn Thanh Nghị</option>
-              <option value="per:luong_tam_quang">Lương Tam Quang</option>
-              <option value="per:nguyen_kim_son">Nguyễn Kim Sơn</option>
-              <option value="per:news:tran_sy_thanh">Trần Sỹ Thanh (Hà Nội)</option>
-            </select>
+          <div class="sim-param" id="param-bfs-pair" style="flex:1;min-width:420px">
+            <label><strong>Nguồn:</strong></label>
+            <div class="sim-picker-wrap">
+              <input type="text" id="sim-source-input" value="Phạm Minh Chính" placeholder="Tìm người nguồn..." autocomplete="off">
+              <div class="dropdown" id="sim-source-dd"></div>
+            </div>
+
+            <label><strong>Đích (nhiều người):</strong></label>
+            <div class="sim-targets-box" id="sim-targets-box">
+              <div id="sim-target-chips" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+              <div class="sim-target-input-wrap">
+                <input type="text" id="sim-target-input" placeholder="+ Gõ tên, tỉnh, bộ ngành để thêm đích..." autocomplete="off">
+                <div class="dropdown" id="sim-target-dd"></div>
+              </div>
+            </div>
+            <button class="nx-btn" id="sim-add-preset-targets" title="Thêm nhanh 3 lãnh đạo mẫu">+ 3 Đích mẫu</button>
+            <button class="nx-btn" id="sim-clear-targets" title="Xóa toàn bộ đích">Xóa</button>
           </div>
 
           <div class="sim-param" id="param-damping" style="display:none">
-            <label>Hệ số tắt dần d = <strong id="sim-damping-val">0.85</strong>:</label>
-            <input type="range" id="sim-damping" min="0.50" max="0.95" step="0.05" value="0.85">
+            <label>d = <strong id="sim-damping-val">0.85</strong></label>
+            <input type="range" id="sim-damping" min="0.50" max="0.95" step="0.05" value="0.85" style="width:100px">
           </div>
 
           <div class="sim-param">
-            <label>Số nút tiểu đồ thị: <strong id="sim-size-val">34</strong></label>
-            <input type="range" id="sim-size" min="20" max="48" step="2" value="34">
+            <label>Quy mô: <strong id="sim-size-val">38</strong> nút</label>
+            <input type="range" id="sim-size" min="20" max="100" step="2" value="38" style="width:95px">
           </div>
 
-          <button class="btn-primary" id="sim-run-btn">Khởi tạo &amp; Chạy Mô phỏng</button>
+          <button class="btn-primary" id="sim-run-btn" style="padding:6px 14px;font-size:13px">Chạy Mô phỏng</button>
         </div>
 
-        <div class="sim-player-bar">
+        <div class="sim-player-bar" id="sim-player-bar">
           <div class="player-btns">
-            <button class="chip-btn" id="sim-reset">⏮ Đầu</button>
-            <button class="chip-btn" id="sim-prev">◀ Lùi bước</button>
-            <button class="btn-primary" id="sim-play">▶ Tự động chạy</button>
-            <button class="chip-btn" id="sim-next">Tiến bước ▶</button>
-            <button class="chip-btn" id="sim-end">Cuối ⏭</button>
+            <button class="chip-btn" id="sim-reset">⏮</button>
+            <button class="chip-btn" id="sim-prev">◀ Lùi</button>
+            <button class="btn-primary" id="sim-play" style="padding:5px 12px;font-size:12.5px">▶ Tự động chạy</button>
+            <button class="chip-btn" id="sim-next">Tiến ▶</button>
+            <button class="chip-btn" id="sim-end">⏭</button>
           </div>
           <div class="player-progress">
             <span class="muted small" id="sim-step-counter">Bước 0 / 0</span>
             <input type="range" id="sim-scrubber" min="0" max="0" value="0">
           </div>
           <div class="player-speed">
-            <label class="muted small">Tốc độ:</label>
             <select id="sim-speed">
-              <option value="1800">Chậm (1.8s/bước)</option>
-              <option value="1100" selected>Vừa (1.1s/bước)</option>
-              <option value="550">Nhanh (0.55s/bước)</option>
+              <option value="1800">Chậm (1.8s)</option>
+              <option value="1100" selected>Vừa (1.1s)</option>
+              <option value="550">Nhanh (0.55s)</option>
             </select>
+            <span class="tag tag-blue" id="wasm-status">WASM sẵn sàng</span>
           </div>
         </div>
       </div>
@@ -322,13 +343,27 @@
       <div class="sim-layout">
         <div class="card">
           <div class="card-head">
-            <h2 id="sim-title">Mô phỏng Thuật toán</h2>
-            <span class="tag tag-blue" id="sim-formula-tag">Công thức</span>
+            <h2 id="sim-title">Mô phỏng Thuật toán — Graph Nexus</h2>
+            <div class="nexus-toolbar-group">
+              <select id="sim-layout-select" class="nx-select" title="Chọn bố cục Graph Nexus">
+                <option value="organic" selected>Layout: Organic</option>
+                <option value="structural">Layout: Structural</option>
+                <option value="radial">Layout: Radial</option>
+                <option value="hierarchy">Layout: Hierarchy</option>
+                <option value="lens">Layout: Lens</option>
+                <option value="sequential">Layout: Sequential</option>
+              </select>
+              <button class="nx-btn" id="sim-btn-3d">3D</button>
+              <button class="nx-btn" id="sim-btn-spin" style="display:none">Xoay</button>
+              <button class="nx-btn" id="sim-btn-combo">Combo</button>
+              <button class="nx-btn" id="sim-btn-fit">Fit</button>
+              <button class="nx-btn" id="sim-btn-export">PNG</button>
+            </div>
           </div>
           <div class="formula-banner" id="sim-formula"></div>
           <div id="cy-sim" class="cy-box tall"></div>
           <div class="summary-box" id="sim-step-desc" style="margin-top:10px;margin-bottom:0">
-            Nhấn <strong>Khởi tạo &amp; Chạy Mô phỏng</strong> hoặc <strong>▶ Tự động chạy</strong> để quan sát thuật toán hoạt động từng bước.
+            Nhấn <strong>Chạy Mô phỏng</strong> hoặc <strong>▶ Tự động chạy</strong> để quan sát thuật toán hoạt động từng bước trên Graph Nexus.
           </div>
           <div class="rag-inspector" id="sim-inspector">
             <div class="muted small">Bấm vào <strong>nút</strong> để xem hồ sơ &amp; các mối quan hệ (nhấp đúp để mở Chân dung 360°), hoặc bấm vào <strong>cạnh</strong> để xem chi tiết sự kiện.</div>
@@ -374,6 +409,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=2"></script>
+  <script src="/static/app.js?v=3"></script>
 </body>
 </html>

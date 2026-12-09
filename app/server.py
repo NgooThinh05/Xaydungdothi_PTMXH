@@ -243,8 +243,9 @@ class SimulateRequest(BaseModel):
     algorithm: str = "bfs"
     source_id: str = "per:pham_minh_chinh"
     target_id: str = "per:phan_van_mai"
+    target_ids: list[str] = []
     damping: float = 0.85
-    subgraph_size: int = 34
+    subgraph_size: int = 38
 
 
 def _radar_score(val: float, max_ref: float) -> float:
@@ -756,6 +757,50 @@ def api_simulate(req: SimulateRequest):
             target_id=req.target_id,
             damping=req.damping,
             subgraph_size=req.subgraph_size,
+            target_ids=req.target_ids or None,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+
+
+@app.get("/api/graph/sample")
+def api_graph_sample(limit: int = Query(120, ge=20, le=300)):
+    """Trả về tiểu đồ thị Top Hubs Chính trị gia để khám phá & chạy thuật toán WASM trực tiếp trên Graph Nexus."""
+    if not engine:
+        raise HTTPException(503, "Engine chưa sẵn sàng")
+    top_ents = engine.entity_catalog[:limit]
+    node_ids = {e["id"] for e in top_ents}
+    nodes = []
+    for e in top_ents:
+        p = engine.person_props.get(e["id"], {})
+        nodes.append({
+            "id": e["id"],
+            "name": p.get("name", e["name"]),
+            "label": "Person",
+            "chuc_vu": p.get("chuc_vu", ""),
+            "co_quan": p.get("co_quan", ""),
+            "tinh_thanh": p.get("tinh_thanh", ""),
+            "community_id": int(p.get("community_id", -1)),
+            "community_name": p.get("community_name", ""),
+            "degree": int(p.get("degree") or 0),
+            "pagerank": round(float(p.get("pagerank") or 0.0), 6),
+            "betweenness": round(float(p.get("betweenness") or 0.0), 6),
+            "k_core": int(p.get("k_core") or 0),
+        })
+    edges = []
+    seen = set()
+    for nid in node_ids:
+        for r in engine.adj_edges.get(nid, []):
+            src, dst = r["src"], r["dst"]
+            if src in node_ids and dst in node_ids and src != dst:
+                ek = (src, dst) if src < dst else (dst, src)
+                if ek not in seen:
+                    seen.add(ek)
+                    fmt = _format_graph_edge(r, hop=1)
+                    fmt["id"] = f"{ek[0]}__{ek[1]}"
+                    edges.append(fmt)
+    return {
+        "title": f"Toàn cảnh {len(nodes)} Lãnh đạo Hubs (Graph Nexus WebGL + WASM)",
+        "nodes": nodes,
+        "edges": edges,
+    }

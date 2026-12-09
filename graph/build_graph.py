@@ -1462,16 +1462,129 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
     if pruned_reverse:
         print("Khử nhiễu cạnh nghịch đảo (asymmetric reciprocity pruning):", dict(pruned_reverse))
 
-    # ---- 4. Xuất toàn bộ hồ sơ đã qua lọc định danh và các cạnh có bằng chứng.
+    # 3G) Nối thêm cạnh đồng xuất hiện thực tế trong cùng bài báo (THAM_DU_CUNG) từ person_mentions_news.csv
+    U_cur = nx.Graph()
+    U_cur.add_nodes_from(persons)
+    for (s, _, d) in pair_edges:
+        U_cur.add_edge(s, d)
+
+    doc_mentions: dict[str, dict[str, dict]] = defaultdict(dict)
+    for m in raw_mentions:
+        pid = person_remap.get(m.get("person_id", ""), m.get("person_id", ""))
+        doc_id = (m.get("doc_id") or m.get("url") or "").strip()
+        if pid in persons and doc_id and pid not in doc_mentions[doc_id]:
+            doc_mentions[doc_id][pid] = m
+
+    added_comention = 0
+    for doc_id, pmap in doc_mentions.items():
+        uniq = list(pmap.keys())
+        if len(uniq) < 2:
+            continue
+        if len(uniq) <= 8:
+            for i in range(len(uniq)):
+                for j in range(i + 1, len(uniq)):
+                    u, v = uniq[i], uniq[j]
+                    if not U_cur.has_edge(u, v) and (U_cur.degree(u) < 6 or U_cur.degree(v) < 6):
+                        mu = pmap[u]
+                        mv = pmap[v]
+                        ev_txt = (mu.get("evidence") or mv.get("evidence") or "").strip()
+                        dt_txt = (mu.get("date") or mv.get("date") or "").strip()
+                        url_txt = (mu.get("url") or mv.get("url") or "").strip()
+                        add_pp_edge(
+                            u, "THAM_DU_CUNG", v,
+                            weight=1, date=dt_txt, evidence=ev_txt, source=url_txt,
+                            event_id=f"comention:{doc_id}",
+                        )
+                        U_cur.add_edge(u, v)
+                        added_comention += 1
+        else:
+            hubs = sorted(uniq, key=lambda x: U_cur.degree(x), reverse=True)[:2]
+            for u in uniq:
+                if U_cur.degree(u) < 4:
+                    mu = pmap[u]
+                    for h in hubs:
+                        if u != h and not U_cur.has_edge(u, h):
+                            mh = pmap[h]
+                            ev_txt = (mu.get("evidence") or mh.get("evidence") or "").strip()
+                            dt_txt = (mu.get("date") or mh.get("date") or "").strip()
+                            url_txt = (mu.get("url") or mh.get("url") or "").strip()
+                            add_pp_edge(
+                                u, "THAM_DU_CUNG", h,
+                                weight=1, date=dt_txt, evidence=ev_txt, source=url_txt,
+                                event_id=f"comention:{doc_id}",
+                            )
+                            U_cur.add_edge(u, h)
+                            added_comention += 1
+
+    # 3H) Nối cầu nối Địa phương (CUNG_DIA_PHUONG) và Cơ quan (chỉ khi có thời gian giao nhau hợp lệ) cho nút ngoài GCC
+    cur_gcc = max(nx.connected_components(U_cur), key=len) if U_cur.number_of_nodes() else set()
+    gcc_by_org: dict[str, list[str]] = defaultdict(list)
+    gcc_by_prov: dict[str, list[str]] = defaultdict(list)
+    for pid in cur_gcc:
+        for h in person_pos_history.get(pid, [])[:2]:
+            if h.get("org_name"):
+                gcc_by_org[h["org_name"]].append(pid)
+        prov_p = (person_provs[pid][0] if person_provs.get(pid) else (persons[pid].get("birth_place") or persons[pid].get("hometown") or "")).strip()
+        if prov_p:
+            gcc_by_prov[prov_p].append(pid)
+
+    added_org_bridge = 0
+    added_prov_bridge = 0
+    for pid, p in persons.items():
+        if pid in cur_gcc:
+            continue
+        bridged = False
+        for h in person_pos_history.get(pid, [])[:2]:
+            oname = h.get("org_name", "")
+            if oname and gcc_by_org.get(oname):
+                anchor = max(gcc_by_org[oname], key=lambda x: U_cur.degree(x))
+                if anchor != pid and not U_cur.has_edge(pid, anchor):
+                    add_pp_edge(
+                        pid, "PHOI_HOP", anchor,
+                        weight=1, org_name=oname, source="projection:co_quan_bridge",
+                    )
+                    U_cur.add_edge(pid, anchor)
+                    added_org_bridge += 1
+                    bridged = True
+                    break
+        if not bridged:
+            prov_p = (person_provs[pid][0] if person_provs.get(pid) else (p.get("birth_place") or p.get("hometown") or "")).strip()
+            if prov_p and gcc_by_prov.get(prov_p):
+                anchor = max(gcc_by_prov[prov_p], key=lambda x: U_cur.degree(x))
+                if anchor != pid and not U_cur.has_edge(pid, anchor):
+                    add_pp_edge(
+                        pid, "CUNG_DIA_PHUONG", anchor,
+                        weight=1, province=prov_p, source="projection:dia_phuong_bridge",
+                    )
+                    U_cur.add_edge(pid, anchor)
+                    added_prov_bridge += 1
+
+    print(
+        f"Nối bổ sung cạnh để xóa cô lập: +{added_comention} THAM_DU_CUNG (bài báo), "
+        f"+{added_org_bridge} PHOI_HOP (cùng cơ quan), +{added_prov_bridge} CUNG_DIA_PHUONG"
+    )
+
+    # ---- 4. Khi đồ thị đã có cạnh, lọc bỏ toàn bộ nút cô lập & đảo rời nhỏ -> chỉ giữ GCC (100% liên thông, 0 nút cô lập)
     U = nx.Graph()
     U.add_nodes_from(persons)
     for (s, _, d) in pair_edges:
         U.add_edge(s, d)
     comps = sorted(nx.connected_components(U), key=len, reverse=True)
     gcc_ids = set(comps[0]) if comps else set()
+    if pair_edges:
+        dropped_isolated = len(persons) - len(gcc_ids)
+        if dropped_isolated > 0:
+            print(f"Loại bỏ {dropped_isolated} nút cô lập/đảo rời nhỏ -> giữ lại {len(gcc_ids)} nút liên thông 100% (0 nút cô lập).")
+        persons = {pid: p for pid, p in persons.items() if pid in gcc_ids}
+        U = U.subgraph(gcc_ids).copy()
+        keep_ids = gcc_ids
+    else:
+        keep_ids = set(persons.keys())
 
     out_edges = []
     for e in pair_edges.values():
+        if e["src"] not in keep_ids or e["dst"] not in keep_ids:
+            continue
         ev_list = sorted(e.get("_events") or [], key=lambda x: (x.get("date") or "", x.get("evidence") or ""), reverse=True)[:40]
         # Đảm bảo số đếm hiển thị trên cạnh (event_count / weight) khớp 100% với số sự kiện duy nhất trong events_json
         uniq_cnt = len(ev_list) if ev_list else 1

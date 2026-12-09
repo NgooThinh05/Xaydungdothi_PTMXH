@@ -8,6 +8,7 @@ data/interim/
 *.jsonl
 !data/samples/*.jsonl
 logs/
+node_modules/
 viz/node_modules/
 viz/package-lock.json
 ~$*
