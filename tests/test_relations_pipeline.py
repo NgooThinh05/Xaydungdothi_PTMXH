@@ -40,6 +40,15 @@ class RelationsPipelineTest(unittest.TestCase):
         m5 = [m for m in analyse_sentence(s5, lk, ctx) if m.kind == "PER"]
         self.assertEqual(len(m5), 0)
 
+        # 6. Org with comma should be recognized, doc code VPCP should not, and 'Lê Thị Nga' should not be masked by 'Nga'
+        s6 = "Theo văn bản 9425/VPCP-KGVX, Bộ Văn hóa, Thể thao và Du lịch phối hợp với bà Lê Thị Nga."
+        m6 = analyse_sentence(s6, lk, ctx)
+        orgs6 = [m.text for m in m6 if m.kind == "ORG"]
+        pers6 = [m.text for m in m6 if m.kind == "PER"]
+        self.assertIn("Bộ Văn hóa, Thể thao và Du lịch", orgs6)
+        self.assertNotIn("VPCP", orgs6)
+        self.assertIn("Lê Thị Nga", pers6)
+
     def test_empty_relations_still_writes_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

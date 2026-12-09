@@ -6,8 +6,11 @@ xấp xỉ bằng lấy mẫu), top-k theo bậc & PageRank.
 """
 from __future__ import annotations
 
+import argparse
+import csv
 import os
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -16,21 +19,52 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import networkx as nx  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
-from neo4j import GraphDatabase  # noqa: E402
+
+try:
+    from neo4j import GraphDatabase  # noqa: E402
+except ImportError:
+    GraphDatabase = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "extraction"))
+from relation_schema import is_symmetric  # noqa: E402
+GRAPH_DIR = ROOT / "data" / "processed" / "graph"
 REPORT = ROOT / "report"
 FIG = REPORT / "figures"
 load_dotenv(ROOT / ".env")
 
 
+def _load_from_csv() -> tuple[list[dict], list[dict]]:
+    nodes: list[dict] = []
+    with (GRAPH_DIR / "nodes_person.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            nodes.append({
+                "id": r["id"],
+                "label": "Person",
+                "name": r.get("name") or r["id"],
+                "type": r.get("co_quan") or r.get("chuc_vu") or "",
+            })
+    edges: list[dict] = []
+    with (GRAPH_DIR / "edges.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            edges.append({"s": r["src"], "t": r["dst"], "rel": r["rel"]})
+    return nodes, edges
+
+
 def main():
-    drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
-                               auth=(os.getenv("NEO4J_USER", "neo4j"), os.getenv("NEO4J_PASSWORD", "mxh-password")))
-    with drv.session() as s:
-        nodes = s.run("MATCH (n) RETURN n.id AS id, labels(n)[0] AS label, n.name AS name, n.type AS type").data()
-        edges = s.run("MATCH (a)-[r]->(b) RETURN a.id AS s, b.id AS t, type(r) AS rel").data()
-    drv.close()
+    parser = argparse.ArgumentParser(description="Thống kê tổng quan đồ thị -> report/stats.md")
+    parser.add_argument("--neo4j", action="store_true", help="Đọc trực tiếp từ Neo4j thay vì CSV chuẩn hóa")
+    args = parser.parse_args()
+
+    if args.neo4j and GraphDatabase is not None:
+        drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
+                                   auth=(os.getenv("NEO4J_USER", "neo4j"), os.getenv("NEO4J_PASSWORD", "mxh-password")))
+        with drv.session() as s:
+            nodes = s.run("MATCH (n) RETURN n.id AS id, labels(n)[0] AS label, n.name AS name, n.type AS type").data()
+            edges = s.run("MATCH (a)-[r]->(b) RETURN a.id AS s, b.id AS t, type(r) AS rel").data()
+        drv.close()
+    else:
+        nodes, edges = _load_from_csv()
 
     G = nx.MultiDiGraph()
     for n in nodes:
@@ -52,7 +86,13 @@ def main():
         d = nx.single_source_shortest_path_length(giant, v)
         lens += list(d.values())
         ecc.append(max(d.values()))
-    pr = nx.pagerank(nx.DiGraph(G))
+    G_dir_only = nx.DiGraph()
+    for n in nodes:
+        G_dir_only.add_node(n["id"], **n)
+    for e in edges:
+        if not is_symmetric(e["rel"]):
+            G_dir_only.add_edge(e["s"], e["t"], rel=e["rel"])
+    pr = nx.pagerank(G_dir_only if G_dir_only.number_of_edges() > 0 else U)
     name = {n["id"]: n["name"] for n in nodes}
     label = {n["id"]: n["label"] for n in nodes}
 
@@ -67,12 +107,15 @@ def main():
          f"đường kính xấp xỉ: {max(ecc)}", "",
          "## Nút theo nhãn", "", "| Nhãn | Số lượng |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in lab.most_common()]
-    L += ["", "## Cơ quan theo loại", "", "| Loại | Số lượng |", "|---|---|"]
-    L += [f"| {k} | {v} |" for k, v in org_t.most_common()]
+    if org_t:
+        L += ["", "## Cơ quan theo loại", "", "| Loại | Số lượng |", "|---|---|"]
+        L += [f"| {k} | {v} |" for k, v in org_t.most_common()]
     L += ["", "## Cạnh theo loại quan hệ", "", "| Quan hệ | Số lượng |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in rel.most_common()]
     for title, lbl in (("Top 20 chính trị gia theo bậc", "Person"), ("Top 20 cơ quan theo bậc", "Organization")):
         top = sorted((v for v in U.nodes if label[v] == lbl), key=U.degree, reverse=True)[:20]
+        if not top:
+            continue
         L += ["", f"## {title}", "", "| # | Tên | Bậc | PageRank |", "|---|---|---|---|"]
         L += [f"| {i} | {name[v]} | {U.degree(v)} | {pr[v]:.5f} |" for i, v in enumerate(top, 1)]
     REPORT.mkdir(exist_ok=True)

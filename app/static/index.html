@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đề tài 19 — Nền tảng Phân tích Mạng xã hội & GraphRAG Multi-hop</title>
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/styles.css?v=2">
   <script src="/static/vendor/chart.umd.min.js"></script>
   <script src="/static/vendor/cytoscape.min.js"></script>
 </head>
@@ -98,6 +98,9 @@
           </div>
           <div id="comm-summary-box" class="summary-box"></div>
           <div id="cy-community" class="cy-box"></div>
+          <div class="rag-inspector" id="comm-inspector">
+            <div class="muted small">Bấm vào <strong>nút</strong> để xem danh sách quan hệ, hoặc bấm vào <strong>cạnh</strong> để mở giao diện chi tiết các sự kiện giữa 2 nhân vật. (Đường liền không mũi tên = vô hướng · có mũi tên = có hướng)</div>
+          </div>
         </div>
       </div>
     </section>
@@ -165,14 +168,15 @@
           <div class="card-head">
             <h2>Đồ thị lân cận tương tác (Interactive Ego-Network)</h2>
             <div class="legend-inline">
-              <span><i class="dot dot-person"></i>Người</span>
-              <span><i class="dot dot-org"></i>Cơ quan</span>
-              <span><i class="dot dot-pos"></i>Chức vụ</span>
-              <span><i class="dot dot-prov"></i>Tỉnh</span>
+              <span><i class="edge-line-dir"></i>Có hướng (→)</span>
+              <span><i class="edge-line-undir"></i>Vô hướng (↔)</span>
             </div>
           </div>
-          <p class="muted small">Kéo thả để di chuyển · cuộn để phóng to · <strong>nhấp đúp vào nút láng giềng</strong> để mở Chân dung 360° của nút đó.</p>
+          <p class="muted small">Kéo thả · cuộn phóng to · <strong>bấm nút</strong> để xem danh sách quan hệ · <strong>bấm cạnh</strong> để mở trang chi tiết toàn bộ sự kiện · <strong>nhấp đúp nút</strong> để mở Chân dung 360°.</p>
           <div id="cy-ego" class="cy-box tall"></div>
+          <div class="rag-inspector" id="ego-inspector">
+            <div class="muted small">Bấm vào bất kỳ nút hoặc cạnh nào trên đồ thị để xem chi tiết quan hệ và các sự kiện liên quan.</div>
+          </div>
         </div>
 
         <div class="card">
@@ -326,6 +330,9 @@
           <div class="summary-box" id="sim-step-desc" style="margin-top:10px;margin-bottom:0">
             Nhấn <strong>Khởi tạo &amp; Chạy Mô phỏng</strong> hoặc <strong>▶ Tự động chạy</strong> để quan sát thuật toán hoạt động từng bước.
           </div>
+          <div class="rag-inspector" id="sim-inspector">
+            <div class="muted small">Bấm vào <strong>nút</strong> để xem hồ sơ &amp; các mối quan hệ (nhấp đúp để mở Chân dung 360°), hoặc bấm vào <strong>cạnh</strong> để xem chi tiết sự kiện.</div>
+          </div>
         </div>
 
         <div class="card">
@@ -342,6 +349,31 @@
     </section>
   </main>
 
-  <script src="/static/app.js"></script>
+  <!-- ==================== MODAL CHI TIẾT CẠNH & SỰ KIỆN ==================== -->
+  <div id="edge-detail-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ed-title">
+      <div class="modal-header">
+        <div>
+          <div class="ed-badges" id="ed-badges"></div>
+          <h2 id="ed-title" style="margin:6px 0 0;font-size:18px">Chi tiết quan hệ &amp; sự kiện</h2>
+        </div>
+        <button type="button" class="modal-close" id="ed-close" title="Đóng (Esc)">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ed-pair" id="ed-pair"></div>
+        <div class="ed-other-wrap" id="ed-other-wrap" style="display:none">
+          <div class="small muted" style="margin-bottom:6px">Các loại quan hệ giữa 2 nhân vật (bấm để chuyển):</div>
+          <div class="chip-list" id="ed-other-rels"></div>
+        </div>
+        <div class="ed-events-head">
+          <h3 class="subhead" style="margin:0">Danh sách sự kiện &amp; bằng chứng theo cạnh này</h3>
+          <span class="tag tag-blue" id="ed-ev-count">0 sự kiện</span>
+        </div>
+        <div class="ed-event-list" id="ed-event-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
 </body>
 </html>

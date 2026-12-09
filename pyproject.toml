@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vnpol-ie"
+version = "0.1.0"
+description = "Vietnamese Political & Administrative Information Extraction (Hybrid Gazetteer + Title-Chain + Selective VnCoreNLP + Event Arguments)"
+requires-python = ">=3.10"
+dependencies = [
+    "rapidfuzz",
+]
+
+[project.optional-dependencies]
+vncorenlp = ["py_vncorenlp"]
+slm = ["httpx"]
+
+[tool.setuptools.packages.find]
+include = ["vnpol_ie*"]

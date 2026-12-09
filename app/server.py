@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
+import unicodedata
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -24,10 +26,176 @@ from stats.algo_simulator import run_simulation  # noqa: E402
 
 REPORT_DIR = ROOT / "report"
 STATIC_DIR = ROOT / "app" / "static"
+NEWS_DOCS_PATH = ROOT / "data" / "interim" / "news_docs.jsonl"
 
 engine: GraphRAGEngine | None = None
 sna_summary_cache: dict[str, Any] = {}
 comm_summaries_cache: list[dict[str, Any]] = []
+url_title_cache: dict[str, str] = {}
+
+_URL_RE = re.compile(r'"url"\s*:\s*"([^"]+)"')
+_TITLE_RE = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"')
+_TITLE_KW_RE = re.compile(
+    r"(?:Tổng Bí thư|Chủ tịch|Phó Chủ tịch|Thủ tướng|Phó Thủ tướng|Bộ trưởng|Thứ trưởng|"
+    r"Bí thư|Phó Bí thư|Ủy viên|Trưởng ban|Phó Trưởng ban|Chủ nhiệm|Phó Chủ nhiệm|"
+    r"Tổng Thanh tra|Phó Tổng Thanh tra|Tổng Kiểm toán|Thống đốc|Chánh án|Viện trưởng|"
+    r"Giám đốc|Phó Giám đốc|Cục trưởng|Phó Cục trưởng|Vụ trưởng|Tư lệnh|Phó Tư lệnh|"
+    r"Chính ủy|Tổng Tham mưu trưởng|Đại tướng|Thượng tướng|Trung tướng|Thiếu tướng|"
+    r"Đại biểu|Thường trực|Trợ lý|Chánh Văn phòng|Phó Chánh Văn phòng|Tổng Giám đốc|"
+    r"Trưởng đoàn|Phó Trưởng đoàn|Chánh Thanh tra|Hiệu trưởng|Viện sĩ|Lãnh đạo)",
+    re.IGNORECASE,
+)
+_ROLE_LEAD_STRIP_RE = re.compile(
+    r"^(?:.*?\b(?:cùng dự có|tham dự(?: hội nghị| phiên họp| buổi lễ| buổi làm việc)? có|"
+    r"dự(?: hội nghị| phiên họp| buổi lễ)? có|tham gia(?: đoàn)? có|chủ trì(?: hội nghị)? có|"
+    r"tiếp đoàn có|gồm có|bao gồm|gồm|làm việc với|phối hợp với|trao đổi với|gặp mặt|tiếp|"
+    r"chỉ đạo|yêu cầu|đề nghị|bổ nhiệm|điều động|miễn nhiệm|kỷ luật|báo cáo|kiến nghị|trình)\s*|"
+    r"^(?:các\s+)?đồng chí\s+|^(?:ông|bà|và|cùng|với|là|của|tại|do)\s+)+",
+    re.IGNORECASE,
+)
+_ACTIVITY_RE = re.compile(
+    r"\b((?:Hội nghị|Phiên họp|Lễ|Đại hội|Kỳ họp|Buổi làm việc|Cuộc họp|Chuyến thăm|"
+    r"Đoàn công tác|Hội thảo|Diễn đàn|Chương trình|Cuộc làm việc|Hội kiến)\s+[^.;:!?]{4,95})",
+    re.IGNORECASE,
+)
+
+
+def _load_url_titles() -> None:
+    if url_title_cache or not NEWS_DOCS_PATH.exists():
+        return
+    try:
+        with NEWS_DOCS_PATH.open(encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                head = line[:1600]
+                m_u = _URL_RE.search(head)
+                m_t = _TITLE_RE.search(head)
+                if m_u and m_t:
+                    try:
+                        title = json.loads(f'"{m_t.group(1)}"').strip()
+                    except Exception:
+                        title = m_t.group(1).strip()
+                    if title:
+                        url_title_cache[m_u.group(1)] = title
+    except Exception:
+        pass
+
+
+def _clean_role_text(val: str) -> str:
+    s = (val or "").strip()
+    if not s or s.lower().startswith(("evt:", "event:")):
+        return ""
+    return s
+
+
+def _extract_person_role_in_evidence(person_name: str, evidence: str) -> str:
+    if not person_name or not evidence:
+        return ""
+    ev = unicodedata.normalize("NFC", evidence)
+    name = unicodedata.normalize("NFC", person_name).strip()
+    m = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", ev, flags=re.IGNORECASE)
+    if not m:
+        return ""
+
+    # 1) Thử lấy cụm chức danh ngay TRƯỚC tên người
+    before_full = ev[max(0, m.start() - 220): m.start()]
+    seg = re.split(r"[;.?!\n]", before_full)[-1].strip(" ,:-–—")
+    shared_prefix = ""
+    if ":" in seg:
+        left, right = seg.rsplit(":", 1)
+        left_clean = _ROLE_LEAD_STRIP_RE.sub("", left).strip(" ,:-–—")
+        left_clean = re.sub(r"^(?:các\s+)?(?:đồng chí|ông|bà|và|cùng)\s+", "", left_clean, flags=re.IGNORECASE).strip(" ,:-–—")
+        if left_clean and len(left_clean) <= 60 and _TITLE_KW_RE.search(left_clean):
+            shared_prefix = left_clean
+        seg = right.strip(" ,:-–—")
+    seg = _ROLE_LEAD_STRIP_RE.sub("", seg).strip(" ,:-–—")
+    seg = re.sub(r"^(?:các\s+)?(?:đồng chí|ông|bà|và|cùng)\s+", "", seg, flags=re.IGNORECASE).strip(" ,:-–—")
+    if shared_prefix and seg and shared_prefix.lower() not in seg.lower():
+        seg = f"{shared_prefix}, {seg}"
+    elif shared_prefix and not seg:
+        seg = shared_prefix
+    before_role = seg if (3 <= len(seg) <= 170 and _TITLE_KW_RE.search(seg)) else ""
+
+    # 2) Thử lấy cụm chức danh đồng vị ngữ ngay SAU tên người: "Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, ..."
+    after_role = ""
+    after_full = ev[m.end(): min(len(ev), m.end() + 200)]
+    m_after = re.match(r"^\s*,\s*([^;.?!\n]+)", after_full)
+    if m_after:
+        cand = re.split(
+            r"\s+(?:giữ chức|được|bị|đã|yêu cầu|chỉ đạo|phát biểu|cho biết|nhấn mạnh|đề nghị|tham dự|cùng dự|và|với)\b",
+            m_after.group(1),
+            maxsplit=1,
+            flags=re.IGNORECASE,
+        )[0].strip(" ,:-–—")
+        if 3 <= len(cand) <= 170 and _TITLE_KW_RE.search(cand):
+            after_role = cand
+
+    if before_role and after_role and len(before_role) <= 30 and before_role.lower() not in after_role.lower():
+        return f"{before_role}, {after_role}"
+    return before_role or after_role
+
+
+def _pick_role_by_date(person_props: dict[str, Any], ev_date: str) -> str:
+    raw_hist = (person_props.get("danh_sach_chuc_vu") or "").strip()
+    target_dt = (ev_date or "").strip()[:10]
+    if raw_hist and len(target_dt) >= 4 and target_dt[:4].isdigit():
+        matched: list[str] = []
+        for item in raw_hist.split(" | "):
+            m_rng = re.search(r"\((\d{4}(?:-\d{2}(?:-\d{2})?)?)[–-](\d{4}(?:-\d{2}(?:-\d{2})?)?|nay)\)", item)
+            if not m_rng:
+                continue
+            s_dt, e_dt = m_rng.group(1), m_rng.group(2)
+            s_cmp = s_dt if len(s_dt) == 10 else (f"{s_dt}-01" if len(s_dt) == 7 else f"{s_dt}-01-01")
+            e_cmp = "9999-12-31" if e_dt == "nay" else (e_dt if len(e_dt) == 10 else (f"{e_dt}-28" if len(e_dt) == 7 else f"{e_dt}-12-31"))
+            t_cmp = target_dt if len(target_dt) == 10 else (f"{target_dt}-15" if len(target_dt) == 7 else f"{target_dt}-06-15")
+            if s_cmp <= t_cmp <= e_cmp:
+                clean_item = re.sub(r"\s*\([^)]*\)\s*$", "", item).strip()
+                if clean_item and clean_item not in matched:
+                    matched.append(clean_item)
+        if matched:
+            return "; ".join(matched[:2])
+
+    cv = (person_props.get("chuc_vu") or "").strip()
+    cq = (person_props.get("co_quan") or "").strip()
+    if cv and cq and cq.lower() not in cv.lower():
+        return f"{cv} · {cq}"
+    return cv or cq or "Chưa rõ chức vụ"
+
+
+def _resolve_person_role_for_event(person_props: dict[str, Any], ev_date: str, evidence: str) -> str:
+    from_ev = _extract_person_role_in_evidence(person_props.get("name", ""), evidence)
+    if from_ev:
+        return from_ev
+    return _pick_role_by_date(person_props, ev_date)
+
+
+def _build_event_title(rel: str, ev: dict[str, Any], src_name: str, dst_name: str) -> str:
+    base = REL_VI.get(rel, rel)
+    base_cap = (base[:1].upper() + base[1:]) if base else rel
+    act = (ev.get("action_content") or "").strip()
+    if act:
+        return f"{base_cap}: {act[:115]}{'…' if len(act) > 115 else ''}"
+
+    evidence = (ev.get("evidence") or "").strip()
+    if evidence:
+        m_act = _ACTIVITY_RE.search(evidence)
+        if m_act:
+            phrase = re.split(r"[,;:]", m_act.group(1), maxsplit=1)[0].strip()
+            if len(phrase) >= 10:
+                return f"{base_cap} — {phrase}"
+
+    src_url = str(ev.get("url") or ev.get("source") or "")
+    if src_url in url_title_cache:
+        return url_title_cache[src_url]
+
+    role = _clean_role_text(ev.get("role", ""))
+    org = (ev.get("org_name") or "").strip()
+    if role and org and org.lower() not in role.lower():
+        return f"{base_cap}: {role} · {org}"
+    if role:
+        return f"{base_cap}: {role}"
+    if org:
+        return f"{base_cap} tại {org}"
+    return f"{base_cap} ({src_name} – {dst_name})"
 
 
 def _load_static_reports() -> None:
@@ -44,6 +212,7 @@ def _load_static_reports() -> None:
 async def lifespan(_app: FastAPI):
     global engine
     _load_static_reports()
+    _load_url_titles()
     engine = GraphRAGEngine(load_embedder=True)
     yield
     if engine:
@@ -82,6 +251,35 @@ def _radar_score(val: float, max_ref: float) -> float:
     if val <= 0 or max_ref <= 0:
         return 0.0
     return round(min(100.0, 100.0 * math.log1p(val * 1000.0) / math.log1p(max_ref * 1000.0)), 1)
+
+
+def _format_graph_edge(r: dict[str, Any], hop: int = 1) -> dict[str, Any]:
+    assert engine is not None
+    ev_list = r.get("events") or []
+    w = int(float(r.get("weight") or 1))
+    ev_cnt = len(ev_list) if ev_list else int(float(r.get("event_count") or w))
+    base_lbl = REL_VI.get(r["rel"], r["rel"])
+    lbl = f"{base_lbl} (×{ev_cnt})" if ev_cnt > 1 else base_lbl
+    src, dst = r["src"], r["dst"]
+    return {
+        "id": f"{src}__{r['rel']}__{dst}",
+        "source": src,
+        "target": dst,
+        "source_name": engine.person_props.get(src, {}).get("name", src),
+        "target_name": engine.person_props.get(dst, {}).get("name", dst),
+        "rel": r["rel"],
+        "edge_group": r.get("edge_group", ""),
+        "directed": bool(r.get("directed", True)),
+        "label": lbl,
+        "label_base": base_lbl,
+        "hop": hop,
+        "weight": w,
+        "event_count": ev_cnt,
+        "date": r.get("event_date") or r.get("date") or r.get("start") or "",
+        "org_name": r.get("org_name", ""),
+        "evidence": (r.get("evidence") or "")[:280],
+        "url": r.get("source") if str(r.get("source", "")).startswith("http") else "",
+    }
 
 
 @app.get("/")
@@ -176,24 +374,40 @@ def api_node_profile(node_id: str, depth: int = Query(1, ge=1, le=2)):
         st["total"] += 1
 
         if e.get("evidence") or egrp == "SU_KIEN":
+            src_p = engine.person_props.get(e["src"], {})
+            dst_p = engine.person_props.get(e["dst"], {})
+            ev_dt = e.get("event_date") or e.get("date") or e.get("start") or ""
+            ev_txt = e.get("evidence", "")
+            ev_url = e.get("source") if str(e.get("source", "")).startswith("http") else ""
+            clean_r = _clean_role_text(e.get("role", ""))
             events.append({
                 "event_type": rname,
+                "event_title": _build_event_title(
+                    rname,
+                    {"url": ev_url, "action_content": e.get("action_content", ""), "evidence": ev_txt, "role": clean_r, "org_name": e.get("org_name", "")},
+                    src_p.get("name", e["src"]),
+                    dst_p.get("name", e["dst"]),
+                ),
                 "edge_group": egrp,
-                "date": e.get("event_date") or e.get("date") or e.get("start") or "",
+                "directed": bool(e.get("directed", True)),
+                "event_count": int(e.get("event_count") or e.get("weight") or 1),
+                "date": ev_dt,
                 "action_content": e.get("action_content", ""),
-                "role": e.get("role", ""),
+                "role": clean_r,
                 "appoint_type": e.get("appoint_type", ""),
                 "legal_doc": e.get("legal_doc", ""),
                 "deadline": e.get("deadline", ""),
                 "penalty_form": e.get("penalty_form", ""),
                 "org_name": e.get("org_name", ""),
                 "province": e.get("province", ""),
-                "evidence": e.get("evidence", ""),
-                "url": e.get("source") if str(e.get("source", "")).startswith("http") else "",
-                "agent_name": engine.person_props.get(e["src"], {}).get("name", e["src"]),
+                "evidence": ev_txt,
+                "url": ev_url,
+                "agent_name": src_p.get("name", e["src"]),
                 "agent_id": e["src"],
-                "target_name": engine.person_props.get(e["dst"], {}).get("name", e["dst"]),
+                "agent_role": _resolve_person_role_for_event(src_p, ev_dt, ev_txt),
+                "target_name": dst_p.get("name", e["dst"]),
                 "target_id": e["dst"],
+                "target_role": _resolve_person_role_for_event(dst_p, ev_dt, ev_txt),
             })
 
     rel_dist_rows = sorted(rel_counter.values(), key=lambda x: x["total"], reverse=True)
@@ -234,20 +448,7 @@ def api_node_profile(node_id: str, depth: int = Query(1, ge=1, le=2)):
                 h1_ids.append(bid)
         ek = (r["src"], r["rel"], r["dst"])
         if ek not in edges_map:
-            edges_map[ek] = {
-                "id": f"{r['src']}__{r['rel']}__{r['dst']}",
-                "source": r["src"],
-                "target": r["dst"],
-                "rel": r["rel"],
-                "edge_group": r.get("edge_group", ""),
-                "label": REL_VI.get(r["rel"], r["rel"]),
-                "hop": 1,
-                "weight": int(float(r.get("weight") or 1)),
-                "date": r.get("event_date") or r.get("date") or "",
-                "org_name": r.get("org_name", ""),
-                "evidence": (r.get("evidence") or "")[:280],
-                "url": r.get("source") if str(r.get("source", "")).startswith("http") else "",
-            }
+            edges_map[ek] = _format_graph_edge(r, hop=1)
 
     if depth == 2 and h1_ids:
         h2_added = 0
@@ -268,19 +469,7 @@ def api_node_profile(node_id: str, depth: int = Query(1, ge=1, le=2)):
                     "k_core": int(tprops.get("k_core") or 0),
                 }
                 ek = (r2["src"], r2["rel"], r2["dst"])
-                edges_map[ek] = {
-                    "id": f"{r2['src']}__{r2['rel']}__{r2['dst']}",
-                    "source": r2["src"],
-                    "target": r2["dst"],
-                    "rel": r2["rel"],
-                    "edge_group": r2.get("edge_group", ""),
-                    "label": REL_VI.get(r2["rel"], r2["rel"]),
-                    "hop": 2,
-                    "weight": int(float(r2.get("weight") or 1)),
-                    "date": r2.get("event_date") or r2.get("date") or "",
-                    "evidence": "",
-                    "url": "",
-                }
+                edges_map[ek] = _format_graph_edge(r2, hop=2)
                 h2_added += 1
                 if h2_added >= 20:
                     break
@@ -346,6 +535,7 @@ def api_node_profile(node_id: str, depth: int = Query(1, ge=1, le=2)):
             "wiki_summary": props.get("wiki_summary", ""),
             "wiki_updated_at": props.get("wiki_updated_at", ""),
             "source": props.get("source", ""),
+            "verification_status": props.get("verification_status", ""),
         },
         "sna": {
             "degree": deg,
@@ -389,13 +579,7 @@ def api_community_detail(cid: int):
                 ek = (r["src"], r["rel"], r["dst"])
                 if ek not in seen_e:
                     seen_e.add(ek)
-                    edges.append({
-                        "source": r["src"],
-                        "target": r["dst"],
-                        "rel": r["rel"],
-                        "edge_group": r.get("edge_group", ""),
-                        "weight": r.get("weight", 1),
-                    })
+                    edges.append(_format_graph_edge(r, hop=1))
                     if len(edges) >= 65:
                         break
         if len(edges) >= 65:
@@ -406,13 +590,140 @@ def api_community_detail(cid: int):
         "name": hubs[0]["community_name"] or summary_obj.get("name", f"Cộng đồng C{cid}"),
         "summary": summary_obj.get("summary", ""),
         "nodes": [
-            {"id": h["id"], "name": h["name"], "label": "Person", "chuc_vu": h["chuc_vu"], "hop": 0 if i < 3 else 1, "degree": h["degree"], "pagerank": round(h["pagerank"], 6), "k_core": h["k_core"]}
+            {"id": h["id"], "name": h["name"], "label": "Person", "chuc_vu": h["chuc_vu"], "co_quan": h.get("co_quan", ""), "hop": 0 if i < 3 else 1, "degree": h["degree"], "pagerank": round(h["pagerank"], 6), "k_core": h["k_core"]}
             for i, h in enumerate(hubs)
         ],
-        "edges": [
-            {"id": f"{e['source']}__{e['rel']}__{e['target']}", "source": e["source"], "target": e["target"], "rel": e["rel"], "edge_group": e["edge_group"], "label": REL_VI.get(e["rel"], e["rel"]), "hop": 1, "weight": int(float(e["weight"] or 1))}
-            for e in edges
-        ],
+        "edges": edges,
+    }
+
+
+@app.get("/api/edge")
+def api_edge_detail(src: str = Query(...), dst: str = Query(...), rel: str = Query("")):
+    """Trả về trang chi tiết của 1 cạnh giữa 2 nhân vật, bao gồm toàn bộ danh sách sự kiện cùng nhãn & các quan hệ khác giữa cặp đó."""
+    if not engine:
+        raise HTTPException(503, "Engine chưa sẵn sàng")
+    pair_list = engine.pair_edges_mem.get((src, dst), [])
+    if not pair_list:
+        raise HTTPException(404, f"Không tìm thấy quan hệ giữa '{src}' và '{dst}'")
+
+    # Khử trùng lặp cạnh trên cặp (src, dst)
+    uniq_edges: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str, str]] = set()
+    for e in pair_list:
+        k = (e["src"], e["rel"], e["dst"])
+        if k not in seen_keys:
+            seen_keys.add(k)
+            uniq_edges.append(e)
+
+    selected = None
+    if rel:
+        for e in uniq_edges:
+            if e["rel"] == rel and ((e["src"] == src and e["dst"] == dst) or (not e.get("directed", True))):
+                selected = e
+                break
+        if selected is None:
+            for e in uniq_edges:
+                if e["rel"] == rel:
+                    selected = e
+                    break
+    if selected is None:
+        selected = uniq_edges[0]
+
+    def _mini_person(pid: str) -> dict[str, Any]:
+        p = engine.person_props.get(pid, {})
+        return {
+            "id": pid,
+            "name": p.get("name", pid),
+            "chuc_vu": p.get("chuc_vu", ""),
+            "co_quan": p.get("co_quan", ""),
+            "tinh_thanh": p.get("tinh_thanh", ""),
+            "degree": int(p.get("degree") or 0),
+            "pagerank": round(float(p.get("pagerank") or 0.0), 6),
+            "k_core": int(p.get("k_core") or 0),
+            "community_id": int(p.get("community_id", -1)),
+            "community_name": p.get("community_name", ""),
+        }
+
+    src_props = engine.person_props.get(selected["src"], {})
+    dst_props = engine.person_props.get(selected["dst"], {})
+    src_name = src_props.get("name", selected["src"])
+    dst_name = dst_props.get("name", selected["dst"])
+    _load_url_titles()
+
+    raw_events = selected.get("events") or []
+    formatted_events = []
+    for ev in raw_events:
+        src_url = ev.get("source") or ev.get("url") or ""
+        ev_date = ev.get("date") or ev.get("event_date") or ""
+        ev_evidence = ev.get("evidence", "")
+        clean_role = _clean_role_text(ev.get("role") or selected.get("role", ""))
+        ev_org = ev.get("org_name") or selected.get("org_name", "")
+        ev_title = _build_event_title(
+            selected["rel"],
+            {
+                "url": src_url,
+                "action_content": ev.get("action_content", ""),
+                "evidence": ev_evidence,
+                "role": clean_role,
+                "org_name": ev_org,
+            },
+            src_name,
+            dst_name,
+        )
+        formatted_events.append({
+            "event_id": ev.get("event_id", ""),
+            "event_title": ev_title,
+            "date": ev_date,
+            "src_name": src_name,
+            "src_role": _resolve_person_role_for_event(src_props, ev_date, ev_evidence),
+            "dst_name": dst_name,
+            "dst_role": _resolve_person_role_for_event(dst_props, ev_date, ev_evidence),
+            "org_name": ev_org,
+            "role": clean_role,
+            "action_content": ev.get("action_content", ""),
+            "appoint_type": ev.get("appoint_type", ""),
+            "legal_doc": ev.get("legal_doc", ""),
+            "deadline": ev.get("deadline", ""),
+            "penalty_form": ev.get("penalty_form", ""),
+            "evidence": ev_evidence,
+            "url": src_url if str(src_url).startswith("http") else "",
+            "source_label": "" if str(src_url).startswith("http") else str(src_url),
+        })
+
+    other_rels = [
+        {
+            "src": e["src"],
+            "dst": e["dst"],
+            "rel": e["rel"],
+            "label_vi": REL_VI.get(e["rel"], e["rel"]),
+            "edge_group": e.get("edge_group", ""),
+            "directed": bool(e.get("directed", True)),
+            "event_count": int(e.get("event_count") or e.get("weight") or 1),
+            "active": (e["src"] == selected["src"] and e["dst"] == selected["dst"] and e["rel"] == selected["rel"]),
+        }
+        for e in uniq_edges
+    ]
+
+    return {
+        "src_node": _mini_person(selected["src"]),
+        "dst_node": _mini_person(selected["dst"]),
+        "edge": {
+            "src": selected["src"],
+            "dst": selected["dst"],
+            "rel": selected["rel"],
+            "label_vi": REL_VI.get(selected["rel"], selected["rel"]),
+            "edge_group": selected.get("edge_group", ""),
+            "directed": bool(selected.get("directed", True)),
+            "weight": len(formatted_events) if formatted_events else int(selected.get("weight") or 1),
+            "event_count": len(formatted_events) if formatted_events else int(selected.get("event_count") or 1),
+            "org_name": selected.get("org_name", ""),
+            "province": selected.get("province", ""),
+            "role": _clean_role_text(selected.get("role", "")),
+            "start": selected.get("start", ""),
+            "end": selected.get("end", ""),
+        },
+        "events": formatted_events,
+        "other_relations": other_rels,
     }
 
 

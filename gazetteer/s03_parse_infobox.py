@@ -164,7 +164,14 @@ def split_role_org(title_raw: str, title_links: list[tuple[str, str]]) -> tuple[
         tm = ROLE_RE.match(target)
         if tm:  # liên kết tới bài về chức vụ: "Chủ tịch Ủy ban nhân dân Thành phố Hà Nội"
             if not role:
-                role = tm.group(1)
+                # Chữ hiển thị có thể là chức danh KHÁC chứa tên chức vụ đích:
+                # [[Tổng Bí thư ...|Trợ lý Tổng Bí thư ...]] -> "Trợ lý Tổng Bí thư", không phải "Tổng Bí thư".
+                i = txt.find(tm.group(1))
+                if i > 0:
+                    role = txt[: i + len(tm.group(1))].strip(" ,")
+                    org = txt[i + len(tm.group(1)):].strip(" ,")
+                else:
+                    role = tm.group(1)
             cand = target[tm.end():].strip(" ,")
             if cand and not org:
                 org = cand

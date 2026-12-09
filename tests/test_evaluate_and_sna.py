@@ -23,3 +23,35 @@ def test_small_world_watts_strogatz():
     assert sw["gcc_nodes"] == 200
     assert sw["sigma_theory"] > 2.0
     assert sw["is_small_world"] is True
+
+
+def test_temporal_homonym_disambiguation():
+    """Hai nhân vật trùng tên giữ cùng chức vụ tại cùng cơ quan ở hai giai đoạn khác nhau phải được phân biệt theo ngày bài báo."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))
+    from ner_link import disambiguate_person
+
+    class FakeLinker:
+        per_historical = set()
+        per_orgs = {"per:a_old": {"org:so_tai_chinh_tinh_x"}, "per:b_new": {"org:so_tai_chinh_tinh_x"}}
+        per_roles = {"per:a_old": {"giám đốc"}, "per:b_new": {"giám đốc"}}
+        per_provs = {"per:a_old": {"tỉnh x"}, "per:b_new": {"tỉnh x"}}
+        per_org_tenures = {
+            "per:a_old": {"org:so_tai_chinh_tinh_x": [(2019, 2022, False)]},
+            "per:b_new": {"org:so_tai_chinh_tinh_x": [(2024, None, True)]},
+        }
+
+    lk = FakeLinker()
+    cands = {"per:a_old", "per:b_new"}
+    roles = [("Giám đốc", "org:so_tai_chinh_tinh_x", None)]
+    # Bài báo năm 2021 -> phải ánh xạ đúng vào A (2019–2022)
+    pid_2021, via_2021 = disambiguate_person("Nguyễn Văn X", roles, {"org:so_tai_chinh_tinh_x"}, {"Tỉnh X"}, cands, 3, True, lk, doc_date="2021-06-15")
+    assert pid_2021 == "per:a_old" and "time_ok" in via_2021
+    # Bài báo năm 2026 -> phải ánh xạ đúng vào B (2024–nay)
+    pid_2026, via_2026 = disambiguate_person("Nguyễn Văn X", roles, {"org:so_tai_chinh_tinh_x"}, {"Tỉnh X"}, cands, 3, True, lk, doc_date="2026-05-10")
+    assert pid_2026 == "per:b_new" and "time_ok" in via_2026
+    # Bài báo năm 2026 ghi "nguyên Giám đốc" -> khớp thời gian nguyên chức với A (đã thôi chức năm 2022)
+    roles_former = [("nguyên Giám đốc", "org:so_tai_chinh_tinh_x", None)]
+    pid_former, via_former = disambiguate_person("Nguyễn Văn X", roles_former, {"org:so_tai_chinh_tinh_x"}, {"Tỉnh X"}, cands, 3, True, lk, doc_date="2026-05-10")
+    assert pid_former == "per:a_old" and "time_former" in via_former

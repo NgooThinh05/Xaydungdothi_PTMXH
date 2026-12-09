@@ -1,0 +1,552 @@
+name,action,from_id,to_id,reason
+Bùi Chí Tình,MERGED,per:news:bui_chi_tinh,per:news:bui_chi_tinh__ba_ria_vung_tau,news_bare_to_news_with_prov
+Bùi Duy Cường,MERGED,per:news:bui_duy_cuong,per:news:bui_duy_cuong__ha_noi,news_bare_to_news_with_prov
+Bùi Hoàng Minh,MERGED,per:news:bui_hoang_minh,per:news:bui_hoang_minh__hue,news_bare_to_news_with_prov
+Bùi Huy Thành,MERGED,per:news:bui_huy_thanh,per:news:bui_huy_thanh__lam_dong,news_bare_to_news_with_prov
+Bùi Huyền Mai,MERGED,per:news:bui_huyen_mai,per:news:bui_huyen_mai__ha_noi,news_bare_to_news_with_prov
+Bùi Hòa An,MERGED,per:news:bui_hoa_an,per:news:bui_hoa_an__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Bùi Hữu Toàn,MERGED,per:news:bui_huu_toan,per:news:bui_huu_toan__binh_duong,news_bare_to_news_with_prov
+Bùi Minh Thạnh,MERGED,per:news:bui_minh_thanh,per:news:bui_minh_thanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Bùi Quang Bình,KEPT_SEPARATE,per:news:bui_quang_binh__quang_ninh,per:bui_quang_binh,distinct_homonym_different_prov_or_org
+Bùi Thanh An,MERGED,per:news:bui_thanh_an,per:news:bui_thanh_an__nghe_an,news_bare_to_news_with_prov
+Bùi Thanh Nhân,MERGED,per:news:bui_thanh_nhan,per:news:bui_thanh_nhan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Bùi Thắng,MERGED,per:news:bui_thang,per:news:bui_thang__lam_dong,news_bare_to_news_with_prov
+Bùi Thị Hiền,MERGED,per:news:bui_thi_hien,per:news:bui_thi_hien__an_giang,news_bare_to_news_with_prov
+Bùi Thị Minh,MERGED,per:news:bui_thi_minh,per:news:bui_thi_minh__phu_tho,news_bare_to_news_context_match
+Bùi Thị Ngọc Hiếu,MERGED,per:news:bui_thi_ngoc_hieu,per:news:bui_thi_ngoc_hieu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Bùi Tuấn Hải,MERGED,per:news:bui_tuan_hai,per:news:bui_tuan_hai__tay_ninh,news_bare_to_news_with_prov
+Bùi Tá Hoàng Vũ,MERGED,per:news:bui_ta_hoang_vu,per:news:bui_ta_hoang_vu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Bùi Văn Lương,MERGED,per:news:bui_van_luong,per:news:bui_van_luong__thai_nguyen,news_bare_to_news_with_prov
+Bùi Xuân Cường,MERGED,per:news:bui_xuan_cuong,per:news:bui_xuan_cuong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Bùi Đình Long,MERGED,per:news:bui_dinh_long,per:news:bui_dinh_long__nghe_an,news_bare_to_news_with_prov
+Bạch Tuyết,MERGED,per:news:bach_tuyet,per:news:bach_tuyet__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Cao Minh Huyền,MERGED,per:news:cao_minh_huyen,per:news:cao_minh_huyen__nghe_an,news_bare_to_news_with_prov
+Cao Văn Chóng,MERGED,per:news:cao_van_chong,per:news:cao_van_chong__binh_duong,news_bare_to_news_with_prov
+Cao Văn Cường,MERGED,per:news:cao_van_cuong,per:news:cao_van_cuong__thanh_hoa,news_bare_to_news_with_prov
+Châu Ngô Anh Nhân,MERGED,per:news:chau_ngo_anh_nhan,per:news:chau_ngo_anh_nhan__khanh_hoa,news_bare_to_news_with_prov
+Châu Văn Hòa,MERGED,per:news:chau_van_hoa,per:news:chau_van_hoa__vinh_long,news_bare_to_news_with_prov
+Danh Tha,MERGED,per:news:danh_tha,per:news:danh_tha__an_giang,news_bare_to_news_with_prov
+Dương Hoàng Hương,MERGED,per:news:duong_hoang_huong,per:news:duong_hoang_huong__phu_tho,news_bare_to_news_with_prov
+Dương Hồng Thắng,MERGED,per:news:duong_hong_thang,per:news:duong_hong_thang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Dương Mah Tiệp,MERGED,per:news:duong_mah_tiep,per:news:duong_mah_tiep__gia_lai,news_bare_to_news_with_prov
+Dương Minh Dũng,MERGED,per:news:duong_minh_dung,per:news:duong_minh_dung__dong_nai,news_bare_to_news_with_prov
+Dương Thảo Hiền,MERGED,per:news:duong_thao_hien,per:news:duong_thao_hien__ba_ria_vung_tau,news_bare_to_news_with_prov
+Dương Trí Dũng,MERGED,per:news:duong_tri_dung,per:news:duong_tri_dung__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Dương Trọng Hiếu,MERGED,per:news:duong_trong_hieu,per:news:duong_trong_hieu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Dương Tấn Hiển,MERGED,per:news:duong_tan_hien,per:news:duong_tan_hien__can_tho,news_bare_to_news_with_prov
+Dương Văn Hạnh,MERGED,per:news:duong_van_hanh,per:news:duong_van_hanh__ba_ria_vung_tau,news_bare_to_news_with_prov
+Dương Văn Lượng,MERGED,per:news:duong_van_luong,per:news:duong_van_luong__thai_nguyen,news_bare_to_news_with_prov
+Dương Văn Phúc,MERGED,per:news:duong_van_phuc,per:news:duong_van_phuc__vinh_long,news_bare_to_news_with_prov
+Dương Vũ Nam,MERGED,per:news:duong_vu_nam,per:news:duong_vu_nam__ca_mau,news_bare_to_news_with_prov
+Dương Đức Trọng,MERGED,per:news:duong_duc_trong,per:news:duong_duc_trong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Dương Đức Tuấn,MERGED,per:news:duong_duc_tuan,per:news:duong_duc_tuan__ha_noi,news_bare_to_news_with_prov
+Giàng Quốc Hưng,MERGED,per:news:giang_quoc_hung,per:news:giang_quoc_hung__lao_cai,news_bare_to_news_with_prov
+Hoàng Gia Long,MERGED,per:news:hoang_gia_long,per:news:hoang_gia_long__tuyen_quang,news_bare_to_news_with_prov
+Hoàng Hải Minh,MERGED,per:news:hoang_hai_minh,per:news:hoang_hai_minh__hue,news_bare_to_news_with_prov
+Hoàng Minh Cường,MERGED,per:news:hoang_minh_cuong,per:news:hoang_minh_cuong__hai_phong,news_bare_to_news_with_prov
+Hoàng Nam,MERGED,per:news:hoang_nam,per:news:hoang_nam__quang_tri,news_bare_to_news_with_prov
+Hoàng Nguyên Dinh,MERGED,per:news:hoang_nguyen_dinh,per:news:hoang_nguyen_dinh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Hoàng Quốc Cường,MERGED,per:news:hoang_quoc_cuong,per:news:hoang_quoc_cuong__can_tho,news_bare_to_news_with_prov
+Hoàng Quốc Khánh,KEPT_SEPARATE,per:hoang_quoc_khanh_son_la,per:hoang_quoc_khanh_cao_bang,distinct_wikipedia_homonyms
+Huỳnh Anh Minh,MERGED,per:news:huynh_anh_minh,per:news:huynh_anh_minh__dong_nai,news_bare_to_news_with_prov
+Huỳnh Khánh Toàn,MERGED,per:news:huynh_khanh_toan,per:news:huynh_khanh_toan__da_nang,news_bare_to_news_with_prov
+Huỳnh Lê Như Trang,MERGED,per:news:huynh_le_nhu_trang,per:news:huynh_le_nhu_trang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Huỳnh Quốc Anh,MERGED,per:news:huynh_quoc_anh,per:news:huynh_quoc_anh__binh_duong,news_bare_to_news_with_prov
+Huỳnh Quốc Thái,MERGED,per:news:huynh_quoc_thai,per:news:huynh_quoc_thai__an_giang,news_bare_to_news_with_prov
+Huỳnh Thanh Khiết,MERGED,per:news:huynh_thanh_khiet,per:news:huynh_thanh_khiet__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Huỳnh Thanh Nhân,MERGED,per:news:huynh_thanh_nhan,per:news:huynh_thanh_nhan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Huỳnh Thị Thanh Phương,MERGED,per:news:huynh_thi_thanh_phuong,per:news:huynh_thi_thanh_phuong__binh_duong,news_bare_to_news_with_prov
+Huỳnh Việt Hòa,MERGED,per:news:huynh_viet_hoa,per:news:huynh_viet_hoa__can_tho,news_bare_to_news_with_prov
+Huỳnh Văn Sơn,MERGED,per:news:huynh_van_son,per:news:huynh_van_son__tay_ninh,news_bare_to_news_with_prov
+Huỳnh Văn Thanh,MERGED,per:news:huynh_van_thanh,per:news:huynh_van_thanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Hà Minh Hải,MERGED,per:news:ha_minh_hai,per:news:ha_minh_hai__ha_noi,news_bare_to_news_with_prov
+Hà Trọng Hải,MERGED,per:news:ha_trong_hai,per:news:ha_trong_hai__lai_chau,news_bare_to_news_with_prov
+Hà Văn Tuấn,MERGED,per:news:ha_van_tuan,per:news:ha_van_tuan__hue,news_bare_to_news_with_prov
+Hà Vũ Sơn,MERGED,per:news:ha_vu_son,per:news:ha_vu_son__can_tho,news_bare_to_news_with_prov
+Hồ An Phong,MERGED,per:news:ho_an_phong__quang_tri,per:ho_an_phong,news_prov_to_unique_wiki_central_or_prov
+Hồ Huy Thành,MERGED,per:news:ho_huy_thanh,per:news:ho_huy_thanh__ha_tinh,news_bare_to_news_with_prov
+Hồ Hồng Nguyên,MERGED,per:news:ho_hong_nguyen,per:news:ho_hong_nguyen__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Hồ Kỳ Minh,MERGED,per:news:ho_ky_minh,per:news:ho_ky_minh__da_nang,news_bare_to_news_with_prov
+Hồ Nghĩa Dũng,MERGED,per:news:ho_nghia_dung__gia_lai,per:ho_nghia_dung,news_prov_to_unique_wiki_central_or_prov
+Hồ Quang Bửu,MERGED,per:news:ho_quang_buu,per:news:ho_quang_buu__da_nang,news_bare_to_news_with_prov
+Hồ Thanh Hải,MERGED,per:news:ho_thanh_hai,per:news:ho_thanh_hai__quang_tri,news_bare_to_news_with_prov
+Hồ Thanh Sơn,MERGED,per:news:ho_thanh_son,per:news:ho_thanh_son__dong_nai,news_bare_to_news_with_prov
+Hồ Thanh Thủy,MERGED,per:news:ho_thanh_thuy,per:news:ho_thanh_thuy__ca_mau,news_bare_to_news_with_prov
+Hồ Thị Nguyên Thảo,MERGED,per:news:ho_thi_nguyen_thao,per:news:ho_thi_nguyen_thao__dak_lak,news_bare_to_news_with_prov
+Hồ Thị Ánh Tuyết,MERGED,per:news:ho_thi_anh_tuyet,per:news:ho_thi_anh_tuyet__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Hồ Trúc Thanh,MERGED,per:news:ho_truc_thanh,per:news:ho_truc_thanh__binh_duong,news_bare_to_news_with_prov
+Hồ Văn Thái,MERGED,per:news:ho_van_thai,per:ho_van_thai,news_bare_to_wiki_context_match
+Hồ Văn Điềm,MERGED,per:news:ho_van_diem,per:news:ho_van_diem__gia_lai,news_bare_to_news_with_prov
+Lâm Hải Giang,MERGED,per:news:lam_hai_giang,per:news:lam_hai_giang__gia_lai,news_bare_to_news_with_prov
+Lâm Phước Nguyên,MERGED,per:news:lam_phuoc_nguyen,per:news:lam_phuoc_nguyen__dong_thap,news_bare_to_news_context_match
+Lâm Thị Hương Thành,MERGED,per:news:lam_thi_huong_thanh,per:news:lam_thi_huong_thanh__bac_ninh,news_bare_to_news_with_prov
+Lâm Tiến Thạch,MERGED,per:news:lam_tien_thach,per:news:lam_tien_thach__can_tho,news_bare_to_news_with_prov
+Lâm Văn Bi,MERGED,per:news:lam_van_bi,per:news:lam_van_bi__ca_mau,news_bare_to_news_with_prov
+Lâm Đình Thắng,MERGED,per:news:lam_dinh_thang,per:news:lam_dinh_thang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lã Thanh Tân,MERGED,per:news:la_thanh_tan,per:news:la_thanh_tan__hai_phong,news_bare_to_news_with_prov
+Lê Anh Quân,MERGED,per:news:le_anh_quan,per:news:le_anh_quan__hai_phong,news_bare_to_news_with_prov
+Lê Anh Xuân,MERGED,per:news:le_anh_xuan,per:news:le_anh_xuan__thanh_hoa,news_bare_to_news_with_prov
+Lê Công Anh,MERGED,per:news:le_cong_anh,per:news:le_cong_anh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Công Lý,MERGED,per:news:le_cong_ly,per:news:le_cong_ly__can_tho,news_bare_to_news_with_prov
+Lê Hoàng Quân,MERGED,per:news:le_hoang_quan,per:le_hoang_quan,news_bare_no_prov_to_unique_wiki
+Lê Huyền,MERGED,per:news:le_huyen,per:news:le_huyen__khanh_hoa,news_bare_to_news_with_prov
+Lê Huỳnh Minh Tú,MERGED,per:news:le_huynh_minh_tu,per:news:le_huynh_minh_tu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Hà Luân,MERGED,per:news:le_ha_luan,per:news:le_ha_luan__dong_thap,news_bare_to_news_with_prov
+Lê Hồng Minh,MERGED,per:news:le_hong_minh,per:news:le_hong_minh__son_la,news_bare_to_news_with_prov
+Lê Hồng Sơn,MERGED,per:news:le_hong_son,per:news:le_hong_son__ha_noi,news_bare_to_news_with_prov
+Lê Kim Anh,MERGED,per:news:le_kim_anh,per:news:le_kim_anh__ha_noi,news_bare_to_news_with_prov
+Lê Minh Trung,MERGED,per:news:le_minh_trung,per:news:le_minh_trung__da_nang,news_bare_to_news_with_prov
+Lê Minh Tuấn,MERGED,per:news:le_minh_tuan,per:news:le_minh_tuan__can_tho,news_bare_to_news_with_prov
+Lê Mạnh Hà,MERGED,per:news:le_manh_ha__thanh_pho_ho_chi_minh,per:le_manh_ha,news_prov_to_unique_wiki_central_or_prov
+Lê Ngọc Hoàn,KEPT_SEPARATE,per:giuse_le_ngoc_hoan,per:le_ngoc_hoan,distinct_wikipedia_homonyms
+Lê Ngọc Khánh,MERGED,per:news:le_ngoc_khanh,per:news:le_ngoc_khanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Quang Hòa,MERGED,per:news:le_quang_hoa,per:news:le_quang_hoa__hung_yen,news_bare_to_news_with_prov
+Lê Quang Hùng,MERGED,per:news:le_quang_hung__thanh_hoa,per:le_quang_hung_chinh_khach,news_prov_to_wiki_org_match
+Lê Quang Nam,MERGED,per:news:le_quang_nam,per:news:le_quang_nam__da_nang,news_bare_to_news_with_prov
+Lê Quý Đôn,MERGED,per:news:le_quy_don,per:news:le_quy_don__da_nang,news_bare_to_news_with_prov
+Lê Sơn Phong,MERGED,per:news:le_son_phong,per:news:le_son_phong__da_nang,news_bare_to_news_with_prov
+Lê Thanh Dũng,MERGED,per:news:le_thanh_dung,per:news:le_thanh_dung__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Thanh Hải,KEPT_SEPARATE,per:le_thanh_hai_chinh_khach,per:le_thanh_hai_tuong_cong_an,distinct_wikipedia_homonyms
+Lê Thanh Minh,MERGED,per:news:le_thanh_minh,per:news:le_thanh_minh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Thanh Toàn,MERGED,per:news:le_thanh_toan,per:news:le_thanh_toan__binh_duong,news_bare_to_news_with_prov
+Lê Thị Hoài Chung,MERGED,per:news:le_thi_hoai_chung,per:news:le_thi_hoai_chung__nghe_an,news_bare_to_news_with_prov
+Lê Thị Huỳnh Mai,MERGED,per:news:le_thi_huynh_mai,per:news:le_thi_huynh_mai__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Thị Thanh,MERGED,per:news:le_thi_thanh,per:news:le_thi_thanh__quang_tri,news_bare_to_news_with_prov
+Lê Thụy Mỵ Châu,MERGED,per:news:le_thuy_my_chau,per:news:le_thuy_my_chau__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Tiến Dũng,MERGED,per:news:le_tien_dung,per:news:le_tien_dung__can_tho,news_bare_to_news_with_prov
+Lê Trung Hồ,MERGED,per:news:le_trung_ho,per:news:le_trung_ho__an_giang,news_bare_to_news_with_prov
+Lê Trung Kiên,MERGED,per:news:le_trung_kien,per:news:le_trung_kien__hai_phong,news_bare_to_news_with_prov
+Lê Trương Hiền Hòa,MERGED,per:news:le_truong_hien_hoa,per:news:le_truong_hien_hoa__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Lê Trọng Yên,MERGED,per:news:le_trong_yen,per:news:le_trong_yen__lam_dong,news_bare_to_news_with_prov
+Lê Tấn Cận,MERGED,per:news:le_tan_can,per:news:le_tan_can__ca_mau,news_bare_to_news_with_prov
+Lê Việt Thắng,MERGED,per:news:le_viet_thang,per:news:le_viet_thang__ca_mau,news_bare_to_news_with_prov
+Lê Văn Bảo,MERGED,per:news:le_van_bao,per:news:le_van_bao__quang_tri,news_bare_to_news_with_prov
+Lê Văn Danh,MERGED,per:news:le_van_danh,per:news:le_van_danh__ba_ria_vung_tau,news_bare_to_news_with_prov
+Lê Văn Dũng,MERGED,per:news:le_van_dung,per:le_van_dung_chinh_khach,news_bare_to_wiki_context_match
+Lê Văn Dũng,KEPT_SEPARATE,per:le_van_dung,per:le_van_dung_chinh_khach,distinct_wikipedia_homonyms
+Lê Văn Lương,MERGED,per:news:le_van_luong,per:le_van_luong_sinh_nam_1968,news_bare_to_wiki_context_match
+Lê Văn Lương,MERGED,per:news:le_van_luong__dien_bien,per:le_van_luong_sinh_nam_1968,news_prov_to_wiki_org_match
+Lê Văn Lương,KEPT_SEPARATE,per:news:le_van_luong__lai_chau,per:le_van_luong_sinh_nam_1968,distinct_homonym_different_prov_or_org
+Lê Văn Phước,MERGED,per:news:le_van_phuoc,per:news:le_van_phuoc__an_giang,news_bare_to_news_with_prov
+Lê Văn Sử,MERGED,per:news:le_van_su,per:news:le_van_su__ca_mau,news_bare_to_news_with_prov
+Lê Văn Thành,MERGED,per:news:le_van_thanh,per:le_van_thanh_chinh_khach,news_bare_to_wiki_context_match
+Lê Văn Thành,KEPT_SEPARATE,per:le_van_thanh_ha_tay,per:le_van_thanh_chinh_khach,distinct_wikipedia_homonyms
+Lê Văn Trung,MERGED,per:news:le_van_trung,per:news:le_van_trung__da_nang,news_bare_to_news_with_prov
+Lê Văn Tuấn,MERGED,per:news:le_van_tuan,per:news:le_van_tuan__ninh_binh,news_bare_to_news_with_prov
+Lê Văn Ánh,MERGED,per:news:le_van_anh,per:news:le_van_anh__quang_ninh,news_bare_to_news_with_prov
+Lê Xuân Lợi,MERGED,per:news:le_xuan_loi,per:news:le_xuan_loi__bac_ninh,news_bare_to_news_with_prov
+Lê Đức Giang,MERGED,per:news:le_duc_giang,per:news:le_duc_giang__thanh_hoa,news_bare_to_news_with_prov
+Lê Đức Tiến,MERGED,per:news:le_duc_tien,per:news:le_duc_tien__quang_tri,news_bare_to_news_with_prov
+Lò Minh Hùng,MERGED,per:news:lo_minh_hung,per:news:lo_minh_hung__son_la,news_bare_to_news_with_prov
+Lý Công Bắc,MERGED,per:news:ly_cong_bac,per:news:ly_cong_bac__ca_mau,news_bare_to_news_with_prov
+Lưu Nam Tiến,MERGED,per:news:luu_nam_tien,per:news:luu_nam_tien__ha_noi,news_bare_to_news_with_prov
+Lương Cường,MERGED,per:news:luong_cuong,per:luong_cuong,news_bare_to_wiki_context_match
+Lương Tam Quang,MERGED,per:news:luong_tam_quang,per:luong_tam_quang,news_bare_to_wiki_context_match
+Lương Trọng Quỳnh,MERGED,per:news:luong_trong_quynh,per:news:luong_trong_quynh__lang_son,news_bare_to_news_with_prov
+Lương Tuấn Hùng,MERGED,per:news:luong_tuan_hung,per:news:luong_tuan_hung__cao_bang,news_bare_to_news_with_prov
+Lại Thanh Sơn,MERGED,per:news:lai_thanh_son,per:news:lai_thanh_son__bac_ninh,news_bare_to_news_with_prov
+Lại Thế Nguyên,MERGED,per:news:lai_the_nguyen,per:news:lai_the_nguyen__thanh_hoa,news_bare_to_news_with_prov
+Lữ Ngọc Bình,MERGED,per:news:lu_ngoc_binh,per:news:lu_ngoc_binh__quang_ngai,news_bare_to_news_with_prov
+Mai Bá Trước,MERGED,per:news:mai_ba_truoc,per:news:mai_ba_truoc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Mai Hùng Dũng,MERGED,per:news:mai_hung_dung,per:news:mai_hung_dung__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Mai Mạnh Toàn,MERGED,per:news:mai_manh_toan,per:news:mai_manh_toan__dak_lak,news_bare_to_news_with_prov
+Mai Sơn,MERGED,per:news:mai_son,per:news:mai_son__bac_ninh,news_bare_to_news_with_prov
+Mai Trung Hưng,MERGED,per:news:mai_trung_hung,per:news:mai_trung_hung__ba_ria_vung_tau,news_bare_to_news_with_prov
+Mai Trọng Nhuận,MERGED,per:news:mai_trong_nhuan__ha_noi,per:mai_trong_nhuan,news_prov_to_unique_wiki_central_or_prov
+Mai Văn Tân,MERGED,per:news:mai_van_tan,per:news:mai_van_tan__can_tho,news_bare_to_news_with_prov
+Mai Xuân Liêm,MERGED,per:news:mai_xuan_liem,per:news:mai_xuan_liem__thanh_hoa,news_bare_to_news_with_prov
+Mã Thị Tươi,MERGED,per:news:ma_thi_tuoi,per:news:ma_thi_tuoi__can_tho,news_bare_to_news_with_prov
+Nghiêm Xuân Cường,MERGED,per:news:nghiem_xuan_cuong,per:news:nghiem_xuan_cuong__quang_ninh,news_bare_to_news_with_prov
+Nguyễn Anh Chức,MERGED,per:news:nguyen_anh_chuc,per:news:nguyen_anh_chuc__ninh_binh,news_bare_to_news_with_prov
+Nguyễn Anh Dũng,MERGED,per:news:nguyen_anh_dung__thanh_pho_ho_chi_minh,per:nguyen_anh_dung_chinh_khach,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Anh Minh,MERGED,per:news:nguyen_anh_minh,per:news:nguyen_anh_minh__binh_duong,news_bare_to_news_with_prov
+Nguyễn Anh Tuấn,MERGED,per:news:nguyen_anh_tuan,per:nguyen_anh_tuan_chinh_khach,news_bare_to_wiki_context_match
+Nguyễn Anh Tuấn,KEPT_SEPARATE,per:news:nguyen_anh_tuan__dong_nai,per:nguyen_anh_tuan_chinh_khach|per:nguyen_anh_tuan_ha_noi|per:nguyen_anh_tuan_thai_binh,distinct_homonym_different_prov_or_org
+Nguyễn Anh Tuấn,KEPT_SEPARATE,per:nguyen_anh_tuan_chinh_khach,per:nguyen_anh_tuan_ha_noi|per:nguyen_anh_tuan_thai_binh,distinct_wikipedia_homonyms
+Nguyễn Bảo Quốc,MERGED,per:news:nguyen_bao_quoc,per:news:nguyen_bao_quoc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Bắc Nam,MERGED,per:news:nguyen_bac_nam,per:news:nguyen_bac_nam__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Cao Phúc,MERGED,per:news:nguyen_cao_phuc,per:news:nguyen_cao_phuc__quang_ngai,news_bare_to_news_with_prov
+Nguyễn Cao Sơn,MERGED,per:news:nguyen_cao_son,per:news:nguyen_cao_son__ninh_binh,news_bare_to_news_with_prov
+Nguyễn Chiến Thắng,KEPT_SEPARATE,per:news:nguyen_chien_thang__quang_tri,per:nguyen_chien_thang,distinct_homonym_different_prov_or_org
+Nguyễn Chí Dũng,KEPT_SEPARATE,per:nguyen_chi_dung_chinh_khach,per:nguyen_chi_dung_thieu_tuong,distinct_wikipedia_homonyms
+Nguyễn Chí Hiến,MERGED,per:news:nguyen_chi_hien,per:news:nguyen_chi_hien__dak_lak,news_bare_to_news_with_prov
+Nguyễn Chí Thành,KEPT_SEPARATE,per:nguyen_chi_thanh_tong_cuc_an_ninh,per:nguyen_chi_thanh_giam_doc_cong_an,distinct_wikipedia_homonyms
+Nguyễn Chí Trung,MERGED,per:news:nguyen_chi_trung,per:news:nguyen_chi_trung__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Chí Tài,MERGED,per:news:nguyen_chi_tai,per:news:nguyen_chi_tai__hue,news_bare_to_news_with_prov
+Nguyễn Công Hoàng,MERGED,per:news:nguyen_cong_hoang__quang_ngai,per:nguyen_cong_hoang,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Công Vinh,MERGED,per:news:nguyen_cong_vinh,per:news:nguyen_cong_vinh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Cảnh Toàn,MERGED,per:news:nguyen_canh_toan,per:news:nguyen_canh_toan__lang_son,news_bare_to_news_with_prov
+Nguyễn Doãn Toản,MERGED,per:news:nguyen_doan_toan,per:news:nguyen_doan_toan__ha_noi,news_bare_to_news_with_prov
+Nguyễn Duy Quang,MERGED,per:news:nguyen_duy_quang,per:news:nguyen_duy_quang__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Duy Tân,MERGED,per:news:nguyen_duy_tan,per:news:nguyen_duy_tan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Hiệu,MERGED,per:news:nguyen_hieu,per:news:nguyen_hieu__ha_noi,news_bare_to_news_with_prov
+Nguyễn Hoàng Bảo Trân,MERGED,per:news:nguyen_hoang_bao_tran,per:news:nguyen_hoang_bao_tran__binh_duong,news_bare_to_news_with_prov
+Nguyễn Hoàng Hải,MERGED,per:news:nguyen_hoang_hai,per:news:nguyen_hoang_hai__ha_noi,news_bare_to_news_with_prov
+Nguyễn Hoàng Thông,MERGED,per:news:nguyen_hoang_thong,per:news:nguyen_hoang_thong__an_giang,news_bare_to_news_with_prov
+Nguyễn Huy Dũng,MERGED,per:news:nguyen_huy_dung__thai_nguyen,per:nguyen_huy_dung,news_prov_to_wiki_org_match
+Nguyễn Huy Ngọc,MERGED,per:news:nguyen_huy_ngoc,per:news:nguyen_huy_ngoc__phu_tho,news_bare_to_news_with_prov
+Nguyễn Hùng Nam,MERGED,per:news:nguyen_hung_nam,per:news:nguyen_hung_nam__hung_yen,news_bare_to_news_with_prov
+Nguyễn Hạnh Chung,MERGED,per:news:nguyen_hanh_chung,per:news:nguyen_hanh_chung__bac_ninh,news_bare_to_news_with_prov
+Nguyễn Hồng Chương,MERGED,per:news:nguyen_hong_chuong,per:news:nguyen_hong_chuong__binh_duong,news_bare_to_news_with_prov
+Nguyễn Hồng Ky,MERGED,per:news:nguyen_hong_ky,per:news:nguyen_hong_ky__ha_noi,news_bare_to_news_with_prov
+Nguyễn Hồng Lĩnh,MERGED,per:news:nguyen_hong_linh__ha_tinh,per:nguyen_hong_linh,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Hồng Nhung,MERGED,per:news:nguyen_hong_nhung,per:news:nguyen_hong_nhung__phu_tho,news_bare_to_news_with_prov
+Nguyễn Hồng Phương,MERGED,per:news:nguyen_hong_phuong,per:news:nguyen_hong_phuong__quang_tri,news_bare_to_news_with_prov
+Nguyễn Hồng Quang,MERGED,per:news:nguyen_hong_quang,per:news:nguyen_hong_quang__da_nang,news_bare_to_news_with_prov
+Nguyễn Hồng Sơn,MERGED,per:news:nguyen_hong_son__tay_ninh,per:nguyen_hong_son_hung_yen,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Hữu Hợp,MERGED,per:news:nguyen_huu_hop,per:news:nguyen_huu_hop__da_nang,news_bare_to_news_with_prov
+Nguyễn Hữu Phước,MERGED,per:news:nguyen_huu_phuoc,per:news:nguyen_huu_phuoc__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Hữu Thành,MERGED,per:news:nguyen_huu_thanh,per:news:nguyen_huu_thanh__bac_ninh,news_bare_to_news_with_prov
+Nguyễn Hữu Yên,MERGED,per:news:nguyen_huu_yen,per:news:nguyen_huu_yen__binh_duong,news_bare_to_news_with_prov
+Nguyễn Hữu Đức,KEPT_SEPARATE,per:nguyen_huu_duc_ha_noi,per:nguyen_huu_duc_dong_thap,distinct_wikipedia_homonyms
+Nguyễn Khánh Toàn,MERGED,per:news:nguyen_khanh_toan__binh_duong,per:nguyen_khanh_toan_thuong_tuong,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Khắc Hiếu,MERGED,per:news:nguyen_khac_hieu,per:news:nguyen_khac_hieu__phu_tho,news_bare_to_news_with_prov
+Nguyễn Khắc Hà,MERGED,per:news:nguyen_khac_ha,per:news:nguyen_khac_ha__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Kim Long,MERGED,per:news:nguyen_kim_long,per:news:nguyen_kim_long__dong_nai,news_bare_to_news_with_prov
+Nguyễn Kế Toại,MERGED,per:news:nguyen_ke_toai,per:news:nguyen_ke_toai__ba_ria_vung_tau,news_bare_to_news_with_prov
+Nguyễn Kỳ,MERGED,per:news:nguyen_ky,per:news:nguyen_ky__ba_ria_vung_tau,news_bare_to_news_with_prov
+Nguyễn Long Biên,MERGED,per:news:nguyen_long_bien,per:news:nguyen_long_bien__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Lê Huy,MERGED,per:news:nguyen_le_huy,per:news:nguyen_le_huy__hung_yen,news_bare_to_news_with_prov
+Nguyễn Lưu Trung,MERGED,per:news:nguyen_luu_trung,per:news:nguyen_luu_trung__an_giang,news_bare_to_news_with_prov
+Nguyễn Lương Thành,MERGED,per:news:nguyen_luong_thanh,per:news:nguyen_luong_thanh__bac_ninh,news_bare_to_news_with_prov
+Nguyễn Lộc Hà,MERGED,per:news:nguyen_loc_ha,per:news:nguyen_loc_ha__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Minh,MERGED,per:news:nguyen_minh,per:news:nguyen_minh__lam_dong,news_bare_to_news_with_prov
+Nguyễn Minh Dũng,MERGED,per:news:nguyen_minh_dung,per:news:nguyen_minh_dung__vinh_long,news_bare_to_news_with_prov
+Nguyễn Minh Hùng,MERGED,per:news:nguyen_minh_hung,per:news:nguyen_minh_hung__hai_phong,news_bare_to_news_with_prov
+Nguyễn Minh Hải,MERGED,per:news:nguyen_minh_hai,per:news:nguyen_minh_hai__ninh_binh,news_bare_to_news_with_prov
+Nguyễn Minh Luân,MERGED,per:news:nguyen_minh_luan,per:news:nguyen_minh_luan__ca_mau,news_bare_to_news_with_prov
+Nguyễn Minh Lâm,MERGED,per:news:nguyen_minh_lam,per:news:nguyen_minh_lam__tay_ninh,news_bare_to_news_with_prov
+Nguyễn Minh Nhựt,MERGED,per:news:nguyen_minh_nhut,per:news:nguyen_minh_nhut__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Minh Phú,MERGED,per:news:nguyen_minh_phu,per:news:nguyen_minh_phu__dien_bien,news_bare_to_news_with_prov
+Nguyễn Minh Quang,KEPT_SEPARATE,per:nguyen_minh_quang_bo_truong,per:nguyen_minh_quang_hai_phong,distinct_wikipedia_homonyms
+Nguyễn Minh Thư,MERGED,per:news:nguyen_minh_thu,per:news:nguyen_minh_thu__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Minh Triết,MERGED,per:news:nguyen_minh_triet,per:nguyen_minh_triet_sinh_nam_1988,news_bare_to_wiki_context_match
+Nguyễn Minh Triết,KEPT_SEPARATE,per:news:nguyen_minh_triet__thanh_pho_ho_chi_minh,per:nguyen_minh_triet|per:nguyen_minh_triet_sinh_nam_1988,distinct_homonym_different_prov_or_org
+Nguyễn Minh Triết,KEPT_SEPARATE,per:nguyen_minh_triet,per:nguyen_minh_triet_sinh_nam_1988,distinct_wikipedia_homonyms
+Nguyễn Minh Tuấn,MERGED,per:news:nguyen_minh_tuan__can_tho,per:nguyen_minh_tuan,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Minh Vũ,KEPT_SEPARATE,per:nguyen_minh_vu_nha_ngoai_giao_sinh_nam_1976,per:nguyen_minh_vu_nha_ngoai_giao_sinh_nam_1965,distinct_wikipedia_homonyms
+Nguyễn Mạnh Cường,MERGED,per:news:nguyen_manh_cuong,per:nguyen_manh_cuong_nghe_an,news_bare_to_wiki_context_match
+Nguyễn Mạnh Cường,MERGED,per:news:nguyen_manh_cuong__thanh_pho_ho_chi_minh,per:nguyen_manh_cuong_nghe_an,news_prov_to_wiki_org_match
+Nguyễn Mạnh Cường,KEPT_SEPARATE,per:nguyen_manh_cuong_nam_dinh,per:nguyen_manh_cuong_nghe_an,distinct_wikipedia_homonyms
+Nguyễn Mạnh Dũng,KEPT_SEPARATE,per:nguyen_manh_dung_chinh_khach,per:nguyen_manh_dung_tuong|per:nguyen_manh_dung_nha_ngoai_giao,distinct_wikipedia_homonyms
+Nguyễn Mạnh Hùng,MERGED,per:news:nguyen_manh_hung,per:news:nguyen_manh_hung__tay_ninh,news_bare_to_news_context_match
+Nguyễn Mạnh Hùng,MERGED,per:news:nguyen_manh_hung__tay_ninh,per:nguyen_manh_hung_vinh_long,news_prov_to_wiki_org_match
+Nguyễn Mạnh Hùng,KEPT_SEPARATE,per:news:nguyen_manh_hung__hung_yen,per:nguyen_manh_hung_thieu_tuong|per:nguyen_manh_hung_ha_tinh|per:nguyen_manh_hung_hai_duong|per:nguyen_manh_hung_vinh_long|per:nguyen_manh_hung_ha_noi,distinct_homonym_different_prov_or_org
+Nguyễn Mạnh Hùng,KEPT_SEPARATE,per:nguyen_manh_hung_thieu_tuong,per:nguyen_manh_hung_ha_tinh|per:nguyen_manh_hung_hai_duong|per:nguyen_manh_hung_vinh_long|per:nguyen_manh_hung_ha_noi,distinct_wikipedia_homonyms
+Nguyễn Mạnh Quyền,MERGED,per:news:nguyen_manh_quyen,per:news:nguyen_manh_quyen__hung_yen,news_bare_to_news_context_match
+Nguyễn Mạnh Tuấn,MERGED,per:news:nguyen_manh_tuan,per:news:nguyen_manh_tuan__tuyen_quang,news_bare_to_news_with_prov
+Nguyễn Nam Nhân,MERGED,per:news:nguyen_nam_nhan,per:news:nguyen_nam_nhan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Nguyên Phương,MERGED,per:news:nguyen_nguyen_phuong,per:news:nguyen_nguyen_phuong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Ngọc Hằng,MERGED,per:news:nguyen_ngoc_hang,per:news:nguyen_ngoc_hang__binh_duong,news_bare_to_news_with_prov
+Nguyễn Ngọc Hồi,MERGED,per:news:nguyen_ngoc_hoi,per:news:nguyen_ngoc_hoi__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Ngọc Lương,MERGED,per:news:nguyen_ngoc_luong,per:news:nguyen_ngoc_luong__gia_lai,news_bare_to_news_with_prov
+Nguyễn Ngọc Phúc,KEPT_SEPARATE,per:news:nguyen_ngoc_phuc__lam_dong,per:nguyen_ngoc_phuc,distinct_homonym_different_prov_or_org
+Nguyễn Ngọc Sâm,MERGED,per:news:nguyen_ngoc_sam,per:news:nguyen_ngoc_sam__quang_ngai,news_bare_to_news_with_prov
+Nguyễn Ngọc Thúy,MERGED,per:news:nguyen_ngoc_thuy,per:news:nguyen_ngoc_thuy__binh_duong,news_bare_to_news_with_prov
+Nguyễn Ngọc Thảo,MERGED,per:news:nguyen_ngoc_thao,per:news:nguyen_ngoc_thao__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Ngọc Vân,KEPT_SEPARATE,per:nguyen_ngoc_van,per:nguyen_ngoc_van_phu_tho,distinct_wikipedia_homonyms
+Nguyễn Nhật Trường,MERGED,per:news:nguyen_nhat_truong,per:news:nguyen_nhat_truong__an_giang,news_bare_to_news_with_prov
+Nguyễn Phước Thiện,MERGED,per:news:nguyen_phuoc_thien,per:news:nguyen_phuoc_thien__dong_thap,news_bare_to_news_with_prov
+Nguyễn Phạm Duy Trang,MERGED,per:news:nguyen_pham_duy_trang,per:news:nguyen_pham_duy_trang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Quang Phúc,MERGED,per:news:nguyen_quang_phuc,per:news:nguyen_quang_phuc__hai_phong,news_bare_to_news_with_prov
+Nguyễn Quốc Tuấn,MERGED,per:news:nguyen_quoc_tuan,per:news:nguyen_quoc_tuan__ha_tinh,news_bare_to_news_with_prov
+Nguyễn Quốc Đoàn,MERGED,per:news:nguyen_quoc_doan__tuyen_quang,per:nguyen_quoc_doan,news_prov_to_wiki_org_match
+Nguyễn Quỳnh Nga,MERGED,per:news:nguyen_quynh_nga,per:news:nguyen_quynh_nga__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Quỳnh Thiện,MERGED,per:news:nguyen_quynh_thien,per:news:nguyen_quynh_thien__vinh_long,news_bare_to_news_with_prov
+Nguyễn Sinh Nhật Tân,MERGED,per:news:nguyen_sinh_nhat_tan,per:news:nguyen_sinh_nhat_tan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Thanh An,MERGED,per:news:nguyen_thanh_an,per:news:nguyen_thanh_an__binh_duong,news_bare_to_news_with_prov
+Nguyễn Thanh Bình,MERGED,per:news:nguyen_thanh_binh,per:nguyen_thanh_binh_an_giang,news_bare_to_wiki_context_match
+Nguyễn Thanh Bình,KEPT_SEPARATE,per:news:nguyen_thanh_binh__ninh_binh,per:nguyen_thanh_binh_ha_tinh|per:nguyen_thanh_binh_tra_vinh|per:nguyen_thanh_binh_an_giang,distinct_homonym_different_prov_or_org
+Nguyễn Thanh Bình,KEPT_SEPARATE,per:news:nguyen_thanh_binh__thai_nguyen,per:nguyen_thanh_binh_ha_tinh|per:nguyen_thanh_binh_tra_vinh|per:nguyen_thanh_binh_an_giang,distinct_homonym_different_prov_or_org
+Nguyễn Thanh Bình,KEPT_SEPARATE,per:nguyen_thanh_binh_ha_tinh,per:nguyen_thanh_binh_tra_vinh|per:nguyen_thanh_binh_an_giang,distinct_wikipedia_homonyms
+Nguyễn Thanh Hải,MERGED,per:news:nguyen_thanh_hai__tay_ninh,per:nguyen_thanh_hai_tay_ninh,news_prov_to_wiki_org_match
+Nguyễn Thanh Hải,KEPT_SEPARATE,per:nguyen_thanh_hai_nu_chinh_khach,per:nguyen_thanh_hai_tay_ninh,distinct_wikipedia_homonyms
+Nguyễn Thanh Hồng,MERGED,per:news:nguyen_thanh_hong__da_nang,per:nguyen_thanh_hong,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Thanh Liêm,MERGED,per:news:nguyen_thanh_liem,per:news:nguyen_thanh_liem__ca_mau,news_bare_to_news_with_prov
+Nguyễn Thanh Phong,MERGED,per:news:nguyen_thanh_phong,per:news:nguyen_thanh_phong__an_giang,news_bare_to_news_context_match
+Nguyễn Thanh Sơn,KEPT_SEPARATE,per:nguyen_thanh_son_can_tho,per:nguyen_thanh_son_kien_giang|per:nguyen_thanh_son_nha_ngoai_giao|per:nguyen_thanh_son_tuong_cong_an|per:nguyen_thanh_son_ninh_binh,distinct_wikipedia_homonyms
+Nguyễn Thanh Thuận,MERGED,per:news:nguyen_thanh_thuan,per:news:nguyen_thanh_thuan__binh_duong,news_bare_to_news_with_prov
+Nguyễn Thanh Trường,MERGED,per:news:nguyen_thanh_truong,per:news:nguyen_thanh_truong__hung_yen,news_bare_to_news_with_prov
+Nguyễn Thanh Tuấn,MERGED,per:news:nguyen_thanh_tuan,per:nguyen_thanh_tuan_sinh_nam_1976,news_bare_to_wiki_context_match
+Nguyễn Thanh Tuấn,KEPT_SEPARATE,per:nguyen_thanh_tuan,per:nguyen_thanh_tuan_sinh_nam_1976,distinct_wikipedia_homonyms
+Nguyễn Thanh Tùng,KEPT_SEPARATE,per:news:nguyen_thanh_tung__ha_noi,per:nguyen_thanh_tung_binh_dinh|per:nguyen_thanh_tung_trung_tuong,distinct_homonym_different_prov_or_org
+Nguyễn Thanh Tùng,KEPT_SEPARATE,per:nguyen_thanh_tung_binh_dinh,per:nguyen_thanh_tung_trung_tuong,distinct_wikipedia_homonyms
+Nguyễn Thiên Văn,MERGED,per:news:nguyen_thien_van,per:news:nguyen_thien_van__dak_lak,news_bare_to_news_with_prov
+Nguyễn Thiện Nhơn,MERGED,per:news:nguyen_thien_nhon,per:news:nguyen_thien_nhon__can_tho,news_bare_to_news_with_prov
+Nguyễn Thành Công,MERGED,per:news:nguyen_thanh_cong__son_la,per:nguyen_thanh_cong,news_prov_to_wiki_org_match
+Nguyễn Thành Diệu,MERGED,per:news:nguyen_thanh_dieu,per:news:nguyen_thanh_dieu__dong_thap,news_bare_to_news_with_prov
+Nguyễn Thành Long,MERGED,per:news:nguyen_thanh_long__ha_noi,per:nguyen_thanh_long_sinh_1960,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Thành Phú,MERGED,per:news:nguyen_thanh_phu,per:news:nguyen_thanh_phu__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Thành Trung,MERGED,per:news:nguyen_thanh_trung__thanh_pho_ho_chi_minh,per:nguyen_thanh_trung_chinh_khach,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Thành Trung,MERGED,per:news:nguyen_thanh_trung__ba_ria_vung_tau,per:nguyen_thanh_trung_chinh_khach,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Thành Tài,KEPT_SEPARATE,per:news:nguyen_thanh_tai__binh_duong,per:nguyen_thanh_tai,distinct_homonym_different_prov_or_org
+Nguyễn Thái Nhàn,MERGED,per:news:nguyen_thai_nhan,per:news:nguyen_thai_nhan__ha_noi,news_bare_to_news_with_prov
+Nguyễn Thái Sinh,MERGED,per:news:nguyen_thai_sinh,per:news:nguyen_thai_sinh__ba_ria_vung_tau,news_bare_to_news_with_prov
+Nguyễn Thúc Linh,MERGED,per:news:nguyen_thuc_linh,per:news:nguyen_thuc_linh__an_giang,news_bare_to_news_with_prov
+Nguyễn Thế Hiệp,MERGED,per:news:nguyen_the_hiep,per:news:nguyen_the_hiep__ha_noi,news_bare_to_news_with_prov
+Nguyễn Thế Hùng,MERGED,per:news:nguyen_the_hung,per:news:nguyen_the_hung__khanh_hoa,news_bare_to_news_with_prov
+Nguyễn Thế Phước,MERGED,per:news:nguyen_the_phuoc,per:news:nguyen_the_phuoc__lao_cai,news_bare_to_news_with_prov
+Nguyễn Thị Anh Thi,MERGED,per:news:nguyen_thi_anh_thi,per:news:nguyen_thi_anh_thi__da_nang,news_bare_to_news_with_prov
+Nguyễn Thị Bé Mười,MERGED,per:news:nguyen_thi_be_muoi,per:news:nguyen_thi_be_muoi__vinh_long,news_bare_to_news_with_prov
+Nguyễn Thị Bích Ngọc,KEPT_SEPARATE,per:nguyen_thi_bich_ngoc,per:nguyen_thi_bich_ngoc_chinh_khach_sinh_1971,distinct_wikipedia_homonyms
+Nguyễn Thị Bích Thảo,MERGED,per:news:nguyen_thi_bich_thao,per:news:nguyen_thi_bich_thao__hue,news_bare_to_news_with_prov
+Nguyễn Thị Hoàng,MERGED,per:news:nguyen_thi_hoang,per:news:nguyen_thi_hoang__dong_nai,news_bare_to_news_with_prov
+Nguyễn Thị Hạnh,MERGED,per:news:nguyen_thi_hanh,per:news:nguyen_thi_hanh__quang_ninh,news_bare_to_news_with_prov
+Nguyễn Thị Hồng Hạnh,MERGED,per:news:nguyen_thi_hong_hanh,per:news:nguyen_thi_hong_hanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Thị Hồng Thắm,MERGED,per:news:nguyen_thi_hong_tham,per:news:nguyen_thi_hong_tham__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Thị Hội An,MERGED,per:news:nguyen_thi_hoi_an,per:news:nguyen_thi_hoi_an__da_nang,news_bare_to_news_with_prov
+Nguyễn Thị Kim Huệ,MERGED,per:news:nguyen_thi_kim_hue,per:news:nguyen_thi_kim_hue__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Thị Kim Ngọc,MERGED,per:news:nguyen_thi_kim_ngoc,per:news:nguyen_thi_kim_ngoc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Thị Kim Thoa,MERGED,per:news:nguyen_thi_kim_thoa,per:news:nguyen_thi_kim_thoa__vinh_long,news_bare_to_news_with_prov
+Nguyễn Thị Loan,MERGED,per:news:nguyen_thi_loan,per:news:nguyen_thi_loan__thai_nguyen,news_bare_to_news_with_prov
+Nguyễn Thị Minh Thúy,MERGED,per:news:nguyen_thi_minh_thuy,per:news:nguyen_thi_minh_thuy__an_giang,news_bare_to_news_with_prov
+Nguyễn Thị Nguyệt,MERGED,per:news:nguyen_thi_nguyet,per:news:nguyen_thi_nguyet__ha_tinh,news_bare_to_news_with_prov
+Nguyễn Thị Ngọc Dung,MERGED,per:news:nguyen_thi_ngoc_dung,per:news:nguyen_thi_ngoc_dung__vinh_long,news_bare_to_news_with_prov
+Nguyễn Thị Ngọc Yến,MERGED,per:news:nguyen_thi_ngoc_yen,per:news:nguyen_thi_ngoc_yen__ba_ria_vung_tau,news_bare_to_news_with_prov
+Nguyễn Thị Ngọc Điệp,MERGED,per:news:nguyen_thi_ngoc_diep,per:news:nguyen_thi_ngoc_diep__can_tho,news_bare_to_news_with_prov
+Nguyễn Thị Phương Thảo,MERGED,per:news:nguyen_thi_phuong_thao,per:news:nguyen_thi_phuong_thao__lam_dong,news_bare_to_news_with_prov
+Nguyễn Thị Quyên,MERGED,per:news:nguyen_thi_quyen,per:news:nguyen_thi_quyen__ha_tinh,news_bare_to_news_with_prov
+Nguyễn Thị Thanh Lịch,MERGED,per:news:nguyen_thi_thanh_lich,per:news:nguyen_thi_thanh_lich__gia_lai,news_bare_to_news_with_prov
+Nguyễn Thị Thanh Thúy,MERGED,per:news:nguyen_thi_thanh_thuy,per:news:nguyen_thi_thanh_thuy__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Thị Thu Hà,MERGED,per:news:nguyen_thi_thu_ha,per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1970,news_bare_to_wiki_context_match
+Nguyễn Thị Thu Hà,KEPT_SEPARATE,per:news:nguyen_thi_thu_ha__lao_cai,per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1970|per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1956|per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1978,distinct_homonym_different_prov_or_org
+Nguyễn Thị Thu Hà,KEPT_SEPARATE,per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1970,per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1956|per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1978,distinct_wikipedia_homonyms
+Nguyễn Thị Thu Lan,MERGED,per:news:nguyen_thi_thu_lan,per:news:nguyen_thi_thu_lan__da_nang,news_bare_to_news_with_prov
+Nguyễn Thị Thu Thủy,KEPT_SEPARATE,per:nguyen_thi_thu_thuy_tay_ninh,per:nguyen_thi_thu_thuy_binh_dinh,distinct_wikipedia_homonyms
+Nguyễn Thị Thùy Linh,MERGED,per:news:nguyen_thi_thuy_linh,per:news:nguyen_thi_thuy_linh__can_tho,news_bare_to_news_with_prov
+Nguyễn Thị Thúy,MERGED,per:news:nguyen_thi_thuy,per:news:nguyen_thi_thuy__quang_ninh,news_bare_to_news_with_prov
+Nguyễn Tiến Nam,MERGED,per:news:nguyen_tien_nam__hue,per:nguyen_tien_nam,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Tiến Nhường,MERGED,per:news:nguyen_tien_nhuong,per:news:nguyen_tien_nhuong__bac_ninh,news_bare_to_news_with_prov
+Nguyễn Tiến Tăng,MERGED,per:news:nguyen_tien_tang,per:news:nguyen_tien_tang__kon_tum,news_bare_to_news_with_prov
+Nguyễn Tiến Đạt,MERGED,per:news:nguyen_tien_dat,per:news:nguyen_tien_dat__ha_noi,news_bare_to_news_with_prov
+Nguyễn Toàn Thắng,MERGED,per:news:nguyen_toan_thang,per:news:nguyen_toan_thang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Trường Giang,KEPT_SEPARATE,per:news:nguyen_truong_giang__vinh_long,per:nguyen_truong_giang,distinct_homonym_different_prov_or_org
+Nguyễn Trường Nhật Phượng,MERGED,per:news:nguyen_truong_nhat_phuong,per:news:nguyen_truong_nhat_phuong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Trường Thi,MERGED,per:news:nguyen_truong_thi,per:news:nguyen_truong_thi__binh_duong,news_bare_to_news_with_prov
+Nguyễn Trần Quang,MERGED,per:news:nguyen_tran_quang,per:news:nguyen_tran_quang__ha_noi,news_bare_to_news_with_prov
+Nguyễn Trọng Diện,MERGED,per:news:nguyen_trong_dien,per:news:nguyen_trong_dien__ha_noi,news_bare_to_news_with_prov
+Nguyễn Tuấn Anh,MERGED,per:news:nguyen_tuan_anh,per:news:nguyen_tuan_anh__lao_cai,news_bare_to_news_context_match
+Nguyễn Tuấn Anh,MERGED,per:news:nguyen_tuan_anh__lao_cai,per:nguyen_tuan_anh_chinh_khach_sinh_1975,news_prov_to_wiki_org_match
+Nguyễn Tuấn Anh,KEPT_SEPARATE,per:nguyen_tuan_anh_ha_noi,per:nguyen_tuan_anh_thanh_hoa|per:nguyen_tuan_anh_sinh_nam_1968|per:nguyen_tuan_anh_chinh_khach_sinh_1975,distinct_wikipedia_homonyms
+Nguyễn Tuấn Thanh,MERGED,per:news:nguyen_tuan_thanh,per:news:nguyen_tuan_thanh__gia_lai,news_bare_to_news_with_prov
+Nguyễn Tăng Minh,MERGED,per:news:nguyen_tang_minh,per:news:nguyen_tang_minh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Tường Lâm,MERGED,per:news:nguyen_tuong_lam,per:news:nguyen_tuong_lam__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Tấn Lực,MERGED,per:news:nguyen_tan_luc,per:news:nguyen_tan_luc__ca_mau,news_bare_to_news_with_prov
+Nguyễn Tấn Phong,MERGED,per:news:nguyen_tan_phong,per:news:nguyen_tan_phong__ba_ria_vung_tau,news_bare_to_news_with_prov
+Nguyễn Tấn Phát,MERGED,per:news:nguyen_tan_phat,per:news:nguyen_tan_phat__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Tấn Tuân,KEPT_SEPARATE,per:news:nguyen_tan_tuan__da_nang,per:nguyen_tan_tuan,distinct_homonym_different_prov_or_org
+Nguyễn Tự Công Hoàng,MERGED,per:news:nguyen_tu_cong_hoang,per:news:nguyen_tu_cong_hoang__gia_lai,news_bare_to_news_with_prov
+Nguyễn Văn An,KEPT_SEPARATE,per:nguyen_van_an,per:nguyen_van_an_thai_binh,distinct_wikipedia_homonyms
+Nguyễn Văn Bình,KEPT_SEPARATE,per:nguyen_van_binh_chinh_khach,per:nguyen_van_binh_doanh_nhan,distinct_wikipedia_homonyms
+Nguyễn Văn Hiến,KEPT_SEPARATE,per:nguyen_van_hien_ninh_binh,per:nguyen_van_hien_nghe_an,distinct_wikipedia_homonyms
+Nguyễn Văn Hiếu,KEPT_SEPARATE,per:nguyen_van_hieu_thu_truong,per:nguyen_van_hieu_gia_lai,distinct_wikipedia_homonyms
+Nguyễn Văn Hòa,KEPT_SEPARATE,per:nguyen_van_hoa_chinh_khach,per:nguyen_van_hoa_kiem_sat_vien,distinct_wikipedia_homonyms
+Nguyễn Văn Hùng,KEPT_SEPARATE,per:nguyen_van_hung_chinh_khach_sinh_1961,per:nguyen_van_hung_chinh_khach_sinh_1964,distinct_wikipedia_homonyms
+Nguyễn Văn Hồi,MERGED,per:news:nguyen_van_hoi,per:news:nguyen_van_hoi__quang_ninh,news_bare_to_news_with_prov
+Nguyễn Văn Khởi,MERGED,per:news:nguyen_van_khoi,per:news:nguyen_van_khoi__can_tho,news_bare_to_news_context_match
+Nguyễn Văn Lộc,MERGED,per:news:nguyen_van_loc,per:news:nguyen_van_loc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Văn Lợi,MERGED,per:news:nguyen_van_loi,per:news:nguyen_van_loi__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Văn Nguyên,MERGED,per:news:nguyen_van_nguyen,per:news:nguyen_van_nguyen__ca_mau,news_bare_to_news_with_prov
+Nguyễn Văn Phong,MERGED,per:news:nguyen_van_phong__bac_ninh,per:nguyen_van_phong,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Văn Phong,MERGED,per:news:nguyen_van_phong__binh_duong,per:nguyen_van_phong,news_prov_to_unique_wiki_central_or_prov
+Nguyễn Văn Quang,MERGED,per:news:nguyen_van_quang,per:news:nguyen_van_quang__lam_dong,news_bare_to_news_context_match
+Nguyễn Văn Quang,KEPT_SEPARATE,per:news:nguyen_van_quang__lam_dong,per:nguyen_van_quang_hoa_binh|per:nguyen_van_quang_vinh_long|per:nguyen_van_quang_kiem_sat_vien,distinct_homonym_different_prov_or_org
+Nguyễn Văn Quang,KEPT_SEPARATE,per:nguyen_van_quang_hoa_binh,per:nguyen_van_quang_vinh_long|per:nguyen_van_quang_kiem_sat_vien,distinct_wikipedia_homonyms
+Nguyễn Văn Sơn,MERGED,per:news:nguyen_van_son,per:nguyen_van_son_tuyen_quang,news_bare_to_wiki_context_match
+Nguyễn Văn Sơn,KEPT_SEPARATE,per:news:nguyen_van_son__tuyen_quang,per:nguyen_van_son_thuong_tuong|per:nguyen_van_son_ha_giang|per:nguyen_van_son_tuyen_quang,distinct_homonym_different_prov_or_org
+Nguyễn Văn Sơn,KEPT_SEPARATE,per:nguyen_van_son_thuong_tuong,per:nguyen_van_son_ha_giang|per:nguyen_van_son_tuyen_quang,distinct_wikipedia_homonyms
+Nguyễn Văn Thi,MERGED,per:news:nguyen_van_thi,per:news:nguyen_van_thi__thanh_hoa,news_bare_to_news_with_prov
+Nguyễn Văn Thân,KEPT_SEPARATE,per:nguyen_van_than_trung_tuong,per:nguyen_van_than_chinh_khach,distinct_wikipedia_homonyms
+Nguyễn Văn Thắng,KEPT_SEPARATE,per:news:nguyen_van_thang__can_tho,per:nguyen_van_thang_trung_tuong|per:nguyen_van_thang_chinh_khach|per:nguyen_van_thang_tham_phan,distinct_homonym_different_prov_or_org
+Nguyễn Văn Thắng,KEPT_SEPARATE,per:nguyen_van_thang_trung_tuong,per:nguyen_van_thang_chinh_khach|per:nguyen_van_thang_tham_phan,distinct_wikipedia_homonyms
+Nguyễn Văn Tính,KEPT_SEPARATE,per:nguyen_van_tinh_thuong_tuong,per:nguyen_van_tinh_can_tho,distinct_wikipedia_homonyms
+Nguyễn Văn Vĩnh Châu,MERGED,per:news:nguyen_van_vinh_chau,per:news:nguyen_van_vinh_chau__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Văn Vũ,MERGED,per:news:nguyen_van_vu,per:news:nguyen_van_vu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Văn Yên,MERGED,per:news:nguyen_van_yen,per:news:nguyen_van_yen__lam_dong,news_bare_to_news_with_prov
+Nguyễn Văn Út,MERGED,per:news:nguyen_van_ut__tay_ninh,per:nguyen_van_ut,news_prov_to_wiki_org_match
+Nguyễn Văn Đoạt,MERGED,per:news:nguyen_van_doat,per:news:nguyen_van_doat__dien_bien,news_bare_to_news_with_prov
+Nguyễn Văn Được,MERGED,per:news:nguyen_van_duoc,per:nguyen_van_duoc_chinh_tri_gia,news_bare_to_wiki_context_match
+Nguyễn Văn Được,KEPT_SEPARATE,per:nguyen_van_duoc,per:nguyen_van_duoc_chinh_tri_gia,distinct_wikipedia_homonyms
+Nguyễn Văn Đệ,MERGED,per:news:nguyen_van_de,per:news:nguyen_van_de__nghe_an,news_bare_to_news_with_prov
+Nguyễn Xuân Hải,MERGED,per:news:nguyen_xuan_hai,per:news:nguyen_xuan_hai__hung_yen,news_bare_to_news_with_prov
+Nguyễn Xuân Lưu,MERGED,per:news:nguyen_xuan_luu,per:news:nguyen_xuan_luu__ha_noi,news_bare_to_news_with_prov
+Nguyễn Đài Thy,MERGED,per:news:nguyen_dai_thy,per:news:nguyen_dai_thy__tay_ninh,news_bare_to_news_with_prov
+Nguyễn Đình Chuẩn,MERGED,per:news:nguyen_dinh_chuan,per:news:nguyen_dinh_chuan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Nguyễn Đình Hưng,MERGED,per:news:nguyen_dinh_hung,per:news:nguyen_dinh_hung__ha_noi,news_bare_to_news_with_prov
+Nguyễn Đình Thuận,KEPT_SEPARATE,per:nguyen_dinh_thuan_thieu_tuong,per:nguyen_dinh_thuan_cuc_an_ninh_kinh_te,distinct_wikipedia_homonyms
+Nguyễn Đình Vĩnh,MERGED,per:news:nguyen_dinh_vinh,per:news:nguyen_dinh_vinh__da_nang,news_bare_to_news_with_prov
+Nguyễn Đại Đồng,MERGED,per:news:nguyen_dai_dong,per:news:nguyen_dai_dong__da_nang,news_bare_to_news_with_prov
+Nguyễn Đức Chính,KEPT_SEPARATE,per:nguyen_duc_chinh_ha_nam,per:nguyen_duc_chinh_quang_tri,distinct_wikipedia_homonyms
+Nguyễn Đức Dũng,MERGED,per:news:nguyen_duc_dung,per:nguyen_duc_dung_tuong_cong_an,news_bare_to_wiki_context_match
+Nguyễn Đức Dũng,KEPT_SEPARATE,per:nguyen_duc_dung_tuong_cong_an,per:nguyen_duc_dung_thieu_tuong,distinct_wikipedia_homonyms
+Nguyễn Đức Kiên,KEPT_SEPARATE,per:nguyen_duc_kien_ninh_binh,per:nguyen_duc_kien_hai_duong,distinct_wikipedia_homonyms
+Nguyễn Đức Long,KEPT_SEPARATE,per:news:nguyen_duc_long__ha_noi,per:nguyen_duc_long,distinct_homonym_different_prov_or_org
+Nguyễn Đức Minh,KEPT_SEPARATE,per:nguyen_duc_minh_trung_tuong_2012,per:nguyen_duc_minh_thieu_tuong_2018,distinct_wikipedia_homonyms
+Nguyễn Đức Thành,MERGED,per:news:nguyen_duc_thanh,per:news:nguyen_duc_thanh__quang_ninh,news_bare_to_news_with_prov
+Nguyễn Đức Thìn,MERGED,per:news:nguyen_duc_thin,per:news:nguyen_duc_thin__hai_phong,news_bare_to_news_with_prov
+Nguyễn Đức Tuy,MERGED,per:news:nguyen_duc_tuy,per:news:nguyen_duc_tuy__quang_ngai,news_bare_to_news_with_prov
+Ngô Anh Tín,MERGED,per:news:ngo_anh_tin,per:news:ngo_anh_tin__can_tho,news_bare_to_news_with_prov
+Ngô Công Thức,MERGED,per:news:ngo_cong_thuc,per:news:ngo_cong_thuc__an_giang,news_bare_to_news_with_prov
+Ngô Hoàng Minh,MERGED,per:news:ngo_hoang_minh,per:news:ngo_hoang_minh__binh_duong,news_bare_to_news_with_prov
+Ngô Lê Văn,MERGED,per:news:ngo_le_van,per:ngo_le_van,news_bare_to_wiki_context_match
+Ngô Thị Kim Yến,MERGED,per:news:ngo_thi_kim_yen,per:news:ngo_thi_kim_yen__da_nang,news_bare_to_news_with_prov
+Ngô Vũ Thăng,MERGED,per:news:ngo_vu_thang,per:news:ngo_vu_thang__ca_mau,news_bare_to_news_with_prov
+Ngô Xuân Thắng,MERGED,per:news:ngo_xuan_thang,per:news:ngo_xuan_thang__da_nang,news_bare_to_news_with_prov
+Ngô Đông Hải,MERGED,per:news:ngo_dong_hai__thai_binh,per:ngo_dong_hai,news_prov_to_wiki_org_match
+Phan Diễn,MERGED,per:news:phan_dien__da_nang,per:phan_dien,news_prov_to_unique_wiki_central_or_prov
+Phan Dương Cường,MERGED,per:news:phan_duong_cuong,per:news:phan_duong_cuong__lam_dong,news_bare_to_news_with_prov
+Phan Huy Văn,MERGED,per:news:phan_huy_van,per:news:phan_huy_van__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phan Phong Phú,MERGED,per:news:phan_phong_phu,per:news:phan_phong_phu__quang_tri,news_bare_to_news_with_prov
+Phan Thanh Tùng,MERGED,per:news:phan_thanh_tung,per:news:phan_thanh_tung__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phan Thị Mỹ Dung,MERGED,per:news:phan_thi_my_dung,per:news:phan_thi_my_dung__tay_ninh,news_bare_to_news_with_prov
+Phan Thị Thắng,MERGED,per:news:phan_thi_thang,per:news:phan_thi_thang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phan Trọng Tấn,MERGED,per:news:phan_trong_tan,per:news:phan_trong_tan__phu_tho,news_bare_to_news_with_prov
+Phan Văn Tuấn,MERGED,per:news:phan_van_tuan,per:news:phan_van_tuan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phùng Thành Vinh,MERGED,per:news:phung_thanh_vinh,per:news:phung_thanh_vinh__nghe_an,news_bare_to_news_with_prov
+Phùng Thị Kim Nga,MERGED,per:news:phung_thi_kim_nga,per:news:phung_thi_kim_nga__phu_tho,news_bare_to_news_with_prov
+Phạm Anh Tuấn,KEPT_SEPARATE,per:news:pham_anh_tuan__ha_noi,per:pham_anh_tuan_chinh_khach,distinct_homonym_different_prov_or_org
+Phạm Bảo Sơn,MERGED,per:news:pham_bao_son__hung_yen,per:pham_bao_son,news_prov_to_unique_wiki_central_or_prov
+Phạm Hoàng Anh,MERGED,per:news:pham_hoang_anh,per:news:pham_hoang_anh__phu_tho,news_bare_to_news_with_prov
+Phạm Hải Hoa,MERGED,per:news:pham_hai_hoa,per:news:pham_hai_hoa__ha_noi,news_bare_to_news_with_prov
+Phạm Minh Mẫn,MERGED,per:news:pham_minh_man,per:news:pham_minh_man__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phạm Minh Tuấn,MERGED,per:news:pham_minh_tuan,per:news:pham_minh_tuan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phạm Mạnh Hùng,KEPT_SEPARATE,per:pham_manh_hung_chinh_khach,per:pham_manh_hung_tuong_quan_doi,distinct_wikipedia_homonyms
+Phạm Quang Dũng,MERGED,per:news:pham_quang_dung,per:pham_quang_dung_sinh_nam_1954,news_bare_no_prov_to_unique_wiki
+Phạm Quốc Toản,MERGED,per:news:pham_quoc_toan,per:news:pham_quoc_toan__ha_noi,news_bare_to_news_with_prov
+Phạm Quốc Đăng,MERGED,per:news:pham_quoc_dang,per:news:pham_quoc_dang__ba_ria_vung_tau,news_bare_to_news_with_prov
+Phạm Thành Kiên,MERGED,per:news:pham_thanh_kien,per:news:pham_thanh_kien__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phạm Thị Phương Hạnh,MERGED,per:news:pham_thi_phuong_hanh,per:news:pham_thi_phuong_hanh__ninh_binh,news_bare_to_news_with_prov
+Phạm Thị Thanh Hiền,MERGED,per:news:pham_thi_thanh_hien,per:news:pham_thi_thanh_hien__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Phạm Tiến Dũng,MERGED,per:news:pham_tien_dung,per:news:pham_tien_dung__thanh_hoa,news_bare_to_news_with_prov
+Phạm Tấn Hòa,MERGED,per:news:pham_tan_hoa,per:news:pham_tan_hoa__tay_ninh,news_bare_to_news_with_prov
+Phạm Viết Thanh,MERGED,per:news:pham_viet_thanh,per:pham_viet_thanh,news_bare_to_wiki_context_match
+Phạm Viết Thanh,MERGED,per:news:pham_viet_thanh__thanh_pho_ho_chi_minh,per:pham_viet_thanh,news_prov_to_wiki_org_match
+Phạm Văn Nghiêm,MERGED,per:news:pham_van_nghiem,per:news:pham_van_nghiem__hung_yen,news_bare_to_news_with_prov
+Phạm Văn Tuyên,MERGED,per:news:pham_van_tuyen,per:news:pham_van_tuyen__binh_duong,news_bare_to_news_with_prov
+Phạm Xuân Ngọc,MERGED,per:news:pham_xuan_ngoc,per:news:pham_xuan_ngoc__binh_duong,news_bare_to_news_with_prov
+Phạm Đức Toàn,MERGED,per:news:pham_duc_toan,per:news:pham_duc_toan__dien_bien,news_bare_to_news_with_prov
+Quách Ngọc Tuấn,MERGED,per:news:quach_ngoc_tuan,per:news:quach_ngoc_tuan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Quách Tất Liêm,MERGED,per:news:quach_tat_liem,per:news:quach_tat_liem__phu_tho,news_bare_to_news_with_prov
+Thái Thị Bích Liên,MERGED,per:news:thai_thi_bich_lien,per:news:thai_thi_bich_lien__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Thái Trần Quốc Bảo,MERGED,per:news:thai_tran_quoc_bao,per:news:thai_tran_quoc_bao__binh_duong,news_bare_to_news_with_prov
+Trương Công Thái,MERGED,per:news:truong_cong_thai,per:news:truong_cong_thai__dak_lak,news_bare_to_news_with_prov
+Trương Hải Thanh,MERGED,per:news:truong_hai_thanh,per:news:truong_hai_thanh__binh_duong,news_bare_to_news_with_prov
+Trương Minh Huy Vũ,MERGED,per:news:truong_minh_huy_vu,per:news:truong_minh_huy_vu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trương Minh Đương,MERGED,per:news:truong_minh_duong,per:news:truong_minh_duong__lam_dong,news_bare_to_news_with_prov
+Trương Ngọc Tuấn,MERGED,per:news:truong_ngoc_tuan,per:news:truong_ngoc_tuan__dak_lak,news_bare_to_news_with_prov
+Trương Thanh Liêm,MERGED,per:news:truong_thanh_liem,per:news:truong_thanh_liem__tay_ninh,news_bare_to_news_with_prov
+Trương Thị Bích Hạnh,MERGED,per:news:truong_thi_bich_hanh,per:news:truong_thi_bich_hanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trương Trung Kiên,MERGED,per:news:truong_trung_kien,per:news:truong_trung_kien__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trương Tấn Vũ,MERGED,per:news:truong_tan_vu,per:news:truong_tan_vu__ba_ria_vung_tau,news_bare_to_news_with_prov
+Trương Việt Dũng,MERGED,per:news:truong_viet_dung,per:news:truong_viet_dung__ha_noi,news_bare_to_news_with_prov
+Trương Xuân Tý,MERGED,per:news:truong_xuan_ty,per:news:truong_xuan_ty__da_nang,news_bare_to_news_with_prov
+Trần Anh Dũng,MERGED,per:news:tran_anh_dung,per:news:tran_anh_dung__ninh_binh,news_bare_to_news_with_prov
+Trần Anh Tuấn,KEPT_SEPARATE,per:news:tran_anh_tuan__da_nang,per:tran_anh_tuan|per:tran_anh_tuan_sinh_nam_1959,distinct_homonym_different_prov_or_org
+Trần Anh Tuấn,KEPT_SEPARATE,per:tran_anh_tuan,per:tran_anh_tuan_sinh_nam_1959,distinct_wikipedia_homonyms
+Trần Chí Cường,MERGED,per:news:tran_chi_cuong,per:news:tran_chi_cuong__da_nang,news_bare_to_news_with_prov
+Trần Chí Hùng,MERGED,per:news:tran_chi_hung,per:news:tran_chi_hung__can_tho,news_bare_to_news_with_prov
+Trần Hoàng Tuấn,MERGED,per:news:tran_hoang_tuan,per:news:tran_hoang_tuan__quang_ngai,news_bare_to_news_with_prov
+Trần Hòa Nam,MERGED,per:news:tran_hoa_nam,per:news:tran_hoa_nam__khanh_hoa,news_bare_to_news_with_prov
+Trần Hồng Hà,MERGED,per:news:tran_hong_ha,per:tran_hong_ha_chinh_khach,news_bare_to_wiki_context_match
+Trần Hồng Hà,KEPT_SEPARATE,per:tran_hong_ha_chinh_khach,per:tran_hong_ha_vinh_phuc,distinct_wikipedia_homonyms
+Trần Hồng Minh,MERGED,per:news:tran_hong_minh__thanh_pho_ho_chi_minh,per:tran_hong_minh,news_prov_to_unique_wiki_central_or_prov
+Trần Hữu Thùy Giang,MERGED,per:news:tran_huu_thuy_giang,per:news:tran_huu_thuy_giang__hue,news_bare_to_news_with_prov
+Trần Kiêm Hảo,MERGED,per:news:tran_kiem_hao,per:news:tran_kiem_hao__hue,news_bare_to_news_with_prov
+Trần Lưu Quang,MERGED,per:news:tran_luu_quang__hai_phong,per:tran_luu_quang,news_prov_to_unique_wiki_central_or_prov
+Trần Mai Phương,MERGED,per:news:tran_mai_phuong,per:news:tran_mai_phuong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trần Nam Hưng,MERGED,per:news:tran_nam_hung,per:news:tran_nam_hung__da_nang,news_bare_to_news_with_prov
+Trần Ngọc Triệu,MERGED,per:news:tran_ngoc_trieu,per:news:tran_ngoc_trieu__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trần Nhật Tân,MERGED,per:news:tran_nhat_tan,per:news:tran_nhat_tan__ha_tinh,news_bare_to_news_with_prov
+Trần Phước Hiền,MERGED,per:news:tran_phuoc_hien,per:news:tran_phuoc_hien__quang_ngai,news_bare_to_news_with_prov
+Trần Phước Sơn,MERGED,per:news:tran_phuoc_son,per:news:tran_phuoc_son__da_nang,news_bare_to_news_with_prov
+Trần Quang Hưng,MERGED,per:news:tran_quang_hung,per:news:tran_quang_hung__ha_noi,news_bare_to_news_with_prov
+Trần Quang Lâm,MERGED,per:news:tran_quang_lam,per:news:tran_quang_lam__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trần Song Tùng,MERGED,per:news:tran_song_tung,per:news:tran_song_tung__ninh_binh,news_bare_to_news_with_prov
+Trần Sĩ Nam,MERGED,per:news:tran_si_nam,per:news:tran_si_nam__binh_duong,news_bare_to_news_with_prov
+Trần Sỹ Thanh,MERGED,per:news:tran_sy_thanh,per:news:tran_sy_thanh__ha_noi,news_bare_to_news_with_prov
+Trần Thế Cương,MERGED,per:news:tran_the_cuong,per:news:tran_the_cuong__ha_noi,news_bare_to_news_with_prov
+Trần Thế Thuận,MERGED,per:news:tran_the_thuan,per:news:tran_the_thuan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trần Thị Hồng Hạnh,MERGED,per:news:tran_thi_hong_hanh,per:news:tran_thi_hong_hanh__binh_duong,news_bare_to_news_with_prov
+Trần Thị Lộc,MERGED,per:news:tran_thi_loc,per:news:tran_thi_loc__thai_nguyen,news_bare_to_news_with_prov
+Trần Thị Thu Hiền,MERGED,per:news:tran_thi_thu_hien,per:news:tran_thi_thu_hien__ba_ria_vung_tau,news_bare_to_news_with_prov
+Trần Tiến Dũng,MERGED,per:news:tran_tien_dung,per:tran_tien_dung_nam_dinh,news_bare_to_wiki_context_match
+Trần Tiến Dũng,KEPT_SEPARATE,per:tran_tien_dung_ha_tinh,per:tran_tien_dung_nam_dinh,distinct_wikipedia_homonyms
+Trần Việt Cường,MERGED,per:news:tran_viet_cuong,per:news:tran_viet_cuong__phu_tho,news_bare_to_news_with_prov
+Trần Văn Bảy,MERGED,per:news:tran_van_bay,per:news:tran_van_bay__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Trần Văn Chính,MERGED,per:news:tran_van_chinh,per:news:tran_van_chinh__can_tho,news_bare_to_news_with_prov
+Trần Văn Cư,MERGED,per:news:tran_van_cu,per:news:tran_van_cu__tay_ninh,news_bare_to_news_with_prov
+Trần Văn Dũng,MERGED,per:news:tran_van_dung,per:news:tran_van_dung__dong_thap,news_bare_to_news_context_match
+Trần Văn Hậu,MERGED,per:news:tran_van_hau,per:news:tran_van_hau__thai_nguyen,news_bare_to_news_with_prov
+Trần Văn Quân,MERGED,per:news:tran_van_quan,per:news:tran_van_quan__hai_phong,news_bare_to_news_with_prov
+Trần Văn Sơn,MERGED,per:news:tran_van_son__tuyen_quang,per:tran_van_son,news_prov_to_unique_wiki_central_or_prov
+Trần Văn Tuấn,MERGED,per:news:tran_van_tuan__thanh_pho_ho_chi_minh,per:tran_van_tuan,news_prov_to_unique_wiki_central_or_prov
+Trần Văn Tân,MERGED,per:news:tran_van_tan,per:news:tran_van_tan__da_nang,news_bare_to_news_with_prov
+Trần Đình Cảnh,MERGED,per:news:tran_dinh_canh,per:news:tran_dinh_canh__ha_noi,news_bare_to_news_with_prov
+Trần Đình Tùng,MERGED,per:news:tran_dinh_tung,per:news:tran_dinh_tung__da_nang,news_bare_to_news_with_prov
+Trần Đăng Ninh,KEPT_SEPARATE,per:news:tran_dang_ninh__tay_ninh,per:tran_dang_ninh_chinh_khach,distinct_homonym_different_prov_or_org
+Trần Đề,MERGED,per:news:tran_de,per:news:tran_de__can_tho,news_bare_to_news_with_prov
+Trần Đức Quý,MERGED,per:news:tran_duc_quy,per:news:tran_duc_quy__tuyen_quang,news_bare_to_news_with_prov
+Trịnh Hoàng Tuấn Anh,MERGED,per:news:trinh_hoang_tuan_anh,per:news:trinh_hoang_tuan_anh__binh_duong,news_bare_to_news_with_prov
+Trịnh Minh Hoàng,MERGED,per:news:trinh_minh_hoang,per:news:trinh_minh_hoang__khanh_hoa,news_bare_to_news_with_prov
+Trịnh Mạnh Linh,MERGED,per:news:trinh_manh_linh,per:news:trinh_manh_linh__hue,news_bare_to_news_with_prov
+Trịnh Thanh Sang,MERGED,per:news:trinh_thanh_sang,per:news:trinh_thanh_sang__ca_mau,news_bare_to_news_with_prov
+Trịnh Thị Minh Thanh,MERGED,per:news:trinh_thi_minh_thanh,per:news:trinh_thi_minh_thanh__quang_ninh,news_bare_to_news_with_prov
+Trịnh Trường Huy,MERGED,per:news:trinh_truong_huy,per:news:trinh_truong_huy__cao_bang,news_bare_to_news_with_prov
+Tô Anh Dũng,KEPT_SEPARATE,per:news:to_anh_dung__thanh_hoa,per:to_anh_dung|per:to_anh_dung_sinh_nam_1978,distinct_homonym_different_prov_or_org
+Tô Anh Dũng,KEPT_SEPARATE,per:to_anh_dung,per:to_anh_dung_sinh_nam_1978,distinct_wikipedia_homonyms
+Tăng Chí Thượng,MERGED,per:news:tang_chi_thuong,per:news:tang_chi_thuong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Tăng Phước Lộc,MERGED,per:news:tang_phuoc_loc,per:news:tang_phuoc_loc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Tạ Minh Phong,MERGED,per:news:ta_minh_phong,per:news:ta_minh_phong__ba_ria_vung_tau,news_bare_to_news_with_prov
+Tạ Thành Nhân,MERGED,per:news:ta_thanh_nhan,per:news:ta_thanh_nhan__ba_ria_vung_tau,news_bare_to_news_with_prov
+Tống Thanh Hải,MERGED,per:news:tong_thanh_hai,per:news:tong_thanh_hai__lai_chau,news_bare_to_news_with_prov
+Võ Chí Công,MERGED,per:news:vo_chi_cong,per:vo_chi_cong_sinh_nam_1979,news_bare_no_prov_to_unique_wiki
+Võ Hoàn Hải,MERGED,per:news:vo_hoan_hai,per:news:vo_hoan_hai__khanh_hoa,news_bare_to_news_with_prov
+Võ Khánh Hưng,MERGED,per:news:vo_khanh_hung,per:news:vo_khanh_hung__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Võ Minh Thành,MERGED,per:news:vo_minh_thanh,per:news:vo_minh_thanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Võ Ngọc Hiệp,MERGED,per:news:vo_ngoc_hiep,per:news:vo_ngoc_hiep__lam_dong,news_bare_to_news_with_prov
+Võ Ngọc Thanh Trúc,MERGED,per:news:vo_ngoc_thanh_truc,per:news:vo_ngoc_thanh_truc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Võ Ngọc Đồng,MERGED,per:news:vo_ngoc_dong,per:news:vo_ngoc_dong__da_nang,news_bare_to_news_with_prov
+Võ Quang Trung,MERGED,per:news:vo_quang_trung,per:news:vo_quang_trung__lam_dong,news_bare_to_news_with_prov
+Võ Thành Giàu,MERGED,per:news:vo_thanh_giau,per:news:vo_thanh_giau__binh_duong,news_bare_to_news_with_prov
+Võ Thị Ngọc Hân,MERGED,per:news:vo_thi_ngoc_han,per:news:vo_thi_ngoc_han__ca_mau,news_bare_to_news_with_prov
+Võ Trung Trực,MERGED,per:news:vo_trung_truc,per:news:vo_trung_truc__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Võ Trọng Nam,MERGED,per:news:vo_trong_nam,per:news:vo_trong_nam__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Võ Tấn Đức,MERGED,per:news:vo_tan_duc,per:news:vo_tan_duc__dong_nai,news_bare_to_news_with_prov
+Võ Văn Cảnh,MERGED,per:news:vo_van_canh,per:news:vo_van_canh__dak_lak,news_bare_to_news_with_prov
+Vũ Chí Giang,MERGED,per:news:vu_chi_giang,per:news:vu_chi_giang__phu_tho,news_bare_to_news_with_prov
+Vũ Duy Hoàng,MERGED,per:news:vu_duy_hoang,per:news:vu_duy_hoang__thai_nguyen,news_bare_to_news_with_prov
+Vũ Hồng Quang,MERGED,per:news:vu_hong_quang,per:news:vu_hong_quang__cao_bang,news_bare_to_news_with_prov
+Vũ Thu Hà,MERGED,per:news:vu_thu_ha,per:news:vu_thu_ha__ha_noi,news_bare_to_news_with_prov
+Vũ Thị Hiền Hạnh,MERGED,per:news:vu_thi_hien_hanh,per:news:vu_thi_hien_hanh__lao_cai,news_bare_to_news_with_prov
+Vũ Việt Văn,MERGED,per:news:vu_viet_van,per:news:vu_viet_van__phu_tho,news_bare_to_news_with_prov
+Vũ Văn Diện,MERGED,per:news:vu_van_dien,per:news:vu_van_dien__quang_ninh,news_bare_to_news_with_prov
+Vũ Văn Vịnh,MERGED,per:news:vu_van_vinh,per:news:vu_van_vinh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Vũ Đình Hưng,MERGED,per:news:vu_dinh_hung,per:news:vu_dinh_hung__tuyen_quang,news_bare_to_news_with_prov
+Vương Quốc Nam,MERGED,per:news:vuong_quoc_nam,per:news:vuong_quoc_nam__can_tho,news_bare_to_news_with_prov
+Đinh Công Sứ,MERGED,per:news:dinh_cong_su,per:news:dinh_cong_su__phu_tho,news_bare_to_news_with_prov
+Đinh Hữu Học,MERGED,per:news:dinh_huu_hoc,per:news:dinh_huu_hoc__lang_son,news_bare_to_news_with_prov
+Đinh Khắc Huy,MERGED,per:news:dinh_khac_huy,per:news:dinh_khac_huy__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Đinh Quang Tuyên,MERGED,per:news:dinh_quang_tuyen,per:news:dinh_quang_tuyen__thai_nguyen,news_bare_to_news_with_prov
+Đinh Văn Dũng,MERGED,per:news:dinh_van_dung,per:news:dinh_van_dung__dong_thap,news_bare_to_news_with_prov
+Đinh Văn Tuấn,MERGED,per:news:dinh_van_tuan,per:news:dinh_van_tuan__lam_dong,news_bare_to_news_with_prov
+Đoàn Minh Huấn,MERGED,per:news:doan_minh_huan__ninh_binh,per:doan_minh_huan,news_prov_to_unique_wiki_central_or_prov
+Đoàn Thu Hà,MERGED,per:news:doan_thu_ha,per:news:doan_thu_ha__lang_son,news_bare_to_news_with_prov
+Đào Mỹ,MERGED,per:news:dao_my,per:news:dao_my__dak_lak,news_bare_to_news_with_prov
+Đào Trọng Đức,MERGED,per:news:dao_trong_duc,per:news:dao_trong_duc__hai_phong,news_bare_to_news_with_prov
+Đào Văn Nhận,MERGED,per:news:dao_van_nhan,per:news:dao_van_nhan__ha_noi,news_bare_to_news_with_prov
+Đào Đức Việt,MERGED,per:news:dao_duc_viet,per:news:dao_duc_viet__ha_noi,news_bare_to_news_with_prov
+Đặng Hồng Đức,MERGED,per:news:dang_hong_duc__lao_cai,per:dang_hong_duc,news_prov_to_unique_wiki_central_or_prov
+Đặng Minh Thông,MERGED,per:news:dang_minh_thong,per:news:dang_minh_thong__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Đặng Thị Tuyết Mai,MERGED,per:news:dang_thi_tuyet_mai,per:news:dang_thi_tuyet_mai__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
+Đặng Văn Chính,MERGED,per:news:dang_van_chinh,per:news:dang_van_chinh__vinh_long,news_bare_to_news_with_prov
+Đồng Văn Thanh,MERGED,per:news:dong_van_thanh__ha_noi,per:dong_van_thanh,news_prov_to_wiki_org_match
+Đỗ Phước Trung,MERGED,per:news:do_phuoc_trung,per:news:do_phuoc_trung__ba_ria_vung_tau,news_bare_to_news_with_prov
+Đỗ Thanh Bình,MERGED,per:news:do_thanh_binh,per:do_thanh_binh,news_bare_to_wiki_context_match
+Đỗ Thanh Bình,KEPT_SEPARATE,per:news:do_thanh_binh__hai_phong,per:do_thanh_binh|per:do_thanh_binh_sinh_nam_1976,distinct_homonym_different_prov_or_org
+Đỗ Thanh Bình,KEPT_SEPARATE,per:do_thanh_binh,per:do_thanh_binh_sinh_nam_1976,distinct_wikipedia_homonyms
+Đỗ Thúy Vân,MERGED,per:news:do_thuy_van,per:news:do_thuy_van__phu_tho,news_bare_to_news_with_prov
+Đỗ Thị Kim Thư,MERGED,per:news:do_thi_kim_thu,per:news:do_thi_kim_thu__kon_tum,news_bare_to_news_with_prov
+Đỗ Thị Quỳnh Trâm,MERGED,per:news:do_thi_quynh_tram,per:news:do_thi_quynh_tram__da_nang,news_bare_to_news_with_prov
+Đỗ Trọng Hưng,MERGED,per:news:do_trong_hung,per:news:do_trong_hung__thanh_hoa,news_bare_to_news_with_prov
+Đỗ Tâm Hiển,MERGED,per:news:do_tam_hien,per:news:do_tam_hien__quang_ngai,news_bare_to_news_with_prov
+Đỗ Đăng Ái,MERGED,per:news:do_dang_ai,per:news:do_dang_ai__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov

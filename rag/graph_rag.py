@@ -8,8 +8,10 @@ Hỗ trợ Dual-Backend tự động:
 from __future__ import annotations
 
 import csv
+import json
 import os
 import re
+import sys
 import time
 import unicodedata
 from collections import defaultdict
@@ -18,8 +20,22 @@ from typing import Any
 
 import networkx as nx
 from dotenv import load_dotenv
-from neo4j import GraphDatabase
-from sentence_transformers import SentenceTransformer
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR / "extraction") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "extraction"))
+from relation_schema import is_symmetric  # noqa: E402
+
+try:
+    from neo4j import GraphDatabase
+except ImportError:
+    GraphDatabase = None  # type: ignore[assignment]
+
+sys.modules.setdefault("kernels", None)
+try:
+    from sentence_transformers import SentenceTransformer
+except ImportError:
+    SentenceTransformer = None  # type: ignore[assignment]
 
 from rag.slm_client import SLMClient
 from rag.vector_store import LocalVectorStore
@@ -57,13 +73,25 @@ COMMON_ALIASES: dict[str, str] = {
     "ubnd tphcm": "Phan Văn Mãi",
     "ubnd tp.hcm": "Phan Văn Mãi",
     "ubnd tp hcm": "Phan Văn Mãi",
-    "tphcm": "Phan Văn Mãi",
-    "thành phố hồ chí minh": "Phan Văn Mãi",
     "ủy ban nhân dân thành phố hà nội": "Trần Sỹ Thanh",
     "ubnd hà nội": "Trần Sỹ Thanh",
     "ubnd tp hà nội": "Trần Sỹ Thanh",
-    "hà nội": "Trần Sỹ Thanh",
 }
+
+ABBREV_EXPAND = [
+    (r"(?<!\w)tp\.?\s*hcm(?!\w)|(?<!\w)tp\.?\s*hồ chí minh(?!\w)", "thành phố hồ chí minh"),
+    (r"(?<!\w)ubnd(?!\w)", "ủy ban nhân dân"),
+    (r"(?<!\w)hđnd(?!\w)", "hội đồng nhân dân"),
+    (r"(?<!\w)tp\.\s*", "thành phố "),
+]
+
+
+def expand_abbrev(q_norm: str) -> str:
+    """Mở rộng viết tắt hành chính trong câu hỏi (đã chuẩn hóa chữ thường) để khớp hồ sơ chức vụ."""
+    for pat, rep in ABBREV_EXPAND:
+        q_norm = re.sub(pat, rep, q_norm)
+    return q_norm
+
 
 REL_KEYWORDS: dict[str, list[str]] = {
     "CHI_DAO": ["chỉ đạo", "yêu cầu", "giao nhiệm vụ", "điều hành", "đôn đốc"],
@@ -75,6 +103,9 @@ REL_KEYWORDS: dict[str, list[str]] = {
     "PHOI_HOP": ["phối hợp", "liên ngành", "quy chế phối hợp"],
     "LAM_VIEC_VOI": ["làm việc", "thăm và làm việc", "đối thoại"],
     "KIEM_TRA": ["kiểm tra", "giám sát", "thanh tra"],
+    "BAO_CAO_DE_XUAT": ["báo cáo", "kiến nghị", "đề xuất", "trình"],
+    "TIEP_GAP_MAT": ["gặp mặt", "trao đổi", "đối thoại", "hội kiến", "tiếp", "chúc mừng"],
+    "THAM_DU_CUNG": ["tham dự", "cùng dự", "cùng sự kiện", "tháp tùng", "đoàn công tác"],
     "CUNG_CHUC_VU": ["chức vụ", "cùng chức", "giữ chức", "đảm nhiệm"],
     "CUNG_CO_QUAN": ["cùng cơ quan", "đồng nghiệp", "công tác tại"],
     "CUNG_DIA_PHUONG": ["cùng địa phương", "cùng tỉnh", "địa bàn"],
@@ -101,6 +132,9 @@ REL_VI: dict[str, str] = {
     "LAM_VIEC_VOI": "làm việc với",
     "MIEN_NHIEM": "miễn nhiệm",
     "KIEM_TRA": "kiểm tra",
+    "BAO_CAO_DE_XUAT": "báo cáo / đề xuất",
+    "TIEP_GAP_MAT": "tiếp / gặp mặt",
+    "THAM_DU_CUNG": "đồng tham dự sự kiện",
 }
 
 FORBIDDEN_CYPHER = re.compile(
@@ -144,30 +178,32 @@ class GraphRAGEngine:
         self.neo4j_online = False
         self.slm = SLMClient()
 
-        try:
-            drv = GraphDatabase.driver(self.uri, auth=self.auth)
-            with drv.session() as s:
-                cnt = s.run("MATCH (n:Person) RETURN count(n) AS c").single()["c"]
-                if cnt > 0:
-                    self.driver = drv
-                    self.neo4j_online = True
-        except Exception:
-            self.driver = None
-            self.neo4j_online = False
+        if GraphDatabase is not None:
+            try:
+                drv = GraphDatabase.driver(self.uri, auth=self.auth)
+                with drv.session() as s:
+                    cnt = s.run("MATCH (n:Person) RETURN count(n) AS c").single()["c"]
+                    if cnt > 0:
+                        self.driver = drv
+                        self.neo4j_online = True
+            except Exception:
+                self.driver = None
+                self.neo4j_online = False
 
-        self.embedder: SentenceTransformer | None = None
+        self.embedder: Any = None
         self.vstore: LocalVectorStore | None = None
         self.col_nodes = None
         self.col_events = None
         self.col_communities = None
 
-        if load_embedder and (VECTOR_DIR / "kg_events.npy").exists():
+        if (VECTOR_DIR / "kg_events.npy").exists():
             try:
-                self.embedder = SentenceTransformer(EMBED_MODEL_NAME)
                 self.vstore = LocalVectorStore(VECTOR_DIR)
                 self.col_nodes = self.vstore.load_collection("kg_nodes")
                 self.col_events = self.vstore.load_collection("kg_events")
                 self.col_communities = self.vstore.load_collection("kg_communities")
+                if load_embedder and SentenceTransformer is not None:
+                    self.embedder = SentenceTransformer(EMBED_MODEL_NAME, model_kwargs={"use_kernels": False})
             except Exception as exc:
                 print(f"[GraphRAG] Cảnh báo: không tải được Vector Store ({exc})")
 
@@ -216,20 +252,69 @@ class GraphRAGEngine:
 
         rows.sort(key=lambda x: (x["pagerank"], x["degree"]), reverse=True)
         self.entity_catalog = rows
+        self.max_corpus_date = ""
+        org_rep_score: dict[str, tuple[int, str, float]] = {}
         for r in rows:
             self.by_id[r["id"]] = r
             nn = norm_text(r["name"])
             if nn and nn not in self.by_norm_name:
                 self.by_norm_name[nn] = r
             on = norm_text(r["co_quan"])
-            if on and len(on) >= 6 and on not in self.by_org_norm:
-                self.by_org_norm[on] = r
+            if on and len(on) >= 6:
+                raw_h = r.get("danh_sach_chuc_vu", "")
+                is_cur = 1 if ("–nay)" in raw_h or "-nay)" in raw_h or r.get("status") == "đương nhiệm") else 0
+                yrs = re.findall(r"\((\d{4})", raw_h)
+                latest_yr = max(yrs) if yrs else "0000"
+                # người đứng đầu đương nhiệm của chính cơ quan đó được ưu tiên làm đại diện (không lấy cấp phó/ủy viên)
+                is_head = int(any(
+                    it.endswith("–nay)") and norm_text(it).split(" · ", 1)[-1].startswith(on)
+                    and not re.match(r"(?:phó|cấp phó|ủy viên|thành viên|đại biểu|trợ lý|thư ký)", norm_text(it))
+                    for it in raw_h.split(" | ")
+                ))
+                cand_score = (is_head, is_cur, latest_yr, r["pagerank"])
+                if on not in org_rep_score or cand_score > org_rep_score[on]:
+                    org_rep_score[on] = cand_score
+                    self.by_org_norm[on] = r
 
         for e in _read_csv(GRAPH_DIR / "edges.csv"):
             s, d = e["src"], e["dst"]
             if s in self.person_props and d in self.person_props and s != d:
                 w = int(float(e.get("weight") or 1))
-                e_obj = {**e, "weight": w}
+                rel = e["rel"]
+                raw_dir = str(e.get("directed") or "").strip().lower()
+                directed = (not is_symmetric(rel)) if raw_dir == "" else (raw_dir == "true")
+                if is_symmetric(rel):
+                    directed = False
+                ev_list: list[dict] = []
+                raw_ev = (e.get("events_json") or "").strip()
+                if raw_ev:
+                    try:
+                        parsed = json.loads(raw_ev)
+                        if isinstance(parsed, list):
+                            ev_list = parsed
+                    except Exception:
+                        ev_list = []
+                if not ev_list and (e.get("evidence") or e.get("date") or e.get("event_date") or e.get("org_name") or e.get("source")):
+                    ev_list = [{
+                        "event_id": e.get("event_id", ""),
+                        "date": e.get("event_date") or e.get("date") or e.get("start") or "",
+                        "org_name": e.get("org_name", ""),
+                        "role": e.get("role", ""),
+                        "action_content": e.get("action_content", ""),
+                        "appoint_type": e.get("appoint_type", ""),
+                        "legal_doc": e.get("legal_doc", ""),
+                        "deadline": e.get("deadline", ""),
+                        "penalty_form": e.get("penalty_form", ""),
+                        "evidence": e.get("evidence", ""),
+                        "source": e.get("source", ""),
+                    }]
+                ev_cnt = len(ev_list) if ev_list else max(1, int(float(e.get("event_count") or w)))
+                e_obj = {**e, "weight": ev_cnt, "directed": directed, "event_count": ev_cnt, "events": ev_list}
+                today_iso = time.strftime("%Y-%m-%d")
+                for ev_item in ev_list:
+                    d_str = (ev_item.get("date") or "")[:10]
+                    if len(d_str) == 10 and d_str <= today_iso and d_str > self.max_corpus_date:
+                        self.max_corpus_date = d_str
                 self.adj_edges[s].append(e_obj)
                 self.adj_edges[d].append(e_obj)
                 self.U_mem.add_edge(s, d)
@@ -290,16 +375,23 @@ class GraphRAGEngine:
             m = re.search(pattern, q_norm)
             if m and not overlaps(m.start(), m.end()):
                 ent = self.by_norm_name.get(norm_text(target_name))
+                if ent:
+                    alias_x = expand_abbrev(alias)
+                    cur_items = [norm_text(it).replace(" · ", " ") for it in (ent.get("danh_sach_chuc_vu") or "").split(" | ")
+                                 if it.endswith("–nay)")]
+                    if not any(alias_x in it or alias in it for it in cur_items):
+                        ent = None  # alias mã hóa cứng đã lỗi thời (người này không còn đương nhiệm tại cơ quan đó)
                 if ent and ent["id"] not in used_ids:
                     found.append({**ent, "matched_text": alias, "match_method": f"org_leader({alias})"})
                     used_ids.add(ent["id"])
                     used_spans.append((m.start(), m.end()))
 
+        q_x = expand_abbrev(q_norm)  # "ubnd tp.hcm" -> "ủy ban nhân dân thành phố hồ chí minh"
         for onm, ent in self._sorted_orgs:
             if len(found) >= max_entities:
                 break
-            idx = q_norm.find(onm)
-            if idx != -1 and not overlaps(idx, idx + len(onm)) and ent["id"] not in used_ids:
+            idx = q_x.find(onm)
+            if idx != -1 and (q_x != q_norm or not overlaps(idx, idx + len(onm))) and ent["id"] not in used_ids:
                 found.append({**ent, "matched_text": onm, "match_method": f"org_rep({ent['co_quan']})"})
                 used_ids.add(ent["id"])
                 used_spans.append((idx, idx + len(onm)))
@@ -316,7 +408,174 @@ class GraphRAGEngine:
 
         return found[:max_entities]
 
+    def _parse_temporal_office_query(self, question: str) -> dict[str, Any] | None:
+        """Nhận diện câu hỏi tra cứu người giữ chức vụ theo thời gian (VD: 'Chủ tịch nước hiện tại', 'Thủ tướng năm 2025')."""
+        q = expand_abbrev(norm_text(question))
+        if any(k in q for k in ("đường đi", "mối liên hệ", "liên kết giữa", "cộng đồng", "toàn mạng", "k-core", "pagerank", "small-world", "phối hợp với", "nhận chỉ đạo")):
+            return None
+
+        has_current = any(k in q for k in ("hiện tại", "hiện nay", "đương nhiệm", "mới nhất", "bây giờ", "đang là", "đang giữ chức"))
+        m_year = re.search(r"\bnăm\s+(20\d{2})\b", q)
+        target_year = m_year.group(1) if m_year else ("current" if has_current else "")
+        has_who = bool(re.search(r"\b(ai là|là ai|ai đang|người giữ chức|chức vụ)\b", q))
+        if not target_year and not has_who:
+            return None
+
+        office_patterns = [
+            "tổng bí thư", "chủ tịch nước", "phó chủ tịch nước",
+            "thủ tướng chính phủ", "thủ tướng", "phó thủ tướng thường trực", "phó thủ tướng",
+            "chủ tịch quốc hội", "phó chủ tịch quốc hội", "thường trực ban bí thư",
+            "chánh án tòa án nhân dân tối cao", "viện trưởng viện kiểm sát nhân dân tối cao",
+            "tổng thanh tra chính phủ", "tổng kiểm toán nhà nước", "thống đốc ngân hàng nhà nước",
+            "chủ tịch ủy ban trung ương mặt trận tổ quốc việt nam",
+        ]
+        office = ""
+        for pat in office_patterns:
+            if re.search(rf"(?<!\w){re.escape(pat)}(?!\w)", q):
+                office = pat
+                break
+        if not office:
+            m_dyn = re.search(
+                r"\b((?:bộ trưởng|thứ trưởng|trưởng ban|chủ nhiệm|bí thư|chủ tịch)\s+"
+                r"(?:bộ|ủy ban|ban|tỉnh ủy|thành ủy|ubnd|hđnd)\s+[a-zà-ỹ\s]{2,45}?)"
+                r"(?=\s+(?:hiện tại|hiện nay|đương nhiệm|mới nhất|năm\s+20\d{2}|là ai|đang|bây giờ)|[?.!]|$)",
+                q,
+            )
+            if m_dyn:
+                office = m_dyn.group(1).strip()
+        if not office:
+            return None
+
+        return {
+            "office": office,
+            "target_year": target_year or "current",
+            "is_current": (target_year in ("", "current")),
+        }
+
+    def _resolve_temporal_officeholders(self, office: str, target_year: str = "current") -> list[dict[str, Any]]:
+        """Kết hợp hồ sơ nhiệm kỳ (danh_sach_chuc_vu) + bằng chứng báo chí thực tế theo thời gian để xác định đúng người giữ chức."""
+        office_norm = norm_text(office)
+        office_core = re.sub(r"\s+chính phủ$", "", office_norm).strip() or office_norm
+        office_ci = "".join(
+            f"[{ch.lower()}{ch.upper()}]" if ch.isalpha() and ch.lower() != ch.upper() else re.escape(ch)
+            for ch in office_core
+        )
+        ev_pat = re.compile(
+            rf"(?<!\w){office_ci}(?:\s+[Cc]hính\s+[Pp]hủ)?\s+"
+            r"(?:(?:đồng\s+chí|ông|bà|Đại\s+tướng|Thượng\s+tướng|Trung\s+tướng)\s+)?"
+            r"([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){1,3})",
+            re.UNICODE,
+        )
+        neg_prefix_re = re.compile(r"(?:nguyên|cựu|phó|quyền|văn\s+phòng|trợ\s+lý|thư\s+ký)\s*$", re.IGNORECASE)
+        today_iso = time.strftime("%Y-%m-%d")
+        ref_date = self.max_corpus_date or today_iso
+        t_cmp = ref_date if target_year == "current" else f"{target_year}-06-15"
+
+        # 1) Quét bằng chứng báo chí thực tế trên toàn đồ thị để đếm tần suất & ngày mới nhất của từng ứng viên
+        news_hits: dict[str, dict[str, Any]] = {}
+        seen_ev: set[tuple[str, str]] = set()
+        for edges_list in self.adj_edges.values():
+            for e in edges_list:
+                for ev in (e.get("events") or []):
+                    txt = ev.get("evidence") or ""
+                    if not txt or office_core not in txt.lower():
+                        continue
+                    dt = (ev.get("date") or "")[:10]
+                    if dt and dt > today_iso:
+                        continue
+                    if target_year != "current" and dt and not dt.startswith(target_year):
+                        continue
+                    sig = (dt, txt[:140])
+                    if sig in seen_ev:
+                        continue
+                    seen_ev.add(sig)
+                    for m in ev_pat.finditer(txt):
+                        prefix_slice = txt[max(0, m.start() - 20): m.start()]
+                        if neg_prefix_re.search(prefix_slice):
+                            continue
+                        cand_name = norm_text(m.group(1))
+                        ent = self.by_norm_name.get(cand_name)
+                        if not ent:
+                            continue
+                        pid = ent["id"]
+                        rec = news_hits.setdefault(pid, {"count": 0, "latest_date": "", "earliest_date": "", "evidences": []})
+                        rec["count"] += 1
+                        if dt and dt > rec["latest_date"]:
+                            rec["latest_date"] = dt
+                        if dt and (not rec["earliest_date"] or dt < rec["earliest_date"]):
+                            rec["earliest_date"] = dt
+                        if len(rec["evidences"]) < 6:
+                            rec["evidences"].append({
+                                "event_type": e["rel"],
+                                "date": dt,
+                                "text": txt,
+                                "url": ev.get("source") if str(ev.get("source", "")).startswith("http") else "",
+                                "extra": f"{office_core.title()} {ent['name']}",
+                            })
+
+        # 2) Quét hồ sơ chức vụ (danh_sach_chuc_vu) — chỉ khớp phần chức danh chính, không khớp 'Văn phòng Chủ tịch nước'
+        candidates: dict[str, dict[str, Any]] = {}
+        for pid, p in self.person_props.items():
+            raw_hist = p.get("danh_sach_chuc_vu") or ""
+            in_news = pid in news_hits
+            prof_active = False
+            prof_matched = False
+            prof_start = ""
+            prof_end = ""
+            if raw_hist and (office_core in norm_text(raw_hist) or office_core in norm_text(raw_hist).replace(" · ", " ")):
+                for item in raw_hist.split(" | "):
+                    item_n = norm_text(item)
+                    role_part = item_n.split(" · ", 1)[0].strip()
+                    if f"văn phòng {office_core}" in item_n:
+                        continue
+                    item_flat = re.sub(r"\s*\(.*$", "", item_n.replace(" · ", " "))
+                    if office_core not in role_part and not item_flat.startswith(office_core):
+                        continue
+                    if role_part.startswith(("phó ", "cấp phó", "nguyên ", "cựu ", "quyền ", "trợ lý", "thư ký", "chủ nhiệm")):
+                        continue
+                    prof_matched = True
+                    m_rng = re.search(r"\((\d{4}(?:-\d{2}(?:-\d{2})?)?)[–-](\d{4}(?:-\d{2}(?:-\d{2})?)?|nay)\)", item)
+                    if m_rng:
+                        s_dt, e_dt = m_rng.group(1), m_rng.group(2)
+                        s_c = s_dt if len(s_dt) == 10 else (f"{s_dt}-01" if len(s_dt) == 7 else f"{s_dt}-01-01")
+                        e_c = "9999-12-31" if e_dt == "nay" else (e_dt if len(e_dt) == 10 else (f"{e_dt}-28" if len(e_dt) == 7 else f"{e_dt}-12-31"))
+                        if s_c <= t_cmp <= e_c:
+                            prof_active = True
+                            prof_start, prof_end = s_dt, e_dt
+                    elif "–nay)" in item or "-nay)" in item:
+                        prof_active = True
+            if in_news or prof_active or (prof_matched and not news_hits):
+                nh = news_hits.get(pid, {"count": 0, "latest_date": "", "earliest_date": "", "evidences": []})
+                nh["evidences"].sort(key=lambda x: x.get("date", ""), reverse=True)
+                candidates[pid] = {
+                    "person": p,
+                    "news_count": nh["count"],
+                    "latest_date": nh["latest_date"],
+                    "earliest_date": nh["earliest_date"],
+                    "prof_active": prof_active,
+                    "prof_start": prof_start,
+                    "prof_end": prof_end,
+                    "evidences": nh["evidences"],
+                }
+
+        ranked = sorted(
+            candidates.values(),
+            key=lambda x: (
+                1 if x["prof_active"] else 0,
+                x["prof_start"] or "",
+                x["latest_date"] or "0000-00-00",
+                x["news_count"],
+                x["person"].get("pagerank", 0.0),
+            ),
+            reverse=True,
+        )
+        return ranked
+
     def classify_intent(self, question: str, anchors: list[dict]) -> str:
+        asks_who = bool(re.search(r"(?<!\w)(ai là|là ai|ai đang|ai giữ|người nào|ai được)(?!\w)", norm_text(question)))
+        names_person = any(a.get("match_method") == "exact_person" for a in anchors)
+        if self._parse_temporal_office_query(question) is not None and (asks_who or not names_person):
+            return "temporal_factoid"
         q = norm_text(question)
         global_kws = (
             "cộng đồng", "toàn mạng", "tổng quan", "small-world", "thế giới nhỏ",
@@ -327,31 +586,122 @@ class GraphRAGEngine:
         if any(kw in q for kw in global_kws):
             return "global_summary"
         if len(anchors) >= 2:
+            pair_kws = ("giữa", "mối liên hệ", "đường đi", "liên kết", "kết nối", "quan hệ giữa")
+            if " hoặc " in q and not any(kw in q for kw in pair_kws):
+                return "multi_hop_chain"
             return "multi_hop_pair"
         if len(anchors) == 1:
             return "multi_hop_chain"
         return "global_summary"
 
+    def _lexical_search(self, col: Any, question: str, k: int) -> list[dict]:
+        """Fallback tìm kiếm theo độ trùng từ khóa khi môi trường chưa cài SentenceTransformer."""
+        q_toks = {t for t in re.findall(r"\w+", norm_text(question)) if len(t) >= 2}
+        if not q_toks or col is None:
+            return []
+        scored = []
+        for idx, doc in enumerate(col.documents):
+            d_toks = set(re.findall(r"\w+", norm_text(doc)))
+            if not d_toks:
+                continue
+            inter = len(q_toks & d_toks)
+            if inter > 0:
+                score = inter / ((len(q_toks) * len(d_toks)) ** 0.5)
+                scored.append((score, idx))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        out = []
+        for score, idx in scored[:k]:
+            out.append({
+                "id": col.ids[idx],
+                "score": round(float(score), 4),
+                "document": col.documents[idx],
+                "metadata": col.metadatas[idx],
+            })
+        return out
+
+    def _run_neo4j_readonly(self, cypher: str) -> list[dict[str, Any]]:
+        """Thực thi truy vấn Cypher chỉ đọc trực tiếp trên Neo4j khi container đang chạy."""
+        if not self.neo4j_online or self.driver is None:
+            return []
+        safe = validate_readonly_cypher(cypher)
+        if not safe:
+            return []
+        try:
+            with self.driver.session() as s:
+                return [dict(r) for r in s.run(safe)]
+        except Exception:
+            return []
+
+    def _slm_text_to_cypher(self, question: str, anchors: list[dict]) -> tuple[str | None, list[dict[str, Any]]]:
+        """Dùng SLM sinh truy vấn Cypher chỉ đọc (có kiểm duyệt validate_readonly_cypher) và chạy thật trên Neo4j."""
+        if not self.neo4j_online or not self.slm.health(timeout=1.0)["available"]:
+            return None, []
+        anchor_hint = ", ".join(f"{a['name']} (id='{a['id']}')" for a in anchors) or "không có thực thể cụ thể"
+        sys_p = (
+            "Bạn là chuyên gia Neo4j Cypher cho đồ thị 1 loại nút (:Person {id, name, chuc_vu, co_quan, tinh_thanh, pagerank, k_core, community_id}). "
+            "Quy tắc hướng cạnh: "
+            "(1) Quan hệ ĐỐI XỨNG (vô hướng): PHOI_HOP, THAM_DU_CUNG, LAM_VIEC_VOI, TIEP_GAP_MAT, CUNG_CHUC_VU, CUNG_CO_QUAN, CUNG_DIA_PHUONG, DONG_HUONG — "
+            "LUÔN truy vấn không mũi tên, ví dụ (:Person)-[:PHOI_HOP]-(:Person) hoặc (:Person)-[:LAM_VIEC_VOI]-(:Person). "
+            "(2) Quan hệ CÓ HƯỚNG (src là tác nhân/cấp trên/bên khởi phát -> dst là đối tượng/cấp dưới): "
+            "CHI_DAO, CHU_TRI, BO_NHIEM, DIEU_DONG, MIEN_NHIEM, KY_LUAT, KIEM_TRA, BAO_CAO_DE_XUAT, LANH_DAO_TRUC_TIEP, KE_NHIEM, CAP_PHO — "
+            "dùng mũi tên -> theo đúng chiều hành động. "
+            "Chỉ trả về 1 câu lệnh MATCH ... RETURN ... LIMIT 15 duy nhất (read-only), không giải thích."
+        )
+        raw = self.slm.generate(sys_p, f"Thực thể neo: {anchor_hint}\nCâu hỏi: {question}", temperature=0.0, timeout=25.0)
+        safe = validate_readonly_cypher(raw or "")
+        if not safe:
+            return None, []
+        rows = self._run_neo4j_readonly(safe)
+        return (safe, rows) if rows else (None, [])
+
     def _vector_search_events(self, question: str, k: int = 8) -> list[dict]:
         if self.col_events is None:
             return []
+        fetch_k = max(k * 4, 24)
         emb = self._encode(question)
-        if emb is None:
-            return []
-        return [
-            {"id": h["id"], "score": round(h["score"], 4), "document": h["document"], **h["metadata"]}
-            for h in self.col_events.query(emb, n_results=k)
-        ]
+        hits = self.col_events.query(emb, n_results=fetch_k) if emb is not None else self._lexical_search(self.col_events, question, fetch_k)
+
+        q_norm = norm_text(question)
+        wants_recent = any(w in q_norm for w in ("hiện tại", "hiện nay", "mới nhất", "đương nhiệm", "gần đây"))
+        deduped: list[dict] = []
+        seen_txt: set[str] = set()
+        for h in hits:
+            meta = h["metadata"]
+            ev_txt = (meta.get("evidence") or h["document"] or "").strip()
+            sig = norm_text(ev_txt)[:140]
+            if sig and sig in seen_txt:
+                continue
+            if sig:
+                seen_txt.add(sig)
+            sim = float(h["score"])
+            ev_dt = (meta.get("event_date") or "")[:10]
+            recency_bonus = 0.0
+            if wants_recent and len(ev_dt) >= 4 and ev_dt[:4].isdigit():
+                yr = int(ev_dt[:4])
+                mo = int(ev_dt[5:7]) if len(ev_dt) >= 7 and ev_dt[5:7].isdigit() else 6
+                recency_bonus = max(0.0, min(1.0, ((yr - 2022) * 12 + mo) / 60.0))
+            final_score = (0.75 * sim + 0.25 * recency_bonus) if wants_recent else sim
+            deduped.append({
+                "id": h["id"],
+                "score": round(sim, 4),
+                "_rank_score": final_score,
+                "document": h["document"],
+                **meta,
+            })
+        if wants_recent:
+            deduped.sort(key=lambda x: x["_rank_score"], reverse=True)
+        for item in deduped:
+            item.pop("_rank_score", None)
+        return deduped[:k]
 
     def _vector_search_communities(self, question: str, k: int = 4) -> list[dict]:
         if self.col_communities is None:
             return []
         emb = self._encode(question)
-        if emb is None:
-            return []
+        hits = self.col_communities.query(emb, n_results=k) if emb is not None else self._lexical_search(self.col_communities, question, k)
         return [
             {"id": h["id"], "score": round(h["score"], 4), "summary": h["document"], **h["metadata"]}
-            for h in self.col_communities.query(emb, n_results=k)
+            for h in hits
         ]
 
     def _add_node(self, nodes_map: dict[str, dict], nid: str, hop: int, extra: dict | None = None) -> None:
@@ -377,15 +727,25 @@ class GraphRAGEngine:
         key = (src, rel, dst)
         p = props or {}
         if key not in edges_map:
+            directed = bool(p.get("directed")) if "directed" in p else (not is_symmetric(rel))
+            w = int(float(p.get("weight") or 1))
+            ev_cnt = int(float(p.get("event_count") or w))
+            base_lbl = REL_VI.get(rel, rel)
+            lbl = f"{base_lbl} (×{ev_cnt})" if ev_cnt > 1 else base_lbl
             edges_map[key] = {
                 "id": f"{src}__{rel}__{dst}",
                 "source": src,
                 "target": dst,
+                "source_name": self.person_props.get(src, {}).get("name", src),
+                "target_name": self.person_props.get(dst, {}).get("name", dst),
                 "rel": rel,
                 "edge_group": str(p.get("edge_group") or ""),
-                "label": REL_VI.get(rel, rel),
+                "directed": directed,
+                "label": lbl,
+                "label_base": base_lbl,
                 "hop": hop,
-                "weight": int(float(p.get("weight") or 1)),
+                "weight": w,
+                "event_count": ev_cnt,
                 "date": str(p.get("event_date") or p.get("date") or p.get("start") or ""),
                 "org_name": str(p.get("org_name") or ""),
                 "province": str(p.get("province") or ""),
@@ -422,6 +782,59 @@ class GraphRAGEngine:
 
         for a in anchors:
             self._add_node(nodes_map, a["id"], hop=0)
+
+        # --- CASE 0: Temporal Factoid / Tra cứu người giữ chức vụ theo thời gian ---
+        if mode == "temporal_factoid":
+            nodes_map.clear()
+            tq = self._parse_temporal_office_query(question) or {"office": "", "target_year": "current", "is_current": True}
+            ranked = self._resolve_temporal_officeholders(tq["office"], tq["target_year"])
+            cypher_used.append(
+                f"MATCH (p:Person) WHERE toLower(p.danh_sach_chuc_vu) CONTAINS '{tq['office']}' "
+                "RETURN p.id, p.name, p.chuc_vu, p.danh_sach_chuc_vu ORDER BY p.pagerank DESC LIMIT 10"
+            )
+            if ranked:
+                top = ranked[0]
+                tp = top["person"]
+                self._add_node(nodes_map, tp["id"], hop=0)
+                anchors[:] = [{**tp, "matched_text": tq["office"], "match_method": f"temporal_office({tq['target_year']})"}]
+                step_items = [
+                    f"**Người giữ chức mới nhất / phù hợp nhất:** **{tp['name']}** — ghi nhận gần nhất trên báo chí: `{top['latest_date'] or 'theo hồ sơ'}` ({top['news_count']} lần nhắc trực tiếp kèm chức danh *{tq['office']}*)."
+                ]
+                for ev in top["evidences"][:3]:
+                    push_evidence(ev["event_type"], ev["date"], ev["text"], ev["url"], extra=ev["extra"])
+
+                for prev in ranked[1:4]:
+                    pp = prev["person"]
+                    self._add_node(nodes_map, pp["id"], hop=1)
+                    step_items.append(
+                        f"**Ghi nhận khác / chuyển giao gần đây:** **{pp['name']}** — ghi nhận trên báo: `{prev['earliest_date'] or '?'} → {prev['latest_date'] or '?'}` ({prev['news_count']} lần nhắc)."
+                    )
+                    for e in self.pair_edges_mem.get((tp["id"], pp["id"]), [])[:2]:
+                        self._add_edge(edges_map, e["src"], e["dst"], e["rel"], hop=1, props=e)
+                    for ev in prev["evidences"][:2]:
+                        push_evidence(ev["event_type"], ev["date"], ev["text"], ev["url"], extra=ev["extra"])
+
+                for r in self.adj_edges.get(tp["id"], [])[:6]:
+                    other = r["dst"] if r["src"] == tp["id"] else r["src"]
+                    self._add_node(nodes_map, other, hop=1)
+                    self._add_edge(edges_map, r["src"], r["dst"], r["rel"], hop=1, props=r)
+
+                reasoning_steps.append({
+                    "hop": 1,
+                    "title": f"Tra cứu chức vụ theo thời gian ({tq['office'].title()} — mốc: {'hiện tại đến ' + (self.max_corpus_date or 'mới nhất') if tq['is_current'] else 'năm ' + tq['target_year']})",
+                    "items": step_items,
+                })
+            return {
+                "nodes": list(nodes_map.values()),
+                "edges": list(edges_map.values()),
+                "cypher_queries": cypher_used,
+                "reasoning_steps": reasoning_steps,
+                "evidences": evidences[:10],
+                "slm_cypher_rows": [],
+                "neo4j_executed": bool(self.neo4j_online),
+                "temporal_office": tq,
+                "temporal_candidates": ranked[:4],
+            }
 
         # --- CASE 1: Multi-hop Pair giữa 2 Person ---
         if mode == "multi_hop_pair" and len(anchors) >= 2:
@@ -463,16 +876,19 @@ class GraphRAGEngine:
                     "items": list(dict.fromkeys(hop_items_by_depth[h]))[:7],
                 })
 
-        # --- CASE 2: Multi-hop Chain (2-hop) quanh 1 Person ---
-        elif anchors:
+        # --- CASE 2: Multi-hop Chain (2-hop) quanh 1 (hoặc nhóm) Person ---
+        elif mode != "global_summary" and anchors:
             a = anchors[0]
             a_id = a["id"]
+            anchor_ids = [x["id"] for x in anchors[:3]]
             cypher_used.append(
-                f"MATCH (a:Person {{id: '{a_id}'}})-[r]-(b:Person) "
-                + (f"WHERE type(r) IN {rel_hints} " if rel_hints else "")
+                f"MATCH (a:Person)-[r]-(b:Person) WHERE a.id IN {anchor_ids} "
+                + (f"AND type(r) IN {rel_hints} " if rel_hints else "")
                 + "RETURN a, r, b ORDER BY r.weight DESC LIMIT 12"
             )
-            all_h1 = self.adj_edges.get(a_id, [])
+            all_h1: list[dict] = []
+            for aid in anchor_ids:
+                all_h1.extend(self.adj_edges.get(aid, []))
             hop1_rows = [e for e in all_h1 if not rel_hints or e["rel"] in rel_hints][:12]
             if not hop1_rows:
                 hop1_rows = all_h1[:12]
@@ -549,7 +965,12 @@ class GraphRAGEngine:
 
         # --- CASE 3: Global Search trên các Cộng đồng Person ---
         else:
-            comm_hits = self._vector_search_communities(question, k=4)
+            if re.search(r"lớn nhất|quy mô|đông nhất|nhiều (?:nút|người|thành viên) nhất|lớn", norm_text(question)):
+                # câu hỏi về quy mô -> xếp theo kích thước cộng đồng, không theo độ tương đồng vector
+                all_comms = self._vector_search_communities(question, k=200)
+                comm_hits = sorted(all_comms, key=lambda c: -int(c.get("size") or 0))[:5]
+            else:
+                comm_hits = self._vector_search_communities(question, k=4)
             comm_ids = [int(c["community_id"]) for c in comm_hits if "community_id" in c] or [0, 1, 2, 3]
             cypher_used.append(
                 f"MATCH (n:Person) WHERE n.community_id IN {comm_ids} WITH n ORDER BY n.pagerank DESC LIMIT 14 ..."
@@ -590,18 +1011,42 @@ class GraphRAGEngine:
                     extra=f"{ve.get('agent_name','')} → {ve.get('target_name','')} (sim={ve['score']:.2f})",
                 )
 
+        slm_cypher_rows: list[dict[str, Any]] = []
+        if use_slm and self.neo4j_online:
+            gen_cypher, gen_rows = self._slm_text_to_cypher(question, anchors)
+            if gen_cypher and gen_rows:
+                cypher_used.append(gen_cypher)
+                slm_cypher_rows = gen_rows[:10]
+
         return {
             "nodes": list(nodes_map.values()),
             "edges": list(edges_map.values()),
             "cypher_queries": cypher_used,
             "reasoning_steps": reasoning_steps,
             "evidences": evidences[:10],
-            "slm_cypher_rows": [],
+            "slm_cypher_rows": slm_cypher_rows,
+            "neo4j_executed": bool(self.neo4j_online),
         }
 
     def _build_fallback_answer(self, question: str, mode: str, anchors: list[dict], ret: dict) -> str:
         lines = []
-        if mode == "multi_hop_pair" and len(anchors) >= 2:
+        if mode == "temporal_factoid":
+            tq = ret.get("temporal_office") or {}
+            cands = ret.get("temporal_candidates") or []
+            office_lbl = (tq.get("office") or "chức vụ").title()
+            if cands:
+                top = cands[0]
+                tp = top["person"]
+                lines.append(
+                    f"### Kết quả tra cứu theo thời gian: **{office_lbl}** ({'hiện tại theo dữ liệu đến ' + (self.max_corpus_date or 'mới nhất') if tq.get('is_current') else 'năm ' + str(tq.get('target_year', ''))})"
+                )
+                lines.append(
+                    f"\nTheo dữ liệu đồ thị và bằng chứng báo chí mới nhất trong hệ thống, người giữ chức **{office_lbl}** là **{tp['name']}** "
+                    + (f"(ghi nhận gần nhất ngày **{top['latest_date']}**, {top['news_count']} bài báo nhắc trực tiếp chức danh)." if top.get("latest_date") else "(theo hồ sơ đương nhiệm).")
+                )
+            else:
+                lines.append(f"### Chưa đủ dữ liệu xác thực theo thời gian cho chức vụ **{office_lbl}**")
+        elif mode == "multi_hop_pair" and len(anchors) >= 2:
             lines.append(
                 f"### Phân tích liên kết Multi-hop (`Person ↔ Person`) giữa **{anchors[0]['name']}** và **{anchors[1]['name']}**"
             )
@@ -634,11 +1079,15 @@ class GraphRAGEngine:
         anchors = self.link_entities(question)
         rel_hints = self.detect_relation_hints(question)
         mode = self.classify_intent(question, anchors)
+        if mode == "global_summary":
+            anchors = []
         ret = self.retrieve_multi_hop(question, mode, anchors, rel_hints, use_slm=use_slm)
+        retrieval_ms = round((time.perf_counter() - t0) * 1000, 1)
 
         slm_status = self.slm.health(timeout=1.0) if use_slm else {"available": False, "model": "disabled"}
         answer = None
         slm_used = False
+        t_gen = time.perf_counter()
 
         if use_slm and slm_status["available"]:
             ctx_lines = ["=== NÚT :PERSON NEO ==="]
@@ -646,23 +1095,44 @@ class GraphRAGEngine:
                 ctx_lines.append(
                     f"- {a['name']} (Chức vụ: {a.get('chuc_vu')}, Cơ quan: {a.get('co_quan')}, PR={a['pagerank']:.5f}, kCore={a['k_core']}, C{a['community_id']}: {a['community_name']})"
                 )
+                hist = (self.by_id.get(a["id"], {}) or {}).get("danh_sach_chuc_vu") or a.get("danh_sach_chuc_vu") or ""
+                if hist:
+                    # Lịch sử nhiệm kỳ có mốc thời gian ("nay" = đương nhiệm, "?" = đã thôi, chưa rõ ngày)
+                    ctx_lines.append("  Lịch sử chức vụ: " + "; ".join(hist.split(" | ")[:8]))
             ctx_lines.append("\n=== CHUỖI SUY LUẬN ĐỒ THỊ (PERSON -> PERSON) ===")
             for step in ret["reasoning_steps"]:
                 ctx_lines.append(f"[{step['title']}]")
-                for it in step["items"]:
-                    ctx_lines.append(f"  * {it}")
+                for it in step["items"][:6]:
+                    ctx_lines.append(f"  * {it[:220]}")
             ctx_lines.append("\n=== CÂU BẰNG CHỨNG BÁO CHÍ GỐC ===")
-            for ev in ret["evidences"][:6]:
-                ctx_lines.append(f"  * [{ev['event_type']} | {ev['date']}] {ev['extra']} :: {ev['text']}")
+            for ev in ret["evidences"][:5]:
+                ctx_lines.append(f"  * [{ev['event_type']} | {ev['date']}] {ev['extra']} :: {ev['text'][:260]}")
 
             sys_prompt = (
-                "Bạn là trợ lý phân tích Đồ thị Mạng xã hội Chính trị gia Việt Nam (1 loại nút :Person, 4 nhóm cạnh chính).\n"
-                "Trình bày câu trả lời bằng tiếng Việt rõ ràng theo cấu trúc: Hop 1 -> Hop 2 (nếu có) -> Kết luận kèm trích dẫn báo chí. "
-                "Tuyệt đối chỉ dựa vào dữ liệu được cung cấp."
+                "Bạn là trợ lý phân tích Đồ thị Mạng xã hội Chính trị gia Việt Nam (1 loại nút :Person).\n"
+                "Trình bày câu trả lời tiếng Việt ngắn gọn (tối đa ~200 từ) theo cấu trúc: Hop 1 -> Hop 2 (nếu có) -> Kết luận kèm trích dẫn báo chí. "
+                "Tuyệt đối chỉ dựa vào dữ liệu được cung cấp, không suy diễn thêm. "
+                "Trong 'Lịch sử chức vụ', mục '(bắt đầu–nay)' là chức vụ đương nhiệm; mục có ngày kết thúc hoặc '?' là đã thôi giữ — "
+                "không được gọi chức vụ đã kết thúc là chức vụ hiện tại. "
+                "Nếu 'Lịch sử chức vụ' có mốc thời gian liên quan thì trả lời thẳng bằng mốc đó; chỉ nói 'không đủ dữ liệu' khi "
+                "ngữ cảnh thật sự không chứa câu trả lời. Không nêu chức vụ, sự kiện hay quan hệ nào không có trong ngữ cảnh. "
+                "Chỉ trích dẫn câu báo chí liên quan trực tiếp tới câu hỏi; nếu không có câu nào liên quan thì bỏ phần trích dẫn."
             )
-            answer = self.slm.generate(sys_prompt, f"Câu hỏi: {question}\n\n" + "\n".join(ctx_lines), temperature=0.1)
+            answer = self.slm.generate(
+                sys_prompt,
+                f"Câu hỏi: {question}\n\n" + "\n".join(ctx_lines),
+                temperature=0.1,
+                max_tokens=380,
+            )
+            if answer:
+                # Bỏ dòng mô hình lặp lại nguyên văn khung định dạng trong system prompt
+                answer = "\n".join(
+                    ln for ln in answer.splitlines()
+                    if not re.match(r"^\s*Hop 1\s*->\s*Hop 2\s*\(nếu có\)", ln)
+                ).strip()
             if answer:
                 slm_used = True
+        generation_ms = round((time.perf_counter() - t_gen) * 1000, 1) if slm_used else 0.0
 
         if not answer:
             answer = self._build_fallback_answer(question, mode, anchors, ret)
@@ -682,6 +1152,8 @@ class GraphRAGEngine:
             "answer": answer,
             "evidences": ret["evidences"],
             "subgraph": {"nodes": ret["nodes"], "edges": ret["edges"]},
+            "retrieval_ms": retrieval_ms,
+            "generation_ms": generation_ms,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
         }
 

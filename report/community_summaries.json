@@ -1,668 +1,992 @@
 [
   {
     "community_id": 0,
-    "name": "Khối Điều hành Chính phủ & Bộ Ngành TW (Lê Minh Hưng, Phạm Minh Chính)",
-    "size": 399,
-    "summary": "Cộng đồng C0: Khối Điều hành Chính phủ & Bộ Ngành TW (Lê Minh Hưng, Phạm Minh Chính). Quy mô: 399 chính trị gia. Lãnh đạo trung tâm: Phạm Minh Chính, Lê Minh Hưng, Trần Hồng Hà, Đoàn Hồng Phong, Đỗ Đức Duy, Đinh Tiến Dũng. Cơ quan tiêu biểu: Chính phủ, Việt Nam, Bộ Khoa học và Công nghệ, Bộ Tài nguyên và Môi trường, Ủy ban nhân dân thành phố Hà Nội, Trung ương Đảng. Địa phương tiêu biểu: Hà Nội, Thành phố Hồ Chí Minh, Gia Lai, Nam Định, Ninh Bình. Quan hệ chủ đạo: PHOI_HOP (1496), CHI_DAO (906), CUNG_CO_QUAN (890), BO_NHIEM (727), CUNG_CHUC_VU (688), LANH_DAO_TRUC_TIEP (420). Sự kiện tiêu biểu: [BO_NHIEM] Hoàng Thanh Tùng -> Nguyễn Hữu Huyên: Tại Hội nghị giao ban lãnh đạo các đơn vị thuộc Bộ sáng 5/11, Bộ trưởng Bộ Tư pháp Hoàng Thanh Tùng trao quyết định bổ nhiệm đối với đồng chí Nguyễn Hữu Huyên, Vụ trưởng Vụ Hợp tác ; [CHI_DAO] Nguyễn Mạnh Cường -> Võ Văn Thật: Phó Chủ tịch UBND TPHCM yêu cầu đồng chí Võ Văn Thật tập trung ổn định tổ chức, phát huy truyền thống đoàn kết, thống nhất trong Ban Giám hiệu, giảng viên và các đơn vị trực thuộc, ; [BO_NHIEM] Lê Minh Hưng -> Nguyễn Thị Loan: Thủ tướng Chính phủ Lê Minh Hưng điều động, bổ nhiệm bà Nguyễn Thị Loan, Phó Chủ tịch UBND tỉnh Thái Nguyên giữ chức Thứ trưởng Bộ Nông nghiệp và Môi trường.",
+    "name": "Đảng & Nhà nước TW + Quốc hội (Trần Thanh Mẫn, Tô Lâm)",
+    "size": 382,
+    "summary": "Cộng đồng C0: Đảng & Nhà nước TW + Quốc hội (Trần Thanh Mẫn, Tô Lâm). Quy mô: 382 chính trị gia. Lãnh đạo trung tâm: Trần Thanh Mẫn, Tô Lâm, Vương Đình Huệ, Trần Cẩm Tú, Bùi Thị Minh Hoài, Nguyễn Phú Trọng. Cơ quan tiêu biểu: Quốc hội, Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam, Ban Bí thư, Hội đồng Lý luận Trung ương, Tòa án nhân dân tối cao, Ủy ban Khoa học,Công nghệ và Môi trường của Quốc hội. Địa phương tiêu biểu: Hà Nội, Nghệ An, Hải Dương, Hưng Yên, Thành phố Hồ Chí Minh. Quan hệ chủ đạo: LANH_DAO_TRUC_TIEP (1560), THAM_DU_CUNG (991), CAP_PHO (230), KE_NHIEM (226), BO_NHIEM (217), CHI_DAO (204). Sự kiện tiêu biểu: [THAM_DU_CUNG] Bùi Thị Minh Hoài -> Nguyễn Duy Ngọc: Cùng dự có các đồng chí Ủy viên Bộ Chính trị: Bùi Thị Minh Hoài, Bí thư Trung ương Đảng, Chủ tịch Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam; Nguyễn Duy Ngọc, Bí thư Trung ương Đả ; [THAM_DU_CUNG] Ngô Phương Ly -> Tô Lâm: Nhân dịp này, nhận lời mời của Tổng Giám đốc UNESCO Khaled El-Enany, bà Ngô Phương Ly, Phu nhân Tổng Bí thư, Chủ tịch nước Tô Lâm, sẽ là khách mời đặc biệt, tham dự các hoạt động. ; [THAM_DU_CUNG] Hà Thị Nga -> Nguyễn Văn Gấu: Tham dự cuộc họp có đồng chí Hà Thị Nga, Ủy viên Trung ương Đảng, Phó Chủ tịch kiêm Tổng Thư ký Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam; Thượng tướng Nguyễn Văn Gấu, Ủy viên Tr",
     "top_persons": [
-      "Phạm Minh Chính",
-      "Lê Minh Hưng",
-      "Trần Hồng Hà",
-      "Đoàn Hồng Phong",
-      "Đỗ Đức Duy",
-      "Đinh Tiến Dũng",
-      "Bùi Văn Khắng",
-      "Bùi Quang Bền"
+      "Trần Thanh Mẫn",
+      "Tô Lâm",
+      "Vương Đình Huệ",
+      "Trần Cẩm Tú",
+      "Bùi Thị Minh Hoài",
+      "Nguyễn Phú Trọng",
+      "Nguyễn Trọng Nghĩa",
+      "Đỗ Văn Chiến"
     ],
     "top_orgs": [
-      "Chính phủ",
-      "Việt Nam",
-      "Bộ Khoa học và Công nghệ",
-      "Bộ Tài nguyên và Môi trường",
-      "Ủy ban nhân dân thành phố Hà Nội",
-      "Trung ương Đảng"
+      "Quốc hội",
+      "Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam",
+      "Ban Bí thư",
+      "Hội đồng Lý luận Trung ương",
+      "Tòa án nhân dân tối cao",
+      "Ủy ban Khoa học,Công nghệ và Môi trường của Quốc hội"
     ],
     "top_provs": [
       "Hà Nội",
-      "Thành phố Hồ Chí Minh",
-      "Gia Lai",
-      "Nam Định",
-      "Ninh Bình"
+      "Nghệ An",
+      "Hải Dương",
+      "Hưng Yên",
+      "Thành phố Hồ Chí Minh"
     ],
     "top_relations": {
-      "PHOI_HOP": 1496,
-      "CHI_DAO": 906,
-      "CUNG_CO_QUAN": 890,
-      "BO_NHIEM": 727,
-      "CUNG_CHUC_VU": 688,
-      "LANH_DAO_TRUC_TIEP": 420
+      "LANH_DAO_TRUC_TIEP": 1560,
+      "THAM_DU_CUNG": 991,
+      "CAP_PHO": 230,
+      "KE_NHIEM": 226,
+      "BO_NHIEM": 217,
+      "CHI_DAO": 204
     }
   },
   {
     "community_id": 1,
-    "name": "Khối Quốc hội – Lập pháp & Ủy ban QH (Trần Thanh Mẫn, Vương Đình Huệ)",
-    "size": 260,
-    "summary": "Cộng đồng C1: Khối Quốc hội – Lập pháp & Ủy ban QH (Trần Thanh Mẫn, Vương Đình Huệ). Quy mô: 260 chính trị gia. Lãnh đạo trung tâm: Trần Thanh Mẫn, Vương Đình Huệ, Lê Quang Mạnh, Lê Tấn Tới, Lê Quang Tùng, Nguyễn Đắc Vinh. Cơ quan tiêu biểu: Việt Nam, Thường trực, Quốc hội, Trưởng đoàn, Ủy ban nhân dân thành phố Cần Thơ, chuyên trách. Địa phương tiêu biểu: Cần Thơ, Hà Nội, Sóc Trăng, Sơn La, Hậu Giang. Quan hệ chủ đạo: LANH_DAO_TRUC_TIEP (714), CUNG_CO_QUAN (369), CUNG_DIA_PHUONG (345), DONG_HUONG (328), CUNG_CHUC_VU (310), CAP_PHO (184). Sự kiện tiêu biểu: [CHI_DAO] Mai Hoàng -> Bùi Thanh Trực: Tại buổi lễ, Trung tướng Mai Hoàng, Giám đốc Công an TPHCM, yêu cầu Đại tá Bùi Thanh Trực và Thượng tá Nguyễn Thành Hưng giữ vững nguyên tắc thượng tôn pháp luật, đồng thời phát hu ; [CHI_DAO] Trần Thanh Mẫn -> Lê Quang Mạnh: Chủ tịch Quốc hội đề nghị Tổng Thư ký Quốc hội, Chủ nhiệm Văn phòng Quốc hội tổng hợp, báo cáo lại Bộ Chính trị những vấn đề mới phát sinh và xin ý kiến về thời gian bởi dự kiến ba ; [CHI_DAO] Trần Thanh Mẫn -> Đỗ Văn Chiến: Về kiện toàn các Ban Chỉ đạo, Chủ tịch Quốc hội Trần Thanh Mẫn giao Phó Chủ tịch Thường trực Quốc hội Đỗ Văn Chiến chỉ đạo hợp nhất 2 Ban Chỉ đạo thành một, đề xuất để Ủy ban Thườn",
+    "name": "Chính phủ & Bộ ngành (Phạm Minh Chính, Trần Hồng Hà)",
+    "size": 305,
+    "summary": "Cộng đồng C1: Chính phủ & Bộ ngành (Phạm Minh Chính, Trần Hồng Hà). Quy mô: 305 chính trị gia. Lãnh đạo trung tâm: Phạm Minh Chính, Trần Hồng Hà, Trần Lưu Quang, Trần Văn Sơn, Lê Minh Khái, Nguyễn Thanh Nghị. Cơ quan tiêu biểu: Bộ Ngoại giao, Bộ Nội vụ, Bộ Y tế, Bộ Văn hóa, Thể thao và Du lịch, Bộ Công an, Chính phủ. Địa phương tiêu biểu: Hà Nội, Nam Định, Thanh Hóa, Điện Biên, Hà Tĩnh. Quan hệ chủ đạo: THAM_DU_CUNG (873), CHI_DAO (535), PHOI_HOP (493), BO_NHIEM (382), LANH_DAO_TRUC_TIEP (290), CUNG_CHUC_VU (267). Sự kiện tiêu biểu: [THAM_DU_CUNG] Đặng Đình Quý -> Nguyễn Thị Lê Trang: Tham dự chương trình có PGS. TS. Đại sứ Đặng Đình Quý, nguyên Thứ trưởng Bộ Ngoại giao, giảng viên chính của khóa học; bà Nguyễn Thị Lê Trang, Phó Vụ trưởng Vụ Tổ chức Cán bộ; ông  ; [THAM_DU_CUNG] Nguyễn Hồng Diên -> Phạm Gia Túc: Cùng dự cuộc làm việc có Ủy viên Bộ Chính trị, Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc; Ủy viên Trung ương Đảng, Phó Chủ tịch Quốc hội Nguyễn Hồng Diên; Ủy viên Trung ương ; [THAM_DU_CUNG] Hoàng Minh -> Nguyễn Đức Chi: Dự cuộc họp có Thứ trưởng Bộ Khoa học và Công nghệ Hoàng Minh; Thứ trưởng Bộ Tài chính Nguyễn Đức Chi; Thứ trưởng Bộ GD&ĐT Phạm Quang Hưng; Phó Chủ nhiệm Văn phòng Chính phủ Trần A",
     "top_persons": [
-      "Trần Thanh Mẫn",
-      "Vương Đình Huệ",
-      "Lê Quang Mạnh",
-      "Lê Tấn Tới",
-      "Lê Quang Tùng",
-      "Nguyễn Đắc Vinh",
-      "Nguyễn Hữu Đông",
-      "Trần Văn Lâu"
+      "Phạm Minh Chính",
+      "Trần Hồng Hà",
+      "Trần Lưu Quang",
+      "Trần Văn Sơn",
+      "Lê Minh Khái",
+      "Nguyễn Thanh Nghị",
+      "Bùi Thanh Sơn",
+      "Nguyễn Chí Dũng"
     ],
     "top_orgs": [
-      "Việt Nam",
-      "Thường trực",
-      "Quốc hội",
-      "Trưởng đoàn",
-      "Ủy ban nhân dân thành phố Cần Thơ",
-      "chuyên trách"
+      "Bộ Ngoại giao",
+      "Bộ Nội vụ",
+      "Bộ Y tế",
+      "Bộ Văn hóa, Thể thao và Du lịch",
+      "Bộ Công an",
+      "Chính phủ"
     ],
     "top_provs": [
-      "Cần Thơ",
       "Hà Nội",
-      "Sóc Trăng",
-      "Sơn La",
-      "Hậu Giang"
+      "Nam Định",
+      "Thanh Hóa",
+      "Điện Biên",
+      "Hà Tĩnh"
     ],
     "top_relations": {
-      "LANH_DAO_TRUC_TIEP": 714,
-      "CUNG_CO_QUAN": 369,
-      "CUNG_DIA_PHUONG": 345,
-      "DONG_HUONG": 328,
-      "CUNG_CHUC_VU": 310,
-      "CAP_PHO": 184
+      "THAM_DU_CUNG": 873,
+      "CHI_DAO": 535,
+      "PHOI_HOP": 493,
+      "BO_NHIEM": 382,
+      "LANH_DAO_TRUC_TIEP": 290,
+      "CUNG_CHUC_VU": 267
     }
   },
   {
     "community_id": 2,
-    "name": "Khối Quốc hội – Lập pháp & Ủy ban QH (Nguyễn Phú Trọng, Nguyễn Xuân Phúc)",
-    "size": 233,
-    "summary": "Cộng đồng C2: Khối Quốc hội – Lập pháp & Ủy ban QH (Nguyễn Phú Trọng, Nguyễn Xuân Phúc). Quy mô: 233 chính trị gia. Lãnh đạo trung tâm: Nguyễn Phú Trọng, Nguyễn Thị Kim Ngân, Nguyễn Xuân Phúc, Nguyễn Tấn Dũng, Phan Đình Trạc, Nông Đức Mạnh. Cơ quan tiêu biểu: Việt Nam, Ủy ban nhân dân tỉnh Quảng Nam, Cộng hòa xã hội chủ nghĩa Việt Nam, Quốc hội, Ngân hàng Nhà nước Việt Nam, Chính phủ Việt Nam. Địa phương tiêu biểu: Quảng Nam, Đà Nẵng, Hà Nội, Nghệ An, Cà Mau. Quan hệ chủ đạo: LANH_DAO_TRUC_TIEP (876), CUNG_CHUC_VU (334), CUNG_CO_QUAN (278), KE_NHIEM (227), CUNG_DIA_PHUONG (175), CAP_PHO (150). Sự kiện tiêu biểu: [PHOI_HOP] Nguyễn Khoa Điềm -> Nguyễn Hải Ninh: Ban Tuyên giáo Trung ương chủ trì, phối hợp với Văn phòng Trung ương Đảng, Ban Tổ chức Trung ương hướng dẫn các cấp ủy quán triệt các Nghị quyết và Chương trình hành động (hoàn thà ; [PHOI_HOP] Nguyễn Bá Thanh -> Nguyễn Hải Ninh: - Ban Nội chính Trung ương chủ trì, phối hợp với Văn phòng Trung ương Đảng và các cơ quan liên quan xây dựng phân hệ theo dõi vụ án, vụ việc tham nhũng, lãng phí, tiêu cực và thu h ; [CHU_TRI] Lương Nguyễn Minh Triết -> Êban Y Phu: Các đồng chí Ủy viên Trung ương Đảng: Nguyễn Hữu Nghĩa, Tổng Kiểm toán Nhà nước; Thái Đại Ngọc, Bí thư Tỉnh ủy Gia Lai; Trần Phong, Bí thư Tỉnh ủy Khánh Hòa; Lương Nguyễn Minh Triế",
+    "name": "Địa phương: Thành phố Hồ Chí Minh (Nguyễn Văn Nên, Phan Văn Mãi)",
+    "size": 210,
+    "summary": "Cộng đồng C2: Địa phương: Thành phố Hồ Chí Minh (Nguyễn Văn Nên, Phan Văn Mãi). Quy mô: 210 chính trị gia. Lãnh đạo trung tâm: Nguyễn Văn Nên, Phan Văn Mãi, Nguyễn Văn Được, Nguyễn Mạnh Cường, Nguyễn Văn Út, Nguyễn Phước Lộc. Cơ quan tiêu biểu: Ủy ban nhân dân thành phố Hồ Chí Minh, Thành ủy Thành phố Hồ Chí Minh, Sở Tài chính thành phố Hồ Chí Minh, Sở Giáo dục và Đào tạo thành phố Hồ Chí Minh, Sở Khoa học và Công nghệ thành phố Hồ Chí Minh, Thành ủy Đồng Nai. Địa phương tiêu biểu: Thành phố Hồ Chí Minh, Đồng Nai, Tây Ninh, Bình Dương, Long An. Quan hệ chủ đạo: CUNG_CHUC_VU (184), THAM_DU_CUNG (162), CUNG_CO_QUAN (157), LANH_DAO_TRUC_TIEP (83), CAP_PHO (80), KE_NHIEM (80). Sự kiện tiêu biểu: [CHI_DAO] Nguyễn Mạnh Cường -> Võ Văn Thật: Phó Chủ tịch UBND TPHCM yêu cầu đồng chí Võ Văn Thật tập trung ổn định tổ chức, phát huy truyền thống đoàn kết, thống nhất trong Ban Giám hiệu, giảng viên và các đơn vị trực thuộc, ; [THAM_DU_CUNG] Trương Thanh Huyền -> Nguyễn Hồng Lĩnh: Tham dự tại điểm cầu Hà Tĩnh có các đồng chí: Nguyễn Hồng Lĩnh - Phó Bí thư Thường trực Tỉnh ủy, Chủ tịch HĐND tỉnh, Phó Trưởng ban Thường trực BCĐ thực hiện rà soát, hoàn thiện vị ; [THAM_DU_CUNG] Dương Đức Hải -> Trần Văn Bảy: Tham dự buổi diễn tập có các đồng chí: Trần Văn Bảy, Phó Chủ tịch UBND TPHCM; Thiếu tướng Dương Đức Hải, Cục trưởng Cục Cảnh sát Phòng cháy chữa cháy và Cứu nạn cứu hộ (PCCC và CNC",
     "top_persons": [
-      "Nguyễn Phú Trọng",
-      "Nguyễn Thị Kim Ngân",
-      "Nguyễn Xuân Phúc",
-      "Nguyễn Tấn Dũng",
-      "Phan Đình Trạc",
-      "Nông Đức Mạnh",
-      "Nguyễn Sinh Hùng",
-      "Lương Nguyễn Minh Triết"
+      "Nguyễn Văn Nên",
+      "Phan Văn Mãi",
+      "Nguyễn Văn Được",
+      "Nguyễn Mạnh Cường",
+      "Nguyễn Văn Út",
+      "Nguyễn Phước Lộc",
+      "Vũ Hồng Văn",
+      "Võ Văn Minh"
     ],
     "top_orgs": [
-      "Việt Nam",
-      "Ủy ban nhân dân tỉnh Quảng Nam",
-      "Cộng hòa xã hội chủ nghĩa Việt Nam",
-      "Quốc hội",
-      "Ngân hàng Nhà nước Việt Nam",
-      "Chính phủ Việt Nam"
+      "Ủy ban nhân dân thành phố Hồ Chí Minh",
+      "Thành ủy Thành phố Hồ Chí Minh",
+      "Sở Tài chính thành phố Hồ Chí Minh",
+      "Sở Giáo dục và Đào tạo thành phố Hồ Chí Minh",
+      "Sở Khoa học và Công nghệ thành phố Hồ Chí Minh",
+      "Thành ủy Đồng Nai"
     ],
     "top_provs": [
-      "Quảng Nam",
-      "Đà Nẵng",
-      "Hà Nội",
-      "Nghệ An",
-      "Cà Mau"
+      "Thành phố Hồ Chí Minh",
+      "Đồng Nai",
+      "Tây Ninh",
+      "Bình Dương",
+      "Long An"
     ],
     "top_relations": {
-      "LANH_DAO_TRUC_TIEP": 876,
-      "CUNG_CHUC_VU": 334,
-      "CUNG_CO_QUAN": 278,
-      "KE_NHIEM": 227,
-      "CUNG_DIA_PHUONG": 175,
-      "CAP_PHO": 150
+      "CUNG_CHUC_VU": 184,
+      "THAM_DU_CUNG": 162,
+      "CUNG_CO_QUAN": 157,
+      "LANH_DAO_TRUC_TIEP": 83,
+      "CAP_PHO": 80,
+      "KE_NHIEM": 80
     }
   },
   {
     "community_id": 3,
-    "name": "Cụm Lãnh đạo Địa phương: Thành phố Hồ Chí Minh, Tây Ninh (Nguyễn Văn Nên, Phan Văn Mãi)",
-    "size": 205,
-    "summary": "Cộng đồng C3: Cụm Lãnh đạo Địa phương: Thành phố Hồ Chí Minh, Tây Ninh (Nguyễn Văn Nên, Phan Văn Mãi). Quy mô: 205 chính trị gia. Lãnh đạo trung tâm: Nguyễn Văn Nên, Phan Văn Mãi, Ngô Chí Cường, Dương Anh Đức, Đinh La Thăng, Nguyễn Văn Được. Cơ quan tiêu biểu: Thành ủy Thành phố Hồ Chí Minh, Ủy ban nhân dân thành phố Hồ Chí Minh, Học viện An ninh nhân dân, Ủy ban nhân dân tỉnh Đồng Tháp, Việt Nam, Công an Thành phố Hồ Chí Minh. Địa phương tiêu biểu: Thành phố Hồ Chí Minh, Tây Ninh, Bến Tre, Trà Vinh, Vĩnh Long. Quan hệ chủ đạo: CUNG_CO_QUAN (399), CUNG_DIA_PHUONG (315), DONG_HUONG (279), CUNG_CHUC_VU (264), KE_NHIEM (172), CAP_PHO (164). Sự kiện tiêu biểu: [CHI_DAO] Nguyễn Mạnh Cường -> Võ Văn Thật: Phó Chủ tịch UBND Thành phố Hồ Chí Minh yêu cầu Tiến sĩ Võ Văn Thật tập trung ổn định tổ chức, phát huy truyền thống đoàn kết, thống nhất trong Ban Giám hiệu, giảng viên và các đơn ; [CHI_DAO] Ngô Chí Cường -> Lê Hà Luân: Phát biểu tại Kỳ họp, Bí thư Tỉnh ủy, Chủ tịch HĐND tỉnh Ngô Chí Cường đề nghị đồng chí Lê Hà Luân, sau khi được HĐND tỉnh tín nhiệm bầu giữ chức Phó Chủ tịch UBND tỉnh, tiếp tục p ; [CHI_DAO] Nguyễn Thành Tâm -> Nguyễn Văn Út: Phó Trưởng Ban Tổ chức Trung ương Nguyễn Thành Tâm đề nghị đồng chí Nguyễn Văn Út cùng tập thể Tỉnh ủy Đồng Nai tập trung tổ chức triển khai chương trình hành động của Đại hội Đảng",
+    "name": "Chính phủ & Bộ ngành (Lê Minh Hưng, Phạm Gia Túc)",
+    "size": 198,
+    "summary": "Cộng đồng C3: Chính phủ & Bộ ngành (Lê Minh Hưng, Phạm Gia Túc). Quy mô: 198 chính trị gia. Lãnh đạo trung tâm: Lê Minh Hưng, Phạm Gia Túc, Phạm Thị Thanh Trà, Hồ Quốc Dũng, Nguyễn Quốc Toản, Nguyễn Văn Thắng. Cơ quan tiêu biểu: Ủy ban nhân dân thành phố Hà Nội, Ủy ban Pháp luật, Thanh tra Chính phủ, Tổng Liên đoàn Lao động Việt Nam, Chính phủ, Văn phòng Chính phủ. Địa phương tiêu biểu: Hà Nội, Ninh Bình, Thanh Hóa, Hưng Yên, Bắc Ninh. Quan hệ chủ đạo: THAM_DU_CUNG (579), LANH_DAO_TRUC_TIEP (217), PHOI_HOP (189), CUNG_CHUC_VU (188), CHI_DAO (163), KE_NHIEM (130). Sự kiện tiêu biểu: [THAM_DU_CUNG] Lê Xuân Bình -> Trần Vinh Ngọc: Tham dự hội nghị có Trung tướng Trần Vinh Ngọc, Bí thư Đảng ủy, Chính ủy Quân khu 7; Thiếu tướng Lê Xuân Bình, Ủy viên Ban Thường vụ Đảng ủy, Phó Tư lệnh, Tham mưu trưởng Quân khu; ; [BO_NHIEM] Hoàng Thanh Tùng -> Nguyễn Hữu Huyên: Tại Hội nghị giao ban lãnh đạo các đơn vị thuộc Bộ sáng 5/11, Bộ trưởng Bộ Tư pháp Hoàng Thanh Tùng trao quyết định bổ nhiệm đối với đồng chí Nguyễn Hữu Huyên, Vụ trưởng Vụ Hợp tác ; [THAM_DU_CUNG] Hồ Quốc Dũng -> Nguyễn Văn Thắng: Tham dự Hội nghị có đồng chí Hồ Quốc Dũng, Phó Thủ tướng Chính phủ, Phó Trưởng Ban Thường trực Ban Chỉ đạo; đồng chí Nguyễn Văn Thắng, Phó Thủ tướng Chính phủ, Phó Trưởng Ban Chỉ đ",
     "top_persons": [
-      "Nguyễn Văn Nên",
-      "Phan Văn Mãi",
-      "Ngô Chí Cường",
-      "Dương Anh Đức",
-      "Đinh La Thăng",
-      "Nguyễn Văn Được",
-      "Lê Quốc Phong",
-      "Nguyễn Hồng Lĩnh"
+      "Lê Minh Hưng",
+      "Phạm Gia Túc",
+      "Phạm Thị Thanh Trà",
+      "Hồ Quốc Dũng",
+      "Nguyễn Quốc Toản",
+      "Nguyễn Văn Thắng",
+      "Ngô Văn Tuấn",
+      "Lê Tiến Châu"
     ],
     "top_orgs": [
-      "Thành ủy Thành phố Hồ Chí Minh",
-      "Ủy ban nhân dân thành phố Hồ Chí Minh",
-      "Học viện An ninh nhân dân",
-      "Ủy ban nhân dân tỉnh Đồng Tháp",
-      "Việt Nam",
-      "Công an Thành phố Hồ Chí Minh"
+      "Ủy ban nhân dân thành phố Hà Nội",
+      "Ủy ban Pháp luật",
+      "Thanh tra Chính phủ",
+      "Tổng Liên đoàn Lao động Việt Nam",
+      "Chính phủ",
+      "Văn phòng Chính phủ"
     ],
     "top_provs": [
-      "Thành phố Hồ Chí Minh",
-      "Tây Ninh",
-      "Bến Tre",
-      "Trà Vinh",
-      "Vĩnh Long"
+      "Hà Nội",
+      "Ninh Bình",
+      "Thanh Hóa",
+      "Hưng Yên",
+      "Bắc Ninh"
     ],
     "top_relations": {
-      "CUNG_CO_QUAN": 399,
-      "CUNG_DIA_PHUONG": 315,
-      "DONG_HUONG": 279,
-      "CUNG_CHUC_VU": 264,
-      "KE_NHIEM": 172,
-      "CAP_PHO": 164
+      "THAM_DU_CUNG": 579,
+      "LANH_DAO_TRUC_TIEP": 217,
+      "PHOI_HOP": 189,
+      "CUNG_CHUC_VU": 188,
+      "CHI_DAO": 163,
+      "KE_NHIEM": 130
     }
   },
   {
     "community_id": 4,
-    "name": "Khối Lãnh đạo Đảng Trung ương (Tô Lâm, Trần Lưu Quang)",
-    "size": 198,
-    "summary": "Cộng đồng C4: Khối Lãnh đạo Đảng Trung ương (Tô Lâm, Trần Lưu Quang). Quy mô: 198 chính trị gia. Lãnh đạo trung tâm: Tô Lâm, Nguyễn Ngọc Toàn, Trần Lưu Quang, Lê Minh Trí, Lương Cường, Nguyễn Thanh Nghị. Cơ quan tiêu biểu: Trung ương Đảng, Việt Nam, Ủy ban nhân dân tỉnh Hưng Yên, Viện kiểm sát nhân dân tối cao, Hội đồng Lý luận Trung ương, Tuyên giáo Trung ương. Địa phương tiêu biểu: Hà Nội, Hưng Yên, Nam Định, Thái Bình, Nghệ An. Quan hệ chủ đạo: CUNG_CHUC_VU (610), LANH_DAO_TRUC_TIEP (543), CUNG_CO_QUAN (387), CAP_PHO (209), KE_NHIEM (207), CHI_DAO (188). Sự kiện tiêu biểu: [BO_NHIEM] Trần Hồng Thái -> Trần Đại Lâm: Tại Hội nghị, thừa ủy quyền của Ban Bí thư, Giáo sư, Viện sỹ Trần Hồng Thái, Ủy viên Trung ương Đảng, Chủ tịch Viện Hàn lâm Khoa học và Công nghệ Việt Nam đã trao quyết định bổ nhi ; [CHI_DAO] Nguyễn Huy Tiến -> Nguyễn Thanh Phong: Ông Nguyễn Huy Tiến đề nghị Thiếu tướng Nguyễn Thanh Phong, Đại tá Nguyễn Quang Chung cùng tập thể Đảng ủy, lãnh đạo VKSQS Trung ương tập trung lãnh đạo, chỉ đạo thực hiện tốt các  ; [BO_NHIEM] Nguyễn Huy Tiến -> Nguyễn Quang Chung: Theo Quyết định, Viện trưởng VKSND tối cao bổ nhiệm Đại tá Nguyễn Quang Chung, Kiểm sát viên cao cấp, Trưởng phòng Công tố và kiểm sát điều tra án hình sự VKSQS Trung ương, giữ chứ",
+    "name": "Quân đội + Chính phủ & Bộ ngành (Phan Văn Giang, Lương Tam Quang)",
+    "size": 177,
+    "summary": "Cộng đồng C4: Quân đội + Chính phủ & Bộ ngành (Phan Văn Giang, Lương Tam Quang). Quy mô: 177 chính trị gia. Lãnh đạo trung tâm: Phan Văn Giang, Lương Tam Quang, Lê Quốc Hùng, Lê Tấn Tới, Nguyễn Tân Cương, Phạm Hoài Nam. Cơ quan tiêu biểu: Bộ Quốc phòng, Quân đội nhân dân Việt Nam, Bộ Công an, Quân khu 4, Ủy ban Quốc phòng, An ninh và Đối ngoại, Công an thành phố Đà Nẵng. Địa phương tiêu biểu: Hà Nội, Nam Định, Đà Nẵng, Thái Bình, Quảng Ngãi. Quan hệ chủ đạo: THAM_DU_CUNG (266), LANH_DAO_TRUC_TIEP (190), CUNG_CO_QUAN (130), KE_NHIEM (112), CAP_PHO (90), CUNG_CHUC_VU (68). Sự kiện tiêu biểu: [THAM_DU_CUNG] Nguyễn Thúy Quỳnh -> Trần Minh Tiến: Cùng dự có các đồng chí Phó Trưởng đoàn Kiểm tra, giám sát số 05: Trung tướng Trần Minh Tiến, Ủy viên Đảng ủy Công an Trung ương, Chánh Văn phòng Cơ quan Cảnh sát điều tra Bộ Công  ; [THAM_DU_CUNG] Nguyễn Mạnh Quyền -> Nguyễn Thanh Ngọc: Dự buổi lễ có ông Nguyễn Thanh Ngọc, Thứ trưởng Bộ Tư pháp, Phó Chủ tịch Hội đồng Phối hợp phổ biến, giáo dục pháp luật Trung ương; ông Nguyễn Mạnh Quyền, Phó Bí thư Tỉnh ủy, Chủ t ; [THAM_DU_CUNG] Lê Tấn Tới -> Nguyễn Văn Gấu: Tham dự có Thượng tướng Lê Tấn Tới- Ủy viên Trung ương Đảng, Chủ nhiệm Ủy ban Quốc phòng, An ninh và Đối ngoại của Quốc hội; Thượng tướng Nguyễn Văn Gấu- Ủy viên Trung ương Đảng, T",
     "top_persons": [
-      "Tô Lâm",
-      "Nguyễn Ngọc Toàn",
-      "Trần Lưu Quang",
-      "Lê Minh Trí",
-      "Lương Cường",
-      "Nguyễn Thanh Nghị",
-      "Trần Cẩm Tú",
-      "Nguyễn Duy Ngọc"
+      "Phan Văn Giang",
+      "Lương Tam Quang",
+      "Lê Quốc Hùng",
+      "Lê Tấn Tới",
+      "Nguyễn Tân Cương",
+      "Phạm Hoài Nam",
+      "Nguyễn Trường Thắng",
+      "Ngô Xuân Lịch"
     ],
     "top_orgs": [
-      "Trung ương Đảng",
-      "Việt Nam",
-      "Ủy ban nhân dân tỉnh Hưng Yên",
-      "Viện kiểm sát nhân dân tối cao",
-      "Hội đồng Lý luận Trung ương",
-      "Tuyên giáo Trung ương"
+      "Bộ Quốc phòng",
+      "Quân đội nhân dân Việt Nam",
+      "Bộ Công an",
+      "Quân khu 4",
+      "Ủy ban Quốc phòng, An ninh và Đối ngoại",
+      "Công an thành phố Đà Nẵng"
     ],
     "top_provs": [
       "Hà Nội",
-      "Hưng Yên",
       "Nam Định",
+      "Đà Nẵng",
       "Thái Bình",
-      "Nghệ An"
+      "Quảng Ngãi"
     ],
     "top_relations": {
-      "CUNG_CHUC_VU": 610,
-      "LANH_DAO_TRUC_TIEP": 543,
-      "CUNG_CO_QUAN": 387,
-      "CAP_PHO": 209,
-      "KE_NHIEM": 207,
-      "CHI_DAO": 188
+      "THAM_DU_CUNG": 266,
+      "LANH_DAO_TRUC_TIEP": 190,
+      "CUNG_CO_QUAN": 130,
+      "KE_NHIEM": 112,
+      "CAP_PHO": 90,
+      "CUNG_CHUC_VU": 68
     }
   },
   {
     "community_id": 5,
-    "name": "Khối Quốc phòng – Quân đội nhân dân (Phan Văn Giang, Ngô Xuân Lịch)",
-    "size": 187,
-    "summary": "Cộng đồng C5: Khối Quốc phòng – Quân đội nhân dân (Phan Văn Giang, Ngô Xuân Lịch). Quy mô: 187 chính trị gia. Lãnh đạo trung tâm: Phan Văn Giang, Phùng Quang Thanh, Ngô Xuân Lịch, Hoàng Xuân Chiến, Nguyễn Văn Gấu, Thái Đại Ngọc. Cơ quan tiêu biểu: Quân đội nhân dân Việt Nam, Bộ Quốc phòng, Việt Nam, Quân chủng Hải quân, Trung ương Đảng, Quân khu 7. Địa phương tiêu biểu: Bắc Giang, Nam Định, Bắc Ninh, Hà Nội, Thanh Hóa. Quan hệ chủ đạo: CUNG_CHUC_VU (293), CUNG_CO_QUAN (276), LANH_DAO_TRUC_TIEP (238), KE_NHIEM (212), DONG_HUONG (210), CAP_PHO (108). Sự kiện tiêu biểu: [CHU_TRI] Phan Văn Giang -> Đoàn Hồng Phong: Chiều 13/10, tại trụ sở Bộ Quốc phòng (Hà Nội), Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, Phó Thủ tướng Chính phủ, Bộ trưởng Bộ Quốc phòng Việt Nam chủ trì lễ đón chính thức  ; [CHU_TRI] Phan Văn Giang -> Lê Minh Hưng: Chiều 13/10, tại trụ sở Bộ Quốc phòng (Hà Nội), Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, Phó Thủ tướng Chính phủ, Bộ trưởng Bộ Quốc phòng Việt Nam chủ trì lễ đón chính thức  ; [CHU_TRI] Phan Văn Giang -> Cao Bằng: Chiều 13/10, tại trụ sở Bộ Quốc phòng (Hà Nội), Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, Phó Thủ tướng Chính phủ, Bộ trưởng Bộ Quốc phòng Việt Nam chủ trì lễ đón chính thức ",
+    "name": "Địa phương + Đảng & Nhà nước TW (Nguyễn Ngọc Toàn, Lê Ngọc Quang)",
+    "size": 162,
+    "summary": "Cộng đồng C5: Địa phương + Đảng & Nhà nước TW (Nguyễn Ngọc Toàn, Lê Ngọc Quang). Quy mô: 162 chính trị gia. Lãnh đạo trung tâm: Nguyễn Ngọc Toàn, Lê Ngọc Quang, Đoàn Minh Huấn, Phạm Đại Dương, Nguyễn Thị Tuyến, Nguyễn Đình Trung. Cơ quan tiêu biểu: Tỉnh ủy Khánh Hòa, Ủy ban nhân dân tỉnh Khánh Hòa, Ủy ban nhân dân tỉnh Đắk Lắk, Ủy ban nhân dân tỉnh Quảng Trị, Ủy ban nhân dân thành phố Huế, Thành ủy Huế. Địa phương tiêu biểu: Khánh Hòa, Quảng Trị, Đắk Lắk, Huế, Nghệ An. Quan hệ chủ đạo: CUNG_CHUC_VU (168), THAM_DU_CUNG (166), CUNG_CO_QUAN (131), BO_NHIEM (122), KE_NHIEM (109), CAP_PHO (108). Sự kiện tiêu biểu: [THAM_DU_CUNG] Hoàng Trung Dũng -> Phạm Tất Thắng: Cùng dự Ngày hội có các đồng chí Ủy viên Trung ương Đảng: Hoàng Trung Dũng, Phó Trưởng ban Thường trực Ban Tổ chức Trung ương; Phạm Tất Thắng, Phó Bí thư chuyên trách Đảng ủy Dân v ; [THAM_DU_CUNG] Bùi Hoài Nam -> Lê Huyền: Tham dự ngày hội có các đồng chí: Lê Huyền - Phó Chủ tịch UBND tỉnh; Bùi Hoài Nam - Phó Chủ tịch Ủy ban MTTQ Việt Nam tỉnh, Chủ tịch Liên đoàn Lao động tỉnh; lãnh đạo Đảng ủy, HĐND ; [THAM_DU_CUNG] Lê Văn Hoan -> Nguyễn Thanh Hà: Tham dự có đồng chí Nguyễn Thanh Hà - Phó Chủ tịch UBND tỉnh; ông Lê Văn Hoan - Phó Chủ tịch Ủy ban MTTQ Việt Nam tỉnh; lãnh đạo phường Bắc Cam Ranh, cùng đông đảo người dân Tổ dân",
     "top_persons": [
-      "Phan Văn Giang",
-      "Phùng Quang Thanh",
-      "Ngô Xuân Lịch",
-      "Hoàng Xuân Chiến",
-      "Nguyễn Văn Gấu",
-      "Thái Đại Ngọc",
-      "Nguyễn Trường Thắng",
-      "Lê Đức Thái"
+      "Nguyễn Ngọc Toàn",
+      "Lê Ngọc Quang",
+      "Đoàn Minh Huấn",
+      "Phạm Đại Dương",
+      "Nguyễn Thị Tuyến",
+      "Nguyễn Đình Trung",
+      "Trịnh Việt Hùng",
+      "Trần Huy Tuấn"
     ],
     "top_orgs": [
-      "Quân đội nhân dân Việt Nam",
-      "Bộ Quốc phòng",
-      "Việt Nam",
-      "Quân chủng Hải quân",
-      "Trung ương Đảng",
-      "Quân khu 7"
+      "Tỉnh ủy Khánh Hòa",
+      "Ủy ban nhân dân tỉnh Khánh Hòa",
+      "Ủy ban nhân dân tỉnh Đắk Lắk",
+      "Ủy ban nhân dân tỉnh Quảng Trị",
+      "Ủy ban nhân dân thành phố Huế",
+      "Thành ủy Huế"
     ],
     "top_provs": [
-      "Bắc Giang",
-      "Nam Định",
-      "Bắc Ninh",
-      "Hà Nội",
-      "Thanh Hóa"
+      "Khánh Hòa",
+      "Quảng Trị",
+      "Đắk Lắk",
+      "Huế",
+      "Nghệ An"
     ],
     "top_relations": {
-      "CUNG_CHUC_VU": 293,
-      "CUNG_CO_QUAN": 276,
-      "LANH_DAO_TRUC_TIEP": 238,
-      "KE_NHIEM": 212,
-      "DONG_HUONG": 210,
+      "CUNG_CHUC_VU": 168,
+      "THAM_DU_CUNG": 166,
+      "CUNG_CO_QUAN": 131,
+      "BO_NHIEM": 122,
+      "KE_NHIEM": 109,
       "CAP_PHO": 108
     }
   },
   {
     "community_id": 6,
-    "name": "Khối Công an – An ninh & Nội chính (Lương Tam Quang, Trần Đức Thắng)",
-    "size": 175,
-    "summary": "Cộng đồng C6: Khối Công an – An ninh & Nội chính (Lương Tam Quang, Trần Đức Thắng). Quy mô: 175 chính trị gia. Lãnh đạo trung tâm: Lương Tam Quang, Lê Ngọc Châu, Trần Đức Thắng, Nguyễn Văn Thanh, Lê Quốc Hùng, Lê Quý Vương. Cơ quan tiêu biểu: Bộ Công an, Tổng cục Cảnh sát, Bộ Công an (Việt Nam), Hội Cựu Công an nhân dân Việt Nam, Ủy ban nhân dân thành phố Hải Phòng, Công an thành phố Hà Nội, Bộ Công an Việt Nam. Địa phương tiêu biểu: Hải Phòng, Hà Nội, Ninh Bình, Nam Định, Nghệ An. Quan hệ chủ đạo: CUNG_CO_QUAN (386), CUNG_CHUC_VU (200), LANH_DAO_TRUC_TIEP (178), KE_NHIEM (137), CAP_PHO (133), CUNG_DIA_PHUONG (110). Sự kiện tiêu biểu: [CHI_DAO] Phạm Thế Tùng -> Nguyễn Đại Đồng: Để tiếp tục phát huy truyền thống của Cục An ninh chính trị nội bộ, cũng như hoàn thành tốt các nhiệm vụ do Đảng ủy Công an Trung ương, lãnh đạo Bộ Công an giao, Thứ trưởng Phạm Th ; [CHU_TRI] Nguyễn Hồng Ky -> Đinh Văn Toản: Đồng chí Trần Thị Phương Hoa, Phó Chủ tịch Thường trực Ủy ban MTTQ Việt Nam thành phố; Thiếu tướng Nguyễn Hồng Ky, Phó Giám đốc Công an TP Hà Nội đồng chủ trì hội nghị. ; [CHU_TRI] Nguyễn Hồng Ky -> Đoàn Duy Khương: Đồng chí Trần Thị Phương Hoa, Phó Chủ tịch Thường trực Ủy ban MTTQ Việt Nam thành phố; Thiếu tướng Nguyễn Hồng Ky, Phó Giám đốc Công an TP Hà Nội đồng chủ trì hội nghị.",
+    "name": "Đảng & Nhà nước TW (Trịnh Văn Quyết, Nguyễn Đắc Vinh)",
+    "size": 148,
+    "summary": "Cộng đồng C6: Đảng & Nhà nước TW (Trịnh Văn Quyết, Nguyễn Đắc Vinh). Quy mô: 148 chính trị gia. Lãnh đạo trung tâm: Trịnh Văn Quyết, Nguyễn Đắc Vinh, Nguyễn Thúy Anh, Lê Quốc Minh, Nguyễn Hữu Nghĩa, Ngô Đông Hải. Cơ quan tiêu biểu: Ủy ban nhân dân tỉnh Nghệ An, Ban Tuyên giáo Trung ương, Văn phòng Quốc hội, Tỉnh ủy Nghệ An, Ủy ban Xã hội, Ủy ban nhân dân tỉnh Hưng Yên. Địa phương tiêu biểu: Nghệ An, Hà Nội, Hưng Yên, Hà Tĩnh, Thái Bình. Quan hệ chủ đạo: CUNG_CHUC_VU (251), THAM_DU_CUNG (148), LANH_DAO_TRUC_TIEP (97), CUNG_CO_QUAN (76), KE_NHIEM (69), CAP_PHO (64). Sự kiện tiêu biểu: [THAM_DU_CUNG] Bùi Hoài Sơn -> Vũ Thu Hà: Cùng tham dự có đồng chí Bùi Hoài Sơn - Phó Trưởng Ban Tuyên giao Trung ương; đồng chí Vũ Thu Hà - Thành ủy viên, Phó Chủ tịch UBND Thành phố Hà Nội và đại điện Ủy ban Trung ương M ; [THAM_DU_CUNG] Nguyễn Doãn Toản -> Ngô Đông Hải: Dự buổi lễ có: Ủy viên Trung ương Đảng, Phó Trưởng ban Tuyên giáo Trung ương, Ủy viên Thường trực Ban Chỉ đạo 35 Trung ương Ngô Đông Hải; Chánh Văn phòng Ban Chỉ đạo 35 Học viện Ch ; [CHI_DAO] Võ Trọng Hải -> Hoàng Phú Hiền: Đối với những chung cư có mặt ngoài xuống cấp, đồng chí Võ Trọng Hải giao Phó Chủ tịch UBND tỉnh Hoàng Phú Hiền tổ chức làm việc với các chủ đầu tư, yêu cầu tranh thủ mùa khô để sơ",
     "top_persons": [
-      "Lương Tam Quang",
-      "Lê Ngọc Châu",
-      "Trần Đức Thắng",
-      "Nguyễn Văn Thanh",
-      "Lê Quốc Hùng",
-      "Lê Quý Vương",
-      "Nguyễn Sỹ Quang",
-      "Trần Quốc Tỏ"
+      "Trịnh Văn Quyết",
+      "Nguyễn Đắc Vinh",
+      "Nguyễn Thúy Anh",
+      "Lê Quốc Minh",
+      "Nguyễn Hữu Nghĩa",
+      "Ngô Đông Hải",
+      "Nguyễn Đức Trung",
+      "Phạm Tất Thắng"
     ],
     "top_orgs": [
-      "Bộ Công an",
-      "Tổng cục Cảnh sát, Bộ Công an (Việt Nam)",
-      "Hội Cựu Công an nhân dân Việt Nam",
-      "Ủy ban nhân dân thành phố Hải Phòng",
-      "Công an thành phố Hà Nội",
-      "Bộ Công an Việt Nam"
+      "Ủy ban nhân dân tỉnh Nghệ An",
+      "Ban Tuyên giáo Trung ương",
+      "Văn phòng Quốc hội",
+      "Tỉnh ủy Nghệ An",
+      "Ủy ban Xã hội",
+      "Ủy ban nhân dân tỉnh Hưng Yên"
     ],
     "top_provs": [
-      "Hải Phòng",
+      "Nghệ An",
       "Hà Nội",
-      "Ninh Bình",
-      "Nam Định",
-      "Nghệ An"
+      "Hưng Yên",
+      "Hà Tĩnh",
+      "Thái Bình"
     ],
     "top_relations": {
-      "CUNG_CO_QUAN": 386,
-      "CUNG_CHUC_VU": 200,
-      "LANH_DAO_TRUC_TIEP": 178,
-      "KE_NHIEM": 137,
-      "CAP_PHO": 133,
-      "CUNG_DIA_PHUONG": 110
+      "CUNG_CHUC_VU": 251,
+      "THAM_DU_CUNG": 148,
+      "LANH_DAO_TRUC_TIEP": 97,
+      "CUNG_CO_QUAN": 76,
+      "KE_NHIEM": 69,
+      "CAP_PHO": 64
     }
   },
   {
     "community_id": 7,
-    "name": "Cụm Lãnh đạo Địa phương: Phú Yên, Vĩnh Phúc (Trần Duy Đông, Dương Văn An)",
-    "size": 123,
-    "summary": "Cộng đồng C7: Cụm Lãnh đạo Địa phương: Phú Yên, Vĩnh Phúc (Trần Duy Đông, Dương Văn An). Quy mô: 123 chính trị gia. Lãnh đạo trung tâm: Phạm Đại Dương, Trần Duy Đông, Dương Văn An, Nguyễn Hoài Anh, Hồ Văn Mười, Nguyễn Đình Trung. Cơ quan tiêu biểu: Việt Nam, Ủy ban nhân dân tỉnh Thanh Hóa, Ủy ban nhân dân tỉnh Đắk Lắk, Tỉnh ủy Phú Thọ, Tỉnh ủy Lâm Đồng, Ủy ban nhân dân tỉnh Kon Tum. Địa phương tiêu biểu: Phú Yên, Vĩnh Phúc, Đắk Lắk, Bình Thuận, Phú Thọ. Quan hệ chủ đạo: CUNG_DIA_PHUONG (252), CUNG_CO_QUAN (165), DONG_HUONG (145), KE_NHIEM (105), CUNG_CHUC_VU (102), LANH_DAO_TRUC_TIEP (80). Sự kiện tiêu biểu: [BO_NHIEM] Hồ Văn Mười -> Trương Trung Thắng: Chủ tịch UBND tỉnh Lâm Đồng Hồ Văn Mười cũng đã trao quyết định bổ nhiệm ông Trương Trung Thắng, Phó Bí thư Đảng ủy phường, nhiệm kỳ 2025 - 2030 giữ chức vụ Chủ tịch UBND phường Xu ; [PHOI_HOP] Đỗ Minh Tuấn -> Bùi Hồng Minh: Phó Thủ tướng Thường trực đề nghị UBND tỉnh Thanh Hóa chủ trì, phối hợp với Bộ Xây dựng, Bộ Công Thương và các cơ quan liên quan trao đổi, đánh giá với Công ty Cổ phần Điện khí LNG ; [PHOI_HOP] Đỗ Minh Tuấn -> Đỗ Đức Duy: Phó Thủ tướng Thường trực đề nghị UBND tỉnh Thanh Hóa chủ trì, phối hợp với Bộ Xây dựng, Bộ Công Thương và các cơ quan liên quan trao đổi, đánh giá với Công ty Cổ phần Điện khí LNG",
+    "name": "Địa phương: Cà Mau, Cần Thơ (Trần Văn Lâu, Lữ Quang Ngời)",
+    "size": 114,
+    "summary": "Cộng đồng C7: Địa phương: Cà Mau, Cần Thơ (Trần Văn Lâu, Lữ Quang Ngời). Quy mô: 114 chính trị gia. Lãnh đạo trung tâm: Trần Văn Lâu, Lữ Quang Ngời, Ngô Chí Cường, Trần Trí Quang, Lữ Văn Hùng, Lê Quốc Phong. Cơ quan tiêu biểu: Ủy ban nhân dân thành phố Cần Thơ, Tỉnh ủy Cà Mau, Ủy ban nhân dân tỉnh Đồng Tháp, Ủy ban nhân dân tỉnh Cà Mau, Tỉnh ủy Đồng Tháp, Ủy ban nhân dân tỉnh Vĩnh Long. Địa phương tiêu biểu: Cà Mau, Cần Thơ, Đồng Tháp, Vĩnh Long, Bạc Liêu. Quan hệ chủ đạo: CUNG_CHUC_VU (160), THAM_DU_CUNG (89), CAP_PHO (68), LANH_DAO_TRUC_TIEP (56), CUNG_CO_QUAN (56), KE_NHIEM (51). Sự kiện tiêu biểu: [THAM_DU_CUNG] Bạch Tuyết -> Bùi Thanh Nhân: Tham dự hội nghị có đồng chí Văn Thị Bạch Tuyết, Phó Bí thư Thành ủy TPHCM; Bùi Thanh Nhân, Ủy viên Ban Thường vụ Thành ủy, Trưởng Ban Tuyên giáo Thành ủy TPHCM; cùng hơn 300 đại b ; [THAM_DU_CUNG] Ngô Chí Cường -> Vũ Hải Quân: Cùng dự có các đồng chí Vũ Hải Quân, Ủy viên Trung ương Đảng, Bộ trưởng Bộ Khoa học và Công nghệ; Ngô Chí Cường, Ủy viên Trung ương Đảng, Bí thư Tỉnh ủy, Chủ tịch HĐND tỉnh Đồng Th ; [THAM_DU_CUNG] Đồng Văn Thanh -> Trần Đức Thắng: Dự lễ có đồng chí Trần Đức Thắng, Ủy viên Bộ Chính trị, Bí thư Thành ủy Hà Nội, ông Đồng Văn Thanh, Ủy viên Trung ương Đảng, Phó Bí thư Thường trực Thành ủy, Chủ tịch Hội đồng nhân",
     "top_persons": [
-      "Phạm Đại Dương",
-      "Trần Duy Đông",
-      "Dương Văn An",
-      "Nguyễn Hoài Anh",
-      "Hồ Văn Mười",
-      "Nguyễn Đình Trung",
-      "Y Thanh Hà Niê Kđăm",
-      "Đỗ Hữu Huy"
+      "Trần Văn Lâu",
+      "Lữ Quang Ngời",
+      "Ngô Chí Cường",
+      "Trần Trí Quang",
+      "Lữ Văn Hùng",
+      "Lê Quốc Phong",
+      "Trần Văn Dũng",
+      "Nguyễn Minh Luân"
     ],
     "top_orgs": [
-      "Việt Nam",
-      "Ủy ban nhân dân tỉnh Thanh Hóa",
-      "Ủy ban nhân dân tỉnh Đắk Lắk",
-      "Tỉnh ủy Phú Thọ",
-      "Tỉnh ủy Lâm Đồng",
-      "Ủy ban nhân dân tỉnh Kon Tum"
+      "Ủy ban nhân dân thành phố Cần Thơ",
+      "Tỉnh ủy Cà Mau",
+      "Ủy ban nhân dân tỉnh Đồng Tháp",
+      "Ủy ban nhân dân tỉnh Cà Mau",
+      "Tỉnh ủy Đồng Tháp",
+      "Ủy ban nhân dân tỉnh Vĩnh Long"
     ],
     "top_provs": [
-      "Phú Yên",
-      "Vĩnh Phúc",
-      "Đắk Lắk",
-      "Bình Thuận",
-      "Phú Thọ"
+      "Cà Mau",
+      "Cần Thơ",
+      "Đồng Tháp",
+      "Vĩnh Long",
+      "Bạc Liêu"
     ],
     "top_relations": {
-      "CUNG_DIA_PHUONG": 252,
-      "CUNG_CO_QUAN": 165,
-      "DONG_HUONG": 145,
-      "KE_NHIEM": 105,
-      "CUNG_CHUC_VU": 102,
-      "LANH_DAO_TRUC_TIEP": 80
+      "CUNG_CHUC_VU": 160,
+      "THAM_DU_CUNG": 89,
+      "CAP_PHO": 68,
+      "LANH_DAO_TRUC_TIEP": 56,
+      "CUNG_CO_QUAN": 56,
+      "KE_NHIEM": 51
     }
   },
   {
     "community_id": 8,
-    "name": "Khối Quốc hội – Lập pháp & Ủy ban QH (Đỗ Văn Chiến, Hầu A Lềnh)",
-    "size": 108,
-    "summary": "Cộng đồng C8: Khối Quốc hội – Lập pháp & Ủy ban QH (Đỗ Văn Chiến, Hầu A Lềnh). Quy mô: 108 chính trị gia. Lãnh đạo trung tâm: Đỗ Văn Chiến, Nguyễn Phi Long, Hà Thị Nga, Nguyễn Đình Khang, Hầu A Lềnh, Ngô Văn Tuấn. Cơ quan tiêu biểu: Việt Nam, Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam, Tỉnh ủy Tuyên Quang, Kiểm toán Nhà nước, Quốc hội, Trung ương Đảng. Địa phương tiêu biểu: Tuyên Quang, Hòa Bình, Lào Cai, Yên Bái, Bình Định. Quan hệ chủ đạo: CUNG_DIA_PHUONG (250), DONG_HUONG (206), CUNG_CHUC_VU (197), CUNG_CO_QUAN (180), KE_NHIEM (106), LANH_DAO_TRUC_TIEP (101). Sự kiện tiêu biểu: [CHU_TRI] Nguyễn Đình Khang -> Đào Ngọc Dung: Sáng 30/10, Bộ trưởng Bộ Dân tộc và Tôn giáo Nguyễn Đình Khang chủ trì Hội nghị giao ban lãnh đạo Bộ với thủ trưởng các vụ, đơn vị tháng 10/2026. ; [CHU_TRI] Nguyễn Đình Khang -> Hồ Văn Niên: Sáng 30/10, Bộ trưởng Bộ Dân tộc và Tôn giáo Nguyễn Đình Khang chủ trì Hội nghị giao ban lãnh đạo Bộ với thủ trưởng các vụ, đơn vị tháng 10/2026. ; [CHU_TRI] Nguyễn Đình Khang -> Nông Thị Hà: Sáng 30/10, Bộ trưởng Bộ Dân tộc và Tôn giáo Nguyễn Đình Khang chủ trì Hội nghị giao ban lãnh đạo Bộ với thủ trưởng các vụ, đơn vị tháng 10/2026.",
+    "name": "Địa phương + Đảng & Nhà nước TW: Lạng Sơn, Quảng Ninh (Trần Sỹ Thanh, Lý Cán Kiệt)",
+    "size": 97,
+    "summary": "Cộng đồng C8: Địa phương + Đảng & Nhà nước TW: Lạng Sơn, Quảng Ninh (Trần Sỹ Thanh, Lý Cán Kiệt). Quy mô: 97 chính trị gia. Lãnh đạo trung tâm: Trần Sỹ Thanh, Lý Cán Kiệt, Nguyễn Đình Việt, Hoàng Quốc Khánh, Nguyễn Huy Ngọc, Hoàng Văn Nghiệm. Cơ quan tiêu biểu: Tỉnh ủy Lạng Sơn, Kiểm toán Nhà nước, Ủy ban nhân dân tỉnh Quảng Ninh, Ủy ban nhân dân tỉnh Sơn La, Đài Truyền hình Việt Nam, Ủy ban nhân dân tỉnh Lạng Sơn. Địa phương tiêu biểu: Lạng Sơn, Quảng Ninh, Sơn La, Thanh Hóa, Hà Nội. Quan hệ chủ đạo: CUNG_CHUC_VU (84), KY_LUAT (64), CUNG_CO_QUAN (44), THAM_DU_CUNG (39), BO_NHIEM (29), CAP_PHO (17). Sự kiện tiêu biểu: [THAM_DU_CUNG] Đoàn Thu Hà -> Trần Sỹ Thanh: Tham dự phiên họp, Đoàn đại biểu Quốc hội (ĐBQH) tỉnh Lạng Sơn có các đồng chí: Trần Sỹ Thanh, Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng, Chủ nhiệm Ủy ban Kiểm tra Trung ương; Đ ; [THAM_DU_CUNG] Hoàng Quốc Khánh -> Trần Quân: Tham dự có: Ủy viên Trung ương Đảng, Bí thư Tỉnh ủy Hoàng Quốc Khánh; Ủy viên dự khuyết Trung ương Đảng, Phó Bí thư Thường trực Tỉnh ủy Trần Quân; Phó Bí thư Tỉnh ủy, Chủ tịch HĐND ; [THAM_DU_CUNG] Đinh Hữu Học -> Phùng Quang Hội: Tham dự buổi làm việc có các đồng chí: Đinh Hữu Học, Ủy viên Ban Thường vụ Tỉnh ủy, Phó Chủ tịch Thường trực UBND tỉnh, Tổ phó Tổ công tác số 1; Phùng Quang Hội, Ủy viên Ban Thường",
     "top_persons": [
-      "Đỗ Văn Chiến",
-      "Nguyễn Phi Long",
-      "Hà Thị Nga",
-      "Nguyễn Đình Khang",
-      "Hầu A Lềnh",
-      "Ngô Văn Tuấn",
-      "Nguyễn Anh Tuấn",
-      "Nguyễn Thị Thu Hà"
+      "Trần Sỹ Thanh",
+      "Lý Cán Kiệt",
+      "Nguyễn Đình Việt",
+      "Hoàng Quốc Khánh",
+      "Nguyễn Huy Ngọc",
+      "Hoàng Văn Nghiệm",
+      "Nguyễn Đức Thành",
+      "Trần Văn Thuấn"
     ],
     "top_orgs": [
-      "Việt Nam",
-      "Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam",
-      "Tỉnh ủy Tuyên Quang",
+      "Tỉnh ủy Lạng Sơn",
       "Kiểm toán Nhà nước",
-      "Quốc hội",
-      "Trung ương Đảng"
-    ],
-    "top_provs": [
-      "Tuyên Quang",
-      "Hòa Bình",
-      "Lào Cai",
-      "Yên Bái",
-      "Bình Định"
-    ],
-    "top_relations": {
-      "CUNG_DIA_PHUONG": 250,
-      "DONG_HUONG": 206,
-      "CUNG_CHUC_VU": 197,
-      "CUNG_CO_QUAN": 180,
-      "KE_NHIEM": 106,
-      "LANH_DAO_TRUC_TIEP": 101
-    }
-  },
-  {
-    "community_id": 9,
-    "name": "Cụm Lãnh đạo Địa phương: Hà Tĩnh, Thanh Hóa (Bùi Thị Minh Hoài, Đinh Thế Huynh)",
-    "size": 94,
-    "summary": "Cộng đồng C9: Cụm Lãnh đạo Địa phương: Hà Tĩnh, Thanh Hóa (Bùi Thị Minh Hoài, Đinh Thế Huynh). Quy mô: 94 chính trị gia. Lãnh đạo trung tâm: Bùi Thị Minh Hoài, Đinh Thế Huynh, Nguyễn Văn Út, Nguyễn Hồng Phong, Trần Tiến Hưng, Võ Trọng Hải. Cơ quan tiêu biểu: Cục An ninh nội địa, Tổ chức Trung ương, Ủy ban nhân dân tỉnh Quảng Ngãi, Văn phòng Chính phủ, Tỉnh ủy Thái Nguyên, Tỉnh ủy Quảng Ngãi. Địa phương tiêu biểu: Hà Tĩnh, Thanh Hóa, Quảng Ngãi, Thái Nguyên, Bắc Ninh. Quan hệ chủ đạo: CUNG_DIA_PHUONG (170), CUNG_CHUC_VU (148), CUNG_CO_QUAN (143), BO_NHIEM (96), DIEU_DONG (86), LANH_DAO_TRUC_TIEP (65). Sự kiện tiêu biểu: [CHI_DAO] Võ Trọng Hải -> Hoàng Phú Hiền: Đối với những chung cư có mặt ngoài xuống cấp, đồng chí Võ Trọng Hải giao Phó Chủ tịch UBND tỉnh Hoàng Phú Hiền tổ chức làm việc với các chủ đầu tư, yêu cầu tranh thủ mùa khô để sơ ; [PHOI_HOP] Mai Văn Ninh -> Bùi Hồng Minh: Phó Thủ tướng Thường trực đề nghị UBND tỉnh Thanh Hóa chủ trì, phối hợp với Bộ Xây dựng, Bộ Công Thương và các cơ quan liên quan trao đổi, đánh giá với Công ty Cổ phần Điện khí LNG ; [PHOI_HOP] Mai Văn Ninh -> Đỗ Đức Duy: Phó Thủ tướng Thường trực đề nghị UBND tỉnh Thanh Hóa chủ trì, phối hợp với Bộ Xây dựng, Bộ Công Thương và các cơ quan liên quan trao đổi, đánh giá với Công ty Cổ phần Điện khí LNG",
-    "top_persons": [
-      "Bùi Thị Minh Hoài",
-      "Đinh Thế Huynh",
-      "Nguyễn Văn Út",
-      "Nguyễn Hồng Phong",
-      "Trần Tiến Hưng",
-      "Võ Trọng Hải",
-      "Hoàng Trung Dũng",
-      "Bùi Thị Quỳnh Vân"
-    ],
-    "top_orgs": [
-      "Cục An ninh nội địa",
-      "Tổ chức Trung ương",
-      "Ủy ban nhân dân tỉnh Quảng Ngãi",
-      "Văn phòng Chính phủ",
-      "Tỉnh ủy Thái Nguyên",
-      "Tỉnh ủy Quảng Ngãi"
-    ],
-    "top_provs": [
-      "Hà Tĩnh",
-      "Thanh Hóa",
-      "Quảng Ngãi",
-      "Thái Nguyên",
-      "Bắc Ninh"
-    ],
-    "top_relations": {
-      "CUNG_DIA_PHUONG": 170,
-      "CUNG_CHUC_VU": 148,
-      "CUNG_CO_QUAN": 143,
-      "BO_NHIEM": 96,
-      "DIEU_DONG": 86,
-      "LANH_DAO_TRUC_TIEP": 65
-    }
-  },
-  {
-    "community_id": 10,
-    "name": "Cụm Lãnh đạo Địa phương: An Giang, Kiên Giang (Nguyễn Tiến Hải, Bùi Quang Hải)",
-    "size": 91,
-    "summary": "Cộng đồng C10: Cụm Lãnh đạo Địa phương: An Giang, Kiên Giang (Nguyễn Tiến Hải, Bùi Quang Hải). Quy mô: 91 chính trị gia. Lãnh đạo trung tâm: Nguyễn Tiến Hải, Nguyễn Khắc Toàn, Nguyễn Thanh Nhàn, Hồ Văn Mừng, Lê Hồng Quang, Bùi Quang Hải. Cơ quan tiêu biểu: Ủy ban nhân dân tỉnh An Giang, Bộ Nội vụ, Việt Nam, Ủy ban nhân dân tỉnh Khánh Hòa, Tỉnh ủy An Giang, Quân khu 9. Địa phương tiêu biểu: An Giang, Kiên Giang, Khánh Hòa, Đồng Tháp, Tiền Giang. Quan hệ chủ đạo: DONG_HUONG (181), CUNG_DIA_PHUONG (175), CUNG_CO_QUAN (129), CUNG_CHUC_VU (92), KE_NHIEM (69), CAP_PHO (68). Sự kiện tiêu biểu: [CHU_TRI] Lê Văn Phước -> Hồ Văn Mừng: Sáng 5/11, Phó Chủ tịch UBND tỉnh An Giang Lê Văn Phước chủ trì cuộc họp Ban Điều hành xây dựng Hồ sơ đề cử Khu di tích khảo cổ Óc Eo - Ba Thê, rà soát các nhiệm vụ trọng tâm, chuẩ ; [CHU_TRI] Lê Văn Phước -> Lâm Minh Chiếu: Sáng 5/11, Phó Chủ tịch UBND tỉnh An Giang Lê Văn Phước chủ trì cuộc họp Ban Điều hành xây dựng Hồ sơ đề cử Khu di tích khảo cổ Óc Eo - Ba Thê, rà soát các nhiệm vụ trọng tâm, chuẩ ; [CHU_TRI] Lê Văn Phước -> Bùi Thị Hiền: Sáng 5/11, Phó Chủ tịch UBND tỉnh An Giang Lê Văn Phước chủ trì cuộc họp Ban Điều hành xây dựng Hồ sơ đề cử Khu di tích khảo cổ Óc Eo - Ba Thê, rà soát các nhiệm vụ trọng tâm, chuẩ",
-    "top_persons": [
-      "Nguyễn Tiến Hải",
-      "Nguyễn Khắc Toàn",
-      "Nguyễn Thanh Nhàn",
-      "Hồ Văn Mừng",
-      "Lê Hồng Quang",
-      "Bùi Quang Hải",
-      "Nguyễn Văn Vĩnh",
-      "Nguyễn Phương Nam"
-    ],
-    "top_orgs": [
-      "Ủy ban nhân dân tỉnh An Giang",
-      "Bộ Nội vụ",
-      "Việt Nam",
-      "Ủy ban nhân dân tỉnh Khánh Hòa",
-      "Tỉnh ủy An Giang",
-      "Quân khu 9"
-    ],
-    "top_provs": [
-      "An Giang",
-      "Kiên Giang",
-      "Khánh Hòa",
-      "Đồng Tháp",
-      "Tiền Giang"
-    ],
-    "top_relations": {
-      "DONG_HUONG": 181,
-      "CUNG_DIA_PHUONG": 175,
-      "CUNG_CO_QUAN": 129,
-      "CUNG_CHUC_VU": 92,
-      "KE_NHIEM": 69,
-      "CAP_PHO": 68
-    }
-  },
-  {
-    "community_id": 11,
-    "name": "Cụm Lãnh đạo Địa phương: Quảng Ninh, Hà Nội (Lê Ngọc Quang, Đinh Hữu Thành)",
-    "size": 84,
-    "summary": "Cộng đồng C11: Cụm Lãnh đạo Địa phương: Quảng Ninh, Hà Nội (Lê Ngọc Quang, Đinh Hữu Thành). Quy mô: 84 chính trị gia. Lãnh đạo trung tâm: Lê Ngọc Quang, Lâm Thị Phương Thanh, Nguyễn Kim Sơn, Nguyễn Văn Phương, Phùng Xuân Nhạ, Trần Phong. Cơ quan tiêu biểu: Bộ Giáo dục và Đào tạo, Bộ Văn hóa, Thể thao và Du lịch, Việt Nam, Ủy ban nhân dân tỉnh Quảng Bình, Trưởng đoàn, Ủy ban nhân dân tỉnh Lạng Sơn. Địa phương tiêu biểu: Quảng Ninh, Hà Nội, Quảng Bình, Lạng Sơn, Quảng Trị. Quan hệ chủ đạo: CUNG_CO_QUAN (130), CUNG_DIA_PHUONG (129), DONG_HUONG (119), CUNG_CHUC_VU (95), CAP_PHO (91), KE_NHIEM (88). Sự kiện tiêu biểu: [CHU_TRI] Phạm Ngọc Thưởng -> Bùi Văn Ga: Thứ trưởng Thường trực Bộ GD&ĐT Phạm Ngọc Thưởng chủ trì hội nghị. ; [CHU_TRI] Phạm Ngọc Thưởng -> Đặng Huỳnh Mai: Thứ trưởng Thường trực Bộ GD&ĐT Phạm Ngọc Thưởng chủ trì hội nghị. ; [CHU_TRI] Phạm Ngọc Thưởng -> Đoàn Trung Kiên: Thứ trưởng Thường trực Bộ GD&ĐT Phạm Ngọc Thưởng chủ trì hội nghị.",
-    "top_persons": [
-      "Lê Ngọc Quang",
-      "Lâm Thị Phương Thanh",
-      "Nguyễn Kim Sơn",
-      "Nguyễn Văn Phương",
-      "Phùng Xuân Nhạ",
-      "Trần Phong",
-      "Hoàng Minh Sơn",
-      "Đinh Hữu Thành"
-    ],
-    "top_orgs": [
-      "Bộ Giáo dục và Đào tạo",
-      "Bộ Văn hóa, Thể thao và Du lịch",
-      "Việt Nam",
-      "Ủy ban nhân dân tỉnh Quảng Bình",
-      "Trưởng đoàn",
+      "Ủy ban nhân dân tỉnh Quảng Ninh",
+      "Ủy ban nhân dân tỉnh Sơn La",
+      "Đài Truyền hình Việt Nam",
       "Ủy ban nhân dân tỉnh Lạng Sơn"
     ],
     "top_provs": [
-      "Quảng Ninh",
-      "Hà Nội",
-      "Quảng Bình",
       "Lạng Sơn",
-      "Quảng Trị"
+      "Quảng Ninh",
+      "Sơn La",
+      "Thanh Hóa",
+      "Hà Nội"
     ],
     "top_relations": {
-      "CUNG_CO_QUAN": 130,
-      "CUNG_DIA_PHUONG": 129,
-      "DONG_HUONG": 119,
-      "CUNG_CHUC_VU": 95,
-      "CAP_PHO": 91,
-      "KE_NHIEM": 88
-    }
-  },
-  {
-    "community_id": 12,
-    "name": "Khối Công an – An ninh & Nội chính (Lê Hoài Trung, Phạm Bình Minh)",
-    "size": 48,
-    "summary": "Cộng đồng C12: Khối Công an – An ninh & Nội chính (Lê Hoài Trung, Phạm Bình Minh). Quy mô: 48 chính trị gia. Lãnh đạo trung tâm: Lê Hoài Trung, Phạm Bình Minh, Vũ Hồng Văn, Nguyễn Mạnh Cường, Tôn Ngọc Hạnh, Đặng Hoàng Giang. Cơ quan tiêu biểu: Bộ Ngoại giao, Đặc mệnh toàn quyền, Thành ủy Đồng Nai, Cục An ninh nội địa, Bộ Công an Việt Nam, Ủy ban nhân dân tỉnh Bình Phước, đặc mệnh toàn quyền. Địa phương tiêu biểu: Hà Nội, Bình Phước, Hà Tĩnh, Nam Định, Bắc Ninh. Quan hệ chủ đạo: CUNG_CHUC_VU (186), CUNG_CO_QUAN (83), CAP_PHO (54), KE_NHIEM (48), LANH_DAO_TRUC_TIEP (37), CUNG_DIA_PHUONG (36). Sự kiện tiêu biểu: [LAM_VIEC_VOI] Bùi Văn Nghị -> Bùi Thanh Sơn: Theo phóng viên TTXVN tại Nam Mỹ, trong khuôn khổ chuyến thăm, Đại sứ Bùi Văn Nghị đã hội kiến Tổng thống Suriname Jennifer Geerlings-Simons làm việc với lãnh đạo Bộ Ngoại giao; Bộ ; [LAM_VIEC_VOI] Bùi Văn Nghị -> Đặng Đình Quý: Theo phóng viên TTXVN tại Nam Mỹ, trong khuôn khổ chuyến thăm, Đại sứ Bùi Văn Nghị đã hội kiến Tổng thống Suriname Jennifer Geerlings-Simons làm việc với lãnh đạo Bộ Ngoại giao; Bộ ; [LAM_VIEC_VOI] Bùi Văn Nghị -> Đặng Hoàng Giang: Theo phóng viên TTXVN tại Nam Mỹ, trong khuôn khổ chuyến thăm, Đại sứ Bùi Văn Nghị đã hội kiến Tổng thống Suriname Jennifer Geerlings-Simons làm việc với lãnh đạo Bộ Ngoại giao; Bộ",
-    "top_persons": [
-      "Lê Hoài Trung",
-      "Phạm Bình Minh",
-      "Vũ Hồng Văn",
-      "Nguyễn Mạnh Cường",
-      "Tôn Ngọc Hạnh",
-      "Đặng Hoàng Giang",
-      "Nguyễn Minh Vũ (nhà ngoại giao, sinh năm 1976)",
-      "Nguyễn Doãn"
-    ],
-    "top_orgs": [
-      "Bộ Ngoại giao",
-      "Đặc mệnh toàn quyền",
-      "Thành ủy Đồng Nai",
-      "Cục An ninh nội địa, Bộ Công an Việt Nam",
-      "Ủy ban nhân dân tỉnh Bình Phước",
-      "đặc mệnh toàn quyền"
-    ],
-    "top_provs": [
-      "Hà Nội",
-      "Bình Phước",
-      "Hà Tĩnh",
-      "Nam Định",
-      "Bắc Ninh"
-    ],
-    "top_relations": {
-      "CUNG_CHUC_VU": 186,
-      "CUNG_CO_QUAN": 83,
-      "CAP_PHO": 54,
-      "KE_NHIEM": 48,
-      "LANH_DAO_TRUC_TIEP": 37,
-      "CUNG_DIA_PHUONG": 36
-    }
-  },
-  {
-    "community_id": 13,
-    "name": "Cụm Lãnh đạo Địa phương: Đồng Nai, Nghệ An (Đoàn Kiểm, Hà Nội)",
-    "size": 45,
-    "summary": "Cộng đồng C13: Cụm Lãnh đạo Địa phương: Đồng Nai, Nghệ An (Đoàn Kiểm, Hà Nội). Quy mô: 45 chính trị gia. Lãnh đạo trung tâm: Đoàn Kiểm, Hồ Đức Phớc, Hà Nội, Hồ Văn Hà, Lê Ngọc Sơn, Hoàng Long. Cơ quan tiêu biểu: Chính phủ, Hội đồng thành viên, Ủy ban nhân dân tỉnh Đồng Nai, Chủ tịch nước, Việt Nam, Hội đồng nhân dân tỉnh Nghệ An. Địa phương tiêu biểu: Nghệ An, Đồng Nai, Thanh Hóa. Quan hệ chủ đạo: CUNG_CO_QUAN (441), CUNG_CHUC_VU (128), CHI_DAO (24), BO_NHIEM (16), CAP_PHO (9), KE_NHIEM (7). Sự kiện tiêu biểu: [CHU_TRI] Đoàn Kiểm -> Bùi Quang Bền: Thượng tướng Phạm Thế Tùng, Ủy viên Trung ương Đảng, Ủy viên Ban Thường vụ Đảng ủy Công an Trung ương, Thứ trưởng Bộ Công an, Trưởng Đoàn Kiểm tra, giám sát số 05 chủ trì hội nghị. ; [CHU_TRI] Đoàn Kiểm -> Bùi Quang Thanh: Thượng tướng Phạm Thế Tùng, Ủy viên Trung ương Đảng, Ủy viên Ban Thường vụ Đảng ủy Công an Trung ương, Thứ trưởng Bộ Công an, Trưởng Đoàn Kiểm tra, giám sát số 05 chủ trì hội nghị. ; [CHU_TRI] Đoàn Kiểm -> Bùi Văn Nam: Thượng tướng Phạm Thế Tùng, Ủy viên Trung ương Đảng, Ủy viên Ban Thường vụ Đảng ủy Công an Trung ương, Thứ trưởng Bộ Công an, Trưởng Đoàn Kiểm tra, giám sát số 05 chủ trì hội nghị.",
-    "top_persons": [
-      "Đoàn Kiểm",
-      "Hồ Đức Phớc",
-      "Hà Nội",
-      "Hồ Văn Hà",
-      "Lê Ngọc Sơn",
-      "Hoàng Long",
-      "Phạm Thi Thanh Trà",
-      "Ninh Cơ"
-    ],
-    "top_orgs": [
-      "Chính phủ",
-      "Hội đồng thành viên",
-      "Ủy ban nhân dân tỉnh Đồng Nai",
-      "Chủ tịch nước",
-      "Việt Nam",
-      "Hội đồng nhân dân tỉnh Nghệ An"
-    ],
-    "top_provs": [
-      "Nghệ An",
-      "Đồng Nai",
-      "Thanh Hóa"
-    ],
-    "top_relations": {
-      "CUNG_CO_QUAN": 441,
-      "CUNG_CHUC_VU": 128,
-      "CHI_DAO": 24,
-      "BO_NHIEM": 16,
-      "CAP_PHO": 9,
-      "KE_NHIEM": 7
-    }
-  },
-  {
-    "community_id": 14,
-    "name": "Cụm Lãnh đạo Địa phương: Cao Bằng, Bắc Kạn (Nguyễn Hoàng Anh, Phan Thăng An)",
-    "size": 42,
-    "summary": "Cộng đồng C14: Cụm Lãnh đạo Địa phương: Cao Bằng, Bắc Kạn (Nguyễn Hoàng Anh, Phan Thăng An). Quy mô: 42 chính trị gia. Lãnh đạo trung tâm: Nguyễn Hoàng Anh, Lại Xuân Môn, Phan Thăng An, Hà Ngọc Chiến, Nguyễn Long Hải, Trần Hồng Minh. Cơ quan tiêu biểu: Việt Nam, Tỉnh ủy Cao Bằng, Hội đồng nhân dân tỉnh Cao Bằng, Quân khu 1, Ủy ban nhân dân tỉnh Bắc Kạn, Ủy ban nhân dân tỉnh Cao Bằng. Địa phương tiêu biểu: Cao Bằng, Bắc Kạn, Hà Nội, Phú Thọ, Hà Tĩnh. Quan hệ chủ đạo: CUNG_DIA_PHUONG (142), DONG_HUONG (125), CUNG_CO_QUAN (65), KE_NHIEM (39), CUNG_CHUC_VU (35), CAP_PHO (29). Sự kiện tiêu biểu: [CHI_DAO] Phan Thăng An -> Hồ Xuân Trường: Đồng chí Phan Thăng An đề nghị đồng chí Hồ Xuân Trường tiếp tục phát huy sở trường, bản lĩnh công tác để cùng với Ban Thường vụ, Ban Chấp hành Đảng bộ tỉnh Đắk Nông đoàn kết, sáng  ; [KY_LUAT] Hà Ngọc Chiến -> Hoàng Thanh Hải: Theo báo Cao Bằng, chiều 30/10, Ủy ban Kiểm tra (UBKT) Tỉnh ủy Cao Bằng tổ chức kỳ họp lần thứ 11, nhiệm kỳ 2025 - 2030.Tại kỳ họp, UBKT Tỉnh ủy Cao Bằng quyết định thi hành kỷ luậ ; [KY_LUAT] Lại Xuân Môn -> Hoàng Thanh Hải: Theo báo Cao Bằng, chiều 30/10, Ủy ban Kiểm tra (UBKT) Tỉnh ủy Cao Bằng tổ chức kỳ họp lần thứ 11, nhiệm kỳ 2025 - 2030.Tại kỳ họp, UBKT Tỉnh ủy Cao Bằng quyết định thi hành kỷ luậ",
-    "top_persons": [
-      "Nguyễn Hoàng Anh",
-      "Lại Xuân Môn",
-      "Phan Thăng An",
-      "Hà Ngọc Chiến",
-      "Nguyễn Long Hải",
-      "Trần Hồng Minh",
-      "Quản Minh Cường",
-      "Hoàng Xuân Ánh"
-    ],
-    "top_orgs": [
-      "Việt Nam",
-      "Tỉnh ủy Cao Bằng",
-      "Hội đồng nhân dân tỉnh Cao Bằng",
-      "Quân khu 1",
-      "Ủy ban nhân dân tỉnh Bắc Kạn",
-      "Ủy ban nhân dân tỉnh Cao Bằng"
-    ],
-    "top_provs": [
-      "Cao Bằng",
-      "Bắc Kạn",
-      "Hà Nội",
-      "Phú Thọ",
-      "Hà Tĩnh"
-    ],
-    "top_relations": {
-      "CUNG_DIA_PHUONG": 142,
-      "DONG_HUONG": 125,
-      "CUNG_CO_QUAN": 65,
-      "KE_NHIEM": 39,
-      "CUNG_CHUC_VU": 35,
-      "CAP_PHO": 29
-    }
-  },
-  {
-    "community_id": 15,
-    "name": "Cụm Lãnh đạo Địa phương: Điện Biên, Lai Châu (Vũ Mạnh Hà, Trần Tiến Dũng)",
-    "size": 28,
-    "summary": "Cộng đồng C15: Cụm Lãnh đạo Địa phương: Điện Biên, Lai Châu (Vũ Mạnh Hà, Trần Tiến Dũng). Quy mô: 28 chính trị gia. Lãnh đạo trung tâm: Vũ Mạnh Hà, Trần Tiến Dũng, Giàng Páo Mỷ, Lê Văn Lương (sinh năm 1968), Lò Văn Giàng, Mùa A Vảng. Cơ quan tiêu biểu: Ủy ban nhân dân tỉnh Lai Châu, Ủy ban nhân dân tỉnh Điện Biên, Việt Nam, Hội đồng nhân dân tỉnh Điện Biên, Tỉnh ủy Điện Biên, Thành ủy Hà Nội. Địa phương tiêu biểu: Điện Biên, Lai Châu, Thái Bình, Hà Nội, Phú Thọ. Quan hệ chủ đạo: CUNG_DIA_PHUONG (88), CUNG_CHUC_VU (36), CUNG_CO_QUAN (31), DONG_HUONG (25), KE_NHIEM (20), CAP_PHO (17). Sự kiện tiêu biểu: [CHI_DAO] Trần Tiến Dũng -> Nguyễn Văn Thăng: Đồng chí Bí thư Tỉnh ủy Điện Biên đề nghị đồng chí Nguyễn Văn Thắng cùng tập thể Thường trực, Ban Thường vụ Tỉnh ủy giữ vững nguyên tắc tập trung dân chủ, củng cố đoàn kết, thống n ; [PHOI_HOP] Sùng A Hồng -> Vũ Văn Tấn: Công an tỉnh Điện Biên chủ trì, phối hợp với Cục Cảnh sát quản lý hành chính về trật tự xã hội (Bộ Công an) và các đơn vị liên quan triển khai thu nhận mẫu tại 3 tuyến, gồm: Phường ; [PHOI_HOP] Lê Thành Đô -> Bùi Quang Vinh: - Đối với Dự án cấp điện nông thôn từ lưới điện quốc gia, Thủ tướng giao Ủy ban nhân dân tỉnh Điện Biên chủ trì phối hợp với Bộ Kế hoạch và Đầu tư, Tập đoàn Điện lực Việt Nam và cá",
-    "top_persons": [
-      "Vũ Mạnh Hà",
-      "Trần Tiến Dũng",
-      "Giàng Páo Mỷ",
-      "Lê Văn Lương (sinh năm 1968)",
-      "Lò Văn Giàng",
-      "Mùa A Vảng",
-      "Hoàng Văn Bình",
-      "Lê Thành Đô"
-    ],
-    "top_orgs": [
-      "Ủy ban nhân dân tỉnh Lai Châu",
-      "Ủy ban nhân dân tỉnh Điện Biên",
-      "Việt Nam",
-      "Hội đồng nhân dân tỉnh Điện Biên",
-      "Tỉnh ủy Điện Biên",
-      "Thành ủy Hà Nội"
-    ],
-    "top_provs": [
-      "Điện Biên",
-      "Lai Châu",
-      "Thái Bình",
-      "Hà Nội",
-      "Phú Thọ"
-    ],
-    "top_relations": {
-      "CUNG_DIA_PHUONG": 88,
-      "CUNG_CHUC_VU": 36,
-      "CUNG_CO_QUAN": 31,
-      "DONG_HUONG": 25,
-      "KE_NHIEM": 20,
+      "CUNG_CHUC_VU": 84,
+      "KY_LUAT": 64,
+      "CUNG_CO_QUAN": 44,
+      "THAM_DU_CUNG": 39,
+      "BO_NHIEM": 29,
       "CAP_PHO": 17
     }
   },
   {
-    "community_id": 16,
-    "name": "Khối Công an – An ninh & Nội chính (Vũ Ngọc Lân, Trương Văn Thông)",
-    "size": 3,
-    "summary": "Cộng đồng C16: Khối Công an – An ninh & Nội chính (Vũ Ngọc Lân, Trương Văn Thông). Quy mô: 3 chính trị gia. Lãnh đạo trung tâm: Trương Văn Thông, Nguyễn Thanh Sơn, Vũ Ngọc Lân. Cơ quan tiêu biểu: Cục Đối ngoại, Bộ Công an (Việt Nam), Cục Đối ngoại, Bộ Công an Việt Nam.. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: LANH_DAO_TRUC_TIEP (2), CAP_PHO (2), KE_NHIEM (1), CUNG_CHUC_VU (1).",
+    "community_id": 9,
+    "name": "Địa phương + Chính phủ & Bộ ngành: Ninh Bình, Thái Nguyên (Đoàn Hồng Phong, Nguyễn Thanh Bình)",
+    "size": 96,
+    "summary": "Cộng đồng C9: Địa phương + Chính phủ & Bộ ngành: Ninh Bình, Thái Nguyên (Đoàn Hồng Phong, Nguyễn Thanh Bình). Quy mô: 96 chính trị gia. Lãnh đạo trung tâm: Đoàn Hồng Phong, Nguyễn Thanh Bình, Đinh Văn Nơi, Đặng Thanh Sơn, Đinh Việt Dũng, Trần Anh Dũng. Cơ quan tiêu biểu: Tỉnh ủy Ninh Bình, Tỉnh ủy An Giang, Ủy ban nhân dân tỉnh Ninh Bình, Ủy ban Kiểm tra Trung ương, Ủy ban nhân dân tỉnh An Giang, Ủy ban nhân dân tỉnh Thái Nguyên. Địa phương tiêu biểu: Ninh Bình, Thái Nguyên, An Giang, Nam Định, Quảng Ninh. Quan hệ chủ đạo: CUNG_CHUC_VU (207), CUNG_CO_QUAN (50), THAM_DU_CUNG (45), BO_NHIEM (22), CAP_PHO (20), DIEU_DONG (20). Sự kiện tiêu biểu: [THAM_DU_CUNG] Hồ Văn Mừng -> Lê Quang Tùng: Dự cuộc họp có Bí thư Tỉnh ủy An Giang Lê Quang Tùng, Chủ tịch UBND tỉnh An Giang Hồ Văn Mừng cùng đại diện các bộ, ngành, Ngân hàng Nhà nước Việt Nam, Tập đoàn Điện lực Việt Nam ( ; [THAM_DU_CUNG] Đinh Việt Dũng -> Cù Quốc Thắng: Cùng dự có các đồng chí: Đinh Việt Dũng, Ủy viên Ban Thường vụ Tỉnh ủy, Trưởng Ban Tổ chức Tỉnh ủy; Cù Quốc Thắng, Ủy viên Ban Thường vụ Tỉnh ủy, Giám đốc Công an tỉnh; Phạm Duy Hư ; [THAM_DU_CUNG] Đinh Việt Dũng -> Lê Duy Bỉnh: Cùng dự có các đồng chí Ủy viên Ban Thường vụ Tỉnh ủy: Đinh Việt Dũng, Trưởng Ban Tổ chức Tỉnh ủy; Phạm Duy Hưng, Chánh Văn phòng Tỉnh ủy; Đại tá Cù Quốc Thắng, Giám đốc Công an tỉ",
     "top_persons": [
-      "Trương Văn Thông",
-      "Nguyễn Thanh Sơn",
-      "Vũ Ngọc Lân"
+      "Đoàn Hồng Phong",
+      "Nguyễn Thanh Bình",
+      "Đinh Văn Nơi",
+      "Đặng Thanh Sơn",
+      "Đinh Việt Dũng",
+      "Trần Anh Dũng",
+      "Hồ Văn Mừng",
+      "Cù Quốc Thắng"
     ],
     "top_orgs": [
-      "Cục Đối ngoại, Bộ Công an (Việt Nam)",
-      "Cục Đối ngoại, Bộ Công an Việt Nam."
+      "Tỉnh ủy Ninh Bình",
+      "Tỉnh ủy An Giang",
+      "Ủy ban nhân dân tỉnh Ninh Bình",
+      "Ủy ban Kiểm tra Trung ương",
+      "Ủy ban nhân dân tỉnh An Giang",
+      "Ủy ban nhân dân tỉnh Thái Nguyên"
     ],
-    "top_provs": [],
+    "top_provs": [
+      "Ninh Bình",
+      "Thái Nguyên",
+      "An Giang",
+      "Nam Định",
+      "Quảng Ninh"
+    ],
     "top_relations": {
-      "LANH_DAO_TRUC_TIEP": 2,
-      "CAP_PHO": 2,
-      "KE_NHIEM": 1,
-      "CUNG_CHUC_VU": 1
+      "CUNG_CHUC_VU": 207,
+      "CUNG_CO_QUAN": 50,
+      "THAM_DU_CUNG": 45,
+      "BO_NHIEM": 22,
+      "CAP_PHO": 20,
+      "DIEU_DONG": 20
+    }
+  },
+  {
+    "community_id": 10,
+    "name": "Địa phương + Mặt trận & Đoàn thể: Phú Thọ, Thành phố Hồ Chí Minh (Nguyễn Tường Lâm, Lê Thị Thu Hằng)",
+    "size": 93,
+    "summary": "Cộng đồng C10: Địa phương + Mặt trận & Đoàn thể: Phú Thọ, Thành phố Hồ Chí Minh (Nguyễn Tường Lâm, Lê Thị Thu Hằng). Quy mô: 93 chính trị gia. Lãnh đạo trung tâm: Nguyễn Tường Lâm, Lê Thị Thu Hằng, Bùi Đức Hinh, Trần Duy Đông, Nguyễn Đức Dũng, Hoàng Thị Thúy Lan. Cơ quan tiêu biểu: Ủy ban nhân dân tỉnh Phú Thọ, Sở Y tế thành phố Hồ Chí Minh, Tỉnh ủy Phú Thọ, Thành ủy Đà Nẵng, Bộ Ngoại giao, Học viện Ngoại giao Việt Nam. Địa phương tiêu biểu: Phú Thọ, Đà Nẵng, Vĩnh Phúc, Thành phố Hồ Chí Minh, Hòa Bình. Quan hệ chủ đạo: CUNG_CHUC_VU (158), THAM_DU_CUNG (62), CUNG_CO_QUAN (46), CAP_PHO (31), KE_NHIEM (18), KY_LUAT (15). Sự kiện tiêu biểu: [THAM_DU_CUNG] Lê Thị Thu Hằng -> Trần Trung Tính: Cùng dự có Thứ trưởng Bộ Khoa học và Công nghệ Trần Trung Tính; Thứ trưởng Bộ Ngoại giao Lê Thị Thu Hằng; Tổng giám đốc Tập đoàn FPT Nguyễn Văn Khoa… ; [THAM_DU_CUNG] Đặng Quyết Tiến -> Trần Thị Kim Hoa: Tham dự và chủ trì hội nghị có ông Đặng Quyết Tiến - Cục trưởng Cục Quản lý, Giám sát kế toán, kiểm toán; bà Trần Thị Kim Hoa - Phó Cục trưởng. ; [THAM_DU_CUNG] Bùi Đức Hinh -> Trần Duy Đông: Dự hội nghị có các đồng chí: Trần Duy Đông - Ủy viên dự khuyết Ban Chấp hành Trung ương Đảng, Phó Bí thư Tỉnh ủy, Chủ tịch UBND tỉnh; Bùi Văn Quang - Phó Bí thư Thường trực Tỉnh ủy",
+    "top_persons": [
+      "Nguyễn Tường Lâm",
+      "Lê Thị Thu Hằng",
+      "Bùi Đức Hinh",
+      "Trần Duy Đông",
+      "Nguyễn Đức Dũng",
+      "Hoàng Thị Thúy Lan",
+      "Lê Minh Trung",
+      "Vũ Việt Văn"
+    ],
+    "top_orgs": [
+      "Ủy ban nhân dân tỉnh Phú Thọ",
+      "Sở Y tế thành phố Hồ Chí Minh",
+      "Tỉnh ủy Phú Thọ",
+      "Thành ủy Đà Nẵng",
+      "Bộ Ngoại giao",
+      "Học viện Ngoại giao Việt Nam"
+    ],
+    "top_provs": [
+      "Phú Thọ",
+      "Đà Nẵng",
+      "Vĩnh Phúc",
+      "Thành phố Hồ Chí Minh",
+      "Hòa Bình"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 158,
+      "THAM_DU_CUNG": 62,
+      "CUNG_CO_QUAN": 46,
+      "CAP_PHO": 31,
+      "KE_NHIEM": 18,
+      "KY_LUAT": 15
+    }
+  },
+  {
+    "community_id": 11,
+    "name": "Địa phương: Gia Lai, Quảng Ngãi (Hồ Văn Niên, Bùi Thị Quỳnh Vân)",
+    "size": 73,
+    "summary": "Cộng đồng C11: Địa phương: Gia Lai, Quảng Ngãi (Hồ Văn Niên, Bùi Thị Quỳnh Vân). Quy mô: 73 chính trị gia. Lãnh đạo trung tâm: Hồ Văn Niên, Bùi Thị Quỳnh Vân, Nguyễn Tự Công Hoàng, Nguyễn Tuấn Thanh, Hà Hoàng Việt Phương, Phan Thăng An. Cơ quan tiêu biểu: Tỉnh ủy Quảng Ngãi, Tỉnh ủy Gia Lai, Ủy ban nhân dân tỉnh Gia Lai, Ủy ban nhân dân tỉnh Cao Bằng, Tỉnh ủy Cao Bằng, Ủy ban nhân dân tỉnh Quảng Ngãi. Địa phương tiêu biểu: Gia Lai, Quảng Ngãi, Cao Bằng, Đà Nẵng, Hà Nội. Quan hệ chủ đạo: CUNG_CHUC_VU (98), CUNG_CO_QUAN (41), THAM_DU_CUNG (34), CAP_PHO (32), KE_NHIEM (28), LANH_DAO_TRUC_TIEP (28). Sự kiện tiêu biểu: [THAM_DU_CUNG] La Thị Vũ Hiền -> Vũ Đình Quang: Tham dự buổi làm việc có các đồng chí: Vũ Đình Quang, Ủy viên Ban Thường vụ Tỉnh ủy, Bí thư Đảng ủy phường Thục Phán; La Thị Vũ Hiền, Phó Bí thư Thường trực Đảng ủy, Chủ tịch HĐND  ; [THAM_DU_CUNG] Lương Tuấn Hùng -> Trần Văn Hậu: Tham dự có ông Lương Tuấn Hùng, Ủy viên Ban Thường vụ Tỉnh ủy, Phó Chủ tịch Thường trực UBND tỉnh Cao Bằng; ông Trần Văn Hậu, Phó Chủ tịch UBND tỉnh Thái Nguyên cùng lãnh đạo các s ; [THAM_DU_CUNG] Hồ Văn Niên -> Nguyễn Đức Tâm: Dự kỳ họp có Ủy viên Trung ương Đảng, Bí thư Tỉnh ủy Hồ Văn Niên; Phó Bí thư Tỉnh ủy, Chủ tịch UBND tỉnh Quảng Ngãi Nguyễn Đức Tâm cùng lãnh đạo các sở, ban, ngành.",
+    "top_persons": [
+      "Hồ Văn Niên",
+      "Bùi Thị Quỳnh Vân",
+      "Nguyễn Tự Công Hoàng",
+      "Nguyễn Tuấn Thanh",
+      "Hà Hoàng Việt Phương",
+      "Phan Thăng An",
+      "Nguyễn Hoàng Giang",
+      "Lê Trung Chinh"
+    ],
+    "top_orgs": [
+      "Tỉnh ủy Quảng Ngãi",
+      "Tỉnh ủy Gia Lai",
+      "Ủy ban nhân dân tỉnh Gia Lai",
+      "Ủy ban nhân dân tỉnh Cao Bằng",
+      "Tỉnh ủy Cao Bằng",
+      "Ủy ban nhân dân tỉnh Quảng Ngãi"
+    ],
+    "top_provs": [
+      "Gia Lai",
+      "Quảng Ngãi",
+      "Cao Bằng",
+      "Đà Nẵng",
+      "Hà Nội"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 98,
+      "CUNG_CO_QUAN": 41,
+      "THAM_DU_CUNG": 34,
+      "CAP_PHO": 32,
+      "KE_NHIEM": 28,
+      "LANH_DAO_TRUC_TIEP": 28
+    }
+  },
+  {
+    "community_id": 12,
+    "name": "Địa phương: Thanh Hóa, Tuyên Quang (Phan Huy Ngọc, Phạm Thị Minh Xuân)",
+    "size": 47,
+    "summary": "Cộng đồng C12: Địa phương: Thanh Hóa, Tuyên Quang (Phan Huy Ngọc, Phạm Thị Minh Xuân). Quy mô: 47 chính trị gia. Lãnh đạo trung tâm: Phan Huy Ngọc, Phạm Thị Minh Xuân, Lê Quang Hùng, Trần Minh Đức, Mai Xuân Liêm, Đỗ Anh Tuấn. Cơ quan tiêu biểu: Tỉnh ủy Thanh Hóa, Tỉnh ủy Tuyên Quang, Tổng cục Hậu, Ủy ban nhân dân tỉnh Thanh Hóa, Ủy ban nhân dân tỉnh Tuyên Quang, Tỉnh ủy Hà Giang. Địa phương tiêu biểu: Thanh Hóa, Tuyên Quang, Hà Nội, Hà Giang, Phú Thọ. Quan hệ chủ đạo: CUNG_CHUC_VU (93), CUNG_CO_QUAN (39), THAM_DU_CUNG (22), KE_NHIEM (6), CAP_PHO (5), LANH_DAO_TRUC_TIEP (3). Sự kiện tiêu biểu: [THAM_DU_CUNG] Đỗ Anh Tuấn -> Hầu Minh Lợi: Dự buổi lễ có các đồng chí: Hầu Minh Lợi, Ủy viên Ban Thường vụ Tỉnh ủy, Phó Chủ tịch Thường trực HĐND tỉnh; Đỗ Anh Tuấn, Ủy viên Ban Chấp hành Đảng bộ tỉnh, Phó Chủ tịch UBND tỉnh ; [THAM_DU_CUNG] Nguyễn Văn Trị -> Vũ Văn Cường: Cùng dự, đón đoàn có Thiếu tướng Vũ Văn Cường - Phó Chính ủy Tổng cục Hậu cần - Kỹ thuật; Thiếu tướng Nguyễn Văn Trị - Chính ủy Binh chủng Thông tin liên lạc. ; [THAM_DU_CUNG] Lê Đức Dục -> Nguyễn Ngọc Vinh: Chiều 5/11, tại Nghĩa trang Liệt sĩ xã Tân Uyên, Đảng ủy, HÐND, UBND, Ủy Ban MTTQ Việt Nam xã Tân Uyên tổ chức Lễ đón nhận và an táng hài cốt chiến sỹ Lò Văn Phôm (hy sinh tại Mặt ",
+    "top_persons": [
+      "Phan Huy Ngọc",
+      "Phạm Thị Minh Xuân",
+      "Lê Quang Hùng",
+      "Trần Minh Đức",
+      "Mai Xuân Liêm",
+      "Đỗ Anh Tuấn",
+      "Trần Mạnh Lợi",
+      "Hoàng Gia Long"
+    ],
+    "top_orgs": [
+      "Tỉnh ủy Thanh Hóa",
+      "Tỉnh ủy Tuyên Quang",
+      "Tổng cục Hậu",
+      "Ủy ban nhân dân tỉnh Thanh Hóa",
+      "Ủy ban nhân dân tỉnh Tuyên Quang",
+      "Tỉnh ủy Hà Giang"
+    ],
+    "top_provs": [
+      "Thanh Hóa",
+      "Tuyên Quang",
+      "Hà Nội",
+      "Hà Giang",
+      "Phú Thọ"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 93,
+      "CUNG_CO_QUAN": 39,
+      "THAM_DU_CUNG": 22,
+      "KE_NHIEM": 6,
+      "CAP_PHO": 5,
+      "LANH_DAO_TRUC_TIEP": 3
+    }
+  },
+  {
+    "community_id": 13,
+    "name": "Địa phương: Bắc Ninh, Bắc Giang (Nguyễn Hồng Thái, Phạm Hoàng Sơn)",
+    "size": 42,
+    "summary": "Cộng đồng C13: Địa phương: Bắc Ninh, Bắc Giang (Nguyễn Hồng Thái, Phạm Hoàng Sơn). Quy mô: 42 chính trị gia. Lãnh đạo trung tâm: Nguyễn Hồng Thái, Phạm Hoàng Sơn, Nguyễn Việt Oanh, Dương Văn Thái, Trần Văn Bắc, Mai Sơn. Cơ quan tiêu biểu: Quân khu 2, Thành ủy Bắc Ninh, Ủy ban nhân dân tỉnh Bắc Ninh, Liên đoàn Thương mại và Công nghiệp Việt Nam, Tỉnh ủy Bắc Ninh, Ủy ban nhân dân tỉnh Bắc Giang. Địa phương tiêu biểu: Bắc Ninh, Bắc Giang, Phú Thọ, Lai Châu, Cao Bằng. Quan hệ chủ đạo: CUNG_CO_QUAN (61), CUNG_CHUC_VU (44), KE_NHIEM (19), THAM_DU_CUNG (16), LANH_DAO_TRUC_TIEP (16), CAP_PHO (15). Sự kiện tiêu biểu: [THAM_DU_CUNG] Nguyễn Thế Gia -> Trần Văn Bắc: Tham dự hội nghị có đồng chí Thượng tá Trần Văn Bắc – Phó Trưởng phòng PC07; đồng chí Thiếu tá Nguyễn Thế Gia – Đội trưởng Đội Chữa cháy và CNCH khu vực 6; đồng chí Nguyễn Giang Ch ; [THAM_DU_CUNG] Hoàng Anh Tuấn -> Nguyễn Văn Chính: Dự lễ khai giảng có Thiếu tướng, TS Nguyễn Văn Chính, Phó chánh Văn phòng Quân ủy Trung ương - Văn phòng Bộ Quốc phòng; GS, TS Hoàng Anh Tuấn, Hiệu trưởng Trường Đại học Khoa học X ; [THAM_DU_CUNG] Trần Huy Phương -> Nguyễn Hồng Thái: Dự kỳ họp có: Ủy viên Trung ương Đảng, Bí thư Thành ủy Nguyễn Hồng Thái; Phó Bí thư Thành ủy, Chủ tịch UBND thành phố Phạm Hoàng Sơn; Phó Bí thư Thành ủy Trần Huy Phương; các Ủy vi",
+    "top_persons": [
+      "Nguyễn Hồng Thái",
+      "Phạm Hoàng Sơn",
+      "Nguyễn Việt Oanh",
+      "Dương Văn Thái",
+      "Trần Văn Bắc",
+      "Mai Sơn",
+      "Lê Ánh Dương",
+      "Phạm Văn Thịnh"
+    ],
+    "top_orgs": [
+      "Quân khu 2",
+      "Thành ủy Bắc Ninh",
+      "Ủy ban nhân dân tỉnh Bắc Ninh",
+      "Liên đoàn Thương mại và Công nghiệp Việt Nam",
+      "Tỉnh ủy Bắc Ninh",
+      "Ủy ban nhân dân tỉnh Bắc Giang"
+    ],
+    "top_provs": [
+      "Bắc Ninh",
+      "Bắc Giang",
+      "Phú Thọ",
+      "Lai Châu",
+      "Cao Bằng"
+    ],
+    "top_relations": {
+      "CUNG_CO_QUAN": 61,
+      "CUNG_CHUC_VU": 44,
+      "KE_NHIEM": 19,
+      "THAM_DU_CUNG": 16,
+      "LANH_DAO_TRUC_TIEP": 16,
+      "CAP_PHO": 15
+    }
+  },
+  {
+    "community_id": 14,
+    "name": "Địa phương: Hải Phòng (Lê Ngọc Châu, Trần Đức Thắng)",
+    "size": 39,
+    "summary": "Cộng đồng C14: Địa phương: Hải Phòng (Lê Ngọc Châu, Trần Đức Thắng). Quy mô: 39 chính trị gia. Lãnh đạo trung tâm: Lê Ngọc Châu, Trần Đức Thắng, Triệu Thế Hùng, Đỗ Thành Trung, Lê Văn Hiệu, Lê Anh Quân. Cơ quan tiêu biểu: Ủy ban nhân dân thành phố Hải Phòng, Công an thành phố Hải Phòng, Thành ủy Hải Phòng, Ủy ban nhân dân tỉnh Hải Dương, Tỉnh ủy Hải Dương, Bộ Tư lệnh Cảnh sát Cơ động. Địa phương tiêu biểu: Hải Phòng, Hải Dương, Thái Bình, Hà Nội, Ninh Bình. Quan hệ chủ đạo: CUNG_CHUC_VU (69), THAM_DU_CUNG (33), CUNG_CO_QUAN (30), LANH_DAO_TRUC_TIEP (23), CAP_PHO (18), KE_NHIEM (17). Sự kiện tiêu biểu: [THAM_DU_CUNG] Lê Anh Quân -> Nguyễn Quang Phúc: Cùng dự có các Ủy viên Ban Thường vụ Thành ủy: Lê Anh Quân, Phó Chủ tịch Thường trực UBND thành phố, Phó Trưởng ban Thường trực Ban Nghiên cứu chuyên đề thành phố; Nguyễn Quang Phú ; [TIEP_GAP_MAT] Nguyễn Minh Hùng -> Nguyễn Anh Tuấn: Phát biểu giao nhiệm vụ, Phó Chủ tịch UBND TP. Hải Phòng Nguyễn Minh Hùng chúc mừng ông Nguyễn Anh Tuấn được tin tưởng giao trọng trách mới; đồng thời đề nghị đồng chí phát huy năn ; [THAM_DU_CUNG] Trần Thị Hiền -> Nguyễn Tiến Hải: Tham dự Hội nghị có các đồng chí Ủy viên Trung ương Đảng: Bộ trưởng Bộ Nội vụ Nguyễn Tiến Hải, Phó Trưởng đoàn kiểm tra; Phó Chủ nhiệm Ủy ban Kiểm tra Trung ương Trần Thị Hiền, Phó",
+    "top_persons": [
+      "Lê Ngọc Châu",
+      "Trần Đức Thắng",
+      "Triệu Thế Hùng",
+      "Đỗ Thành Trung",
+      "Lê Văn Hiệu",
+      "Lê Anh Quân",
+      "Đào Trọng Đức",
+      "Lê Trung Kiên"
+    ],
+    "top_orgs": [
+      "Ủy ban nhân dân thành phố Hải Phòng",
+      "Công an thành phố Hải Phòng",
+      "Thành ủy Hải Phòng",
+      "Ủy ban nhân dân tỉnh Hải Dương",
+      "Tỉnh ủy Hải Dương",
+      "Bộ Tư lệnh Cảnh sát Cơ động"
+    ],
+    "top_provs": [
+      "Hải Phòng",
+      "Hải Dương",
+      "Thái Bình",
+      "Hà Nội",
+      "Ninh Bình"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 69,
+      "THAM_DU_CUNG": 33,
+      "CUNG_CO_QUAN": 30,
+      "LANH_DAO_TRUC_TIEP": 23,
+      "CAP_PHO": 18,
+      "KE_NHIEM": 17
+    }
+  },
+  {
+    "community_id": 15,
+    "name": "Địa phương + Đảng & Nhà nước TW: Lâm Đồng (Trần Hồng Thái, Hồ Văn Mười)",
+    "size": 34,
+    "summary": "Cộng đồng C15: Địa phương + Đảng & Nhà nước TW: Lâm Đồng (Trần Hồng Thái, Hồ Văn Mười). Quy mô: 34 chính trị gia. Lãnh đạo trung tâm: Trần Hồng Thái, Hồ Văn Mười, Lê Trọng Yên, Châu Văn Minh, Nguyễn Hồng Hải, Võ Ngọc Hiệp. Cơ quan tiêu biểu: Ủy ban nhân dân tỉnh Lâm Đồng, Tỉnh ủy Lâm Đồng, Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam, Hội đồng nhân dân tỉnh Lâm Đồng, Ủy ban Mặt trận Tổ quốc Việt Nam Tỉnh Lâm Đồng, Viện Khoa học và công nghệ. Địa phương tiêu biểu: Lâm Đồng, Thừa Thiên Huế, Bình Thuận, Đà Nẵng, Quảng Nam. Quan hệ chủ đạo: CUNG_CHUC_VU (52), KE_NHIEM (19), THAM_DU_CUNG (18), LANH_DAO_TRUC_TIEP (12), CUNG_CO_QUAN (12), CAP_PHO (6). Sự kiện tiêu biểu: [BO_NHIEM] Trần Hồng Thái -> Trần Đại Lâm: Tại Hội nghị, thừa ủy quyền của Ban Bí thư, Giáo sư, Viện sỹ Trần Hồng Thái, Ủy viên Trung ương Đảng, Chủ tịch Viện Hàn lâm Khoa học và Công nghệ Việt Nam đã trao quyết định bổ nhi ; [THAM_DU_CUNG] Nguyễn Văn Quang -> Nguyễn Hồng Hải: Tham dự buổi làm việc có các đồng chí: Nguyễn Văn Quang, Ủy viên Ban Thường vụ Tỉnh ủy, Chủ nhiệm UBKT Tỉnh ủy; Nguyễn Hồng Hải, Ủy viên Ban Thường vụ Tỉnh ủy, Phó Chủ tịch Thường  ; [THAM_DU_CUNG] Châu Văn Minh -> Trần Hồng Thái: Tham dự Lễ kỷ niệm có GS.VS Châu Văn Minh, Bí thư Đảng ủy, Chủ tịch Liên hiệp các Hội KH&KT Việt Nam, GS.VS Trần Hồng Thái, Chủ tịch Viện Hàn lâm KH&CN Việt Nam, Đồng chí Ngô Đông ",
+    "top_persons": [
+      "Trần Hồng Thái",
+      "Hồ Văn Mười",
+      "Lê Trọng Yên",
+      "Châu Văn Minh",
+      "Nguyễn Hồng Hải",
+      "Võ Ngọc Hiệp",
+      "Trần Đức Quận",
+      "Lưu Văn Trung"
+    ],
+    "top_orgs": [
+      "Ủy ban nhân dân tỉnh Lâm Đồng",
+      "Tỉnh ủy Lâm Đồng",
+      "Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam",
+      "Hội đồng nhân dân tỉnh Lâm Đồng",
+      "Ủy ban Mặt trận Tổ quốc Việt Nam Tỉnh Lâm Đồng",
+      "Viện Khoa học và công nghệ"
+    ],
+    "top_provs": [
+      "Lâm Đồng",
+      "Thừa Thiên Huế",
+      "Bình Thuận",
+      "Đà Nẵng",
+      "Quảng Nam"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 52,
+      "KE_NHIEM": 19,
+      "THAM_DU_CUNG": 18,
+      "LANH_DAO_TRUC_TIEP": 12,
+      "CUNG_CO_QUAN": 12,
+      "CAP_PHO": 6
+    }
+  },
+  {
+    "community_id": 16,
+    "name": "Địa phương: Thành phố Hồ Chí Minh (Trần Thế Thuận, Nguyễn Minh Nhựt)",
+    "size": 22,
+    "summary": "Cộng đồng C16: Địa phương: Thành phố Hồ Chí Minh (Trần Thế Thuận, Nguyễn Minh Nhựt). Quy mô: 22 chính trị gia. Lãnh đạo trung tâm: Trần Thế Thuận, Nguyễn Minh Nhựt, Nguyễn Thị Thanh Thúy, Dương Đức Trọng, Huỳnh Văn Thanh, Lê Anh Tú. Cơ quan tiêu biểu: Sở Nông nghiệp và Môi trường thành phố Hồ Chí Minh, Sở Văn hóa và Thể thao Thành phố Hồ Chí Minh, Cục Thể dục thể thao Việt Nam, Hội Xuất bản Việt Nam, Hội LHPN tỉnh Khánh Hòa, Hội đồng nhân dân thành phố Hồ Chí Minh. Địa phương tiêu biểu: Thành phố Hồ Chí Minh, Khánh Hòa, Bạc Liêu, Đồng Tháp. Quan hệ chủ đạo: CUNG_CHUC_VU (51), CUNG_CO_QUAN (15), THAM_DU_CUNG (12), LANH_DAO_TRUC_TIEP (1). Sự kiện tiêu biểu: [THAM_DU_CUNG] Nguyễn Quỳnh Nga -> Nguyễn Thị Thanh Thúy: Cùng dự buổi làm việc có bà Nguyễn Thị Thanh Thúy - Phó Trưởng Ban Công tác Phụ nữ, Trung ương Hội LHPN Việt Nam; bà Nguyễn Quỳnh Nga - Phó Chủ tịch Ủy ban MTTQ Việt Nam tỉnh, Chủ  ; [THAM_DU_CUNG] Phạm Phương Thảo -> Phan Nguyễn Như Khuê: Tham dự hội thảo có các đồng chí: Phạm Phương Thảo, nguyên Chủ tịch HĐND TPHCM; Phan Nguyễn Như Khuê, nguyên Trưởng Ban Tuyên giáo Thành ủy TPHCM, Chủ tịch Liên hiệp các Hội Văn họ",
+    "top_persons": [
+      "Trần Thế Thuận",
+      "Nguyễn Minh Nhựt",
+      "Nguyễn Thị Thanh Thúy",
+      "Dương Đức Trọng",
+      "Huỳnh Văn Thanh",
+      "Lê Anh Tú",
+      "Ngô Quang Sự",
+      "Nguyễn Toàn Thắng"
+    ],
+    "top_orgs": [
+      "Sở Nông nghiệp và Môi trường thành phố Hồ Chí Minh",
+      "Sở Văn hóa và Thể thao Thành phố Hồ Chí Minh",
+      "Cục Thể dục thể thao Việt Nam",
+      "Hội Xuất bản Việt Nam",
+      "Hội LHPN tỉnh Khánh Hòa",
+      "Hội đồng nhân dân thành phố Hồ Chí Minh"
+    ],
+    "top_provs": [
+      "Thành phố Hồ Chí Minh",
+      "Khánh Hòa",
+      "Bạc Liêu",
+      "Đồng Tháp"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 51,
+      "CUNG_CO_QUAN": 15,
+      "THAM_DU_CUNG": 12,
+      "LANH_DAO_TRUC_TIEP": 1
     }
   },
   {
     "community_id": 17,
-    "name": "Cụm Lãnh đạo Địa phương: Thanh Hóa, Đắk Lắk (Lê Quang Tiến, Trần Đình Sơn)",
-    "size": 2,
-    "summary": "Cộng đồng C17: Cụm Lãnh đạo Địa phương: Thanh Hóa, Đắk Lắk (Lê Quang Tiến, Trần Đình Sơn). Quy mô: 2 chính trị gia. Lãnh đạo trung tâm: Lê Quang Tiến, Trần Đình Sơn. Cơ quan tiêu biểu: Viện kiểm sát nhân dân tỉnh Đắk Lắk, Viện kiểm sát nhân dân tỉnh Đắc Lắk. Địa phương tiêu biểu: Đắk Lắk, Thanh Hóa. Quan hệ chủ đạo: KE_NHIEM (1), CAP_PHO (1).",
+    "name": "Địa phương: Lào Cai, Lai Châu (Ngô Hạnh Phúc, Tống Thanh Hải)",
+    "size": 14,
+    "summary": "Cộng đồng C17: Địa phương: Lào Cai, Lai Châu (Ngô Hạnh Phúc, Tống Thanh Hải). Quy mô: 14 chính trị gia. Lãnh đạo trung tâm: Ngô Hạnh Phúc, Tống Thanh Hải, Giàng Quốc Hưng, Hà Quang Trung, Nguyễn Thành Sinh, Phan Trung Bá. Cơ quan tiêu biểu: Ủy ban nhân dân tỉnh Lào Cai, Tỉnh ủy Lai Châu, Ủy ban nhân dân tỉnh Lai Châu, Tỉnh ủy Lào Cai. Địa phương tiêu biểu: Lào Cai, Lai Châu. Quan hệ chủ đạo: CUNG_CHUC_VU (31), CUNG_CO_QUAN (9), THAM_DU_CUNG (1). Sự kiện tiêu biểu: [THAM_DU_CUNG] Ngô Hạnh Phúc -> Nguyễn Thành Sinh: Dự hội nghị có đồng chí Ngô Hạnh Phúc - Ủy viên Ban Thường vụ Tỉnh ủy, Phó Chủ tịch Thường trực UBND tỉnh; đồng chí Nguyễn Thành Sinh - Phó Chủ tịch UBND tỉnh; lãnh đạo một số sở, ",
     "top_persons": [
-      "Lê Quang Tiến",
-      "Trần Đình Sơn"
+      "Ngô Hạnh Phúc",
+      "Tống Thanh Hải",
+      "Giàng Quốc Hưng",
+      "Hà Quang Trung",
+      "Nguyễn Thành Sinh",
+      "Phan Trung Bá",
+      "Nguyễn Trọng Hài",
+      "Vũ Thị Hiền Hạnh"
     ],
     "top_orgs": [
-      "Viện kiểm sát nhân dân tỉnh Đắk Lắk",
-      "Viện kiểm sát nhân dân tỉnh Đắc Lắk"
+      "Ủy ban nhân dân tỉnh Lào Cai",
+      "Tỉnh ủy Lai Châu",
+      "Ủy ban nhân dân tỉnh Lai Châu",
+      "Tỉnh ủy Lào Cai"
     ],
     "top_provs": [
-      "Đắk Lắk",
-      "Thanh Hóa"
+      "Lào Cai",
+      "Lai Châu"
     ],
     "top_relations": {
-      "KE_NHIEM": 1,
-      "CAP_PHO": 1
+      "CUNG_CHUC_VU": 31,
+      "CUNG_CO_QUAN": 9,
+      "THAM_DU_CUNG": 1
+    }
+  },
+  {
+    "community_id": 18,
+    "name": "Mặt trận & Đoàn thể: Hà Nội (Nguyễn Tiến Hưng, Bùi Huyền Mai)",
+    "size": 13,
+    "summary": "Cộng đồng C18: Mặt trận & Đoàn thể: Hà Nội (Nguyễn Tiến Hưng, Bùi Huyền Mai). Quy mô: 13 chính trị gia. Lãnh đạo trung tâm: Nguyễn Tiến Hưng, Bùi Huyền Mai, Trần Thị Phương Hoa, Lê Kim Anh, Lê Như Đức, Ngô Quang Tú. Cơ quan tiêu biểu: Ủy ban Mặt trận Tổ quốc Việt Nam thành phố Hà Nội, Thành đoàn Hà Nội. Địa phương tiêu biểu: Hà Nội, Thái Bình, Hải Dương. Quan hệ chủ đạo: CUNG_CO_QUAN (18), CUNG_CHUC_VU (16), BO_NHIEM (2), TIEP_GAP_MAT (1), THAM_DU_CUNG (1), PHOI_HOP (1). Sự kiện tiêu biểu: [BO_NHIEM] Trần Thị Phương Hoa -> Huỳnh Văn Hùng: (Chinhphu.vn) - Thừa ủy quyền của Bộ trưởng Bộ Tư pháp, Phó Tổng cục trưởng Tổng cục Thi hành án dân sự (THADS) Trần Thị Phương Hoa đã trao quyết định bổ nhiệm ông Huỳnh Văn Hùng,  ; [TIEP_GAP_MAT] Bùi Huyền Mai -> Nguyễn Văn Phong: Phó bí thư Thường trực Thành ủy Nguyễn Văn Phong chúc mừng đồng chí Bùi Huyền Mai và Nguyễn Văn Thắng được tín nhiệm, phân công nhiệm vụ mới. ; [THAM_DU_CUNG] Bùi Huyền Mai -> Nguyễn Lan Hương: Dự hội nghị có các đồng chí: Nguyễn Lan Hương, Phó Chủ tịch Ủy ban Trung ương MTTQ Việt Nam, Ủy viên Ban Thường vụ Thành ủy, Chủ tịch Ủy ban MTTQ Việt Nam thành phố Hà Nội; Bùi Huy",
+    "top_persons": [
+      "Nguyễn Tiến Hưng",
+      "Bùi Huyền Mai",
+      "Trần Thị Phương Hoa",
+      "Lê Kim Anh",
+      "Lê Như Đức",
+      "Ngô Quang Tú",
+      "Phạm Anh Tuấn",
+      "Phạm Hải Hoa"
+    ],
+    "top_orgs": [
+      "Ủy ban Mặt trận Tổ quốc Việt Nam thành phố Hà Nội",
+      "Thành đoàn Hà Nội"
+    ],
+    "top_provs": [
+      "Hà Nội",
+      "Thái Bình",
+      "Hải Dương"
+    ],
+    "top_relations": {
+      "CUNG_CO_QUAN": 18,
+      "CUNG_CHUC_VU": 16,
+      "BO_NHIEM": 2,
+      "TIEP_GAP_MAT": 1,
+      "THAM_DU_CUNG": 1,
+      "PHOI_HOP": 1
+    }
+  },
+  {
+    "community_id": 19,
+    "name": "Chính phủ & Bộ ngành (Nguyễn Xuân Cường, Hoàng Quốc Vượng)",
+    "size": 8,
+    "summary": "Cộng đồng C19: Chính phủ & Bộ ngành (Nguyễn Xuân Cường, Hoàng Quốc Vượng). Quy mô: 8 chính trị gia. Lãnh đạo trung tâm: Nguyễn Xuân Cường, Hoàng Quốc Vượng, Hà Văn Khóat, Vũ Huy Hoàng, Nguyễn Văn Du, Lê Đình Thọ. Cơ quan tiêu biểu: Hội đồng thành viên Tập đoàn Điện lực Việt Nam, Tỉnh ủy Bắc Kạn, Hội đồng thành viên, Bộ Giao thông Vận tải, Hội đồng nhân dân tỉnh Bắc Kạn, Tổng cục Đường. Địa phương tiêu biểu: Bắc Kạn, Quảng Ninh, Hà Nội, Hải Phòng. Quan hệ chủ đạo: KE_NHIEM (6), LANH_DAO_TRUC_TIEP (3), CAP_PHO (2), CUNG_CHUC_VU (2), TIEP_GAP_MAT (1), CHI_DAO (1). Sự kiện tiêu biểu: [TIEP_GAP_MAT] Lê Đình Thọ -> Nguyễn Xuân Cường: Thay mặt Ban Cán sự đảng, Lãnh đạo Bộ Giao thông vận tải, Thứ trưởng Lê Đình Thọ chúc mừng ông Nguyễn Xuân Cường và các cán bộ lãnh đạo được Ban Cán sự đảng, lãnh đạo Bộ Giao thông ; [CHI_DAO] Lê Đình Thọ -> Nguyễn Xuân Cường: Trao quyết định và phát biểu tại buổi lễ, thay mặt Ban Cán sự đảng, Lãnh đạo Bộ Giao thông vận tải, Thứ trưởng Lê Đình Thọ đề nghị ông Nguyễn Xuân Cường cần tập trung thực hiện tốt ; [BO_NHIEM] Hoàng Quốc Vượng -> Vũ Ngọc Nam: UBND TPHCM giao Hội đồng thành viên CNS quyết định tiếp nhận và bổ nhiệm chức vụ Phó Tổng Giám đốc CNS đối với đồng chí Vũ Ngọc Nam.",
+    "top_persons": [
+      "Nguyễn Xuân Cường",
+      "Hoàng Quốc Vượng",
+      "Hà Văn Khóat",
+      "Vũ Huy Hoàng",
+      "Nguyễn Văn Du",
+      "Lê Đình Thọ",
+      "Dương Quang Thành",
+      "Vũ Ngọc Nam"
+    ],
+    "top_orgs": [
+      "Hội đồng thành viên Tập đoàn Điện lực Việt Nam",
+      "Tỉnh ủy Bắc Kạn",
+      "Hội đồng thành viên",
+      "Bộ Giao thông Vận tải",
+      "Hội đồng nhân dân tỉnh Bắc Kạn",
+      "Tổng cục Đường"
+    ],
+    "top_provs": [
+      "Bắc Kạn",
+      "Quảng Ninh",
+      "Hà Nội",
+      "Hải Phòng"
+    ],
+    "top_relations": {
+      "KE_NHIEM": 6,
+      "LANH_DAO_TRUC_TIEP": 3,
+      "CAP_PHO": 2,
+      "CUNG_CHUC_VU": 2,
+      "TIEP_GAP_MAT": 1,
+      "CHI_DAO": 1
+    }
+  },
+  {
+    "community_id": 20,
+    "name": "Chính phủ & Bộ ngành (Nguyễn Văn Đức, Tống Văn Thanh)",
+    "size": 7,
+    "summary": "Cộng đồng C20: Chính phủ & Bộ ngành (Nguyễn Văn Đức, Tống Văn Thanh). Quy mô: 7 chính trị gia. Lãnh đạo trung tâm: Nguyễn Văn Đức, Tống Văn Thanh, Đỗ Duy Chinh, Đỗ Thanh Phong, Nguyễn Xuân Thủy, Trần Ngọc Anh. Cơ quan tiêu biểu: Cục Tuyên huấn, Cục Đối ngoại. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: CUNG_CHUC_VU (10), CUNG_CO_QUAN (6), BAO_CAO_DE_XUAT (1), PHOI_HOP (1). Sự kiện tiêu biểu: [BAO_CAO_DE_XUAT] Nguyễn Văn Đức -> Nguyễn Trọng Nghĩa: c) Cục Tuyên huấn tổng hợp, báo cáo Tổng cục Chính trị xem xét, trình Bộ trưởng Bộ Quốc phòng xét, quyết định khen thưởng. ; [PHOI_HOP] Nguyễn Văn Đức -> Vũ Thành Văn: Cục Tuyên huấn chủ trì, phối hợp với Cục Đối ngoại và các cơ quan chức năng có liên quan thẩm định hồ sơ, thành tích, báo cáo Thủ trưởng Tổng cục Chính trị xem xét, trình Bộ trưởng",
+    "top_persons": [
+      "Nguyễn Văn Đức",
+      "Tống Văn Thanh",
+      "Đỗ Duy Chinh",
+      "Đỗ Thanh Phong",
+      "Nguyễn Xuân Thủy",
+      "Trần Ngọc Anh",
+      "Vũ Thành Văn"
+    ],
+    "top_orgs": [
+      "Cục Tuyên huấn",
+      "Cục Đối ngoại"
+    ],
+    "top_provs": [],
+    "top_relations": {
+      "CUNG_CHUC_VU": 10,
+      "CUNG_CO_QUAN": 6,
+      "BAO_CAO_DE_XUAT": 1,
+      "PHOI_HOP": 1
+    }
+  },
+  {
+    "community_id": 21,
+    "name": "Mặt trận & Đoàn thể (Đỗ Thị Thu Thảo, Nguyễn Thị Thu Hiền)",
+    "size": 7,
+    "summary": "Cộng đồng C21: Mặt trận & Đoàn thể (Đỗ Thị Thu Thảo, Nguyễn Thị Thu Hiền). Quy mô: 7 chính trị gia. Lãnh đạo trung tâm: Đỗ Thị Thu Thảo, Nguyễn Thị Thu Hiền, Bùi Thị Hòa, Trần Lan Phương, Nguyễn Hải Anh, Nguyễn Thị Minh Hương. Cơ quan tiêu biểu: Hội Liên hiệp Phụ nữ Việt Nam, Hội Chữ thập đỏ Việt Nam. Địa phương tiêu biểu: Hòa Bình, Bến Tre, Hà Nội. Quan hệ chủ đạo: CUNG_CHUC_VU (11), KE_NHIEM (3), PHOI_HOP (3), CAP_PHO (2), LANH_DAO_TRUC_TIEP (2), THAM_DU_CUNG (1). Sự kiện tiêu biểu: [PHOI_HOP] Bùi Thị Hòa -> Lê Thành Đô: (Chinhphu.vn) - Ngày 22/4, tại thành phố Điện Biên Phủ, Trung ương Hội Chữ thập đỏ Việt Nam phối hợp với UBND tỉnh Điện Biên tổ chức phát động Tháng Nhân đạo cấp Quốc gia năm 2024  ; [PHOI_HOP] Bùi Thị Hòa -> Trần Việt Trường: (Chinhphu.vn) - Sáng 23/4, tại Cần Thơ, Chủ tịch nước Võ Văn Thưởng dự và phát biểu tại Lễ phát động Tháng Nhân đạo quốc gia năm 2023 và kỷ niệm 160 năm Phong trào Chữ Thập đỏ và T ; [PHOI_HOP] Bùi Thị Hòa -> Bùi Thị Minh Hoài: Ban Dân vận Trung ương chủ trì, phối hợp với Đảng đoàn Tổng Liên đoàn và Văn phòng Trung ương Đảng giúp Ban Bí thư theo dõi việc thực hiện Chỉ thị này.",
+    "top_persons": [
+      "Đỗ Thị Thu Thảo",
+      "Nguyễn Thị Thu Hiền",
+      "Bùi Thị Hòa",
+      "Trần Lan Phương",
+      "Nguyễn Hải Anh",
+      "Nguyễn Thị Minh Hương",
+      "Nguyễn Thu Hiền"
+    ],
+    "top_orgs": [
+      "Hội Liên hiệp Phụ nữ Việt Nam",
+      "Hội Chữ thập đỏ Việt Nam"
+    ],
+    "top_provs": [
+      "Hòa Bình",
+      "Bến Tre",
+      "Hà Nội"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 11,
+      "KE_NHIEM": 3,
+      "PHOI_HOP": 3,
+      "CAP_PHO": 2,
+      "LANH_DAO_TRUC_TIEP": 2,
+      "THAM_DU_CUNG": 1
+    }
+  },
+  {
+    "community_id": 22,
+    "name": "Chính phủ & Bộ ngành (Nguyễn Ngọc Cảnh, Phạm Thanh Hà)",
+    "size": 7,
+    "summary": "Cộng đồng C22: Chính phủ & Bộ ngành (Nguyễn Ngọc Cảnh, Phạm Thanh Hà). Quy mô: 7 chính trị gia. Lãnh đạo trung tâm: Nguyễn Ngọc Cảnh, Phạm Thanh Hà, Phạm Quang Dũng, Đào Minh Tú, Đoàn Thái Sơn, Nguyễn Kim Anh. Cơ quan tiêu biểu: Ngân hàng Nhà nước Việt Nam. Địa phương tiêu biểu: Thanh Hóa, Nam Định. Quan hệ chủ đạo: CUNG_CHUC_VU (22), CUNG_CO_QUAN (1), CHU_TRI (1). Sự kiện tiêu biểu: [CHU_TRI] Phạm Thanh Hà -> Lê Khánh Hải: Phó Chủ nhiệm Văn phòng Chủ tịch nước Phạm Thanh Hà chủ trì họp báo.",
+    "top_persons": [
+      "Nguyễn Ngọc Cảnh",
+      "Phạm Thanh Hà",
+      "Phạm Quang Dũng",
+      "Đào Minh Tú",
+      "Đoàn Thái Sơn",
+      "Nguyễn Kim Anh",
+      "Phạm Tiến Dũng"
+    ],
+    "top_orgs": [
+      "Ngân hàng Nhà nước Việt Nam"
+    ],
+    "top_provs": [
+      "Thanh Hóa",
+      "Nam Định"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 22,
+      "CUNG_CO_QUAN": 1,
+      "CHU_TRI": 1
+    }
+  },
+  {
+    "community_id": 23,
+    "name": "Địa phương + Quân đội: Bà Rịa – Vũng Tàu, Hải Phòng (Nguyễn Thành Trung, Tạ Thành Nhân)",
+    "size": 6,
+    "summary": "Cộng đồng C23: Địa phương + Quân đội: Bà Rịa – Vũng Tàu, Hải Phòng (Nguyễn Thành Trung, Tạ Thành Nhân). Quy mô: 6 chính trị gia. Lãnh đạo trung tâm: Nguyễn Thành Trung, Hoàng Vũ Thảnh, Nguyễn Thị Minh Vân, Tạ Thành Nhân, Trương Tấn Vũ, Nguyễn Đình Chuẩn. Cơ quan tiêu biểu: Sở Tài chính tỉnh Bà Rịa – Vũng Tàu, Bộ Tư lệnh Thành phố Hồ Chí Minh. Địa phương tiêu biểu: Bà Rịa – Vũng Tàu, Thành phố Hồ Chí Minh, Hải Phòng. Quan hệ chủ đạo: CUNG_CHUC_VU (7), CUNG_CO_QUAN (5).",
+    "top_persons": [
+      "Nguyễn Thành Trung",
+      "Hoàng Vũ Thảnh",
+      "Nguyễn Thị Minh Vân",
+      "Tạ Thành Nhân",
+      "Trương Tấn Vũ",
+      "Nguyễn Đình Chuẩn"
+    ],
+    "top_orgs": [
+      "Sở Tài chính tỉnh Bà Rịa – Vũng Tàu",
+      "Bộ Tư lệnh Thành phố Hồ Chí Minh"
+    ],
+    "top_provs": [
+      "Bà Rịa – Vũng Tàu",
+      "Thành phố Hồ Chí Minh",
+      "Hải Phòng"
+    ],
+    "top_relations": {
+      "CUNG_CHUC_VU": 7,
+      "CUNG_CO_QUAN": 5
+    }
+  },
+  {
+    "community_id": 24,
+    "name": "Quốc hội (Tô Hồng Nam, Nguyễn Hữu Giới)",
+    "size": 5,
+    "summary": "Cộng đồng C24: Quốc hội (Tô Hồng Nam, Nguyễn Hữu Giới). Quy mô: 5 chính trị gia. Lãnh đạo trung tâm: Đoàn Quỳnh Dung, Nguyễn Hữu Giới, Phạm Tiến Toàn, Tô Hồng Nam, Trịnh Ngọc Thạch. Cơ quan tiêu biểu: Ủy ban Văn hóa, Giáo dục, Thanh niên, Thiếu niên và Nhi đồng của Quốc hội. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: THAM_DU_CUNG (10).",
+    "top_persons": [
+      "Đoàn Quỳnh Dung",
+      "Nguyễn Hữu Giới",
+      "Phạm Tiến Toàn",
+      "Tô Hồng Nam",
+      "Trịnh Ngọc Thạch"
+    ],
+    "top_orgs": [
+      "Ủy ban Văn hóa, Giáo dục, Thanh niên, Thiếu niên và Nhi đồng của Quốc hội"
+    ],
+    "top_provs": [],
+    "top_relations": {
+      "THAM_DU_CUNG": 10
+    }
+  },
+  {
+    "community_id": 25,
+    "name": "Đảng & Nhà nước TW (Vương Văn Đào, Lưu Kiến Siêu)",
+    "size": 5,
+    "summary": "Cộng đồng C25: Đảng & Nhà nước TW (Vương Văn Đào, Lưu Kiến Siêu). Quy mô: 5 chính trị gia. Lãnh đạo trung tâm: Vương Văn Đào, Lưu Kiến Siêu, Hà Lập Phong, Quách Nghiệp Châu, Lý Tiểu Bằng. Cơ quan tiêu biểu: Ban Chấp hành Trung ương Đảng, Bộ Chính trị. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: THAM_DU_CUNG (7). Sự kiện tiêu biểu: [THAM_DU_CUNG] Lý Tiểu Bằng -> Vương Văn Đào: Tham dự lễ đón về phía Trung Quốc có: Ủy viên Quốc vụ, Bộ trưởng Bộ Ngoại giao Tần Cương; Bộ trưởng Bộ Công nghiệp và Thông tin Kim Trang Long; Chủ nhiệm Ủy ban Cải cách và Phát tr ; [THAM_DU_CUNG] Hà Lập Phong -> Lưu Kiến Siêu: Tham dự Lễ đón, về phía Trung Quốc còn có các đồng chí: Vương Nghị, Ủy viên Bộ Chính trị, Ủy viên Quốc vụ, Bộ trưởng Bộ Ngoại giao; Hà Lập Phong, Ủy viên Bộ Chính trị, Phó Chủ tịch",
+    "top_persons": [
+      "Vương Văn Đào",
+      "Lưu Kiến Siêu",
+      "Hà Lập Phong",
+      "Quách Nghiệp Châu",
+      "Lý Tiểu Bằng"
+    ],
+    "top_orgs": [
+      "Ban Chấp hành Trung ương Đảng",
+      "Bộ Chính trị"
+    ],
+    "top_provs": [],
+    "top_relations": {
+      "THAM_DU_CUNG": 7
+    }
+  },
+  {
+    "community_id": 26,
+    "name": "Chính phủ & Bộ ngành (Nguyễn Khắc Lịch, Hoàng Minh Tiến)",
+    "size": 3,
+    "summary": "Cộng đồng C26: Chính phủ & Bộ ngành (Nguyễn Khắc Lịch, Hoàng Minh Tiến). Quy mô: 3 chính trị gia. Lãnh đạo trung tâm: Nguyễn Khắc Lịch, Hoàng Minh Tiến, Nguyễn Thành Phục. Cơ quan tiêu biểu: Cục An toàn thông tin. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: CUNG_CO_QUAN (2), CUNG_CHUC_VU (1).",
+    "top_persons": [
+      "Nguyễn Khắc Lịch",
+      "Hoàng Minh Tiến",
+      "Nguyễn Thành Phục"
+    ],
+    "top_orgs": [
+      "Cục An toàn thông tin"
+    ],
+    "top_provs": [],
+    "top_relations": {
+      "CUNG_CO_QUAN": 2,
+      "CUNG_CHUC_VU": 1
+    }
+  },
+  {
+    "community_id": 27,
+    "name": "Cụm hỗn hợp (Đỗ Mạnh Khảm, Phạm Ngọc Tuấn)",
+    "size": 3,
+    "summary": "Cộng đồng C27: Cụm hỗn hợp (Đỗ Mạnh Khảm, Phạm Ngọc Tuấn). Quy mô: 3 chính trị gia. Lãnh đạo trung tâm: Đỗ Mạnh Khảm, Phạm Ngọc Tuấn, Trần Duy Lê. Cơ quan tiêu biểu: Ủy ban Kiểm tra Quân ủy Trung ương. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: THAM_DU_CUNG (4). Sự kiện tiêu biểu: [THAM_DU_CUNG] Đỗ Mạnh Khảm -> Phạm Ngọc Tuấn: Tham dự buổi lễ có Trung tướng Phạm Ngọc Tuấn, Phó chủ nhiệm Thường trực Ủy ban Kiểm tra Quân ủy Trung ương; Thiếu tướng Đỗ Mạnh Khảm, Phó bí thư Đảng ủy, Tư lệnh Binh đoàn 19; Đại ; [THAM_DU_CUNG] Đỗ Mạnh Khảm -> Nguyễn Anh Tuấn: Tham dự lễ ký có Chủ tịch Hội đồng thành viên EVN Đặng Hoàng An, Tổng Giám đốc EVN Nguyễn Anh Tuấn; về phía Tổng công ty Đông Bắc có Đại tá Đỗ Mạnh Khảm – Tư lệnh Binh đoàn 19, Chủ",
+    "top_persons": [
+      "Đỗ Mạnh Khảm",
+      "Phạm Ngọc Tuấn",
+      "Trần Duy Lê"
+    ],
+    "top_orgs": [
+      "Ủy ban Kiểm tra Quân ủy Trung ương"
+    ],
+    "top_provs": [],
+    "top_relations": {
+      "THAM_DU_CUNG": 4
+    }
+  },
+  {
+    "community_id": 28,
+    "name": "Chính phủ & Bộ ngành (Trần Hữu Linh, Lê Thị Hoàng Thanh)",
+    "size": 3,
+    "summary": "Cộng đồng C28: Chính phủ & Bộ ngành (Trần Hữu Linh, Lê Thị Hoàng Thanh). Quy mô: 3 chính trị gia. Lãnh đạo trung tâm: Trần Hữu Linh, Lê Thị Hoàng Thanh, Lê Thanh Khuyến. Cơ quan tiêu biểu: Tổng cục Quản. Địa phương tiêu biểu: Trung ương. Quan hệ chủ đạo: THAM_DU_CUNG (1), CUNG_CO_QUAN (1). Sự kiện tiêu biểu: [THAM_DU_CUNG] Lê Thị Hoàng Thanh -> Trần Hữu Linh: Tham dự Hội thảo, về phía các cơ quan quản lý nhà nước của Việt Nam có ông Trần Hữu Linh - Cục trưởng Cục Quản lý và Phát triển thị trường trong nước, Bộ Công Thương; bà Lê Thị Hoà",
+    "top_persons": [
+      "Trần Hữu Linh",
+      "Lê Thị Hoàng Thanh",
+      "Lê Thanh Khuyến"
+    ],
+    "top_orgs": [
+      "Tổng cục Quản"
+    ],
+    "top_provs": [],
+    "top_relations": {
+      "THAM_DU_CUNG": 1,
+      "CUNG_CO_QUAN": 1
+    }
+  },
+  {
+    "community_id": 29,
+    "name": "Địa phương: Lai Châu (Nguyễn Sỹ Cảnh, Lê Thị Hường)",
+    "size": 2,
+    "summary": "Cộng đồng C29: Địa phương: Lai Châu (Nguyễn Sỹ Cảnh, Lê Thị Hường). Quy mô: 2 chính trị gia. Lãnh đạo trung tâm: Nguyễn Sỹ Cảnh, Lê Thị Hường. Cơ quan tiêu biểu: Hội đồng nhân dân tỉnh Lai Châu. Địa phương tiêu biểu: Lai Châu. Quan hệ chủ đạo: THAM_DU_CUNG (1). Sự kiện tiêu biểu: [THAM_DU_CUNG] Lê Thị Hường -> Nguyễn Sỹ Cảnh: Tham dự buổi làm việc có các đồng chí: Lê Thị Hường - Ủy viên Ban Thường vụ, Trưởng Ban Tổ chức Tỉnh ủy; Nguyễn Sỹ Cảnh - Phó Chủ tịch UBND tỉnh; lãnh đạo một số sở, ban, ngành tỉn",
+    "top_persons": [
+      "Nguyễn Sỹ Cảnh",
+      "Lê Thị Hường"
+    ],
+    "top_orgs": [
+      "Hội đồng nhân dân tỉnh Lai Châu"
+    ],
+    "top_provs": [
+      "Lai Châu"
+    ],
+    "top_relations": {
+      "THAM_DU_CUNG": 1
     }
   }
 ]

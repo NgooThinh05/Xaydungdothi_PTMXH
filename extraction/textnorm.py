@@ -15,8 +15,14 @@ for base, tones in (("oa", "àáảãạ"), ("oe", "èéẻẽẹ"), ("uy", "ỳ
         _TONE_FIX[old] = new
         _TONE_FIX[old[0].upper() + old[1:]] = new[0].upper() + new[1:]
 _TONE_RE = re.compile(r"(?<![qQ])(" + "|".join(map(re.escape, _TONE_FIX)) + r")(?![\w])")
-# "Uỷ" xuất hiện cả giữa từ ghép ("Uỷ ban") -> sửa riêng
-_EXTRA = {"Uỷ": "Ủy", "uỷ": "ủy", "Thuỷ": "Thủy", "thuỷ": "thủy", "Hoá": "Hóa", "hoá": "hóa", "Thoả": "Thỏa", "thoả": "thỏa"}
+# "Uỷ" xuất hiện cả giữa từ ghép ("Uỷ ban") -> sửa riêng; thêm các lỗi gõ dấu thanh phổ biến trên báo
+_EXTRA = {
+    "Uỷ": "Ủy", "uỷ": "ủy", "Thuỷ": "Thủy", "thuỷ": "thủy",
+    "Hoá": "Hóa", "hoá": "hóa", "Thoả": "Thỏa", "thoả": "thỏa",
+    "khóan": "khoán", "Khóan": "Khoán", "thóai": "thoái", "Thóai": "Thoái",
+    "hòan": "hoàn", "Hòan": "Hoàn", "tòan": "toàn", "Tòan": "Toàn",
+    "đòan": "đoàn", "Đòan": "Đoàn", "lọai": "loại", "Lọai": "Loại",
+}
 
 
 def norm_text(s: str) -> str:

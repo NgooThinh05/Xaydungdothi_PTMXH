@@ -11,3 +11,10 @@ logs/
 viz/node_modules/
 viz/package-lock.json
 ~$*
+
+# Gói Kaggle (sinh bởi kaggle/build_bundle.py)
+kaggle/bundle/
+kaggle/ie_bundle.zip
+
+# Trọng số mô hình NLP tải cục bộ
+models/vncorenlp/

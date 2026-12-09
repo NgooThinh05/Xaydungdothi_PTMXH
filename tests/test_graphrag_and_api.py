@@ -74,3 +74,89 @@ def test_cung_chuc_vu_no_overlap_with_ke_nhiem():
     assert len(ccv_rows) > 0 and len(ccq_rows) > 0
     assert all(r.get("start") and r.get("end") and r.get("org_name") for r in ccv_rows)
     assert all(r.get("start") and r.get("end") and r.get("org_name") for r in ccq_rows)
+
+
+def test_event_title_and_two_person_roles(monkeypatch):
+    from app.server import (
+        _build_event_title,
+        _clean_role_text,
+        _extract_person_role_in_evidence,
+        _resolve_person_role_for_event,
+        url_title_cache,
+    )
+
+    assert _clean_role_text("evt:adb2b1c7c4f22b0784481bee") == ""
+    assert _clean_role_text("Bộ trưởng Bộ Quốc phòng") == "Bộ trưởng Bộ Quốc phòng"
+
+    ev_text = (
+        "Cùng dự có các đồng chí Ủy viên Bộ Chính trị: Phó Thủ tướng Chính phủ, "
+        "Bộ trưởng Bộ Quốc phòng, Đại tướng Phan Văn Giang; Phó Chủ tịch Thường trực "
+        "Quốc hội Đỗ Văn Chiến; Bí thư Trung ương Đảng, Chủ nhiệm Tổng cục Chính trị "
+        "quân đội nhân dân Việt Nam, Đại tướng Nguyễn Trọng Nghĩa."
+    )
+    r_giang = _extract_person_role_in_evidence("Phan Văn Giang", ev_text)
+    r_nghia = _extract_person_role_in_evidence("Nguyễn Trọng Nghĩa", ev_text)
+    assert "Bộ trưởng Bộ Quốc phòng" in r_giang and "Ủy viên Bộ Chính trị" in r_giang and not r_giang.lower().startswith("các đồng chí")
+    assert "Chủ nhiệm Tổng cục Chính trị" in r_nghia and "Bí thư Trung ương Đảng" in r_nghia
+
+    ev_text2 = (
+        "Tham dự hội nghị có: Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, "
+        "Phó Thủ tướng Chính phủ, Bộ trưởng Bộ Quốc phòng; Đại tướng Nguyễn Trọng Nghĩa, "
+        "Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng, Chủ nhiệm Tổng cục Chính trị."
+    )
+    assert "Bộ trưởng Bộ Quốc phòng" in _extract_person_role_in_evidence("Phan Văn Giang", ev_text2)
+    assert "Chủ nhiệm Tổng cục Chính trị" in _extract_person_role_in_evidence("Nguyễn Trọng Nghĩa", ev_text2)
+
+    # Fallback theo ngày & hồ sơ khi câu không ghi chức vụ
+    p_props = {
+        "name": "Nguyễn Trọng Nghĩa",
+        "chuc_vu": "Bí thư Trung ương Đảng",
+        "co_quan": "Ban Bí thư",
+        "danh_sach_chuc_vu": "Trưởng ban · Ban Tuyên giáo Trung ương (2021-02-19–2025-02-02) | Chủ nhiệm · Tổng cục Chính trị QĐND Việt Nam (2025-11-04–nay)",
+    }
+    assert "Ban Tuyên giáo" in _resolve_person_role_for_event(p_props, "2024-05-10", "Hai đồng chí cùng dự lễ.")
+    assert "Tổng cục Chính trị" in _resolve_person_role_for_event(p_props, "2026-09-14", "Hai đồng chí cùng dự lễ.")
+
+    title = _build_event_title(
+        "THAM_DU_CUNG",
+        {"evidence": "Tham dự Hội nghị tổng kết công tác năm 2026 có các đồng chí lãnh đạo.", "role": "evt:123"},
+        "Nguyễn Trọng Nghĩa",
+        "Phan Văn Giang",
+    )
+    assert not title.startswith("evt:")
+    assert "Hội nghị tổng kết công tác năm 2026" in title
+    source = "https://example.com/tin-tong-hop"
+    monkeypatch.setitem(url_title_cache, source, "Các hoạt động trong ngày")
+    titles = [_build_event_title("THAM_DU_CUNG", {"source": source, "action_content": activity}, "A", "B")
+              for activity in ("Hội nghị tổng kết", "Lễ trao giải")]
+    assert titles == ["Đồng tham dự sự kiện: Hội nghị tổng kết", "Đồng tham dự sự kiện: Lễ trao giải"]
+
+
+def test_temporal_factoid_and_junk_person_filter():
+    from rag.graph_rag import GraphRAGEngine
+
+    eng = GraphRAGEngine(load_embedder=False)
+    try:
+        # Không còn nút rác địa phương / cụm tổ chức / nguyên thủ nước ngoài trong :Person
+        for bad_name in ("cao bằng", "đoàn kiểm", "hồ gươm", "thái bình dương", "kim jong un", "trần hưng đạo"):
+            assert bad_name not in eng.by_norm_name
+
+        # Kiểm định không gán nhầm chức vụ đỉnh cho nút per:news:* (VD: Trần Thanh Vân không phải Thủ tướng)
+        ttv = eng.by_norm_name.get("trần thanh vân")
+        if ttv:
+            assert "thủ tướng" not in (ttv.get("chuc_vu") or "").lower()
+        tax = eng.by_norm_name.get("tô ân xô")
+        if tax:
+            assert "tổng bí thư" not in (tax.get("chuc_vu") or "").lower()
+            assert "chủ tịch nước" not in (tax.get("chuc_vu") or "").lower()
+
+        # Câu hỏi "Chủ tịch nước hiện tại" phải đi vào nhánh temporal_factoid và KHÔNG trả về Đặng Thị Ngọc Thịnh
+        res = eng.ask("Chủ tịch nước hiện tại", use_slm=False)
+        assert res["mode"] == "temporal_factoid"
+        assert res["anchor_entities"]
+        assert res["anchor_entities"][0]["name"] != "Đặng Thị Ngọc Thịnh"
+        assert "Đặng Thị Ngọc Thịnh" not in res["answer"].split("\n")[2]
+    finally:
+        eng.close()
+
+

@@ -12,6 +12,7 @@ const state = {
   simData: null,
   simStepIdx: 0,
   simTimer: null,
+  nodeCache: {},
 };
 
 const NODE_COLORS = {
@@ -74,6 +75,7 @@ function switchTab(tabName) {
 function openNodeProfile(nid) {
   switchTab("profile");
   loadNodeProfile(nid);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* ==================== HEALTH ==================== */
@@ -111,7 +113,7 @@ async function loadOverview() {
   const kc = sna.core_extraction;
 
   document.getElementById("kpi-grid").innerHTML = [
-    { l: "Đồ thị Đồng nhất 1 Nút", v: `${ov.base_nodes.toLocaleString("vi-VN")} Person`, s: "100% Liên thông (GCC) · 0 nút cô lập" },
+    { l: "Đỉnh cá nhân", v: ov.base_nodes.toLocaleString("vi-VN"), s: `${(ov.supported_people ?? ov.base_nodes).toLocaleString("vi-VN")} có căn cứ định danh · ${(swf.isolated_nodes ?? 0).toLocaleString("vi-VN")} chưa có cạnh` },
     { l: "Tổng Quy mô Cạnh", v: ov.base_edges_raw.toLocaleString("vi-VN"), s: `${ov.base_edges_simple.toLocaleString("vi-VN")} cạnh đơn · 4 Nhóm (${ov.num_relation_types} loại)` },
     { l: "Small-Worldness σ", v: swe.sigma_theory.toFixed(2), s: `L = ${swe.L.toFixed(2)} bước · C = ${swe.C.toFixed(4)} (${swe.gamma_theory.toFixed(1)}× ngẫu nhiên)` },
     { l: "Modularity Q (Louvain)", v: cd.modularity_Q.toFixed(4), s: `${cd.num_communities_gcc} cộng đồng Chính trị gia` },
@@ -196,7 +198,14 @@ async function loadCommunityGraph(cid) {
   document.getElementById("comm-graph-title").textContent = `Cộng đồng C${cid}: ${d.name}`;
   document.getElementById("comm-graph-sub").textContent = `${d.nodes.length} Top Hubs · ${d.edges.length} liên kết`;
   document.getElementById("comm-summary-box").textContent = d.summary || `Cộng đồng C${cid} gồm các lãnh đạo và cơ quan liên kết chặt chẽ.`;
-  state.cyComm = renderCytoscape("cy-community", d.nodes, d.edges, false, (nid) => openNodeProfile(nid));
+  state.cyComm = renderCytoscape(
+    "cy-community",
+    d.nodes,
+    d.edges,
+    false,
+    (nid) => openNodeProfile(nid),
+    (kind, item, cyInst) => handleGraphSelection("comm-inspector", kind, item, cyInst)
+  );
 }
 
 function renderBarChart(canvasId, labels, values, color, horizontal = false, logScale = false) {
@@ -239,7 +248,10 @@ async function loadNodeProfile(nid) {
   if (d.profile.wiki_summary) {
     metaBits.push(`<div class="summary-box" style="margin:8px 0">${esc(d.profile.wiki_summary)}${d.profile.wiki_url ? ` <a href="${esc(d.profile.wiki_url)}" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600">Wikipedia ↗</a>` : ""}${d.profile.wiki_updated_at ? ` <span class="muted small">(cập nhật ${esc(d.profile.wiki_updated_at.slice(0,10))})</span>` : ""}</div>`);
   }
-  metaBits.push(`<div><strong>Cộng đồng Louvain:</strong> <span class="tag tag-blue">C${d.sna.community_id}</span> ${esc(d.sna.community_name)}</div>`);
+  if (d.profile.verification_status === "needs_review") metaBits.push(`<div class="muted">Hồ sơ cần đối chiếu định danh.</div>`);
+  if (d.profile.verification_status === "corroborated") metaBits.push(`<div class="muted">Nhiều nguồn báo ghi tên kèm chức danh.</div>`);
+  if (d.sna.degree === 0) metaBits.push(`<div class="muted">Chưa trích được quan hệ cho cá nhân này.</div>`);
+  if (d.sna.community_id >= 0) metaBits.push(`<div><strong>Cộng đồng Louvain:</strong> <span class="tag tag-blue">C${d.sna.community_id}</span> ${esc(d.sna.community_name)}</div>`);
   if (d.sna.is_innermost_core) metaBits.push(`<div style="margin-top:4px"><span class="tag tag-amber">★ Thuộc Lõi Hạt nhân Trung tâm (k-Core = ${d.sna.k_core})</span></div>`);
   document.getElementById("p-meta").innerHTML = metaBits.join("");
 
@@ -260,7 +272,7 @@ async function loadNodeProfile(nid) {
   document.getElementById("p-pos-title").textContent = "Chức vụ & Cơ quan công tác (Thuộc tính nút :Person)";
   posUl.innerHTML = d.positions.length
     ? d.positions.map((p) => `<li><strong>${esc(p.chuc_danh)}</strong>${p.co_quan ? ` · <span style="color:#1d4ed8">${esc(p.co_quan)}</span>` : ""}</li>`).join("")
-    : `<li class="muted">Được trích xuất từ sự kiện báo chí thời sự.</li>`;
+    : `<li class="muted">Chưa có chức vụ đã trích xuất.</li>`;
 
   // Radar Chart
   if (state.charts["chart-radar"]) state.charts["chart-radar"].destroy();
@@ -315,34 +327,64 @@ async function loadNodeProfile(nid) {
   });
 
   // Ego-network Cytoscape
-  state.cyEgo = renderCytoscape("cy-ego", d.ego_network.nodes, d.ego_network.edges, false, (clickedId) => {
-    if (clickedId !== state.currentNodeId) loadNodeProfile(clickedId);
-  });
+  state.cyEgo = renderCytoscape(
+    "cy-ego",
+    d.ego_network.nodes,
+    d.ego_network.edges,
+    false,
+    (clickedId) => {
+      if (clickedId !== state.currentNodeId) loadNodeProfile(clickedId);
+    },
+    (kind, item, cyInst) => handleGraphSelection("ego-inspector", kind, item, cyInst)
+  );
+  const egoInsp = document.getElementById("ego-inspector");
+  if (egoInsp) {
+    egoInsp.innerHTML = `<div class="muted small">Bấm vào <strong>nút</strong> để xem danh sách quan hệ, hoặc bấm vào <strong>cạnh</strong> để mở giao diện chi tiết toàn bộ sự kiện giữa 2 nhân vật.</div>`;
+  }
 
   // Event Feed
   document.getElementById("p-event-count").textContent = `${d.events.length} sự kiện`;
   document.getElementById("p-events").innerHTML = d.events.length
     ? d.events.map((ev) => {
+        const cleanRole = ev.role && !/^evt:/i.test(ev.role) ? ev.role : "";
         const extra = [
           ev.action_content ? `<strong>Chỉ đạo:</strong> ${esc(ev.action_content)}` : "",
-          ev.role ? `<strong>Chức vụ:</strong> ${esc(ev.role)}` : "",
+          cleanRole ? `<strong>Chức vụ liên quan:</strong> ${esc(cleanRole)}` : "",
           ev.legal_doc ? `<strong>Văn bản:</strong> ${esc(ev.legal_doc)}` : "",
           ev.deadline ? `<strong>Thời hạn:</strong> ${esc(ev.deadline)}` : "",
           ev.penalty_form ? `<strong>Kỷ luật:</strong> ${esc(ev.penalty_form)}` : "",
         ].filter(Boolean).join(" · ");
+        const arrowSym = ev.directed === false ? "↔" : "→";
+        const dirTag = ev.directed === false
+          ? `<span class="tag tag-teal">Vô hướng</span>`
+          : `<span class="tag tag-blue">Có hướng</span>`;
+        const cntBtn = (ev.event_count || 1) > 1
+          ? `<button class="insp-rel-btn" onclick="openEdgeDetail('${esc(ev.agent_id)}','${esc(ev.target_id)}','${esc(ev.event_type)}')">Xem cả ${ev.event_count} sự kiện ↗</button>`
+          : `<button class="insp-rel-btn" onclick="openEdgeDetail('${esc(ev.agent_id)}','${esc(ev.target_id)}','${esc(ev.event_type)}')">Chi tiết cạnh ↗</button>`;
+        const rolesHtml = (ev.agent_role || ev.target_role)
+          ? `<div class="ed-ev-roles compact">
+              <div class="ed-ev-role-item"><strong>${esc(ev.agent_name)}:</strong> <span>${esc(ev.agent_role || "Chưa rõ chức vụ")}</span></div>
+              <div class="ed-ev-role-item"><strong>${esc(ev.target_name)}:</strong> <span>${esc(ev.target_role || "Chưa rõ chức vụ")}</span></div>
+            </div>`
+          : "";
         return `
           <div class="ev-item">
             <div class="ev-head">
-              <span class="tag tag-blue">${esc(ev.event_type)}</span>
+              <span><span class="tag tag-blue">${esc(ev.event_type)}</span> ${dirTag}</span>
               <span class="muted">${esc(ev.date)}</span>
             </div>
-            <div><strong>${esc(ev.agent_name)}</strong> → <strong>${esc(ev.target_name)}</strong></div>
+            ${ev.event_title ? `<div class="ev-title">${esc(ev.event_title)}</div>` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span><strong>${esc(ev.agent_name)}</strong> ${arrowSym} <strong>${esc(ev.target_name)}</strong></span>
+              ${cntBtn}
+            </div>
+            ${rolesHtml}
             ${extra ? `<div class="small" style="margin-top:3px;color:#b45309">${extra}</div>` : ""}
             ${ev.evidence ? `<div class="ev-quote">“${esc(ev.evidence)}”</div>` : ""}
             ${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener">Đọc bài báo gốc ↗</a>` : ""}
           </div>`;
       }).join("")
-    : `<div class="muted small">Chưa có bản ghi nút :Event trực tiếp cho thực thể này.</div>`;
+    : `<div class="muted small">Chưa trích được hoạt động có bằng chứng.</div>`;
 }
 
 /* ==================== CYTOSCAPE RENDERER ==================== */
@@ -359,8 +401,12 @@ function renderCytoscape(containerId, nodes, edges, colorByHop = false, onDblCli
   }
   for (const e of edges) {
     if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) continue;
+    const isDir = e.directed !== false;
+    const baseColor = isDir
+      ? (e.hop === 1 ? "#2563eb" : (e.hop === 2 ? "#059669" : "#64748b"))
+      : (e.hop === 1 ? "#0f766e" : "#14b8a6");
     elements.push({
-      data: { ...e, lineColor: e.hop === 1 ? "#2563eb" : (e.hop === 2 ? "#059669" : "#94a3b8") },
+      data: { ...e, directed: isDir, lineColor: baseColor },
     });
   }
   const cy = cytoscape({
@@ -387,20 +433,38 @@ function renderCytoscape(containerId, nodes, edges, colorByHop = false, onDblCli
         },
       },
       {
+        selector: "node:selected",
+        style: {
+          "border-width": 4,
+          "border-color": "#dc2626",
+        },
+      },
+      {
         selector: "edge",
         style: {
-          "width": (ele) => Math.min(4.5, 1.4 + Math.log1p(ele.data("weight") || 1) * 0.7),
+          "width": (ele) => Math.min(5, 1.5 + Math.log1p(ele.data("event_count") || ele.data("weight") || 1) * 0.85),
           "line-color": "data(lineColor)",
           "target-arrow-color": "data(lineColor)",
-          "target-arrow-shape": "triangle",
+          "target-arrow-shape": (ele) => (ele.data("directed") === false ? "none" : "triangle"),
+          "arrow-scale": 0.95,
           "curve-style": "bezier",
           "label": "data(label)",
           "font-size": "9px",
-          "color": "#475569",
+          "color": "#334155",
           "text-rotation": "autorotate",
           "text-background-color": "#ffffff",
-          "text-background-opacity": 0.9,
+          "text-background-opacity": 0.92,
           "text-background-padding": "1px",
+        },
+      },
+      {
+        selector: "edge:selected",
+        style: {
+          "line-color": "#dc2626",
+          "target-arrow-color": "#dc2626",
+          "width": 4.5,
+          "color": "#991b1b",
+          "font-weight": "700",
         },
       },
     ],
@@ -417,12 +481,210 @@ function renderCytoscape(containerId, nodes, edges, colorByHop = false, onDblCli
     }
     lastTap = now;
     lastId = d.id;
-    if (onSelectElement) onSelectElement("node", d);
+    if (onSelectElement) onSelectElement("node", d, cy);
   });
   cy.on("tap", "edge", (evt) => {
-    if (onSelectElement) onSelectElement("edge", evt.target.data());
+    const d = evt.target.data();
+    if (onSelectElement) onSelectElement("edge", d, cy);
   });
   return cy;
+}
+
+/* ==================== INSPECTOR & EDGE DETAIL MODAL ==================== */
+async function fetchNodeSummary(nid) {
+  if (state.nodeCache[nid]) return state.nodeCache[nid];
+  const res = await fetch(`/api/node/${encodeURIComponent(nid)}?depth=1`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  state.nodeCache[nid] = data;
+  return data;
+}
+
+async function handleGraphSelection(inspectorId, kind, item, cyInst) {
+  const insp = document.getElementById(inspectorId);
+  if (!insp) return;
+  if (kind === "node") {
+    const connEdges = cyInst ? cyInst.getElementById(item.id).connectedEdges().map((e) => e.data()) : [];
+    const renderNodeCard = (profData) => {
+      const p = profData?.profile || {};
+      const sna = profData?.sna || {};
+      const name = p.name || item.name || item.id;
+      const chucVu = p.chuc_vu || item.chuc_vu || "";
+      const coQuan = p.co_quan || item.co_quan || "";
+      const province = p.tinh_thanh || p.province || "";
+      const birth = p.birth_year ? `Sinh ${p.birth_year}` : "";
+      const comm = sna.community_name ? `C${sna.community_id}: ${sna.community_name}` : "";
+      const relBreakdown = (profData?.relation_breakdown || []).slice(0, 6).map((r) =>
+        `<span class="tag">${esc(r.label_vi || r.rel)} <strong>(${r.total})</strong></span>`
+      ).join(" ");
+
+      // Ưu tiên danh sách cạnh đầy đủ từ Ego-Network API (nếu có), fallback sang cạnh đang hiển thị trên đồ thị
+      const apiEdges = (profData?.ego_network?.edges || []).filter((e) => e.source === item.id || e.target === item.id);
+      const edgesToShow = apiEdges.length ? apiEdges : connEdges;
+      const relBtns = edgesToShow.slice(0, 12).map((e) => {
+        const otherName = e.source === item.id ? (e.target_name || e.target) : (e.source_name || e.source);
+        const sym = e.directed === false ? "↔" : (e.source === item.id ? "→" : "←");
+        const cnt = e.event_count || e.weight || 1;
+        const lbl = e.label_base || e.label || e.rel || "liên kết";
+        return `<button class="insp-rel-btn" onclick="openEdgeDetail('${esc(e.source)}','${esc(e.target)}','${esc(e.rel || "")}')">
+          ${sym} <strong>${esc(lbl)}</strong> ${cnt > 1 ? `<span>(×${cnt})</span>` : ""} · ${esc(otherName)}
+        </button>`;
+      }).join("");
+
+      const metaParts = [coQuan, province, birth, comm].filter(Boolean).map((x) => esc(x)).join(" · ");
+      const pr = sna.pagerank ?? item.pagerank ?? 0;
+      const kc = sna.k_core ?? item.k_core ?? 0;
+      const deg = sna.degree ?? item.degree ?? 0;
+      const outD = sna.out_degree ?? 0;
+      const inD = sna.in_degree ?? 0;
+
+      insp.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div>
+            <strong style="font-size:15px">${esc(name)}</strong>
+            ${chucVu ? `<span class="muted small"> · ${esc(chucVu)}</span>` : ""}
+            ${metaParts ? `<div class="muted small" style="margin-top:2px">${metaParts}</div>` : ""}
+          </div>
+          <button class="btn-primary" style="padding:6px 12px;font-size:12.5px" onclick="openNodeProfile('${esc(item.id)}')">Mở Chân dung 360° ↗</button>
+        </div>
+        <div class="muted small" style="margin-top:4px">PageRank: <strong>${pr}</strong> · k-Core: <strong>${kc}</strong> · Bậc: <strong>${deg}</strong> (Out: ${outD} / In: ${inD})</div>
+        ${relBreakdown ? `<div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">${relBreakdown}</div>` : ""}
+        ${relBtns ? `<div class="muted small" style="margin-top:6px">Các mối quan hệ tiêu biểu (bấm để xem chi tiết sự kiện):</div><div class="insp-rel-list">${relBtns}</div>` : ""}`;
+    };
+
+    renderNodeCard(state.nodeCache[item.id] || null);
+    if (!state.nodeCache[item.id]) {
+      const profData = await fetchNodeSummary(item.id);
+      if (profData) renderNodeCard(profData);
+    }
+  } else {
+    const sym = item.directed === false ? "↔" : "→";
+    const dirBadge = item.directed === false
+      ? `<span class="tag tag-teal">Vô hướng</span>`
+      : `<span class="tag tag-blue">Có hướng</span>`;
+    const cnt = item.event_count || item.weight || 1;
+    insp.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong>${esc(item.source_name || item.source)}</strong> ${sym} <strong>${esc(item.target_name || item.target)}</strong>
+          <span class="tag">${esc(item.label_base || item.label || item.rel || "Liên kết")}</span> ${dirBadge}
+          <span class="tag tag-amber">${cnt} sự kiện</span>
+        </div>
+        <button class="insp-rel-btn" onclick="openEdgeDetail('${esc(item.source)}','${esc(item.target)}','${esc(item.rel || "")}')">Xem chi tiết sự kiện ↗</button>
+      </div>
+      ${item.evidence ? `<div class="ev-quote" style="margin-top:4px">“${esc(item.evidence)}”</div>` : ""}`;
+    openEdgeDetail(item.source, item.target, item.rel || "");
+  }
+}
+
+function closeEdgeDetail() {
+  const modal = document.getElementById("edge-detail-modal");
+  if (modal) {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+}
+
+async function openEdgeDetail(src, dst, rel = "") {
+  const modal = document.getElementById("edge-detail-modal");
+  if (!modal) return;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.getElementById("ed-title").textContent = "Đang tải chi tiết quan hệ & sự kiện...";
+  document.getElementById("ed-badges").innerHTML = "";
+  document.getElementById("ed-pair").innerHTML = "";
+  document.getElementById("ed-event-list").innerHTML = `<div class="muted small">Đang truy xuất danh sách sự kiện từ đồ thị...</div>`;
+  document.getElementById("ed-other-wrap").style.display = "none";
+
+  try {
+    const url = `/api/edge?src=${encodeURIComponent(src)}&dst=${encodeURIComponent(dst)}&rel=${encodeURIComponent(rel)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const e = data.edge;
+    const a = data.src_node;
+    const b = data.dst_node;
+    const isDir = e.directed !== false;
+    const sym = isDir ? "→" : "↔";
+
+    document.getElementById("ed-badges").innerHTML = `
+      <span class="tag tag-blue">${esc(e.rel)}</span>
+      <span class="tag ${isDir ? "tag-blue" : "tag-teal"}">${isDir ? "Quan hệ có hướng (A → B)" : "Quan hệ vô hướng (A ↔ B)"}</span>
+      ${e.edge_group ? `<span class="tag">Nhóm: ${esc(e.edge_group)}</span>` : ""}
+      <span class="tag tag-amber">${e.event_count} sự kiện / lần ghi nhận</span>`;
+
+    document.getElementById("ed-title").textContent = `${a.name} ${sym} ${b.name} (${e.label_vi})`;
+
+    document.getElementById("ed-pair").innerHTML = `
+      <div class="ed-person-card">
+        <div class="name">${esc(a.name)}</div>
+        <div class="meta">${esc(a.chuc_vu || "Chưa rõ chức vụ")}${a.co_quan ? ` · ${esc(a.co_quan)}` : ""}</div>
+        <div class="meta">Bậc: ${a.degree} · k-Core: ${a.k_core} · PageRank: ${a.pagerank}</div>
+        <div style="margin-top:6px"><a href="#" style="color:#2563eb;font-weight:600;font-size:12px" onclick="closeEdgeDetail();openNodeProfile('${esc(a.id)}');return false;">Mở Chân dung 360° ↗</a></div>
+      </div>
+      <div class="ed-arrow-box ${isDir ? "dir" : "undir"}">${sym} ${esc(e.label_vi)}</div>
+      <div class="ed-person-card">
+        <div class="name">${esc(b.name)}</div>
+        <div class="meta">${esc(b.chuc_vu || "Chưa rõ chức vụ")}${b.co_quan ? ` · ${esc(b.co_quan)}` : ""}</div>
+        <div class="meta">Bậc: ${b.degree} · k-Core: ${b.k_core} · PageRank: ${b.pagerank}</div>
+        <div style="margin-top:6px"><a href="#" style="color:#2563eb;font-weight:600;font-size:12px" onclick="closeEdgeDetail();openNodeProfile('${esc(b.id)}');return false;">Mở Chân dung 360° ↗</a></div>
+      </div>`;
+
+    const others = data.other_relations || [];
+    if (others.length > 1) {
+      document.getElementById("ed-other-wrap").style.display = "block";
+      document.getElementById("ed-other-rels").innerHTML = others.map((o) => {
+        const osym = o.directed ? "→" : "↔";
+        return `<button class="chip-btn ${o.active ? "active" : ""}" style="${o.active ? "border-color:#2563eb;background:#dbeafe;color:#1e3a8a;font-weight:600" : ""}" onclick="openEdgeDetail('${esc(o.src)}','${esc(o.dst)}','${esc(o.rel)}')">
+          ${osym} ${esc(o.label_vi)} <span class="muted">(×${o.event_count})</span>
+        </button>`;
+      }).join("");
+    }
+
+    const evs = data.events || [];
+    document.getElementById("ed-ev-count").textContent = `${evs.length} bản ghi sự kiện`;
+    document.getElementById("ed-event-list").innerHTML = evs.length
+      ? evs.map((ev, idx) => {
+          const cleanRole = ev.role && !/^evt:/i.test(ev.role) ? ev.role : "";
+          const evTitle = ev.event_title || `${e.label_vi} (${a.name} ${sym} ${b.name})`;
+          const srcName = ev.src_name || a.name;
+          const dstName = ev.dst_name || b.name;
+          const srcRole = ev.src_role || a.chuc_vu || "Chưa rõ chức vụ";
+          const dstRole = ev.dst_role || b.chuc_vu || "Chưa rõ chức vụ";
+          const extras = [
+            ev.org_name ? `<strong>Cơ quan:</strong> ${esc(ev.org_name)}` : "",
+            cleanRole ? `<strong>Chức vụ liên quan:</strong> ${esc(cleanRole)}` : "",
+            ev.action_content ? `<strong>Nội dung:</strong> ${esc(ev.action_content)}` : "",
+            ev.legal_doc ? `<strong>Văn bản:</strong> ${esc(ev.legal_doc)}` : "",
+            ev.deadline ? `<strong>Thời hạn:</strong> ${esc(ev.deadline)}` : "",
+            ev.penalty_form ? `<strong>Kỷ luật:</strong> ${esc(ev.penalty_form)}` : "",
+          ].filter(Boolean).join(" · ");
+          return `
+            <div class="ed-ev-card ${isDir ? "dir" : "undir"}">
+              <div class="ed-ev-top">
+                <div class="ed-ev-title">
+                  <span class="ed-ev-num">#${idx + 1}</span>
+                  <span>${esc(evTitle)}</span>
+                </div>
+                <span class="muted small" style="white-space:nowrap">${esc(ev.date || "Không rõ ngày")}</span>
+              </div>
+              <div class="ed-ev-roles">
+                <div class="ed-ev-role-item"><strong>${esc(srcName)}:</strong> <span>${esc(srcRole)}</span></div>
+                <div class="ed-ev-role-item"><strong>${esc(dstName)}:</strong> <span>${esc(dstRole)}</span></div>
+              </div>
+              ${extras ? `<div class="small" style="color:#92400e;margin-bottom:4px">${extras}</div>` : ""}
+              ${ev.evidence ? `<div class="ev-quote">“${esc(ev.evidence)}”</div>` : `<div class="muted small">Quan hệ cấu trúc tổng hợp từ hồ sơ công tác / cơ quan.</div>`}
+              <div class="ed-ev-footer">
+                <div>${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;font-size:12.5px">Đọc bài báo gốc ↗</a>` : (ev.source_label ? `<span class="muted small">Nguồn: ${esc(ev.source_label)}</span>` : "")}</div>
+                ${ev.event_id ? `<span class="muted small" style="font-size:11px" title="Mã định danh bản ghi sự kiện">Mã: <code>${esc(ev.event_id)}</code></span>` : ""}
+              </div>
+            </div>`;
+        }).join("")
+      : `<div class="muted small">Cạnh cấu trúc (trọng số ${e.weight}), không có trích dẫn sự kiện báo chí riêng lẻ.</div>`;
+  } catch (err) {
+    document.getElementById("ed-title").textContent = "Không tải được chi tiết cạnh";
+    document.getElementById("ed-event-list").innerHTML = `<div style="color:#dc2626">Lỗi: ${esc(err.message)}</div>`;
+  }
 }
 
 /* ==================== TAB 3: MULTI-HOP GRAPHRAG CHAT ==================== */
@@ -481,18 +743,7 @@ async function sendChat(question) {
       g.subgraph.edges,
       true,
       (nid) => openNodeProfile(nid),
-      (kind, item) => {
-        const insp = document.getElementById("rag-inspector");
-        if (kind === "node") {
-          insp.innerHTML = `<strong>${esc(item.name)}</strong> <span class="tag">${esc(item.label)}</span> <span class="tag tag-amber">Hop ${item.hop}</span><br>
-            <span class="muted">PageRank: ${item.pagerank || 0} · k-Core: ${item.k_core || 0} · ${esc(item.community_name || "")}</span>
-            · <a href="#" style="color:#2563eb;font-weight:600" onclick="openNodeProfile('${esc(item.id)}');return false;">Mở Chân dung 360° ↗</a>`;
-        } else {
-          insp.innerHTML = `<strong>Quan hệ: <code>${esc(item.rel)}</code> (${esc(item.label)})</strong> <span class="tag tag-blue">Hop ${item.hop}</span> ${item.date ? `<span class="muted">· ${esc(item.date)}</span>` : ""}
-            ${item.evidence ? `<div class="ev-quote">“${esc(item.evidence)}”</div>` : `<div class="muted">Quan hệ cấu trúc đồ thị (trọng số ${item.weight}).</div>`}
-            ${item.url ? `<a href="${esc(item.url)}" target="_blank" style="color:#2563eb;font-weight:600">Nguồn báo chí ↗</a>` : ""}`;
-        }
-      }
+      (kind, item, cyInst) => handleGraphSelection("rag-inspector", kind, item, cyInst)
     );
   } catch (err) {
     document.getElementById(loadingId).innerHTML = `<span style="color:#fca5a5">Lỗi truy vấn: ${esc(err.message)}</span>`;
@@ -578,6 +829,12 @@ function initEvents() {
   document.getElementById("sim-end").addEventListener("click", () => { stopSimPlay(); renderSimStep((state.simData?.steps?.length || 1) - 1); });
   document.getElementById("sim-play").addEventListener("click", toggleSimPlay);
   document.getElementById("sim-scrubber").addEventListener("input", (e) => { stopSimPlay(); renderSimStep(Number(e.target.value)); });
+
+  // Edge Detail Modal close handlers
+  const edModal = document.getElementById("edge-detail-modal");
+  document.getElementById("ed-close")?.addEventListener("click", closeEdgeDetail);
+  edModal?.addEventListener("click", (e) => { if (e.target === edModal) closeEdgeDetail(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEdgeDetail(); });
 }
 
 /* ==================== TAB 4: ALGORITHM SIMULATOR ==================== */
@@ -695,6 +952,24 @@ async function loadSimulation(autoPlay = false) {
     layout: { name: "cose", animate: false, padding: 26, nodeRepulsion: 10000, idealEdgeLength: 95 },
   });
 
+  // Gắn tương tác bấm nút & cạnh cho Simulator (Tab 4)
+  let simLastTap = 0;
+  let simLastId = null;
+  state.cySim.on("tap", "node", (evt) => {
+    const d = evt.target.data();
+    const now = Date.now();
+    if (simLastId === d.id && now - simLastTap < 350) {
+      openNodeProfile(d.id);
+    }
+    simLastTap = now;
+    simLastId = d.id;
+    handleGraphSelection("sim-inspector", "node", d, state.cySim);
+  });
+  state.cySim.on("tap", "edge", (evt) => {
+    const d = evt.target.data();
+    handleGraphSelection("sim-inspector", "edge", d, state.cySim);
+  });
+
   // Render danh sách bước có thể click
   document.getElementById("sim-step-list").innerHTML = data.steps
     .map((s, idx) => `<div class="sim-step-item" data-idx="${idx}" onclick="jumpSimStep(${idx})">${idx}. ${esc(s.title)}</div>`)
@@ -760,6 +1035,8 @@ window.jumpSimStep = (idx) => { stopSimPlay(); renderSimStep(idx); };
 
 window.openNodeProfile = openNodeProfile;
 window.loadCommunityGraph = loadCommunityGraph;
+window.openEdgeDetail = openEdgeDetail;
+window.closeEdgeDetail = closeEdgeDetail;
 
 document.addEventListener("DOMContentLoaded", async () => {
   initEvents();

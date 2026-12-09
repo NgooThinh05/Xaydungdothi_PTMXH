@@ -127,7 +127,9 @@ class SLMClient:
         user_prompt: str,
         temperature: float = 0.1,
         json_mode: bool = False,
-        timeout: float = 90.0,
+        timeout: float = 120.0,
+        max_tokens: int = 420,
+        num_ctx: int = 4096,
     ) -> str | None:
         """Gọi SLM sinh văn bản (hoặc JSON). Trả về None nếu server SLM chưa sẵn sàng."""
         status = self.health(timeout=1.5)
@@ -143,19 +145,26 @@ class SLMClient:
                     {"role": "user", "content": user_prompt},
                 ],
                 "stream": False,
+                "keep_alive": "15m",
                 "options": {
                     "temperature": temperature,
-                    "num_ctx": 8192,
+                    "num_ctx": num_ctx,
+                    "num_predict": max_tokens,
                 },
             }
             if json_mode:
                 payload["format"] = "json"
-            try:
-                r = httpx.post(f"{self.base_url}/api/chat", json=payload, timeout=timeout)
-                r.raise_for_status()
-                return (r.json().get("message") or {}).get("content", "").strip()
-            except Exception:
-                return None
+            for attempt in range(2):
+                try:
+                    r = httpx.post(f"{self.base_url}/api/chat", json=payload, timeout=timeout)
+                    r.raise_for_status()
+                    text = (r.json().get("message") or {}).get("content", "").strip()
+                    if text:
+                        return text
+                except Exception:
+                    if attempt == 0:
+                        time.sleep(1.0)
+            return None
 
         # OpenAI-compatible API
         headers = {"Content-Type": "application/json"}
@@ -180,6 +189,26 @@ class SLMClient:
         except Exception:
             return None
         return None
+
+    def warmup(self, timeout: float = 60.0) -> bool:
+        """Nạp sẵn model vào RAM/VRAM để tránh độ trễ cold-load ở truy vấn đầu tiên."""
+        status = self.health(timeout=1.5)
+        if not status["available"]:
+            return False
+        if self.provider == "ollama":
+            try:
+                payload = {
+                    "model": status["model"],
+                    "messages": [{"role": "user", "content": "OK"}],
+                    "stream": False,
+                    "keep_alive": "15m",
+                    "options": {"num_predict": 1, "num_ctx": 4096},
+                }
+                r = httpx.post(f"{self.base_url}/api/chat", json=payload, timeout=timeout)
+                return r.status_code == 200
+            except Exception:
+                return False
+        return True
 
     def generate_json(self, system_prompt: str, user_prompt: str, timeout: float = 45.0) -> dict | None:
         raw = self.generate(system_prompt, user_prompt, temperature=0.0, json_mode=True, timeout=timeout)

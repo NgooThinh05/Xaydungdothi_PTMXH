@@ -21,10 +21,11 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.robotparser
 import xml.etree.ElementTree as ET
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -33,6 +34,7 @@ import trafilatura
 
 ROOT = Path(__file__).resolve().parents[1]
 GRAPH = ROOT / "data" / "processed" / "graph"
+PROCESSED = GRAPH.parent
 RAW = ROOT / "data" / "raw" / "news"
 PLAN = ROOT / "data" / "interim" / "crawl_targets.jsonl"
 OUT = RAW / "targeted_news.jsonl"
@@ -42,6 +44,7 @@ UA = "MXH-VN-Politics-Graph/0.2 (student research; contact in repository)"
 EVENT_RELS = {
     "CHU_TRI", "PHOI_HOP", "LAM_VIEC_VOI", "CHI_DAO", "BO_NHIEM",
     "THANH_TRA", "KIEM_TRA", "DIEU_DONG", "KY_LUAT", "MIEN_NHIEM",
+    "BAO_CAO_DE_XUAT", "TIEP_GAP_MAT", "THAM_DU_CUNG",
 }
 ALLOWED_DOMAINS = {
     "baochinhphu.vn", "xaydungchinhsach.chinhphu.vn", "nhandan.vn",
@@ -50,23 +53,16 @@ ALLOWED_DOMAINS = {
     "vietnamnet.vn", "dantri.com.vn", "tienphong.vn", "laodong.vn",
     "congly.vn", "phapluatplus.vn", "vietnamplus.vn", "sggp.org.vn",
     "hanoimoi.vn", "congthuong.vn", "baoxaydung.vn", "baovanhoa.vn",
+    # Nguồn báo đã xuất hiện trong corpus của dự án, gồm nhiều nguồn cấp tỉnh.
+    "vtcnews.vn", "baoquocte.vn", "baophapluat.vn", "daidoanket.vn", "baonghean.vn",
+    "baokhanhhoa.vn", "baolamdong.vn", "baoninhbinh.org.vn", "baocamau.vn", "baolaocai.vn",
+    "baodanang.vn", "baohatinh.vn", "baophutho.vn", "baodongnai.com.vn", "baogialai.com.vn",
+    "baodongthap.vn", "baobacninhtv.vn", "baothainguyen.vn", "baolangson.vn", "baothanhhoa.vn",
+    "baoquangtri.vn", "baocaobang.vn", "baoangiang.com.vn", "baotuyenquang.com.vn", "baosonla.org.vn",
+    "baolaichau.vn", "huengaynay.vn", "baokiemtoan.vn", "congan.com.vn", "giaoducthoidai.vn",
 }
-RELATION_TERMS = (
-    "chỉ đạo", "yêu cầu", "giao", "chủ trì", "bổ nhiệm", "điều động",
-    "miễn nhiệm", "kỷ luật", "kiểm tra", "thanh tra", "phối hợp",
-)
-DOCUMENT_TERMS = (
-    "ký quyết định", "ban hành quyết định", "quyết định số", "nghị quyết số",
-    "chỉ thị số", "công văn số", "kết luận số", "thông báo số",
-)
-FAMILY_TERMS = (
-    "con trai", "con gái", "vợ", "chồng", "cha", "mẹ", "bố", "anh trai",
-    "chị gái", "em trai", "em gái",
-)
-BIOGRAPHY_TERMS = ("tiểu sử", "quê quán", "sinh tại", "nơi sinh", "quá trình công tác")
-RETIRED_TERMS = (
-    "nguyên", "cựu", "nghỉ hưu", "thôi giữ chức", "kỷ luật", "kết luận", "vi phạm", "xóa tư cách",
-)
+QUERY_SUFFIX = {"event": "", "document": "quyết định", "family": "gia đình",
+                "biography": "tiểu sử", "retired": "nghỉ hưu"}
 
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": UA, "Accept-Language": "vi-VN,vi;q=0.9"})
@@ -77,6 +73,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def read_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
     with path.open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
@@ -91,23 +89,24 @@ def _entity_relation_counts(edges: list[dict], event_only: bool = True) -> dict[
     return counts
 
 
-def _person_context(edges: list[dict], positions: dict[str, dict]) -> dict[str, tuple[list[str], int, bool]]:
+def _person_context(edges: list[dict], orgs: dict[str, dict]) -> dict[str, tuple[list[str], int, bool]]:
     out: dict[str, list[tuple[int, str, bool]]] = defaultdict(list)
     for e in edges:
-        if e["rel"] != "GIU_CHUC_VU" or e["dst"] not in positions:
+        if e["rel"] != "GIU_CHUC_VU" or e["dst"] not in orgs:
             continue
-        p = positions[e["dst"]]
+        org = orgs[e["dst"]]
         start_year = int(e["start"][:4]) if (e.get("start") or "")[:4].isdigit() else 0
         end_year = int(e["end"][:4]) if (e.get("end") or "")[:4].isdigit() else 0
         current = e.get("current") == "True"
         is_retired = (not current) and (end_year > 0 and end_year < 2024 or (e.get("role") or "").startswith("nguyên"))
         score = (6 if current else 3 if start_year >= 2022 or end_year >= 2022 else 2)
-        score += 1 if p.get("level") == "TW" else 0
-        out[e["src"]].append((score, p.get("hien_thi") or p["name"], is_retired))
+        score += 1 if org.get("level") == "TW" else 0
+        context = " · ".join(filter(None, [e.get("role"), org["name"]]))
+        out[e["src"]].append((score, context, is_retired))
 
     res = {}
     for k, v in out.items():
-        ctx_list = [x[1] for x in sorted(v, reverse=True)[:2]]
+        ctx_list = list(dict.fromkeys(x[1] for x in sorted(v, reverse=True)))[:2]
         max_score = max(x[0] for x in v)
         is_ret = all(x[2] for x in v)
         res[k] = (ctx_list, max_score, is_ret)
@@ -115,64 +114,66 @@ def _person_context(edges: list[dict], positions: dict[str, dict]) -> dict[str, 
 
 
 def _queries(target: dict) -> list[dict]:
-    name = target["name"]
-    context = target.get("context", "")
-    suffix = f' "{context}"' if context else ""
-    result = [
-        {"kind": "event", "query": f'"{name}" ({" OR ".join(RELATION_TERMS)}){suffix}'},
-        {"kind": "document", "query": f'"{name}" ({" OR ".join(DOCUMENT_TERMS)}){suffix}'},
-    ]
+    kinds = ["event", "document"]
     if target.get("is_retired"):
-        result.append({"kind": "retired", "query": f'"{name}" ({" OR ".join(RETIRED_TERMS)}){suffix}'})
+        kinds.append("retired")
     if target["entity_type"] == "Person":
-        result.append({"kind": "family", "query": f'"{name}" ({" OR ".join(FAMILY_TERMS)}){suffix}'})
-        result.append({"kind": "biography", "query": f'"{name}" ({" OR ".join(BIOGRAPHY_TERMS)}){suffix}'})
-    return result
+        kinds.extend(["family", "biography"])
+    return [{"kind": kind, "query": _search_query(target["name"], kind)} for kind in kinds]
+
+
+def _search_query(name: str, kind: str) -> str:
+    return f'"{name}" {QUERY_SUFFIX[kind]}'.rstrip()
 
 
 def build_plan(limit_people: int, limit_orgs: int, min_relations: int = 5, event_only: bool = True) -> list[dict]:
-    people = read_csv(GRAPH / "nodes_person.csv")
-    orgs = read_csv(GRAPH / "nodes_org.csv")
-    positions = {x["id"]: x for x in read_csv(GRAPH / "nodes_position.csv")}
+    graph_people = read_csv(GRAPH / "nodes_person.csv")
+    people = {r["id"]: r for r in (graph_people or
+              read_csv(PROCESSED / "nodes_person.csv") + read_csv(PROCESSED / "nodes_person_news.csv"))}
+    orgs = {r["id"]: r for name in ("nodes_org.csv", "nodes_org_news.csv") for r in read_csv(PROCESSED / name)}
+    news_edges = read_csv(PROCESSED / "edges_news.csv")
+    wiki_edges = read_csv(PROCESSED / "edges_wiki.csv")
     edges = read_csv(GRAPH / "edges.csv")
     rel_counts = _entity_relation_counts(edges, event_only=event_only)
-    contexts = _person_context(edges, positions)
-    mention_path = ROOT / "data" / "processed" / "person_mentions_news.csv"
-    news_mentioned = ({r["person_id"] for r in read_csv(mention_path)}
-                      if mention_path.exists() else set())
+    all_counts = _entity_relation_counts(edges, event_only=False) if event_only else rel_counts
+    contexts = _person_context(wiki_edges + news_edges, orgs)
+    mentions = Counter(r["person_id"] for r in read_csv(PROCESSED / "person_mentions_news.csv"))
 
     # Ưu tiên người có ít quan hệ (< min_relations). Càng ít quan hệ thì càng ưu tiên crawl bù.
     person_rows = []
-    for p in people:
-        if news_mentioned and p["id"] not in news_mentioned:
+    for p in people.values():
+        article_count = int(p.get("news_article_count") or mentions[p["id"]])
+        if not article_count and mentions:
             continue
         cnt = rel_counts.get(p["id"], 0)
         if cnt >= min_relations:
             continue
         ctx_info = contexts.get(p["id"])
+        ctx_str = p.get("chuc_vu") or ""
         if ctx_info:
             ctx, score, is_ret = ctx_info
-            ctx_str = ctx[0] if ctx else ""
+            ctx_str = "; ".join(dict.fromkeys(filter(None, [*ctx_str.split("; "), *ctx])))
         else:
-            ctx_str = p.get("hometown", "")
+            ctx_str = ctx_str or p.get("co_quan") or p.get("hometown", "")
             score = 1
             is_ret = (p.get("status") == "đã về hưu")
 
         # Càng ít quan hệ (< 5) thì priority càng lớn để kéo lên đầu
-        article_count = int(p.get("news_article_count") or 0)
         priority = ((min_relations - cnt) * 10 + score + min(article_count, 10) * 3
                     + (30 if p.get("verification_status") == "needs_review" else 0))
         person_rows.append({
             "entity_id": p["id"], "entity_type": "Person", "name": p["name"],
-            "context": ctx_str, "current_relations": cnt, "is_retired": is_ret,
+            "context": ctx_str, "current_relations": cnt, "total_relations": all_counts.get(p["id"], 0),
+            "is_retired": is_ret,
             "news_article_count": article_count, "priority": priority,
         })
-    person_rows.sort(key=lambda x: (-x["priority"], x["name"]))
+    person_rows.sort(key=lambda x: (not x["context"], x["total_relations"] != 0, -x["priority"], x["name"]))
 
     # Cơ quan có ít quan hệ (< min_relations)
     org_rows = []
-    for o in orgs:
-        cnt = rel_counts.get(o["id"], 0)
+    org_counts = _entity_relation_counts(news_edges if event_only else wiki_edges + news_edges, event_only=event_only)
+    for o in orgs.values():
+        cnt = org_counts.get(o["id"], 0)
         if cnt >= min_relations or not o.get("name"):
             continue
         priority = (min_relations - cnt) * 5 + (3 if o.get("level") == "Tỉnh" else 2 if o.get("level") == "TW" else 1)
@@ -183,16 +184,17 @@ def build_plan(limit_people: int, limit_orgs: int, min_relations: int = 5, event
     org_rows.sort(key=lambda x: (-x["priority"], x["name"]))
 
     targets = person_rows[:limit_people] + org_rows[:limit_orgs]
-    rows = []
+    by_kind = defaultdict(list)
     for target in targets:
         for q in _queries(target):
-            rows.append({**target, **q})
+            by_kind[q["kind"]].append({**target, **q})
+    rows = [row for kind in QUERY_SUFFIX for row in by_kind[kind]]
     PLAN.parent.mkdir(parents=True, exist_ok=True)
     with PLAN.open("w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     print(f"Kế hoạch: {len(targets)} thực thể (< {min_relations} quan hệ), {len(rows)} truy vấn -> {PLAN}")
-    print(f"  người thiếu quan hệ: {min(limit_people, len(person_rows))}/{len(person_rows)} (ưu tiên người ít quan hệ nhất)")
+    print(f"  người thiếu quan hệ: {min(limit_people, len(person_rows))}/{len(person_rows)} (ưu tiên có ngữ cảnh và chưa có cạnh)")
     print(f"  cơ quan thiếu quan hệ: {min(limit_orgs, len(org_rows))}/{len(org_rows)}")
     return rows
 
@@ -251,9 +253,7 @@ def _robots_allowed(url: str) -> bool:
 def discover_baochinhphu(target_name: str, kind: str, pages: int) -> list[dict]:
     # Tìm kiếm nội bộ của Báo Chính phủ không hiểu cú pháp OR/ngoặc như công
     # cụ tìm kiếm web; dùng truy vấn ngắn để tránh nó trả trang tin mới nhất.
-    suffix = {"event": "chỉ đạo", "document": "quyết định", "family": "gia đình",
-              "biography": "tiểu sử", "retired": "nghỉ hưu"}[kind]
-    query = f'"{target_name}" {suffix}'
+    query = _search_query(target_name, kind)
     found = []
     for page in range(1, pages + 1):
         url = "https://baochinhphu.vn/tim-kiem.htm?" + urllib.parse.urlencode({"keywords": query, "page": page})
@@ -362,25 +362,29 @@ def _decode_google_news_url(news_url: str) -> str | None:
     return None
 
 
-def discover_google(query: str, pages: int) -> list[dict]:
-    count = min(100, max(10, pages * 20))
+def discover_google(query: str, pages: int, stats: Counter, *, max_results: int | None = None,
+                    preferred_name: str = "", existing_urls: set[str] | None = None) -> list[dict]:
+    count = min(100, max_results if max_results is not None else max(10, pages * 20))
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({
-        "q": query, "hl": "vi", "gl": "VN", "ceid": "VN:vi", "num": count,
+        "q": query, "hl": "vi", "gl": "VN", "ceid": "VN:vi",
     })
     response = _get(url, delay=0.3)
     if response is None:
+        stats["rss_fetch_failed"] += 1
         return []
     try:
         root = ET.fromstring(response.content)
     except ET.ParseError:
+        stats["rss_invalid"] += 1
         return []
-    target = query.split('"')[1].casefold() if '"' in query else query.casefold()
     candidates = []
     for item in root.findall(".//item"):
+        stats["rss_items"] += 1
         title = item.findtext("title") or ""
         source = item.find("source")
         source_home = source.get("url", "") if source is not None else ""
-        if target not in title.casefold() or not _allowed(source_home):
+        if not _allowed(source_home):
+            stats["rss_source_not_allowed"] += 1
             continue
         published = item.findtext("pubDate") or ""
         try:
@@ -388,21 +392,30 @@ def discover_google(query: str, pages: int) -> list[dict]:
         except (TypeError, ValueError):
             published = ""
         candidates.append((item.findtext("link") or "", title, published))
-    found = []
-    for news_url, title, published in candidates[:10]:
-        original = _decode_google_news_url(news_url)
-        if original and _allowed(original):
-            found.append({"url": original, "backend": "google_news_rss",
-                          "discovered_title": title, "discovered_date": published})
-    return list({x["url"]: x for x in found}.values())
-
-
-def _bing_query(row: dict) -> str:
-    # RSS cho kết quả tốt hơn với truy vấn ngắn; ngữ cảnh chức vụ được kiểm
-    # lại trong toàn văn sau khi tải để phân biệt người trùng tên.
-    suffix = {"event": "chỉ đạo", "document": "quyết định", "family": "gia đình",
-              "biography": "tiểu sử", "retired": "nghỉ hưu"}[row["kind"]]
-    return f'"{row["name"]}" {suffix}'
+    if preferred_name:
+        first = _search_text(preferred_name)
+        phrase = _search_text(query.split('"')[-2]) if query.count('"') >= 4 else ""
+        candidates.sort(key=lambda row: (first not in _search_text(row[1]),
+                                         bool(phrase) and phrase not in _search_text(row[1])))
+    found = {}
+    scan_budget = count * 3 if existing_urls is not None else count
+    inspected = 0
+    for news_url, title, published in candidates[:scan_budget]:
+        inspected += 1
+        original = news_url if _allowed(news_url) else _decode_google_news_url(news_url)
+        if not original:
+            stats["rss_decode_failed"] += 1
+        elif existing_urls is not None and original in existing_urls:
+            stats["already_in_raw"] += 1
+        elif _allowed(original):
+            found[original] = {"url": original, "backend": "google_news_rss",
+                               "discovered_title": title, "discovered_date": published}
+            if len(found) >= count:
+                break
+        else:
+            stats["rss_source_not_allowed"] += 1
+    stats["rss_candidate_limit"] += max(0, len(candidates) - inspected)
+    return list(found.values())
 
 
 def _existing_urls() -> set[str]:
@@ -413,120 +426,165 @@ def _existing_urls() -> set[str]:
         for line in path.open(encoding="utf-8", errors="ignore"):
             try:
                 value = json.loads(line)
-                if isinstance(value, dict) and value.get("url"):
-                    seen.add(value["url"])
+                if not isinstance(value, dict):
+                    continue
+                url = value.get("original_url") or value.get("url") or value.get("baomoi_url")
+                if url:
+                    seen.add(url)
             except json.JSONDecodeError:
                 continue
     return seen
 
 
-def _extract_article(item: dict, min_date: date, max_date: date) -> dict | None:
+def _search_text(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+
+
+def _name_continues(after: str) -> bool:
+    """Dấu hiệu phần họ tên còn tiếp diễn ngay sau span được nhận diện."""
+    token = re.match(r"^[ \t]+([^\W\d_]+)\b", after)
+    if not token:
+        return False
+    word = token[1]
+    return word.istitle() and word.casefold() not in {
+        "là", "đang", "đã", "sẽ", "vừa", "được", "cũng", "từng", "cùng", "ông", "bà",
+        "chủ", "bí", "bộ", "thứ", "ban", "giám", "phó", "trưởng", "đại", "ủy", "tổng",
+    }
+
+
+def _target_match(target: dict, haystack: str, original: str | None = None) -> str:
+    name = _search_text(target["target_name"])
+    name_pattern = rf"(?<!\w){re.escape(name)}(?!\w)"
+    mentions = list(re.finditer(name_pattern, haystack)) if name else []
+    if not mentions:
+        return ""
+    if "nearby_orgs" in target:
+        org_patterns = [rf"(?<!\w){re.escape(_search_text(org))}(?!\w)"
+                        for org in target["nearby_orgs"] if org.strip()]
+        if original is not None:
+            haystack = unicodedata.normalize("NFC", original)
+            target_name = unicodedata.normalize("NFC", target["target_name"])
+            mentions = list(re.finditer(rf"(?<!\w){re.escape(target_name)}(?!\w)", haystack, re.I))
+        for mention in mentions:
+            if original is not None and _name_continues(haystack[mention.end():mention.end() + 40]):
+                continue
+            before = re.split(r"[;!?\n]|\.\s", haystack[max(0, mention.start() - 150):mention.start()])[-1]
+            after = re.split(r"[;!?\n]|\.\s", haystack[mention.end():mention.end() + 150], maxsplit=1)[0]
+            if any(re.search(pattern, _search_text(before)) or re.search(pattern, _search_text(after))
+                   for pattern in org_patterns):
+                return "context"
+        return "name_only"
+    context = _search_text(target.get("target_context") or "")
+    if target["target_type"] == "Organization":
+        return "context" if not context or context in haystack else "name_only"
+    clues = [x.strip() for x in re.split(r"[·;]", context) if len(x.strip()) >= 6]
+    return "context" if any(clue in haystack for clue in clues) else "name_only"
+
+
+def _extract_article(item: dict, min_date: date, max_date: date) -> tuple[dict | None, str]:
     url = item["url"]
-    if not _allowed(url) or not _robots_allowed(url):
-        return None
+    if not _allowed(url):
+        return None, "source_not_allowed"
+    if not _robots_allowed(url):
+        return None, "robots_disallowed"
     response = _get(url)
     if response is None:
-        return None
+        return None, "article_fetch_failed"
     try:
         doc = trafilatura.bare_extraction(response.text, url=url, with_metadata=True)
     except Exception:
-        return None
+        return None, "extraction_failed"
     doc = doc.as_dict() if doc else None
     if not doc or len(doc.get("text") or "") < 300:
-        return None
+        return None, "text_too_short"
     raw_date = (doc.get("date") or item.get("discovered_date") or "")[:10]
     try:
         article_date = date.fromisoformat(raw_date)
     except ValueError:
         article_date = None
     if article_date and not min_date <= article_date <= max_date:
-        return None
-    haystack = f"{doc.get('title') or ''}\n{doc.get('text') or ''}".lower()
-    if item["target_name"].lower() not in haystack:
-        return None
-    # Tên người Việt thường trùng nhau. Với mục tiêu Person, bắt buộc bài còn
-    # chứa ngữ cảnh chức vụ/cơ quan; nếu không sẽ dễ lấy nhầm ca sĩ, vận động
-    # viên hoặc người cùng tên. Dùng từng vế quanh dấu "·" để không đòi hỏi
-    # nguyên cụm chức danh phải xuất hiện đúng từng ký tự.
-    context = (item.get("target_context") or "").lower()
-    target_match = "name_only"
-    if item["target_type"] == "Person" and context:
-        clues = [x.strip() for x in re.split(r"[·;]", context) if len(x.strip()) >= 6]
-        place = re.search(r"(?:tỉnh|thành phố)\s+[\wÀ-ỹ ]{3,35}$", context)
-        if any(clue in haystack for clue in clues) or (place and place.group(0) in haystack):
-            target_match = "context"
-        # A previous office can change; keep name-only hits as review candidates.
+        return None, "outside_date_range"
+    original = f"{doc.get('title') or ''}\n\n{doc.get('text') or ''}"
+    haystack = _search_text(original)
+    matches = [(match, target) for target in item["targets"].values()
+               if (match := _target_match(target, haystack, original))]
+    if not matches:
+        return None, "target_name_missing"
+    target_match, target = min(matches, key=lambda pair: pair[0] != "context")
     return {
         "site": _host(url), "url": url, "title": doc.get("title"), "date": raw_date,
         "sapo": doc.get("description"), "text": doc.get("text"),
-        "target_id": item["target_id"], "target_name": item["target_name"],
-        "target_type": item["target_type"], "target_context": item.get("target_context", ""),
+        **target,
         "target_match": target_match,
-        "query_kind": item["query_kind"],
-        "query": item["query"], "discovery_backend": item["backend"],
-        "query_kinds": item.get("query_kinds", [item["query_kind"]]),
-        "queries": item.get("queries", [item["query"]]),
+        "discovery_backend": item["backend"],
         "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    }
+    }, target_match
 
 
-def crawl(args):
-    if not PLAN.exists():
-        raise SystemExit(f"Chưa có {PLAN}; chạy lệnh plan trước.")
-    rows = [json.loads(x) for x in PLAN.open(encoding="utf-8") if x.strip()]
-    rows = rows[args.start_query:args.start_query + args.max_queries]
+def crawl(args, *, plan: Path | None = None, output: Path | None = None, failed: Path | None = None) -> Counter:
+    plan, output, failed = plan or PLAN, output or OUT, failed or FAIL
+    if not plan.exists():
+        raise SystemExit(f"Chưa có {plan}; chạy lệnh plan trước.")
+    with plan.open(encoding="utf-8") as stream:
+        rows = [json.loads(x) for x in stream if x.strip()]
+    stop = None if args.max_queries is None else args.start_query + args.max_queries
+    rows = rows[args.start_query:stop]
     seen = _existing_urls()
+    stats = Counter()
     discovered: dict[str, dict] = {}
     backends = set(args.backends)
     for i, row in enumerate(rows, 1):
         hits = []
+        query = row.get("query") or _search_query(row["name"], row["kind"])
         if "baochinhphu" in backends:
             hits += discover_baochinhphu(row["name"], row["kind"], args.pages)
         if "bing" in backends:
-            hits += discover_bing(_bing_query(row), args.pages)
+            hits += discover_bing(query, args.pages)
         if "google" in backends:
-            # Dùng truy vấn ngắn theo từng loại thay vì chỉ tên người. Nếu chỉ
-            # tìm tên, ba nhóm event/document/family trả cùng một tập kết quả.
-            hits += discover_google(_bing_query(row), args.pages)
+            hits += discover_google(query, args.pages, stats, max_results=args.max_results_per_query,
+                                    preferred_name=row["name"] if "nearby_orgs" in row else "",
+                                    existing_urls=seen if "nearby_orgs" in row else None)
+        stats["discovered_hits"] += len(hits)
         for hit in hits:
             if hit["url"] in seen:
+                stats["already_in_raw"] += 1
                 continue
-            if hit["url"] in discovered:
-                current = discovered[hit["url"]]
-                if row["kind"] not in current["query_kinds"]:
-                    current["query_kinds"].append(row["kind"])
-                if row["query"] not in current["queries"]:
-                    current["queries"].append(row["query"])
-                continue
-            discovered[hit["url"]] = {
-                **hit, "target_id": row["entity_id"], "target_name": row["name"],
+            candidate = discovered.setdefault(hit["url"], {**hit, "targets": {}})
+            target = candidate["targets"].setdefault(row["entity_id"], {
+                "target_id": row["entity_id"], "target_name": row["name"],
                 "target_type": row["entity_type"], "target_context": row.get("context", ""),
-                "query_kind": row["kind"], "query": row["query"],
-                "query_kinds": [row["kind"]], "queries": [row["query"]],
-            }
+                "query_kind": row["kind"], "query": query, "query_kinds": [], "queries": [],
+            })
+            if "nearby_orgs" in row:
+                target["nearby_orgs"] = row["nearby_orgs"]
+            if row["kind"] not in target["query_kinds"]:
+                target["query_kinds"].append(row["kind"])
+                target["queries"].append(query)
         print(f"[{i}/{len(rows)}] {row['name']}: {len(hits)} URL, mới {len(discovered)}", flush=True)
+    print("Khám phá:", dict(stats), flush=True)
     if args.dry_run:
         print(f"Dry-run: khám phá {len(discovered)} URL; chưa tải bài.")
-        return
+        return Counter()
 
-    RAW.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
     min_date = date.fromisoformat(args.from_date)
     max_date = date.fromisoformat(args.to_date)
-    saved = failed = 0
-    with OUT.open("a", encoding="utf-8") as out, FAIL.open("a", encoding="utf-8") as fail:
+    outcomes = Counter()
+    with output.open("a", encoding="utf-8") as out, failed.open("a", encoding="utf-8") as fail:
         for i, item in enumerate(discovered.values(), 1):
-            article = _extract_article(item, min_date, max_date)
+            article, reason = _extract_article(item, min_date, max_date)
+            outcomes[reason] += 1
             if article:
                 out.write(json.dumps(article, ensure_ascii=False) + "\n")
                 out.flush()
-                saved += 1
             else:
-                fail.write(json.dumps({"url": item["url"], "target_id": item["target_id"],
-                                       "reason": "blocked_or_not_relevant"}, ensure_ascii=False) + "\n")
+                fail.write(json.dumps({"url": item["url"], "target_ids": list(item["targets"]),
+                                       "reason": reason}, ensure_ascii=False) + "\n")
                 fail.flush()
-                failed += 1
-            print(f"  tải [{i}/{len(discovered)}] lưu {saved}, bỏ {failed}", flush=True)
-    print(f"Hoàn tất: +{saved} bài -> {OUT}; bỏ {failed}")
+            print(f"  tải [{i}/{len(discovered)}] {reason}", flush=True)
+    saved = outcomes["context"] + outcomes["name_only"]
+    print(f"Hoàn tất: +{saved} bài -> {output}; kết quả {dict(outcomes)}")
+    return outcomes
 
 
 def parse_args():
@@ -542,10 +600,12 @@ def parse_args():
     run = sub.add_parser("crawl", help="Khám phá URL và tải bài")
     run.add_argument("--backends", nargs="+", choices=("google", "baochinhphu", "bing"),
                      default=("google",))
-    run.add_argument("--max-queries", type=int, default=20)
+    run.add_argument("--max-queries", type=int, help="Giới hạn số truy vấn; mặc định chạy hết kế hoạch")
     run.add_argument("--start-query", type=int, default=0,
                      help="Bỏ qua N truy vấn đầu để chạy tiếp theo từng lô")
-    run.add_argument("--pages", type=int, default=1)
+    run.add_argument("--pages", type=int, default=1, help="Trang tìm kiếm trực tiếp hoặc ngân sách 20 kết quả RSS mỗi đơn vị")
+    run.add_argument("--max-results-per-query", type=int, choices=range(1, 101), metavar="1-100",
+                     help="Số kết quả Google News RSS được giải mã tối đa mỗi truy vấn")
     run.add_argument("--from-date", default="2022-01-01")
     run.add_argument("--to-date", default=datetime.now().date().isoformat())
     run.add_argument("--dry-run", action="store_true")

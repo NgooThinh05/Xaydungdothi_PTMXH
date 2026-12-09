@@ -72,6 +72,40 @@
     "Vietcombank": "Ngân hàng TMCP Ngoại thương Việt Nam",
     "VietinBank": "Ngân hàng TMCP Công Thương Việt Nam",
     "BIDV": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
-    "SCIC": "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước"
-  }
+    "SCIC": "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước",
+    "Petrolimex": "Tập đoàn Xăng dầu Việt Nam",
+    "Tập đoàn Công nghiệp - Năng lượng Quốc gia Việt Nam": "Tập đoàn Dầu khí Việt Nam",
+    "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam": "Tập đoàn Dầu khí Việt Nam",
+    "Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam": "Tập đoàn Công nghiệp Than – Khoáng sản Việt Nam",
+    "Tập đoàn Công nghiệp - Viễn thông Quân đội": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+    "MobiFone": "Tổng công ty Viễn thông MobiFone",
+    "VNR": "Tổng công ty Đường sắt Việt Nam",
+    "VIMC": "Tổng công ty Hàng hải Việt Nam",
+    "VNPost": "Tổng công ty Bưu điện Việt Nam",
+    "Vicem": "Tổng công ty Xi măng Việt Nam"
+  },
+  "soes": [
+    "Tập đoàn Điện lực Việt Nam",
+    "Tập đoàn Dầu khí Việt Nam",
+    "Tập đoàn Công nghiệp Than – Khoáng sản Việt Nam",
+    "Tập đoàn Bưu chính Viễn thông Việt Nam",
+    "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+    "Tập đoàn Hóa chất Việt Nam",
+    "Tập đoàn Dệt May Việt Nam",
+    "Tập đoàn Công nghiệp Cao su Việt Nam",
+    "Tập đoàn Xăng dầu Việt Nam",
+    "Tổng công ty Hàng không Việt Nam",
+    "Tổng công ty Cảng hàng không Việt Nam",
+    "Tổng công ty Đầu tư phát triển đường cao tốc Việt Nam",
+    "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước",
+    "Tổng công ty Viễn thông MobiFone",
+    "Tổng công ty Đường sắt Việt Nam",
+    "Tổng công ty Hàng hải Việt Nam",
+    "Tổng công ty Bưu điện Việt Nam",
+    "Tổng công ty Xi măng Việt Nam",
+    "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+    "Ngân hàng TMCP Ngoại thương Việt Nam",
+    "Ngân hàng TMCP Công Thương Việt Nam",
+    "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam"
+  ]
 }

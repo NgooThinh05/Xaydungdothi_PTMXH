@@ -49,6 +49,10 @@ def cohens_kappa(y1: list[int], y2: list[int]) -> dict:
     p2_no = (b + d) / n
     pe = p1_yes * p2_yes + p1_no * p2_no
     kappa = 1.0 if abs(1.0 - pe) < 1e-12 else (po - pe) / (1.0 - pe)
+    pabak = 2.0 * po - 1.0
+    p_pos = (p1_yes + p2_yes) / 2.0
+    pe_ac1 = 2.0 * p_pos * (1.0 - p_pos)
+    gwet_ac1 = 1.0 if abs(1.0 - pe_ac1) < 1e-12 else (po - pe_ac1) / (1.0 - pe_ac1)
     if kappa > 0.80:
         interp = "Gần như tuyệt đối (Almost Perfect, > 0.80)"
     elif kappa > 0.60:
@@ -59,7 +63,8 @@ def cohens_kappa(y1: list[int], y2: list[int]) -> dict:
         interp = "Thấp (Fair/Poor, <= 0.40)"
     return {
         "n": n, "tp_both": a, "r1_only": b, "r2_only": c, "tn_both": d,
-        "po": po, "pe": pe, "kappa": kappa, "interpretation": interp,
+        "po": po, "pe": pe, "kappa": kappa, "pabak": pabak, "gwet_ac1": gwet_ac1,
+        "interpretation": interp,
     }
 
 
@@ -124,11 +129,16 @@ def main():
     if y1:
         kp = cohens_kappa(y1, y2)
         kappa_section = (
-            "\n\n## Độ đồng thuận giữa 2 người chấm (Cohen's Kappa)\n\n"
+            "\n\n## Độ đồng thuận giữa 2 người chấm (Cohen's Kappa, PABAK & Gwet's AC1)\n\n"
             f"- Số mẫu chấm chéo: **{kp['n']}**\n"
             f"- Tỷ lệ đồng thuận quan sát ($P_o$): **{kp['po']:.2%}**\n"
             f"- Tỷ lệ đồng thuận ngẫu nhiên ($P_e$): **{kp['pe']:.2%}**\n"
-            f"- Hệ số **Cohen's Kappa ($\\kappa$)**: **{kp['kappa']:.4f}** — *{kp['interpretation']}*\n\n"
+            f"- Hệ số **Cohen's Kappa ($\\kappa$)**: **{kp['kappa']:.4f}** — *{kp['interpretation']}*\n"
+            f"- Chỉ số **PABAK** (Prevalence-Adjusted Bias-Adjusted Kappa): **{kp['pabak']:.4f}**\n"
+            f"- Chỉ số **Gwet's AC1** (kháng lệch phân phối nhãn): **{kp['gwet_ac1']:.4f}**\n\n"
+            "> *Lưu ý thống kê:* Khi tỷ lệ nhãn dương rất cao (Precision > 80%), $P_e$ tiến sát $P_o$ gây ra "
+            "**Nghịch lý Kappa (Prevalence Paradox)** khiến $\\kappa$ bị kéo thấp dù đồng thuận quan sát đạt >80%. "
+            "Cần báo cáo đồng thời **PABAK** và **Gwet's AC1** cùng ma trận nhầm lẫn bên dưới.\n\n"
             "| | Rater 2 = 1 (Đúng) | Rater 2 = 0 (Sai) |\n"
             "|---|---:|---:|\n"
             f"| **Rater 1 = 1 (Đúng)** | {kp['tp_both']} | {kp['r1_only']} |\n"

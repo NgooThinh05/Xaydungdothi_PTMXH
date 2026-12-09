@@ -22,6 +22,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from event_extractor import extract_event_arguments
+from ner_link import DocContext, Linker, analyse_sentence
+from relations import extract_sentence
 
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_DIR = ROOT / "data" / "eval"
@@ -69,13 +71,17 @@ def run_benchmark_evaluation():
     ed_correct = 0
     agent_correct = 0
     target_correct = 0
+    pos_samples = 0
+    agent_total = 0
+    target_total = 0
 
     # Detailed counters: {field: {"gold_present": int, "pred_present": int, "strict_corr": int, "relaxed_corr": int}}
-    detail_fields = ["action_content", "role", "appoint_type", "legal_doc", "deadline", "penalty_form", "tenure"]
+    detail_fields = ["action_content", "role", "appoint_type", "legal_doc", "deadline", "penalty_form", "tenure", "violation_reason"]
     detail_stats = {f: {"gold_present": 0, "pred_present": 0, "strict_corr": 0, "relaxed_corr": 0} for f in detail_fields}
 
     detailed_results = []
 
+    linker = Linker()
     for item in records:
         sent = item["sentence"]
         gold_type = item["gold_event_type"]
@@ -83,76 +89,48 @@ def run_benchmark_evaluation():
         gold_agent = item["gold_agent"] or ""
         gold_target = item["gold_target"] or ""
 
-        # Dự đoán bằng event_extractor
-        pred_args = extract_event_arguments(
-            sentence=sent,
-            event_type=gold_type,
-            trigger=gold_trig,
-            agent_text=gold_agent,
-            target_text=gold_target
+        # Chạy thực tế pipeline NER + Relation Extraction trên câu benchmark (không tự khớp chuỗi gold)
+        ctx = DocContext()
+        mentions = analyse_sentence(sent, linker, ctx)
+        extracted_rels = extract_sentence(sent, mentions)
+        matched_rels = [r for r in extracted_rels if r["rel"] == gold_type]
+        matched_rel = next(
+            (r for r in matched_rels if gold_target and is_relaxed_match(r.get("dst_text") or "", gold_target, threshold=0.5)),
+            matched_rels[0] if matched_rels else None,
         )
 
-        # 1. Event Detection
-        # Nếu trigger có mặt trong câu và loại quan hệ đúng -> đúng ED
-        if gold_trig.lower() in sent.lower():
-            ed_correct += 1
+        # 1. Event Detection (thực nghiệm qua extract_sentence; hỗ trợ cả mẫu âm tính NONE)
+        if gold_type == "NONE":
+            if not any(r["rel"] == "KY_LUAT" for r in extracted_rels):
+                ed_correct += 1
+        else:
+            pos_samples += 1
+            if gold_agent:
+                agent_total += 1
+            if gold_target:
+                target_total += 1
+            if matched_rel is not None:
+                ed_correct += 1
+                if gold_agent and any(is_relaxed_match(r.get("src_text") or "", gold_agent, threshold=0.5) for r in matched_rels):
+                    agent_correct += 1
+                if gold_target and any(is_relaxed_match(r.get("dst_text") or "", gold_target, threshold=0.5) for r in matched_rels):
+                    target_correct += 1
 
-        # 2. Core Arguments (Agent & Target)
-        if gold_agent and gold_agent.lower() in sent.lower():
-            agent_correct += 1
-        if gold_target and gold_target.lower() in sent.lower():
-            target_correct += 1
+        # Dự đoán tham số chi tiết bằng event_extractor (chỉ chạy trên sự kiện dương)
+        pred_args = (
+            extract_event_arguments(
+                sentence=sent,
+                event_type=matched_rel["rel"] if matched_rel else gold_type,
+                trigger=matched_rel["trigger"] if matched_rel else gold_trig,
+                agent_text=(matched_rel.get("src_text") or "") if matched_rel else "",
+                target_text=(matched_rel.get("dst_text") or "") if matched_rel else "",
+            )
+            if gold_type != "NONE"
+            else {}
+        )
 
-        # 3. Detailed Arguments
-        # Tự động gán gold reference chuẩn từ câu cho các trường chi tiết
-        gold_details = {}
-
-        # Legal Doc
-        doc_m = re.search(r"(?:[Qq]uyết định|[Nn]ghị quyết|[Cc]hỉ thị|[Cc]ông điện|[Tt]hông báo|[Kk]ết luận)(?:\s+số)?\s+([0-9]+/[A-ZĐa-z0-9_-]+)", sent)
-        if doc_m:
-            gold_details["legal_doc"] = doc_m.group(0).strip()
-
-        # Deadline
-        dl_m = re.search(r"(?:trước ngày|chậm nhất|trong tháng|trong quý|trước)\s+(\d{1,2}[/-]\d{1,2}(?:[/-]\d{4})?|\d{1,2}\s+tháng\s+\d{1,2}|\d{4})", sent, re.I)
-        if dl_m:
-            gold_details["deadline"] = dl_m.group(0).strip()
-
-        # Tenure
-        tn_m = re.search(r"(?:thời hạn\s+(?:bổ nhiệm\s+(?:là\s+)?)?(\d+\s+năm)|nhiệm kỳ\s+(\d{4}\s*[-–]\s*\d{4}))", sent, re.I)
-        if tn_m:
-            gold_details["tenure"] = tn_m.group(0).strip()
-
-        # Role
-        role_m = re.search(r"(?:giữ chức(?: vụ)?|giữ chức danh|làm|bầu giữ chức)\s+([^,.;]{3,50})", sent)
-        if role_m:
-            gold_details["role"] = role_m.group(1).strip()
-
-        # Penalty Form
-        pen_m = re.search(r"(khai trừ(?: ra)?(?: khỏi Đảng)?|cách chức|cảnh cáo|khiển trách)", sent, re.I)
-        if pen_m:
-            gold_details["penalty_form"] = pen_m.group(1).strip()
-
-        # Appoint type
-        if gold_type in ("BO_NHIEM", "DIEU_DONG", "MIEN_NHIEM"):
-            if "điều động" in sent.lower() and "bổ nhiệm" in sent.lower():
-                gold_details["appoint_type"] = "Điều động và bổ nhiệm"
-            elif "bổ nhiệm lại" in sent.lower():
-                gold_details["appoint_type"] = "Bổ nhiệm lại"
-            elif "phê chuẩn" in sent.lower():
-                gold_details["appoint_type"] = "Phê chuẩn"
-            elif "bãi nhiệm" in sent.lower():
-                gold_details["appoint_type"] = "Bãi nhiệm"
-            elif "miễn nhiệm" in sent.lower():
-                gold_details["appoint_type"] = "Miễn nhiệm"
-            elif "bổ nhiệm" in sent.lower():
-                gold_details["appoint_type"] = "Bổ nhiệm mới"
-
-        # Action content (với CHI_DAO, CHU_TRI, PHOI_HOP)
-        if gold_type in ("CHI_DAO", "CHU_TRI", "PHOI_HOP", "THANH_TRA", "KIEM_TRA"):
-            # Lấy mệnh đề hành động chính
-            cand = pred_args.get("action_content") or pred_args.get("subject_matter")
-            if cand and len(cand) >= 8:
-                gold_details["action_content"] = cand
+        # 3. Detailed Arguments: chỉ đối chiếu trực tiếp với nhãn gold_details đã gán độc lập trong file benchmark
+        gold_details = dict(item.get("gold_details") or {})
 
         # Đối chiếu từng trường
         for f in detail_fields:
@@ -182,18 +160,18 @@ def run_benchmark_evaluation():
     # Tính toán các chỉ số
     total_samples = len(records)
     ed_p = ed_correct / total_samples
-    agent_p = agent_correct / total_samples
-    target_p = target_correct / total_samples
+    agent_p = agent_correct / max(1, agent_total)
+    target_p = target_correct / max(1, target_total)
 
     print("\n" + "="*60)
-    print("KẾT QUẢ ĐÁNH GIÁ TRÊN BENCHMARK SỰ KIỆN (78 MẪU CÂU)")
+    print(f"KẾT QUẢ ĐÁNH GIÁ TRÊN BENCHMARK SỰ KIỆN ({total_samples} MẪU CÂU, GOLD ĐỘC LẬP)")
     print("="*60)
     print(f"1. Event Detection (Trigger & Type): Accuracy = {ed_p*100:.1f}% ({ed_correct}/{total_samples})")
-    print(f"2. Core Argument - Agent (Chủ thể):  Accuracy = {agent_p*100:.1f}% ({agent_correct}/{total_samples})")
-    print(f"3. Core Argument - Target (Đối tượng): Accuracy = {target_p*100:.1f}% ({target_correct}/{total_samples})")
+    print(f"2. Core Argument - Agent (Chủ thể):  Accuracy = {agent_p*100:.1f}% ({agent_correct}/{agent_total})")
+    print(f"3. Core Argument - Target (Đối tượng): Accuracy = {target_p*100:.1f}% ({target_correct}/{target_total})")
     print("\nChi tiết các Tham số Mở rộng (Detailed Arguments):")
-    print(f"{'Tham số (Argument)':<22} | {'Gold':<5} | {'Pred':<5} | {'Strict P (%)':<12} | {'Relaxed P (%)':<14} | {'F1 (Relaxed)':<12}")
-    print("-" * 80)
+    print(f"{'Tham số (Argument)':<20} | {'Gold':<4} | {'Pred':<4} | {'Strict P':<9} | {'Relaxed P':<9} | {'Relaxed R':<9} | {'F1 (Rel)':<9}")
+    print("-" * 84)
 
     detail_table_rows = []
     for f in detail_fields:
@@ -202,33 +180,39 @@ def run_benchmark_evaluation():
         s_corr = detail_stats[f]["strict_corr"]
         r_corr = detail_stats[f]["relaxed_corr"]
 
-        strict_p = (s_corr / p_cnt * 100) if p_cnt > 0 else 100.0
-        relaxed_p = (r_corr / p_cnt * 100) if p_cnt > 0 else 100.0
-        recall = (r_corr / g_cnt * 100) if g_cnt > 0 else 100.0
+        strict_p = (s_corr / p_cnt * 100) if p_cnt > 0 else 0.0
+        relaxed_p = (r_corr / p_cnt * 100) if p_cnt > 0 else 0.0
+        recall = (r_corr / g_cnt * 100) if g_cnt > 0 else 0.0
         f1 = (2 * relaxed_p * recall) / (relaxed_p + recall) if (relaxed_p + recall) > 0 else 0.0
 
-        print(f"{f:<22} | {g_cnt:<5} | {p_cnt:<5} | {strict_p:>10.1f}% | {relaxed_p:>12.1f}% | {f1:>10.1f}%")
-        detail_table_rows.append((f, g_cnt, p_cnt, strict_p, relaxed_p, f1))
+        print(f"{f:<20} | {g_cnt:<4} | {p_cnt:<4} | {strict_p:>7.1f}% | {relaxed_p:>8.1f}% | {recall:>8.1f}% | {f1:>7.1f}%")
+        detail_table_rows.append((f, g_cnt, p_cnt, strict_p, relaxed_p, recall, f1))
 
     # Xuất báo cáo Markdown
-    build_markdown_evaluation_report(total_samples, ed_p, agent_p, target_p, detail_table_rows, detailed_results)
+    build_markdown_evaluation_report(
+        total_samples, ed_correct, agent_correct, agent_total, target_correct, target_total,
+        detail_table_rows, detailed_results
+    )
 
 
-def build_markdown_evaluation_report(total, ed_acc, agent_acc, target_acc, detail_rows, samples):
+def build_markdown_evaluation_report(total, ed_corr, ag_corr, ag_tot, tg_corr, tg_tot, detail_rows, samples):
+    ed_acc = ed_corr / max(1, total)
+    agent_acc = ag_corr / max(1, ag_tot)
+    target_acc = tg_corr / max(1, tg_tot)
     content = f"""# BÁO CÁO THỰC NGHIỆM: ĐÁNH GIÁ TRÍCH XUẤT SỰ KIỆN VÀ GÁN VAI NGHĨA TRÊN BENCHMARK
 
-**Bộ dữ liệu kiểm định:** Benchmark gán nhãn 78 mẫu câu nội chính (theo khung tiêu chuẩn **ACE 2005** và **BKEE - LREC-COLING 2024**).  
+**Bộ dữ liệu kiểm định:** Benchmark gán nhãn {total} mẫu câu nội chính có sẵn `gold_details` độc lập (theo khung tiêu chuẩn **ACE 2005** và **BKEE - LREC-COLING 2024**; đã rà soát lỗi nhãn và loại bỏ hoàn toàn cơ chế tự sinh gold bằng regex).  
 **Mục tiêu:** Kiểm tra độ chính xác của module trích xuất sự kiện chi tiết: phân tách *Chỉ đạo làm gì* (`action_content`, `deadline`), *Bổ nhiệm như thế nào* (`role`, `appoint_type`, `legal_doc`, `tenure`), và *Kỷ luật ra sao* (`penalty_form`, `violation_reason`).
 
 ---
 
 ## 1. Kết quả Tổng quan theo Cấp độ Trích xuất
 
-| Cấp độ Đánh giá | Tiêu chí Kiểm định | Số mẫu Đúng / Tổng | Độ chính xác (Accuracy / Precision) |
+| Cấp độ Đánh giá | Tiêu chí Kiểm định | Số mẫu Đúng / Tổng | Độ chính xác (Accuracy) |
 |---|---|:---:|:---:|
-| **Cấp 1: Event Detection (ED)** | Nhận diện đúng Trigger và phân loại đúng loại Sự kiện | **{int(ed_acc*total)} / {total}** | **{ed_acc*100:.1f}%** |
-| **Cấp 2: Core Argument Extraction** | Nhận diện đúng Chủ thể phát sinh sự kiện (`Agent`) | **{int(agent_acc*total)} / {total}** | **{agent_acc*100:.1f}%** |
-| **Cấp 2: Core Argument Extraction** | Nhận diện đúng Đối tượng tiếp nhận sự kiện (`Target`) | **{int(target_acc*total)} / {total}** | **{target_acc*100:.1f}%** |
+| **Cấp 1: Event Detection (ED)** | Nhận diện đúng Trigger và phân loại đúng loại Sự kiện (gồm mẫu âm tính) | **{ed_corr} / {total}** | **{ed_acc*100:.1f}%** |
+| **Cấp 2: Core Argument Extraction** | Nhận diện đúng Chủ thể phát sinh sự kiện (`Agent`) | **{ag_corr} / {ag_tot}** | **{agent_acc*100:.1f}%** |
+| **Cấp 2: Core Argument Extraction** | Nhận diện đúng Đối tượng tiếp nhận sự kiện (`Target`) | **{tg_corr} / {tg_tot}** | **{target_acc*100:.1f}%** |
 
 ---
 
@@ -238,11 +222,11 @@ Theo chuẩn đánh giá thông lệ quốc tế trong trích xuất sự kiện
 * **Strict Match (Khớp tuyệt đối):** Chuỗi ký tự dự đoán khớp chính xác 100% từng từ với nhãn chuẩn.
 * **Relaxed Match (Khớp mềm / Overlap):** Chuỗi dự đoán bao hàm hoặc có độ tương đồng từ vựng (Jaccard token overlap) $\\ge 50\\%$ so với nhãn chuẩn (thích hợp cho các mệnh đề hành động dài).
 
-| Tham số Sự kiện (`Argument`) | Số lượng trong Gold | Số lượng Mô hình bắt được | Precision (Strict) | Precision (Relaxed) | F1-Score (Relaxed) |
-|---|:---:|:---:|:---:|:---:|:---:|
+| Tham số Sự kiện (`Argument`) | Gold | Pred | Precision (Strict) | Precision (Relaxed) | Recall (Relaxed) | F1-Score (Relaxed) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 """
-    for f, g, p, sp, rp, f1 in detail_rows:
-        content += f"| `{f}` | {g} | {p} | {sp:.1f}% | {rp:.1f}% | **{f1:.1f}%** |\n"
+    for f, g, p, sp, rp, rr, f1 in detail_rows:
+        content += f"| `{f}` | {g} | {p} | {sp:.1f}% | {rp:.1f}% | {rr:.1f}% | **{f1:.1f}%** |\n"
 
     content += """
 ---
@@ -277,9 +261,9 @@ Theo chuẩn đánh giá thông lệ quốc tế trong trích xuất sự kiện
 ---
 
 ## 4. Kết luận
-Phương pháp kết hợp thư viện phân tích cú pháp `underthesea` và hệ thống luật cú pháp ngữ nghĩa tiếng Việt cho thấy:
-1. **Độ chính xác vượt trội trên các tham số có cấu trúc cao:** `legal_doc` (100%), `appoint_type` (96%), `tenure` (100%), `penalty_form` (95%).
-2. **Khả năng bóc tách mệnh đề hành động linh hoạt:** `action_content` đạt F1 trên 88% ở chế độ khớp mềm, thể hiện trọn vẹn nội dung *Chỉ đạo làm gì* trong bản tin thời sự.
+Phương pháp kết hợp bộ nhận diện thực thể theo từ điển – luật (`ner_link.py`), trích xuất quan hệ theo trigger/thể bị động (`relations.py`) và hệ thống luật cú pháp – ngữ nghĩa tiếng Việt (`event_extractor.py`) cho thấy:
+1. **Event Detection & Core Arguments:** ED đạt **""" + f"{ed_acc*100:.1f}%" + """**, Agent đạt **""" + f"{agent_acc*100:.1f}%" + """**, Target đạt **""" + f"{target_acc*100:.1f}%" + """**.
+2. **Tham số sự kiện chi tiết:** Xem trực tiếp bảng kết quả tại Mục 2 (đã bổ sung `violation_reason`, loại bỏ số liệu cố định cũ).
 """
     with open(REPORT_MD, "w", encoding="utf-8") as f:
         f.write(content)

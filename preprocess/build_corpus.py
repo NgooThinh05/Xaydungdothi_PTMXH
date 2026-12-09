@@ -16,8 +16,14 @@ import hashlib
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+try:
+    from rapidfuzz import fuzz, process
+except ImportError:
+    fuzz = process = None
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extraction"))
@@ -28,10 +34,68 @@ OUT = ROOT / "data" / "interim" / "news_docs.jsonl"
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+FUZZY_TITLE_CUTOFF = 88
+FUZZY_TITLE_MIN_LEN = 18
+
 POLITICAL = re.compile(
     r"Bí thư|Chủ tịch|Thủ tướng|Bộ trưởng|Thứ trưởng|UBND|Ủy ban|Tỉnh ủy|Thành ủy|"
     r"Quốc hội|Chính phủ|bổ nhiệm|kỷ luật|thanh tra|chủ trì|Ban Chỉ đạo|Giám đốc Sở|Đảng ủy"
 )
+
+_TITLE_LEAD_TIME_RE = re.compile(
+    r"^(?:hôm nay|sáng nay|chiều nay|tối nay|ngày\s+\d{1,2}/\d{1,2}(?:/\d{2,4})?)\s*(?:\([^)]*\))?\s*[,:-]?\s*",
+    re.I,
+)
+_TITLE_HONORIFIC_RE = re.compile(
+    r"\b(?:gs\.?\s*ts\.?|pgs\.?\s*ts\.?|ts\.?|ths\.?|giáo sư|phó giáo sư|tiến sĩ|thạc sĩ|đồng chí)\b",
+    re.I,
+)
+_TITLE_SYNONYMS = (
+    (re.compile(r"\btp\.?\s*", re.I), "thành phố "),
+    (re.compile(r"\bubnd\b", re.I), "ủy ban nhân dân"),
+    (re.compile(r"\bhđnd\b", re.I), "hội đồng nhân dân"),
+    (re.compile(r"\b(?:tw|tư)\b", re.I), "trung ương"),
+    (re.compile(r"\bkh\s*&\s*cn\b", re.I), "khoa học và công nghệ"),
+    (re.compile(r"\b(?:giữ chức vụ|giữ chức)\b", re.I), "làm"),
+)
+_ORDINAL_RE = re.compile(r"\b(số|lần thứ|kỳ họp thứ|phiên thứ|đợt|tập|phần)\s+(\d+)\b", re.I)
+
+
+def norm_title_for_dedup(title: str) -> str:
+    """Chuẩn hóa tiêu đề riêng cho so khớp mờ (không thay đổi tiêu đề gốc)."""
+    s = (title or "").lower()
+    s = _TITLE_LEAD_TIME_RE.sub("", s)
+    s = _TITLE_HONORIFIC_RE.sub(" ", s)
+    for pat, rep in _TITLE_SYNONYMS:
+        s = pat.sub(rep, s)
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _ordinal_map(title: str) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = defaultdict(set)
+    for kind, num in _ORDINAL_RE.findall(title or ""):
+        out[kind.lower()].add(num)
+    return out
+
+
+def _has_ordinal_conflict(title_a: str, title_b: str) -> bool:
+    """Chặn gộp nhầm các bài cùng khung nhưng khác số hiệu (ví dụ 'số 16' vs 'số 17')."""
+    ma, mb = _ordinal_map(title_a), _ordinal_map(title_b)
+    for kind in set(ma) & set(mb):
+        if ma[kind] != mb[kind]:
+            return True
+    return False
+
+
+def _date_window(iso: str) -> list[str]:
+    if not iso:
+        return []
+    try:
+        d = date.fromisoformat(iso)
+        return [iso, (d - timedelta(days=1)).isoformat(), (d + timedelta(days=1)).isoformat()]
+    except ValueError:
+        return [iso]
 
 
 def iso_date(value) -> str:
@@ -99,14 +163,36 @@ def sources():
 def main():
     seen_url: dict[str, dict] = {}
     seen_title: dict[str, dict] = {}
+    titles_by_date: dict[str, list[tuple[str, str, dict]]] = defaultdict(list)
     docs = []
     n_in = 0
+    n_fuzzy_dup = 0
     for article in sources():
         n_in += 1
         url = article["url"]
+        pub_date = iso_date(article.get("date"))
         title = norm_text(article.get("title") or "")
         title_key = re.sub(r"\W+", "", title.lower())
         existing = seen_url.get(url) or (seen_title.get(title_key) if title_key else None)
+        norm_title = ""
+        if not existing and process is not None and pub_date:
+            norm_title = norm_title_for_dedup(title)
+            if len(norm_title) >= FUZZY_TITLE_MIN_LEN:
+                cands = []
+                for day in _date_window(pub_date):
+                    cands.extend(titles_by_date[day])
+                if cands:
+                    match = process.extractOne(
+                        norm_title,
+                        [c[0] for c in cands],
+                        scorer=fuzz.token_sort_ratio,
+                        score_cutoff=FUZZY_TITLE_CUTOFF,
+                    )
+                    if match is not None:
+                        _, cand_raw_title, cand_doc = cands[match[2]]
+                        if not _has_ordinal_conflict(title, cand_raw_title):
+                            existing = cand_doc
+                            n_fuzzy_dup += 1
         if existing:
             # Một bài có thể được tìm thấy bởi nhiều mục tiêu. Giữ danh sách ID
             # thay vì nhân bản bài và câu trong corpus.
@@ -124,7 +210,7 @@ def main():
             continue
         doc = {
             "doc_id": hashlib.md5(url.encode()).hexdigest()[:12],
-            "source": article["source"], "url": url, "date": iso_date(article.get("date")),
+            "source": article["source"], "url": url, "date": pub_date,
             "title": title, "sents": sentences,
         }
         for key in ("target_id", "target_name", "target_type", "target_context", "query_kind", "query",
@@ -137,13 +223,15 @@ def main():
         seen_url[url] = doc
         if title_key:
             seen_title[title_key] = doc
+        if pub_date and len(norm_title) >= FUZZY_TITLE_MIN_LEN:
+            titles_by_date[pub_date].append((norm_title, title, doc))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8") as output:
         for doc in docs:
             output.write(json.dumps(doc, ensure_ascii=False) + "\n")
-    from collections import Counter
-    print(f"{n_in} bài đầu vào -> {len(docs)} bài sau khử trùng, "
+    print(f"{n_in} bài đầu vào -> {len(docs)} bài sau khử trùng "
+          f"(trong đó khử trùng mờ tiêu đề: {n_fuzzy_dup} bài), "
           f"{sum(len(x['sents']) for x in docs)} câu")
     print(Counter(x["source"] for x in docs))
 

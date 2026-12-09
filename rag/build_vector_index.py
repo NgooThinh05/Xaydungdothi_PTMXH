@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+sys.modules.setdefault("kernels", None)
 from sentence_transformers import SentenceTransformer  # noqa: E402
 import torch  # noqa: E402
 
@@ -80,8 +81,9 @@ def build_documents(use_slm_summary: bool = False) -> tuple[list[dict], list[dic
             },
         })
 
-    # --- 2) kg_events: Các cạnh Person -> Person có câu bằng chứng / sự kiện ---
+    # --- 2) kg_events: Các cạnh Person -> Person có câu bằng chứng / sự kiện (khử trùng lặp theo câu bằng chứng) ---
     event_docs: list[dict] = []
+    seen_ev_sigs: set[tuple[str, str]] = set()
     comm_rels: dict[int, Counter] = defaultdict(Counter)
     comm_event_samples: dict[int, list[str]] = defaultdict(list)
 
@@ -98,6 +100,11 @@ def build_documents(use_slm_summary: bool = False) -> tuple[list[dict], list[dic
         # Chỉ đưa vào kg_events các cạnh thuộc nhóm SU_KIEN hoặc có câu bằng chứng báo chí
         if not ev_txt and egrp != "SU_KIEN":
             continue
+        if ev_txt:
+            ev_sig = (rel, ev_txt[:160].lower())
+            if ev_sig in seen_ev_sigs:
+                continue
+            seen_ev_sigs.add(ev_sig)
 
         parts = [
             f"Quan hệ {rel} (Nhóm {egrp})",
@@ -110,12 +117,20 @@ def build_documents(use_slm_summary: bool = False) -> tuple[list[dict], list[dic
             parts.append(f"Địa phương: {e['province']}")
         if e.get("role"):
             parts.append(f"Chức danh: {e['role']}")
+        if e.get("appoint_type"):
+            parts.append(f"Hình thức: {e['appoint_type']}")
+        if e.get("tenure"):
+            parts.append(f"Nhiệm kỳ/Thời hạn: {e['tenure']}")
         if e.get("action_content"):
-            parts.append(f"Nội dung chỉ đạo: {e['action_content']}")
+            parts.append(f"Nội dung: {e['action_content']}")
+        if e.get("deadline"):
+            parts.append(f"Thời hạn: {e['deadline']}")
         if e.get("legal_doc"):
             parts.append(f"Văn bản: {e['legal_doc']}")
         if e.get("penalty_form"):
             parts.append(f"Kỷ luật: {e['penalty_form']}")
+        if e.get("violation_reason"):
+            parts.append(f"Lý do vi phạm: {e['violation_reason']}")
         if e.get("date"):
             parts.append(f"Ngày: {e['date']}")
         if ev_txt:
@@ -138,7 +153,12 @@ def build_documents(use_slm_summary: bool = False) -> tuple[list[dict], list[dic
                 "province": e.get("province", ""),
                 "legal_doc": (e.get("legal_doc") or "")[:120],
                 "role": (e.get("role") or "")[:120],
+                "appoint_type": (e.get("appoint_type") or "")[:80],
+                "tenure": (e.get("tenure") or "")[:80],
                 "action_content": (e.get("action_content") or "")[:240],
+                "deadline": (e.get("deadline") or "")[:80],
+                "penalty_form": (e.get("penalty_form") or "")[:80],
+                "violation_reason": (e.get("violation_reason") or "")[:240],
                 "url": e.get("source") if str(e.get("source", "")).startswith("http") else "",
                 "evidence": ev_txt[:500],
             },
@@ -238,7 +258,7 @@ def main():
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[1/3] Tải mô hình embedding '{EMBED_MODEL_NAME}' trên thiết bị: {device} ...")
-    model = SentenceTransformer(EMBED_MODEL_NAME, device=device)
+    model = SentenceTransformer(EMBED_MODEL_NAME, device=device, model_kwargs={"use_kernels": False})
 
     print("[2/3] Chuẩn bị tài liệu (Person Nodes, Person-Person Event Edges, Community Summaries) ...")
     node_docs, event_docs, comm_docs = build_documents(use_slm_summary=args.use_slm_summary)

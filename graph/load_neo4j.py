@@ -47,7 +47,7 @@ def clean_props(r: dict, drop=()) -> dict:
             v = int(v)
         elif k == "confidence":
             v = float(v)
-        elif k == "weight":
+        elif k in ("weight", "event_count"):
             v = int(float(v))
         out[k] = v
     return out

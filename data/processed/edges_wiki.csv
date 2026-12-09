@@ -13558,7 +13558,7 @@ per:trinh_ngoc_quyen,Person,GIU_CHUC_VU,org:cong_an_tinh_quang_ninh,Organization
 per:tran_dang_quynh,Person,QUE_QUAN,prov:thanh_hoa,Province,,,,,wikipedia:nơi sinh,1.0
 per:tran_dang_quynh,Person,GIU_CHUC_VU,org:tinh_uy_ninh_binh,Organization,Phó Bí thư Thường trực,2026-03-14,,True,wikipedia:Trần Đăng Quỳnh,1.0
 per:tran_huy_tuan,Person,CAP_PHO,per:tran_dang_quynh,Person,Cấp phó Phó Bí thư Thường trực Tỉnh ủy Ninh Bình,2026-03-14,,,wikipedia:Trần Đăng Quỳnh,1.0
-per:tran_dang_quynh,Person,GIU_CHUC_VU,org:ban_chap_hanh_trung_uong_dang,Organization,Tổng Bí thư,2024-09-04,2026-03-14,False,wikipedia:Trần Đăng Quỳnh,1.0
+per:tran_dang_quynh,Person,GIU_CHUC_VU,org:ban_chap_hanh_trung_uong_dang,Organization,Trợ lý Tổng Bí thư,2024-09-04,2026-03-14,False,wikipedia:Trần Đăng Quỳnh,1.0
 per:to_lam,Person,CAP_PHO,per:tran_dang_quynh,Person,Cấp phó Tổng Bí thư Ban Chấp hành Trung ương Đảng,2024-09-04,2026-03-14,,wikipedia:Trần Đăng Quỳnh,1.0
 per:tran_dang_quynh,Person,GIU_CHUC_VU,org:van_phong_tong_bi_thu_ban_chap_hanh_trung_uong,Organization,Bí thư,2025-08,2026-03,False,wikipedia:Trần Đăng Quỳnh,1.0
 per:to_lam,Person,CAP_PHO,per:tran_dang_quynh,Person,Cấp phó Bí thư Văn phòng Tổng Bí thư Ban Chấp hành Trung ương,2025-08,2026-03,,wikipedia:Trần Đăng Quỳnh,1.0
