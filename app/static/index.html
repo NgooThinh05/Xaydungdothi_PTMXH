@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đề tài 19 — Nền tảng Phân tích Mạng xã hội & GraphRAG Multi-hop</title>
-  <link rel="stylesheet" href="/static/styles.css?v=3">
+  <link rel="stylesheet" href="/static/styles.css?v=4">
   <script src="/static/vendor/chart.umd.min.js"></script>
   <script src="/static/vendor/graph-nexus/graph-nexus.umd.js"></script>
 </head>
@@ -210,7 +210,7 @@
           <div class="card-head">
             <h2>Trợ lý Hỏi đáp Multi-hop GraphRAG</h2>
             <label class="toggle-inline">
-              <input type="checkbox" id="chk-compare" checked>
+              <input type="checkbox" id="chk-compare">
               <span>So sánh với Vector RAG thường</span>
             </label>
           </div>
@@ -229,8 +229,7 @@
 
           <div class="chat-messages" id="chat-messages">
             <div class="msg msg-system">
-              <strong>Hướng dẫn:</strong> Nhập câu hỏi đa bước (2-hop / 3-hop) hoặc câu hỏi toàn cục. Hệ thống sẽ:
-              (1) Liên kết thực thể neo về Neo4j → (2) Truy xuất đa bước &amp; Text-to-Cypher → (3) Giải thích từng bước <em>Hop 1 → Hop 2 → Kết luận</em> kèm nguồn báo → (4) Vẽ và tô sáng đường đi suy luận ở khung đồ thị bên phải.
+              Nhập câu hỏi về mối liên hệ, chức vụ hoặc cộng đồng chính trị gia để tra cứu ngắn gọn và xem đường đi trên đồ thị bên phải.
             </div>
           </div>
 
@@ -409,6 +408,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>

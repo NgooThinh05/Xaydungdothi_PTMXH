@@ -346,7 +346,9 @@ input[type="text"]:focus, select:focus {
 .msg-bot h3 { margin: 0 0 6px; font-size: 14px; color: var(--primary); }
 .msg-bot ul { margin: 4px 0 8px 18px; padding: 0; }
 .msg-bot code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #b91c1c; }
-.msg-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.msg-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.ev-details { margin-top: 6px; font-size: 12px; }
+.ev-details summary { cursor: pointer; color: #1d4ed8; font-weight: 600; user-select: none; }
 .compare-box {
   margin-top: 10px;
   padding: 9px 11px;

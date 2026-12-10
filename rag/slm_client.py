@@ -41,7 +41,8 @@ class SLMClient:
         api_key: str | None = None,
     ):
         self.provider = (provider or os.getenv("SLM_PROVIDER", "ollama")).strip().lower()
-        self.base_url = (base_url or os.getenv("SLM_BASE_URL", "http://localhost:11434")).rstrip("/")
+        raw_url = (base_url or os.getenv("SLM_BASE_URL", "http://127.0.0.1:11434")).rstrip("/")
+        self.base_url = raw_url.replace("://localhost:", "://127.0.0.1:")
         self.model = (model or os.getenv("SLM_MODEL", "qwen2.5:7b")).strip()
         self.api_key = (api_key or os.getenv("SLM_API_KEY", "")).strip()
         self._health_cache: tuple[float, dict[str, Any]] | None = None
@@ -148,6 +149,7 @@ class SLMClient:
                 "keep_alive": "15m",
                 "options": {
                     "temperature": temperature,
+                    "repeat_penalty": 1.15,
                     "num_ctx": num_ctx,
                     "num_predict": max_tokens,
                 },

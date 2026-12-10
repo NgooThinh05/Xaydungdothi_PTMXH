@@ -883,29 +883,30 @@ async function sendChat(question) {
 
     const isOutOfScope = g.mode === "out_of_scope";
     const badges = [
-      `<span class="tag ${isOutOfScope ? "tag-amber" : "tag-blue"}">Mode: ${isOutOfScope ? "Ngoài phạm vi" : esc(g.mode)}</span>`,
-      `<span class="tag ${g.slm_used ? "tag-green" : "tag-amber"}">${esc(g.slm_model)}</span>`,
-      `<span class="tag">${g.subgraph.nodes.length} nút · ${g.subgraph.edges.length} cạnh</span>`,
-      `<span class="tag">${g.latency_ms} ms</span>`,
-    ].join("");
+      `<span class="tag ${g.slm_used ? "tag-green" : "tag-amber"}">${isOutOfScope ? "Ngoài phạm vi" : esc(g.slm_model)}</span>`,
+      !isOutOfScope ? `<span class="tag">${g.subgraph.nodes.length} nút · ${g.subgraph.edges.length} cạnh</span>` : "",
+      `<span class="tag">${Math.round(g.latency_ms)} ms</span>`,
+    ].filter(Boolean).join("");
 
-    const evHtml = (g.evidences || []).slice(0, 4).map((e) =>
-      `<div class="small" style="margin-top:4px;padding-left:8px;border-left:2px solid #2563eb">
-        <span class="muted">[${esc(e.event_type)}${e.date ? " · " + esc(e.date) : ""}]</span> “${esc(e.text)}”
+    const topEvs = (g.evidences || []).slice(0, 2);
+    const evHtml = topEvs.map((e) => {
+      const txt = (e.text || "").length > 200 ? e.text.slice(0, 200) + "…" : (e.text || "");
+      return `<div class="small" style="margin-top:4px;padding-left:8px;border-left:2px solid #2563eb">
+        <span class="muted">[${esc(e.event_type)}${e.date ? " · " + esc(e.date) : ""}]</span> “${esc(txt)}”
         ${e.url ? ` <a href="${esc(e.url)}" target="_blank" style="color:#2563eb;font-weight:600">nguồn ↗</a>` : ""}
-      </div>`
-    ).join("");
+      </div>`;
+    }).join("");
 
     const cmpHtml = v ? `
-      <div class="compare-box">
-        <strong>Đối chiếu Vector-only RAG thường (${v.latency_ms} ms — không duyệt đồ thị):</strong>
-        ${mdToHtml(v.answer)}
-      </div>` : "";
+      <details class="compare-box">
+        <summary style="cursor:pointer;font-weight:600">Đối chiếu Vector RAG thường (${Math.round(v.latency_ms)} ms)</summary>
+        <div style="margin-top:6px">${mdToHtml(v.answer)}</div>
+      </details>` : "";
 
     document.getElementById(loadingId).innerHTML = `
       <div class="msg-meta">${badges}</div>
       <div>${mdToHtml(g.answer)}</div>
-      ${evHtml ? `<div style="margin-top:8px"><strong class="small" style="color:#1d4ed8">Trích dẫn báo chí gốc:</strong>${evHtml}</div>` : ""}
+      ${evHtml ? `<details class="ev-details"><summary>Nguồn báo chí (${topEvs.length})</summary>${evHtml}</details>` : ""}
       ${cmpHtml}`;
 
     // Render reasoning subgraph bằng Graph Nexus
