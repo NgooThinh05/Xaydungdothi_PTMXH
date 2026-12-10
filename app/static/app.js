@@ -881,8 +881,9 @@ async function sendChat(question) {
     const g = data.graph_rag;
     const v = data.vector_rag;
 
+    const isOutOfScope = g.mode === "out_of_scope";
     const badges = [
-      `<span class="tag tag-blue">Mode: ${esc(g.mode)}</span>`,
+      `<span class="tag ${isOutOfScope ? "tag-amber" : "tag-blue"}">Mode: ${isOutOfScope ? "Ngoài phạm vi" : esc(g.mode)}</span>`,
       `<span class="tag ${g.slm_used ? "tag-green" : "tag-amber"}">${esc(g.slm_model)}</span>`,
       `<span class="tag">${g.subgraph.nodes.length} nút · ${g.subgraph.edges.length} cạnh</span>`,
       `<span class="tag">${g.latency_ms} ms</span>`,
@@ -908,14 +909,20 @@ async function sendChat(question) {
       ${cmpHtml}`;
 
     // Render reasoning subgraph bằng Graph Nexus
-    document.getElementById("cypher-code").textContent = (g.cypher_queries || []).join("\n\n") || "(Global Vector + Community Graph)";
-    await renderNexusGraph("rag", "cy-rag", g.subgraph.nodes, g.subgraph.edges, {
-      colorByHop: true,
-      defaultLayout: "organic",
-      flowEdges: true,
-      onDblClickNode: (nid) => openNodeProfile(nid),
-      onSelectElement: (kind, item, chartInst) => handleGraphSelection("rag-inspector", kind, item, chartInst),
-    });
+    if (isOutOfScope) {
+      document.getElementById("cypher-code").textContent = "(Câu hỏi ngoài phạm vi — không thực thi truy vấn đồ thị)";
+      const insp = document.getElementById("rag-inspector");
+      if (insp) insp.innerHTML = `<span class="muted">Không có tiểu đồ thị suy luận vì câu hỏi nằm ngoài phạm vi đề tài.</span>`;
+    } else {
+      document.getElementById("cypher-code").textContent = (g.cypher_queries || []).join("\n\n") || "(Global Vector + Community Graph)";
+      await renderNexusGraph("rag", "cy-rag", g.subgraph.nodes, g.subgraph.edges, {
+        colorByHop: true,
+        defaultLayout: "organic",
+        flowEdges: true,
+        onDblClickNode: (nid) => openNodeProfile(nid),
+        onSelectElement: (kind, item, chartInst) => handleGraphSelection("rag-inspector", kind, item, chartInst),
+      });
+    }
   } catch (err) {
     document.getElementById(loadingId).innerHTML = `<span style="color:#fca5a5">Lỗi truy vấn: ${esc(err.message)}</span>`;
   } finally {

@@ -571,19 +571,99 @@ class GraphRAGEngine:
         )
         return ranked
 
-    def classify_intent(self, question: str, anchors: list[dict]) -> str:
+    _OFF_TOPIC_RE = re.compile(
+        r"(?:"
+        # Lập trình / viết code / debug
+        r"\b(?:viết\s+code|cho\s+(?:tôi|mình|em|anh|chị)\s+code|xin\s+code|code\s+(?:của|thuật\s+toán|python|java|c\+\+|js|javascript|html|css|sql)|"
+        r"mã\s+nguồn|lập\s+trình|viết\s+chương\s+trình|viết\s+hàm|viết\s+script|debug|sửa\s+lỗi\s+code|leetcode)\b|"
+        # Toán học / bài tập phổ thông / dịch thuật / sáng tác
+        r"\b(?:giải\s+phương\s+trình|tính\s+tích\s+phân|đạo\s+hàm|bằng\s+mấy|"
+        r"viết\s+thơ|làm\s+thơ|kể\s+chuyện\s+cười|viết\s+truyện|sáng\s+tác|dịch\s+sang\s+tiếng|dịch\s+câu|translate)\b|"
+        # Đời sống / giải trí / thời tiết / tài chính cá nhân không liên quan
+        r"\b(?:thời\s+tiết|nhiệt\s+độ\s+hôm\s+nay|mấy\s+giờ\s+rồi|hôm\s+nay\s+là\s+thứ\s+mấy|"
+        r"nấu\s+ăn|công\s+thức\s+nấu|nấu\s+phở|món\s+ăn|bóng\s+đá|tỉ\s+số|world\s+cup|"
+        r"giá\s+vàng|bitcoin|crypto|tử\s+vi|cung\s+hoàng\s+đạo|xem\s+bói)\b|"
+        # Biểu thức tính toán thuần (vd: 1+1, 25*4)
+        r"^\s*\d+(?:\.\d+)?\s*[\+\-\*\/x×]\s*\d+"
+        r")",
+        re.IGNORECASE,
+    )
+
+    _DOMAIN_KWS = (
+        "chính trị", "lãnh đạo", "chức vụ", "chức danh", "nhiệm kỳ",
+        "bổ nhiệm", "miễn nhiệm", "điều động", "kỷ luật", "chỉ đạo",
+        "phối hợp", "kiểm tra", "thanh tra", "báo cáo", "đề xuất", "chủ trì",
+        "chính phủ", "quốc hội", "bộ chính trị", "ban bí thư", "trung ương",
+        "bộ trưởng", "thứ trưởng", "thủ tướng", "chủ tịch", "bí thư",
+        "ubnd", "hđnd", "tỉnh ủy", "thành ủy", "cơ quan", "bộ ngành",
+        "cán bộ", "đại biểu", "mặt trận tổ quốc", "công an", "quân đội",
+        "viện kiểm sát", "tòa án", "kiểm toán", "kế nhiệm", "tiền nhiệm",
+        "cấp phó", "đồng hương", "địa phương", "mạng lưới", "đồ thị",
+        "chính trị gia", "nhân sự", "ủy viên",
+    )
+
+    _GLOBAL_KWS = (
+        "cộng đồng", "toàn mạng", "tổng quan", "small-world", "thế giới nhỏ",
+        "hạt nhân", "k-core", "những nhóm vấn đề", "các cụm", "top ", "xếp hạng",
+        "nút cầu nối", "betweenness", "pagerank", "louvain", "xu hướng chung",
+        "vai trò trung tâm ra sao",
+    )
+
+    def is_out_of_scope(self, question: str, anchors: list[dict], rel_hints: list[str]) -> bool:
+        """Kiểm tra câu hỏi có nằm ngoài phạm vi Đồ thị Mạng xã hội Chính trị gia Việt Nam hay không."""
+        q = expand_abbrev(norm_text(question))
+        if len(q) < 3:
+            return True
+
+        # 1) Chặn ngay các yêu cầu ngoài phạm vi rõ ràng (viết code, toán, thơ, thời tiết, nấu ăn...)
+        if self._OFF_TOPIC_RE.search(q):
+            return True
+
+        # 2) Câu hỏi tra cứu chức vụ theo thời gian (VD: "Ai là Chủ tịch UBND TP.HCM?") -> hợp lệ
+        if self._parse_temporal_office_query(question) is not None:
+            return False
+
+        # 3) Có thực thể neo khớp chính xác từ đồ thị (tên người / cơ quan / alias) -> hợp lệ
+        has_lexical_anchor = any(
+            not str(a.get("match_method", "")).startswith("vector(") for a in anchors
+        )
+        if has_lexical_anchor:
+            return False
+
+        # 4) Hỏi về cấu trúc mạng SNA / cộng đồng / xếp hạng toàn mạng (không phải xin code) -> hợp lệ
+        if any(kw in q for kw in self._GLOBAL_KWS):
+            return False
+
+        # 5) Có từ khóa chuyên miền chính trị - hành chính hoặc gợi ý loại quan hệ -> hợp lệ
+        if rel_hints or any(kw in q for kw in self._DOMAIN_KWS):
+            return False
+
+        # 6) Không có thực thể neo chắc chắn, không có từ khóa miền -> từ chối
+        return True
+
+    def _build_out_of_scope_answer(self, question: str) -> str:
+        return (
+            "### Câu hỏi nằm ngoài phạm vi hỗ trợ\n\n"
+            "Trợ lý **Hybrid GraphRAG (Đề tài 19)** chỉ trả lời các câu hỏi liên quan đến "
+            "**Mạng lưới Chính trị gia & Cơ quan Quản lý Nhà nước Việt Nam** (6.471 chính trị gia, "
+            "30.302 cạnh quan hệ từ báo chí & hồ sơ chức vụ) và các chỉ số phân tích mạng (SNA).\n\n"
+            "Hệ thống **không** hỗ trợ viết mã nguồn/lập trình, giải toán, hỏi đáp đời sống hay các chủ đề ngoài đồ thị.\n\n"
+            "**Bạn có thể thử hỏi:**\n"
+            "- *Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Ủy ban nhân dân thành phố Hồ Chí Minh.*\n"
+            "- *Trần Thanh Mẫn giữ những chức vụ gì và liên kết tới những cơ quan, lãnh đạo nào?*\n"
+            "- *Những cộng đồng lớn nhất trong mạng lưới chính trị - hành chính Việt Nam là gì?*\n"
+            "- *Ai là Thủ tướng Chính phủ hiện tại / năm 2025?*"
+        )
+
+    def classify_intent(self, question: str, anchors: list[dict], rel_hints: list[str] | None = None) -> str:
+        if self.is_out_of_scope(question, anchors, rel_hints or []):
+            return "out_of_scope"
         asks_who = bool(re.search(r"(?<!\w)(ai là|là ai|ai đang|ai giữ|người nào|ai được)(?!\w)", norm_text(question)))
         names_person = any(a.get("match_method") == "exact_person" for a in anchors)
         if self._parse_temporal_office_query(question) is not None and (asks_who or not names_person):
             return "temporal_factoid"
         q = norm_text(question)
-        global_kws = (
-            "cộng đồng", "toàn mạng", "tổng quan", "small-world", "thế giới nhỏ",
-            "hạt nhân", "k-core", "những nhóm vấn đề", "các cụm", "top ", "xếp hạng",
-            "nút cầu nối", "betweenness", "pagerank cao nhất", "xu hướng chung",
-            "vai trò trung tâm ra sao",
-        )
-        if any(kw in q for kw in global_kws):
+        if any(kw in q for kw in self._GLOBAL_KWS):
             return "global_summary"
         if len(anchors) >= 2:
             pair_kws = ("giữa", "mối liên hệ", "đường đi", "liên kết", "kết nối", "quan hệ giữa")
@@ -1078,7 +1158,25 @@ class GraphRAGEngine:
         t0 = time.perf_counter()
         anchors = self.link_entities(question)
         rel_hints = self.detect_relation_hints(question)
-        mode = self.classify_intent(question, anchors)
+        mode = self.classify_intent(question, anchors, rel_hints)
+        if mode == "out_of_scope":
+            elapsed = round((time.perf_counter() - t0) * 1000, 1)
+            return {
+                "question": question,
+                "mode": "out_of_scope",
+                "slm_used": False,
+                "slm_model": "scope_guard",
+                "anchor_entities": [],
+                "relation_hints": [],
+                "cypher_queries": [],
+                "reasoning_steps": [],
+                "answer": self._build_out_of_scope_answer(question),
+                "evidences": [],
+                "subgraph": {"nodes": [], "edges": []},
+                "retrieval_ms": elapsed,
+                "generation_ms": 0.0,
+                "latency_ms": elapsed,
+            }
         if mode == "global_summary":
             anchors = []
         ret = self.retrieve_multi_hop(question, mode, anchors, rel_hints, use_slm=use_slm)

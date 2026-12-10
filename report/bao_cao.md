@@ -23,7 +23,7 @@
 | **Số lượng Cạnh (Edges)** | $\ge 5.000$ cạnh | **30.302 cạnh tổng hợp** *(8.359 có hướng + 21.943 vô hướng; 27.066 cạnh đơn)* | **Vượt 606%** |
 | **Số loại Quan hệ** | $\ge 10$ loại quan hệ chi tiết | **4 Nhóm Cạnh Chính / 17 loại quan hệ** (`Person ↔ Person`) | **Vượt 170%** |
 | **Độ chính xác (Precision)** | $> 90\%$ | **95,2%** *(KTC 95% Wilson: 89,2% – 97,9%; Event Detection 100%)* | **Xuất sắc** |
-| **Tính chất Thế giới nhỏ (SNA)** | Chứng minh Small-World ($\sigma > 1$) | **$L = 3,725$ bước** ($L_{\text{rand}} = 4,131$), **$C = 0,5033$** ($389,4\times C_{\text{rand}}$) $\Rightarrow \mathbf{\sigma = 431,78 \gg 1}$ | **Chứng minh chặt chẽ** |
+| **Tính chất Thế giới nhỏ (SNA)** | Chứng minh Small-World ($\sigma > 1$) | **$L = 3,705$ bước** ($L_{\text{rand}} = 4,131$), **$C = 0,5033$** ($389,4\times C_{\text{rand}}$) $\Rightarrow \mathbf{\sigma = 434,16 \gg 1}$ | **Chứng minh chặt chẽ** |
 | **Xếp hạng, Cộng đồng & Hạt nhân** | PageRank, Betweenness, Louvain, k-Core | **Louvain 52 cộng đồng ($Q = 0,4691$)**; **Hạt nhân $k_{\max} = 27$** (66 lãnh đạo lõi) | **Đầy đủ 100%** |
 | **Mô hình Ngôn ngữ Nhỏ (SLM)** | SLM $\le 9$ tỷ tham số ($\le 9\text{B}$) | **`Qwen2.5-7B-Instruct` / `qwen2.5:3b`** qua Ollama + Structured Graph Fallback | **Đúng chuẩn $\le 9\text{B}$** |
 | **Ứng dụng GraphRAG & Web App** | Multi-hop Reasoning + Chân dung 360° | **Web App 4 Tab — Graph Nexus (WebGL + WASM)** (SNA + Chân dung 360° + Chatbot Multi-hop + Mô phỏng Thuật toán đa đích) | **Đạt trọn vẹn** |
@@ -88,15 +88,15 @@ Hệ thống khai thác kho ngữ liệu **16.757 bài báo** Thời sự – N�
 ### 3.1. Chứng minh Tính chất Thế giới nhỏ (Small-World Network)
 Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` liên thông 100% ($N = 6.471$ nút, $M = 27.066$ cạnh đơn, bậc trung bình $\langle k \rangle = \frac{2M}{N} = 8,37$):
 * **Độ dài đường đi ngắn nhất trung bình ($L$):**
-  $$L = \frac{1}{N(N-1)} \sum_{i \neq j} d(i, j) = \mathbf{3,725\text{ bước}} \quad (\text{Đường kính } D = 11)$$
+  $$L = \frac{1}{N(N-1)} \sum_{i \neq j} d(i, j) = \mathbf{3,705\text{ bước}} \quad (\text{Đường kính } D = 11)$$
 * **Hệ số phân cụm trung bình ($C$):**
   $$C = \frac{1}{N} \sum_{i=1}^{N} \frac{2 e_i}{k_i(k_i - 1)} = \mathbf{0,5033} \quad (\text{Transitivity toàn cục } T = 0,0855)$$
 * **Đối chiếu với mô hình đồ thị ngẫu nhiên Erdős–Rényi $G(N, p)$ cùng quy mô ($N = 6.471, \langle k \rangle = 8,37$):**
   $$L_{\text{rand}} \approx \frac{\ln(N)}{\ln(\langle k \rangle)} = \mathbf{4,131}, \qquad C_{\text{rand}} \approx \frac{\langle k \rangle}{N} = \mathbf{0,00129}$$
 * **Chỉ số Thế giới nhỏ (Small-worldness $\sigma$):**
-  $$\sigma = \frac{C / C_{\text{rand}}}{L / L_{\text{rand}}} = \frac{0,5033 / 0,00129}{3,725 / 4,131} = \frac{389,35}{0,902} = \mathbf{431,78 \gg 1} \quad (\text{Mô phỏng ER thực nghiệm: } \mathbf{\sigma_{\text{sim}} = 438,71})$$
+  $$\sigma = \frac{C / C_{\text{rand}}}{L / L_{\text{rand}}} = \frac{0,5033 / 0,00129}{3,705 / 4,131} = \frac{389,35}{0,897} = \mathbf{434,16 \gg 1} \quad (\text{Mô phỏng ER thực nghiệm: } \mathbf{\sigma_{\text{sim}} = 444,36})$$
 
-> **Ý nghĩa thực tiễn:** Nhờ biểu diễn đồ thị đồng nhất 1 loại nút `:Person`, tỷ lệ tam giác khép kín giữa các chính trị gia đạt **50,33%** (cao gấp **389,4 lần** mạng ngẫu nhiên), trong khi khoảng cách trung bình giữa hai lãnh đạo bất kỳ từ địa phương tới Trung ương chỉ là **3,73 bước**. Mạng lưới thể hiện cấu trúc **Thế giới nhỏ (Small-World)** điển hình: phân cụm cục bộ rất chặt chẽ theo bộ ngành/tỉnh thành nhưng gắn kết điều hành toàn cục cực kỳ ngắn thông qua các lãnh đạo chủ chốt.
+> **Ý nghĩa thực tiễn:** Nhờ biểu diễn đồ thị đồng nhất 1 loại nút `:Person`, tỷ lệ tam giác khép kín giữa các chính trị gia đạt **50,33%** (cao gấp **389,4 lần** mạng ngẫu nhiên), trong khi khoảng cách trung bình giữa hai lãnh đạo bất kỳ từ địa phương tới Trung ương chỉ là **3,70 bước**. Mạng lưới thể hiện cấu trúc **Thế giới nhỏ (Small-World)** điển hình: phân cụm cục bộ rất chặt chẽ theo bộ ngành/tỉnh thành nhưng gắn kết điều hành toàn cục cực kỳ ngắn thông qua các lãnh đạo chủ chốt.
 
 ---
 
@@ -104,20 +104,20 @@ Xét trên đồ thị vô hướng đơn đồng nhất `Person ↔ Person` li�
 
 | Hạng | Chính trị gia (`:Person`) | Chức vụ & Cơ quan tiêu biểu | PageRank | Betweenness | Bậc (Đơn) | Out-Degree | In-Degree | k-Core | Cộng đồng |
 |:---:|---|---|---:|---:|---:|---:|---:|---:|---|
-| **1** | **Phạm Minh Chính** | Bí thư · Ban cán sự Đảng Chính phủ; Thủ tướng · Chính phủ | **0,03029** | **0,25373** | **962** | **793** | **190** | 27 | C0 |
-| **2** | **Trần Thanh Mẫn** | Bí thư · Đảng ủy Quốc hội; Chủ tịch · Quốc hội | **0,01164** | 0,08606 | 531 | 315 | 95 | 27 | C0 |
-| **3** | **Lê Minh Hưng** | Bí thư · Đảng ủy Chính phủ; Trưởng Ban Tổ chức TW | **0,01125** | 0,06275 | 371 | 237 | 84 | 27 | C2 |
-| **4** | **Tô Lâm** | Tổng Bí thư · BCH Trung ương Đảng; Chủ tịch nước | **0,01048** | **0,09798** | 568 | 351 | 28 | 27 | C1 |
-| **5** | **Trần Hồng Hà** | Ủy viên BTV · Đảng ủy Chính phủ; Phó Thủ tướng · Chính phủ | **0,00783** | 0,04095 | 284 | 126 | 24 | 27 | C0 |
-| **6** | **Trần Cẩm Tú** | Thường trực Ban Bí thư; Ủy viên Trung ương Đảng | **0,00667** | 0,04768 | 336 | 106 | 8 | 27 | C1 |
-| **7** | **Vương Đình Huệ** | Ủy viên Bộ Chính trị; nguyên Chủ tịch Quốc hội | **0,00642** | 0,04908 | 363 | 293 | 67 | 27 | C0 |
-| **8** | **Trần Lưu Quang** | Bí thư Trung ương Đảng; Bí thư · Thành ủy TP.HCM | **0,00614** | 0,05139 | 301 | 94 | 38 | 27 | C0 |
-| **9** | **Nguyễn Phú Trọng** | Nguyên Tổng Bí thư · BCH Trung ương Đảng | **0,00607** | 0,05226 | 440 | 227 | 9 | 27 | C3 |
-| **10** | **Trần Văn Sơn** | Nguyên Phó Bí thư · Đảng ủy Chính phủ; Bộ trưởng, Chủ nhiệm VPCP | **0,00482** | 0,01033 | 160 | 14 | 21 | 27 | C0 |
+| **1** | **Phạm Minh Chính** | Bí thư · Ban cán sự Đảng Chính phủ; Thủ tướng · Chính phủ | **0,03030** | **0,25068** | **962** | **793** | **190** | 27 | C0 |
+| **2** | **Trần Thanh Mẫn** | Bí thư · Đảng ủy Quốc hội; Chủ tịch · Quốc hội | **0,01164** | 0,08724 | 531 | 315 | 95 | 27 | C0 |
+| **3** | **Lê Minh Hưng** | Bí thư · Đảng ủy Chính phủ; Trưởng Ban Tổ chức TW | **0,01125** | 0,06437 | 371 | 237 | 84 | 27 | C2 |
+| **4** | **Tô Lâm** | Tổng Bí thư · BCH Trung ương Đảng; Chủ tịch nước | **0,01048** | **0,09787** | 568 | 351 | 28 | 27 | C1 |
+| **5** | **Trần Hồng Hà** | Ủy viên BTV · Đảng ủy Chính phủ; Phó Thủ tướng · Chính phủ | **0,00783** | 0,03738 | 284 | 126 | 24 | 27 | C0 |
+| **6** | **Trần Cẩm Tú** | Thường trực Ban Bí thư; Ủy viên Trung ương Đảng | **0,00667** | 0,04909 | 336 | 106 | 8 | 27 | C1 |
+| **7** | **Vương Đình Huệ** | Ủy viên Bộ Chính trị; nguyên Chủ tịch Quốc hội | **0,00641** | 0,04795 | 363 | 293 | 67 | 27 | C0 |
+| **8** | **Trần Lưu Quang** | Bí thư Trung ương Đảng; Bí thư · Thành ủy TP.HCM | **0,00614** | 0,04337 | 301 | 94 | 38 | 27 | C0 |
+| **9** | **Nguyễn Phú Trọng** | Nguyên Tổng Bí thư · BCH Trung ương Đảng | **0,00607** | 0,04851 | 440 | 227 | 9 | 27 | C3 |
+| **10** | **Trần Văn Sơn** | Nguyên Phó Bí thư · Đảng ủy Chính phủ; Bộ trưởng, Chủ nhiệm VPCP | **0,00482** | 0,01099 | 160 | 14 | 21 | 27 | C0 |
 
 **Phân tích chuyên sâu 3 góc độ xếp hạng:**
-1. **PageRank (Tầm ảnh hưởng lan truyền):** Thủ tướng **Phạm Minh Chính** (`0,03029`), Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,01164`), **Lê Minh Hưng** (`0,01125`) và Tổng Bí thư **Tô Lâm** (`0,01048`) dẫn đầu toàn mạng nhờ tần suất dày đặc các hoạt động chỉ đạo điều hành bộ ngành và triển khai công tác cán bộ diện Trung ương quản lý.
-2. **Betweenness Centrality (Vai trò Cầu nối liên khối):** **Phạm Minh Chính** (`0,25373`), Tổng Bí thư **Tô Lâm** (`0,09798`), Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,08606`) và **Lê Minh Hưng** (`0,06275`) là 4 "cầu nối" lớn nhất kết nối giữa Khối Đảng, Chính phủ, Quốc hội, Lực lượng vũ trang và địa phương.
+1. **PageRank (Tầm ảnh hưởng lan truyền):** Thủ tướng **Phạm Minh Chính** (`0,03030`), Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,01164`), **Lê Minh Hưng** (`0,01125`) và Tổng Bí thư **Tô Lâm** (`0,01048`) dẫn đầu toàn mạng nhờ tần suất dày đặc các hoạt động chỉ đạo điều hành bộ ngành và triển khai công tác cán bộ diện Trung ương quản lý.
+2. **Betweenness Centrality (Vai trò Cầu nối liên khối):** **Phạm Minh Chính** (`0,25068`), Tổng Bí thư **Tô Lâm** (`0,09787`), Chủ tịch Quốc hội **Trần Thanh Mẫn** (`0,08724`) và **Lê Minh Hưng** (`0,06437`) là 4 "cầu nối" lớn nhất kết nối giữa Khối Đảng, Chính phủ, Quốc hội, Lực lượng vũ trang và địa phương.
 3. **Out-Degree vs. In-Degree:** Các lãnh đạo đứng đầu cơ quan điều hành/nhân sự có `Out-Degree` vượt trội (`Phạm Minh Chính: 793`, `Tô Lâm: 351`, `Trần Thanh Mẫn: 315`, `Vương Đình Huệ: 293`, `Lê Minh Hưng: 237`), phản ánh đúng chiều hướng ra quyết định chỉ đạo và bổ nhiệm trong bộ máy hành chính.
 
 ---
@@ -181,7 +181,7 @@ Kết quả thực nghiệm tự động trên bộ 10 câu hỏi Multi-hop & Gl
 
 ### 4.4. Nền tảng Web App Thống nhất 4 Tab — Graph Nexus WebGL + WASM (`app/server.py` & `app/static/`)
 Ứng dụng Web được xây dựng bằng **FastAPI + Graph Nexus 1.0 (WebGL + Rust WASM) + Chart.js** (đóng gói sẵn thư viện offline trong `app/static/vendor/` đảm bảo hoạt động 100% không cần Internet khi bảo vệ):
-* **Tab 1 — Toàn cảnh Mạng lưới (SNA Overview Dashboard):** Hiển thị 6 thẻ KPI tổng quan (`6.471 Person`, `30.302 cạnh`, $\sigma = 431,78$, $Q = 0,4691$, $k_{\max} = 27$, Precision `95,2%`), bảng kiểm chứng Small-World, biểu đồ phân bố 17 loại quan hệ, biểu đồ phân tầng $k$-Core, bảng xếp hạng Top PageRank / Betweenness / Out-Degree / In-Degree và bản đồ Hubs của 52 cộng đồng Louvain vẽ bằng **Graph Nexus** (hỗ trợ đổi bố cục & chế độ 3D).
+* **Tab 1 — Toàn cảnh Mạng lưới (SNA Overview Dashboard):** Hiển thị 6 thẻ KPI tổng quan (`6.471 Person`, `30.302 cạnh`, $\sigma = 434,16$, $Q = 0,4691$, $k_{\max} = 27$, Precision `95,2%`), bảng kiểm chứng Small-World, biểu đồ phân bố 17 loại quan hệ, biểu đồ phân tầng $k$-Core, bảng xếp hạng Top PageRank / Betweenness / Out-Degree / In-Degree và bản đồ Hubs của 52 cộng đồng Louvain vẽ bằng **Graph Nexus** (hỗ trợ đổi bố cục & chế độ 3D).
 * **Tab 2 — Chân dung Toàn cảnh 360° của Node (`Person Profile Explorer`):** Tìm kiếm Autocomplete tức thì theo tên, chức vụ, cơ quan hoặc tỉnh thành; hiển thị thẻ hồ sơ lãnh đạo, **biểu đồ Radar 5 chỉ số SNA cá nhân so với trung bình toàn mạng**, biểu đồ cơ cấu quan hệ & dòng thời gian hoạt động theo tháng, **Đồ thị lân cận Ego-Network 1–2 hop tương tác** (bấm vào cạnh để mở **Modal chi tiết sự kiện & bằng chứng báo chí** `/api/edge`, nhấp đúp nút để chuyển hồ sơ).
 * **Tab 3 — Trợ lý Hỏi đáp Suy luận Multi-hop (`GraphRAG Chatbot`):** Khung hỏi đáp bên trái tích hợp 6 câu hỏi mẫu Multi-hop & Global kèm chế độ **So sánh trực tiếp với Vector RAG thường**; khung đồ thị **Graph Nexus** bên phải tự động vẽ và tô sáng đường đi suy luận **Hop 0 (Cam) $\rightarrow$ Hop 1 (Xanh dương) $\rightarrow$ Hop 2 (Xanh lá)** kèm hiệu ứng dòng chảy (`flow`), cho phép nhấp vào từng cạnh để kiểm tra câu bằng chứng gốc và xem câu lệnh Cypher đã thực thi.
 * **Tab 4 — Phòng Thí nghiệm Mô phỏng Đồ thị & Thuật toán (`Live Simulator`):** Mô phỏng từng bước **BFS đa đích (1 nguồn → tối đa 8 chính trị gia đích trên toàn mạng 6.471 người)**, **PageRank**, **k-Core**, **Louvain**, **Betweenness**; đồng thời tích hợp chạy tức thì **Closeness**, **Eigenvector Centrality** và **Toàn cảnh Hubs** trực tiếp bằng lõi **Rust WebAssembly** của Graph Nexus, hỗ trợ 6 bố cục (`Organic`, `Structural`, `Radial`, `Hierarchy`, `Lens`, `Sequential`), **Chế độ 3D**, **Gom cụm (Combo)** và **Xuất ảnh PNG**.
@@ -267,7 +267,7 @@ Xaydungdothi_PTMXH/
 │   ├── load_neo4j.py               # Nạp đồ thị Person-only vào Neo4j
 │   └── cypher/                     # Schema, thuộc tính hiển thị & truy vấn mẫu
 ├── stats/                          # Phân tích Mạng xã hội (SNA) & Mô phỏng Thuật toán
-│   ├── sna_analysis.py             # Small-World (σ=431,78), PageRank, Betweenness, Louvain (Q=0,4691), k-Core (k=27)
+│   ├── sna_analysis.py             # Small-World (σ=434,16), PageRank, Betweenness, Louvain (Q=0,4691), k-Core (k=27)
 │   └── algo_simulator.py           # Mô phỏng từng bước BFS đa đích, PageRank, k-Core, Louvain, Betweenness
 ├── rag/                            # Hệ thống SLM (<= 9B) & Hybrid GraphRAG Multi-hop
 │   ├── slm_client.py               # Kết nối Qwen2.5 qua Ollama / OpenAI API

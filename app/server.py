@@ -736,7 +736,11 @@ def api_chat(req: ChatRequest):
     if not q:
         raise HTTPException(400, "Câu hỏi không được để trống")
     graph_res = engine.ask(q, use_slm=req.use_slm)
-    vector_res = engine.ask_vector_only(q, k=5, use_slm=req.use_slm) if req.compare_vector else None
+    vector_res = (
+        engine.ask_vector_only(q, k=5, use_slm=req.use_slm)
+        if (req.compare_vector and graph_res.get("mode") != "out_of_scope")
+        else None
+    )
     return {
         "graph_rag": graph_res,
         "vector_rag": vector_res,

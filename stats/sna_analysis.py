@@ -10,10 +10,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 import math
+import multiprocessing as mp
 import os
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,6 +23,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import networkx as nx  # noqa: E402
+import numpy as np  # noqa: E402
+import scipy.sparse as sp  # noqa: E402
+from scipy.sparse.csgraph import shortest_path as sp_shortest_path  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,6 +111,81 @@ def load_graphs() -> tuple[nx.MultiDiGraph, nx.MultiDiGraph, nx.DiGraph, nx.Grap
     return G_multi, G_multi_dir, G_dir, U, node_meta, group_counts, org_edge_counts, prov_edge_counts
 
 
+def avg_shortest_path_exact(G: nx.Graph) -> tuple[float, int]:
+    """Tính chính xác vét cạn độ dài đường đi ngắn nhất trung bình L và đường kính trên toàn đồ thị liên thông."""
+    nodes = list(G.nodes())
+    n = len(nodes)
+    if n < 2:
+        return 0.0, 0
+    idx = {u: i for i, u in enumerate(nodes)}
+    rows, cols = [], []
+    for u, v in G.edges():
+        i, j = idx[u], idx[v]
+        rows.append(i); cols.append(j)
+        rows.append(j); cols.append(i)
+    A = sp.csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)), shape=(n, n))
+    D = sp_shortest_path(A, directed=False, unweighted=True)
+    mask = ~np.eye(n, dtype=bool)
+    vals = D[mask]
+    finite = vals[np.isfinite(vals)]
+    if finite.size == 0:
+        return 0.0, 0
+    return float(finite.mean()), int(finite.max())
+
+
+def _betweenness_chunk(args: tuple[list[list[int]], int, list[int]]) -> np.ndarray:
+    adj, n, sources = args
+    cb = np.zeros(n, dtype=np.float64)
+    for s in sources:
+        S: list[int] = []
+        P: list[list[int]] = [[] for _ in range(n)]
+        sigma = np.zeros(n, dtype=np.float64)
+        sigma[s] = 1.0
+        D = [-1] * n
+        D[s] = 0
+        Q = [s]
+        q_idx = 0
+        while q_idx < len(Q):
+            v = Q[q_idx]
+            q_idx += 1
+            S.append(v)
+            dv = D[v]
+            sv = sigma[v]
+            for w in adj[v]:
+                if D[w] < 0:
+                    Q.append(w)
+                    D[w] = dv + 1
+                if D[w] == dv + 1:
+                    sigma[w] += sv
+                    P[w].append(v)
+        delta = np.zeros(n, dtype=np.float64)
+        while S:
+            w = S.pop()
+            coeff = (1.0 + delta[w]) / sigma[w]
+            for v in P[w]:
+                delta[v] += sigma[v] * coeff
+            if w != s:
+                cb[w] += delta[w]
+    return cb
+
+
+def exact_betweenness_centrality(G: nx.Graph) -> dict[str, float]:
+    """Tính chính xác vét cạn Betweenness Centrality (chuẩn hóa vô hướng) bằng Brandes đa luồng."""
+    nodes = sorted(G.nodes())
+    n = len(nodes)
+    if n <= 2:
+        return {u: 0.0 for u in nodes}
+    idx = {u: i for i, u in enumerate(nodes)}
+    adj = [[idx[v] for v in G.neighbors(u)] for u in nodes]
+    n_workers = max(1, min(mp.cpu_count(), 8))
+    chunks = [list(range(i, n, n_workers)) for i in range(n_workers)]
+    with mp.Pool(n_workers) as pool:
+        parts = pool.map(_betweenness_chunk, [(adj, n, c) for c in chunks])
+    cb = sum(parts)
+    cb *= 1.0 / ((n - 1) * (n - 2))
+    return {nodes[i]: float(cb[i]) for i in range(n)}
+
+
 def avg_shortest_path_sample(G: nx.Graph, sample_size: int = 500, seed: int = 42) -> tuple[float, int]:
     nodes = sorted(G.nodes())
     rng = random.Random(seed)
@@ -124,7 +203,7 @@ def avg_shortest_path_sample(G: nx.Graph, sample_size: int = 500, seed: int = 42
     return (total_dist / total_pairs if total_pairs else 0.0), max_ecc
 
 
-def compute_small_world(U: nx.Graph, label: str, sample_size: int = 500, sim_runs: int = 3) -> dict:
+def compute_small_world(U: nx.Graph, label: str, sample_size: int | None = None, sim_runs: int = 3) -> dict:
     comps = sorted(nx.connected_components(U), key=len, reverse=True)
     gcc = U.subgraph(comps[0]).copy()
     N = gcc.number_of_nodes()
@@ -133,7 +212,10 @@ def compute_small_world(U: nx.Graph, label: str, sample_size: int = 500, sim_run
 
     C = nx.average_clustering(gcc)
     trans = nx.transitivity(gcc)
-    L, diameter = avg_shortest_path_sample(gcc, sample_size=sample_size, seed=42)
+    if sample_size is None:
+        L, diameter = avg_shortest_path_exact(gcc)
+    else:
+        L, diameter = avg_shortest_path_sample(gcc, sample_size=sample_size, seed=42)
 
     L_rand_theory = math.log(N) / math.log(avg_k) if avg_k > 1.0 else 0.0
     C_rand_theory = avg_k / N if N > 0 else 0.0
@@ -146,7 +228,10 @@ def compute_small_world(U: nx.Graph, label: str, sample_size: int = 500, sim_run
         er = nx.gnm_random_graph(N, M, seed=100 + s)
         er_gcc = er.subgraph(max(nx.connected_components(er), key=len)).copy()
         sim_C.append(nx.average_clustering(er_gcc))
-        l_val, _ = avg_shortest_path_sample(er_gcc, sample_size=min(200, er_gcc.number_of_nodes()), seed=100 + s)
+        if sample_size is None:
+            l_val, _ = avg_shortest_path_exact(er_gcc)
+        else:
+            l_val, _ = avg_shortest_path_sample(er_gcc, sample_size=min(200, er_gcc.number_of_nodes()), seed=100 + s)
         sim_L.append(l_val)
     L_rand_sim = sum(sim_L) / len(sim_L)
     C_rand_sim = sum(sim_C) / len(sim_C)
@@ -406,7 +491,7 @@ def write_neo4j_metrics(rows: list[dict], comm_name_map: dict[int, str]) -> None
 def main():
     parser = argparse.ArgumentParser(description="Phân tích SNA toàn diện trên đồ thị 1 loại nút Person")
     parser.add_argument("--write-neo4j", action="store_true", help="Ghi ngược thuộc tính SNA vào Neo4j")
-    parser.add_argument("--betweenness-k", type=int, default=500, help="Số nút mẫu ước lượng Betweenness Centrality")
+    parser.add_argument("--betweenness-k", type=int, default=0, help="0 = tính chính xác vét cạn toàn mạng; >0 = số nút mẫu ước lượng Betweenness")
     args = parser.parse_args()
 
     print("[1/6] Đang đọc đồ thị 1 loại nút Person từ data/processed/graph/ ...")
@@ -415,17 +500,20 @@ def main():
     n_dir_edges = G_multi_dir.number_of_edges()
     n_sym_edges = G_multi.number_of_edges() - n_dir_edges
 
-    print("[2/6] Đang kiểm chứng Tính chất Thế giới nhỏ (Small-World) trên mạng Person ...")
-    sw = compute_small_world(U, "Đồ thị đồng nhất 1 loại nút Person (1-mode GCC)", sample_size=500, sim_runs=3)
+    print("[2/6] Đang kiểm chứng Tính chất Thế giới nhỏ (Small-World, vét cạn chính xác) trên mạng Person ...")
+    sw = compute_small_world(U, "Đồ thị đồng nhất 1 loại nút Person (1-mode GCC)", sample_size=None, sim_runs=3)
 
     comps = sorted(nx.connected_components(U), key=len, reverse=True)
     gcc_nodes = set(comps[0])
     U_gcc = U.subgraph(gcc_nodes).copy()
 
-    print("[3/6] Đang tính PageRank, Betweenness Centrality, In-Degree & Out-Degree ...")
+    print("[3/6] Đang tính PageRank, Betweenness Centrality (vét cạn chính xác), In-Degree & Out-Degree ...")
     pr_undir = nx.pagerank(U, alpha=0.85, weight="weight")
     pr_dir = nx.pagerank(G_dir, alpha=0.85, weight="weight")
-    betw_gcc = nx.betweenness_centrality(U_gcc, k=min(args.betweenness_k, U_gcc.number_of_nodes()), normalized=True, seed=42)
+    if args.betweenness_k and args.betweenness_k < U_gcc.number_of_nodes():
+        betw_gcc = nx.betweenness_centrality(U_gcc, k=args.betweenness_k, normalized=True, seed=42)
+    else:
+        betw_gcc = exact_betweenness_centrality(U_gcc)
     deg_map = dict(U.degree())
     in_deg_map = dict(G_multi_dir.in_degree())
     out_deg_map = dict(G_multi_dir.out_degree())
