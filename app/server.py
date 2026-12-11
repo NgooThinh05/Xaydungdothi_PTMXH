@@ -262,6 +262,14 @@ def _format_graph_edge(r: dict[str, Any], hop: int = 1) -> dict[str, Any]:
     base_lbl = REL_VI.get(r["rel"], r["rel"])
     lbl = f"{base_lbl} (×{ev_cnt})" if ev_cnt > 1 else base_lbl
     src, dst = r["src"], r["dst"]
+    raw_url = str(r.get("source") or r.get("url") or "")
+    edge_url = raw_url if raw_url.startswith("http") else ""
+    if not edge_url:
+        for ev_it in ev_list:
+            cand_u = str(ev_it.get("source") or ev_it.get("url") or "")
+            if cand_u.startswith("http"):
+                edge_url = cand_u
+                break
     return {
         "id": f"{src}__{r['rel']}__{dst}",
         "source": src,
@@ -279,7 +287,7 @@ def _format_graph_edge(r: dict[str, Any], hop: int = 1) -> dict[str, Any]:
         "date": r.get("event_date") or r.get("date") or r.get("start") or "",
         "org_name": r.get("org_name", ""),
         "evidence": (r.get("evidence") or "")[:280],
-        "url": r.get("source") if str(r.get("source", "")).startswith("http") else "",
+        "url": edge_url,
     }
 
 
@@ -351,13 +359,65 @@ def api_node_profile(node_id: str, depth: int = Query(1, ge=1, le=2)):
         raise HTTPException(404, f"Không tìm thấy chính trị gia '{node_id}'")
 
     positions = []
+    seen_pos: set[tuple[str, str, str]] = set()
     raw_hist = (props.get("danh_sach_chuc_vu") or "").strip()
+
+    def _fmt_short_dt(dt_s: str) -> str:
+        s = (dt_s or "").strip()
+        if not s or s == "?":
+            return "?"
+        if s.lower() == "nay":
+            return "nay"
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+            return f"{s[5:7]}/{s[:4]}"
+        if re.match(r"^\d{4}-\d{2}$", s):
+            return f"{s[5:7]}/{s[:4]}"
+        return s
+
     if raw_hist:
         for item in raw_hist.split(" | "):
-            parts = item.split(" · ", 1)
+            raw_item = item.strip()
+            if not raw_item:
+                continue
+            start_dt, end_dt = "", ""
+            m_rng = re.search(r"\((\d{4}(?:-\d{2}(?:-\d{2})?)?|\??)\s*[–-]\s*(\d{4}(?:-\d{2}(?:-\d{2})?)?|nay|\?)\)\s*$", raw_item)
+            if m_rng:
+                start_dt, end_dt = m_rng.group(1).strip(), m_rng.group(2).strip()
+                core_item = raw_item[: m_rng.start()].strip()
+            else:
+                core_item = raw_item
+            parts = core_item.split(" · ", 1)
             chuc_danh = parts[0].strip()
-            rest = parts[1].strip() if len(parts) > 1 else ""
-            positions.append({"chuc_danh": chuc_danh, "co_quan": rest})
+            co_quan = parts[1].strip() if len(parts) > 1 else ""
+            if not chuc_danh:
+                continue
+            dedup_k = (norm_text(chuc_danh), norm_text(co_quan), start_dt[:7])
+            if dedup_k in seen_pos:
+                continue
+            seen_pos.add(dedup_k)
+            is_cur = end_dt.lower() == "nay"
+            s_cmp = start_dt if len(start_dt) == 10 else (f"{start_dt}-01" if len(start_dt) == 7 else (f"{start_dt}-01-01" if len(start_dt) == 4 else "0000-00-00"))
+            e_cmp = "9999-12-31" if is_cur else (end_dt if len(end_dt) == 10 else (f"{end_dt}-28" if len(end_dt) == 7 else (f"{end_dt}-12-31" if len(end_dt) == 4 else "0000-00-00")))
+            if start_dt and end_dt:
+                period_lbl = f"{_fmt_short_dt(start_dt)} – {_fmt_short_dt(end_dt)}"
+            elif end_dt:
+                period_lbl = f"Đến {_fmt_short_dt(end_dt)}"
+            elif start_dt:
+                period_lbl = f"Từ {_fmt_short_dt(start_dt)}"
+            else:
+                period_lbl = ""
+            positions.append({
+                "chuc_danh": chuc_danh,
+                "co_quan": co_quan,
+                "start": start_dt,
+                "end": end_dt,
+                "is_current": is_cur,
+                "period_label": period_lbl,
+                "_sort_key": (1 if is_cur else 0, e_cmp, s_cmp),
+            })
+        positions.sort(key=lambda x: x["_sort_key"], reverse=True)
+        for p_item in positions:
+            p_item.pop("_sort_key", None)
 
     all_edges = engine.adj_edges.get(node_id, [])
     h1_rows = all_edges[:45]

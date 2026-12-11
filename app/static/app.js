@@ -30,6 +30,7 @@ const state = {
   simComboIds: [],
   simNodesMeta: {},
   nodeCache: {},
+  ragGraph: { nodeIds: new Set(), edgeIds: new Set(), expandedIds: new Set(), baseNodes: [], baseEdges: [] },
 };
 
 const NODE_COLORS = {
@@ -315,10 +316,33 @@ async function loadNodeProfile(nid) {
     : "";
 
   const posUl = document.getElementById("p-positions");
-  document.getElementById("p-pos-title").textContent = "Chức vụ & Cơ quan công tác (Thuộc tính nút :Person)";
+  const curCnt = (d.positions || []).filter((p) => p.is_current).length;
+  document.getElementById("p-pos-title").textContent = d.positions.length
+    ? `Lộ trình sự nghiệp (${d.positions.length} chức vụ${curCnt ? ` · ${curCnt} đương nhiệm` : ""})`
+    : "Lộ trình sự nghiệp";
+  posUl.className = "pos-list career-timeline";
   posUl.innerHTML = d.positions.length
-    ? d.positions.map((p) => `<li><strong>${esc(p.chuc_danh)}</strong>${p.co_quan ? ` · <span style="color:#1d4ed8">${esc(p.co_quan)}</span>` : ""}</li>`).join("")
-    : `<li class="muted">Chưa có chức vụ đã trích xuất.</li>`;
+    ? d.positions.map((p) => {
+        const curBadge = p.is_current
+          ? `<span class="tag tag-green" style="font-size:10.5px;padding:1px 6px">Đương nhiệm</span>`
+          : "";
+        const periodHtml = p.period_label
+          ? `<span class="career-period">${esc(p.period_label)}</span>`
+          : "";
+        return `
+          <li class="career-step ${p.is_current ? "current" : "past"}">
+            <span class="career-dot" aria-hidden="true"></span>
+            <div class="career-body">
+              <div class="career-top">
+                ${periodHtml}
+                ${curBadge}
+              </div>
+              <div class="career-role"><strong>${esc(p.chuc_danh)}</strong></div>
+              ${p.co_quan ? `<div class="career-org">${esc(p.co_quan)}</div>` : ""}
+            </div>
+          </li>`;
+      }).join("")
+    : `<li class="muted">Chưa có lộ trình chức vụ đã trích xuất.</li>`;
 
   // Radar Chart
   if (state.charts["chart-radar"]) state.charts["chart-radar"].destroy();
@@ -668,6 +692,120 @@ async function fetchNodeSummary(nid) {
   return data;
 }
 
+function formatUrlDomain(u) {
+  try {
+    return new URL(u).hostname.replace(/^www\./, "");
+  } catch (_e) {
+    return "bài báo gốc";
+  }
+}
+
+async function expandRagNodeOnGraph(nid, profData, chartInst) {
+  if (!chartInst || !profData?.ego_network) return 0;
+  const rg = state.ragGraph;
+  if (rg.expandedIds.has(nid)) return 0;
+  rg.expandedIds.add(nid);
+
+  const clickedItem = chartInst.getItem(nid);
+  const baseHop = typeof clickedItem?.d?.hop === "number" ? clickedItem.d.hop : 1;
+  const nextHop = Math.min(2, baseHop + 1);
+
+  const egoNodesById = new Map((profData.ego_network.nodes || []).map((n) => [n.id, n]));
+  const rawEdges = (profData.ego_network.edges || []).filter((e) => e.source === nid || e.target === nid);
+  // Ưu tiên cạnh có bằng chứng báo chí / đường dẫn bài báo gốc
+  const sortedEdges = [...rawEdges].sort((a, b) => {
+    const ua = a.url ? 1 : 0;
+    const ub = b.url ? 1 : 0;
+    if (ub !== ua) return ub - ua;
+    const ea = a.evidence ? 1 : 0;
+    const eb = b.evidence ? 1 : 0;
+    if (eb !== ea) return eb - ea;
+    return (b.event_count || b.weight || 1) - (a.event_count || a.weight || 1);
+  });
+
+  const newItems = [];
+  let addedEdges = 0;
+
+  for (const e of sortedEdges) {
+    if (addedEdges >= 8) break;
+    const lid = e.id || `${e.source}__${e.rel || "rel"}__${e.target}`;
+    if (rg.edgeIds.has(lid) || e.source === e.target) continue;
+
+    const otherId = e.source === nid ? e.target : e.source;
+    if (!rg.nodeIds.has(otherId)) {
+      const n = egoNodesById.get(otherId) || { id: otherId, name: e.source === nid ? (e.target_name || otherId) : (e.source_name || otherId), label: "Person", degree: 1 };
+      const bg = HOP_COLORS[Math.min(3, nextHop)] || "#059669";
+      const scale = Math.max(0.78, Math.min(1.3, 0.72 + Math.log1p(n.degree || 1) * 0.13));
+      newItems.push({
+        type: "node",
+        id: n.id,
+        t: shortText(n.name, 26),
+        c: bg,
+        b: "#ffffff",
+        bw: 1.5,
+        e: scale,
+        fs: 10,
+        fc: "#0f172a",
+        fbc: "rgba(255,255,255,0.88)",
+        fb: false,
+        g: [{ p: "ne", c: bg, b: "#ffffff", fc: "#ffffff", t: `H${nextHop}`, w: true, e: 0.85 }],
+        d: { ...n, hop: nextHop, itemKind: "node" },
+      });
+      rg.nodeIds.add(otherId);
+    }
+
+    const isDir = e.directed !== false;
+    const lineColor = isDir ? (nextHop === 1 ? "#2563eb" : "#059669") : "#14b8a6";
+    const width = Math.min(4.2, 1.3 + Math.log1p(e.event_count || e.weight || 1) * 0.7);
+    newItems.push({
+      type: "link",
+      id: lid,
+      id1: e.source,
+      id2: e.target,
+      c: lineColor,
+      w: width,
+      a2: isDir,
+      t: e.label ? shortText(e.label, 24) : "",
+      fs: 9,
+      fc: "#334155",
+      fbc: "rgba(255,255,255,0.9)",
+      d: { ...e, hop: nextHop, directed: isDir, itemKind: "edge" },
+    });
+    rg.edgeIds.add(lid);
+    addedEdges++;
+  }
+
+  if (newItems.length > 0) {
+    await chartInst.merge(newItems);
+    const lay = state.nexusLayout.rag || "organic";
+    await chartInst.layout(lay, getLayoutOpts(lay, chartInst._topId, state.nexus3d.rag));
+    const nb = chartInst.graph().neighbours(nid);
+    const keepNodes = new Set([nid, ...nb.nodes]);
+    const keepLinks = new Set(nb.links);
+    chartInst.foreground((it) => (it.type === "node" ? keepNodes.has(it.id) : keepLinks.has(it.id)));
+  }
+  return addedEdges;
+}
+
+async function resetRagGraphToBase() {
+  const rg = state.ragGraph;
+  if (!rg.baseNodes.length) return;
+  rg.nodeIds = new Set(rg.baseNodes.map((n) => n.id));
+  rg.edgeIds = new Set(rg.baseEdges.map((e) => e.id || `${e.source}__${e.rel || "rel"}__${e.target}`));
+  rg.expandedIds = new Set(rg.baseNodes.filter((n) => n.hop === 0).map((n) => n.id));
+  await renderNexusGraph("rag", "cy-rag", rg.baseNodes, rg.baseEdges, {
+    colorByHop: true,
+    defaultLayout: state.nexusLayout.rag || "organic",
+    flowEdges: true,
+    onDblClickNode: (nid) => openNodeProfile(nid),
+    onSelectElement: (kind, item, chartInst) => handleGraphSelection("rag-inspector", kind, item, chartInst),
+  });
+  const insp = document.getElementById("rag-inspector");
+  if (insp) {
+    insp.innerHTML = `<div class="muted small">Đã khôi phục đồ thị cấp 1 gốc. Bấm vào bất kỳ nút cá nhân nào để mở rộng thêm liên kết của người đó, hoặc bấm vào cạnh để xem bài báo gốc.</div>`;
+  }
+}
+
 async function handleGraphSelection(inspectorId, kind, item, chartInst) {
   const insp = document.getElementById(inspectorId);
   if (!insp) return;
@@ -677,7 +815,7 @@ async function handleGraphSelection(inspectorId, kind, item, chartInst) {
           .map((lid) => chartInst.getItem(lid)?.d)
           .filter(Boolean)
       : [];
-    const renderNodeCard = (profData) => {
+    const renderNodeCard = (profData, expandedNote = "") => {
       const p = profData?.profile || {};
       const sna = profData?.sna || {};
       const name = p.name || item.name || item.id;
@@ -698,8 +836,9 @@ async function handleGraphSelection(inspectorId, kind, item, chartInst) {
         const sym = e.directed === false ? "↔" : (e.source === item.id ? "→" : "←");
         const cnt = e.event_count || e.weight || 1;
         const lbl = e.label_base || e.label || e.rel || "liên kết";
+        const newsIcon = e.url ? ` <span title="Có link bài báo gốc" style="color:#2563eb">🔗</span>` : "";
         return `<button class="insp-rel-btn" onclick="openEdgeDetail('${esc(e.source)}','${esc(e.target)}','${esc(e.rel || "")}')">
-          ${sym} <strong>${esc(lbl)}</strong> ${cnt > 1 ? `<span>(×${cnt})</span>` : ""} · ${esc(otherName)}
+          ${sym} <strong>${esc(lbl)}</strong> ${cnt > 1 ? `<span>(×${cnt})</span>` : ""} · ${esc(otherName)}${newsIcon}
         </button>`;
       }).join("");
 
@@ -709,6 +848,7 @@ async function handleGraphSelection(inspectorId, kind, item, chartInst) {
       const deg = sna.degree ?? item.degree ?? 0;
       const outD = sna.out_degree ?? 0;
       const inD = sna.in_degree ?? 0;
+      const showResetBtn = inspectorId === "rag-inspector" && state.ragGraph.expandedIds.size > state.ragGraph.baseNodes.filter((n) => n.hop === 0).length;
 
       insp.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
@@ -716,18 +856,30 @@ async function handleGraphSelection(inspectorId, kind, item, chartInst) {
             <strong style="font-size:15px">${esc(name)}</strong>
             ${chucVu ? `<span class="muted small"> · ${esc(chucVu)}</span>` : ""}
             ${metaParts ? `<div class="muted small" style="margin-top:2px">${metaParts}</div>` : ""}
+            ${expandedNote ? `<div class="small" style="margin-top:3px;color:#047857;font-weight:600">${expandedNote}</div>` : ""}
           </div>
-          <button class="btn-primary" style="padding:6px 12px;font-size:12.5px" onclick="openNodeProfile('${esc(item.id)}')">Mở Chân dung 360° ↗</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${showResetBtn ? `<button class="insp-rel-btn" onclick="resetRagGraphToBase()">↺ Thu gọn đồ thị gốc</button>` : ""}
+            <button class="btn-primary" style="padding:6px 12px;font-size:12.5px" onclick="openNodeProfile('${esc(item.id)}')">Mở Chân dung 360° ↗</button>
+          </div>
         </div>
         <div class="muted small" style="margin-top:4px">PageRank: <strong>${pr}</strong> · k-Core: <strong>${kc}</strong> · Bậc: <strong>${deg}</strong> (Out: ${outD} / In: ${inD})</div>
         ${relBreakdown ? `<div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">${relBreakdown}</div>` : ""}
-        ${relBtns ? `<div class="muted small" style="margin-top:6px">Các mối quan hệ tiêu biểu (bấm để xem chi tiết sự kiện):</div><div class="insp-rel-list">${relBtns}</div>` : ""}`;
+        ${relBtns ? `<div class="muted small" style="margin-top:6px">Các mối quan hệ tiêu biểu (bấm để xem chi tiết sự kiện &amp; link bài báo):</div><div class="insp-rel-list">${relBtns}</div>` : ""}`;
     };
 
-    renderNodeCard(state.nodeCache[item.id] || null);
-    if (!state.nodeCache[item.id]) {
-      const profData = await fetchNodeSummary(item.id);
-      if (profData) renderNodeCard(profData);
+    const cached = state.nodeCache[item.id] || null;
+    renderNodeCard(cached);
+    const profData = cached || await fetchNodeSummary(item.id);
+    if (profData) {
+      let expandedNote = "";
+      if (inspectorId === "rag-inspector" && !state.ragGraph.expandedIds.has(item.id)) {
+        const added = await expandRagNodeOnGraph(item.id, profData, chartInst);
+        if (added > 0) {
+          expandedNote = `+ Đã mở rộng thêm ${added} liên kết trực tiếp của ${esc(profData.profile?.name || item.name)} trên đồ thị.`;
+        }
+      }
+      renderNodeCard(profData, expandedNote);
     }
   } else {
     const sym = item.directed === false ? "↔" : "→";
@@ -735,17 +887,29 @@ async function handleGraphSelection(inspectorId, kind, item, chartInst) {
       ? `<span class="tag tag-teal">Vô hướng</span>`
       : `<span class="tag tag-blue">Có hướng</span>`;
     const cnt = item.event_count || item.weight || 1;
-    insp.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <div>
-          <strong>${esc(item.source_name || item.source)}</strong> ${sym} <strong>${esc(item.target_name || item.target)}</strong>
-          <span class="tag">${esc(item.label_base || item.label || item.rel || "Liên kết")}</span> ${dirBadge}
-          <span class="tag tag-amber">${cnt} sự kiện</span>
+    const directUrl = item.url && String(item.url).startsWith("http") ? item.url : "";
+    const renderEdgeInsp = (articleUrl) => {
+      const linkHtml = articleUrl
+        ? `<a href="${esc(articleUrl)}" target="_blank" rel="noopener" class="insp-rel-btn" style="color:#1d4ed8;border-color:#93c5fd;background:#eff6ff;text-decoration:none;font-weight:600">🔗 Đọc bài báo gốc (${esc(formatUrlDomain(articleUrl))}) ↗</a>`
+        : "";
+      insp.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>${esc(item.source_name || item.source)}</strong> ${sym} <strong>${esc(item.target_name || item.target)}</strong>
+            <span class="tag">${esc(item.label_base || item.label || item.rel || "Liên kết")}</span> ${dirBadge}
+            <span class="tag tag-amber">${cnt} sự kiện</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${linkHtml}
+            <button class="insp-rel-btn" onclick="openEdgeDetail('${esc(item.source)}','${esc(item.target)}','${esc(item.rel || "")}')">Xem chi tiết sự kiện ↗</button>
+          </div>
         </div>
-        <button class="insp-rel-btn" onclick="openEdgeDetail('${esc(item.source)}','${esc(item.target)}','${esc(item.rel || "")}')">Xem chi tiết sự kiện ↗</button>
-      </div>
-      ${item.evidence ? `<div class="ev-quote" style="margin-top:4px">“${esc(item.evidence)}”</div>` : ""}`;
-    openEdgeDetail(item.source, item.target, item.rel || "");
+        ${item.evidence ? `<div class="ev-quote" style="margin-top:4px">“${esc(item.evidence)}”</div>` : ""}`;
+    };
+    renderEdgeInsp(directUrl);
+    openEdgeDetail(item.source, item.target, item.rel || "", (firstUrl) => {
+      if (!directUrl && firstUrl) renderEdgeInsp(firstUrl);
+    });
   }
 }
 
@@ -757,7 +921,7 @@ function closeEdgeDetail() {
   }
 }
 
-async function openEdgeDetail(src, dst, rel = "") {
+async function openEdgeDetail(src, dst, rel = "", onFirstUrl = null) {
   const modal = document.getElementById("edge-detail-modal");
   if (!modal) return;
   modal.classList.add("open");
@@ -814,6 +978,8 @@ async function openEdgeDetail(src, dst, rel = "") {
     }
 
     const evs = data.events || [];
+    const firstEvUrl = (evs.find((x) => x.url && String(x.url).startsWith("http")) || {}).url || "";
+    if (onFirstUrl && firstEvUrl) onFirstUrl(firstEvUrl);
     document.getElementById("ed-ev-count").textContent = `${evs.length} bản ghi sự kiện`;
     document.getElementById("ed-event-list").innerHTML = evs.length
       ? evs.map((ev, idx) => {
@@ -847,7 +1013,7 @@ async function openEdgeDetail(src, dst, rel = "") {
               ${extras ? `<div class="small" style="color:#92400e;margin-bottom:4px">${extras}</div>` : ""}
               ${ev.evidence ? `<div class="ev-quote">“${esc(ev.evidence)}”</div>` : `<div class="muted small">Quan hệ cấu trúc tổng hợp từ hồ sơ công tác / cơ quan.</div>`}
               <div class="ed-ev-footer">
-                <div>${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;font-size:12.5px">Đọc bài báo gốc ↗</a>` : (ev.source_label ? `<span class="muted small">Nguồn: ${esc(ev.source_label)}</span>` : "")}</div>
+                <div>${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-weight:600;font-size:12.5px;text-decoration:none">🔗 Đọc bài báo gốc (${esc(formatUrlDomain(ev.url))}) ↗</a>` : (ev.source_label ? `<span class="muted small">Nguồn: ${esc(ev.source_label)}</span>` : "")}</div>
                 ${ev.event_id ? `<span class="muted small" style="font-size:11px" title="Mã định danh bản ghi sự kiện">Mã: <code>${esc(ev.event_id)}</code></span>` : ""}
               </div>
             </div>`;
@@ -916,6 +1082,13 @@ async function sendChat(question) {
       if (insp) insp.innerHTML = `<span class="muted">Không có tiểu đồ thị suy luận vì câu hỏi nằm ngoài phạm vi đề tài.</span>`;
     } else {
       document.getElementById("cypher-code").textContent = (g.cypher_queries || []).join("\n\n") || "(Global Vector + Community Graph)";
+      state.ragGraph = {
+        nodeIds: new Set((g.subgraph.nodes || []).map((n) => n.id)),
+        edgeIds: new Set((g.subgraph.edges || []).map((e) => e.id || `${e.source}__${e.rel || "rel"}__${e.target}`)),
+        expandedIds: new Set((g.subgraph.nodes || []).filter((n) => n.hop === 0).map((n) => n.id)),
+        baseNodes: g.subgraph.nodes || [],
+        baseEdges: g.subgraph.edges || [],
+      };
       await renderNexusGraph("rag", "cy-rag", g.subgraph.nodes, g.subgraph.edges, {
         colorByHop: true,
         defaultLayout: "organic",
@@ -923,6 +1096,10 @@ async function sendChat(question) {
         onDblClickNode: (nid) => openNodeProfile(nid),
         onSelectElement: (kind, item, chartInst) => handleGraphSelection("rag-inspector", kind, item, chartInst),
       });
+      const insp = document.getElementById("rag-inspector");
+      if (insp) {
+        insp.innerHTML = `<div class="muted small">Bấm vào <strong>cá nhân</strong> trên đồ thị để mở rộng thêm liên kết của người đó, hoặc bấm vào <strong>cạnh/quan hệ</strong> để mở chi tiết sự kiện &amp; link bài báo gốc.</div>`;
+      }
     }
   } catch (err) {
     document.getElementById(loadingId).innerHTML = `<span style="color:#fca5a5">Lỗi truy vấn: ${esc(err.message)}</span>`;
