@@ -5,6 +5,7 @@
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
   \usepackage[T5]{fontenc}
+  \usepackage{tgtermes}
 \else
   \usepackage{fontspec}
 \fi
@@ -182,7 +183,7 @@ Gói trích xuất 6 lớp (\texttt{vnpol\_ie/\allowbreak pipeline.py}) vận h�
   & \texttt{KE\_NHIEM}            & C.hướng & 1.038 &  3,50\% & 2,5\% & Người kế nhiệm $\rightarrow$ tiền nhiệm (13 cặp hoán đổi hợp lệ) \\
   & \texttt{CAP\_PHO}             & C.hướng &   973 &  3,28\% & 0,0\% & Cấp phó $\rightarrow$ người đứng đầu (giao thời gian) \\
 \midrule
-\multirow{2}{*}{\shortstack[l]{Cơ quan (\texttt{CO\_QUAN})\\2.023 (6,81\%)}}
+\multirow{2}{*}{\shortstack[l]{Cơ quan\\2.023 (6,81\%)}}
   & \texttt{CUNG\_CO\_QUAN}        & Đ.xứng & 1.299 &  4,38\% & 0,0\% & Công tác cùng cơ quan ($\ge 30$ ngày, \texttt{start}, \texttt{end}) \\
   & \texttt{PHOI\_HOP}            & Đ.xứng &   724 &  2,44\% & 0,0\% & Phối hợp liên cơ quan (\texttt{org\_name}, \texttt{evidence}) \\
 \midrule
@@ -232,7 +233,7 @@ Maslov--Sneppen Bảo toàn bậc ($n=30$)  & $99{,}95 \pm 0{,}03\%$ & $3{,}3616
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/sna_small_world_vi.png}
+  \includegraphics[width=0.98\textwidth]{figures/sna_small_world_vi.jpg}
   \caption{Kiểm định tính chất thế giới nhỏ với hai mô hình Null ($N = 6.401$, $n_{\text{MC}}=30$): độ dài đường đi $L$ (trái), hệ số phân cụm $C$ thang log gấp $7{,}21\times$ chuẩn bảo toàn bậc (giữa), và đối chiếu $\sigma_{\text{ER}}$ với $\sigma_{\text{DP}} = 6{,}57 \pm 0{,}17 \gg 1$ (phải).}
   \label{fig:small_world}
 \end{figure}
@@ -291,7 +292,7 @@ Sau sáp nhập (07/25--12/26)    & 5.024 & 16.873 & 97,7\% & 4,147 & 0,5097 & 4
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.99\textwidth]{figures/sna_temporal_evolution_vi.png}
+  \includegraphics[width=0.99\textwidth]{figures/sna_temporal_evolution_vi.jpg}
   \caption{Tiến hóa mạng theo thời gian (2021--2026): (A) nhịp điệu sự kiện quản trị hàng năm ghi nhận đỉnh kỷ luật 2024, làn sóng bổ nhiệm/điều động 2025 và bùng nổ phối hợp 2026; (B) bước nhảy $Q$ và $C$ qua 4 giai đoạn thể chế; và (C) quỹ đạo xếp hạng PageRank hàng năm của 6 lãnh đạo chủ chốt phản ánh chuyển giao thực tế.}
   \label{fig:temporal_evolution}
 \end{figure}
@@ -335,13 +336,13 @@ Bảng~\ref{tab:top_leaders} và Hình~\ref{fig:rankings_deg} trình bày xếp 
   \centering
   \begin{subfigure}[b]{0.95\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/sna_top_rankings_vi.png}
+    \includegraphics[width=\textwidth]{figures/sna_top_rankings_vi.jpg}
     \caption{Top 10 cá nhân theo PageRank ($\alpha=0{,}85$), Betweenness chính xác, Bậc ra và Bậc vào có hướng.}
   \end{subfigure}
   \par\smallskip
   \begin{subfigure}[b]{0.95\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/sna_degree_distribution_vi.png}
+    \includegraphics[width=\textwidth]{figures/sna_degree_distribution_vi.jpg}
     \caption{Phân phối bậc đuôi dài thang log--log (trái) và số lượng cạnh trên đủ 17 loại quan hệ (phải).}
   \end{subfigure}
   \caption{Xếp hạng độ trung tâm quan sát qua báo chí và phân phối bậc/quan hệ trên mạng lưới 6.401 nút \texttt{:Person}.}
@@ -352,7 +353,7 @@ Phân cụm Louvain có trọng số ($\gamma_{\text{res}} = 1{,}0$) phát hiệ
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/sna_communities_kcore_vi.png}
+  \includegraphics[width=0.98\textwidth]{figures/sna_communities_kcore_vi.jpg}
   \caption{Top 10 cộng đồng Louvain ($Q = 0{,}4728$, trái) và phân bố vỏ lõi $k$-Core đạt cực đại tại hạt nhân $29$-Core gồm 47 lãnh đạo ($77{,}71\%$ mật độ nội lõi, phải).}
   \label{fig:comm_kcore}
 \end{figure}
@@ -387,7 +388,7 @@ Ngoại vi ($k \le 9$) & 6.061 (94,69\%) & 5,2 & 58,19\% & \textbf{0,058\%} & 3,
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.99\textwidth]{figures/sna_sociological_structure_vi.png}
+  \includegraphics[width=0.99\textwidth]{figures/sna_sociological_structure_vi.jpg}
   \caption{Cấu trúc xã hội học chính trị định lượng: (A) ma trận giao thoa chuẩn hóa theo hàng giữa 5 khối thể chế kèm chỉ số Krackhardt E--I (nổi bật độ mở $+0{,}62$ của Đảng TW so với tính nội vùng $42{,}1\%$ ở Địa phương); (B) độ chênh mật độ Lõi--Ngoại vi $1.340\times$ kiểu Borgatti--Everett gắn với ràng buộc Burt; và (C) phân bổ 5 vai trò môi giới Gould--Fernandez trên 206.526 bộ ba mở cùng tỷ lệ luân chuyển cán bộ TW--Địa phương.}
   \label{fig:sociological_structure}
 \end{figure}
@@ -482,7 +483,7 @@ Bảng~\ref{tab:event_full_prf} và Hình~\ref{fig:expanded_benchmarks}A chứng
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.99\textwidth]{figures/expanded_benchmarks_vi.png}
+  \includegraphics[width=0.99\textwidth]{figures/expanded_benchmarks_vi.jpg}
   \caption{Tổng hợp thực nghiệm mở rộng: (A) khả năng tổng quát hóa và thử nghiệm cắt bỏ trên \texttt{ViGov-EventBench-600} ($N=600$); (B) đối chuẩn mù nhãn bốn kiến trúc trên \texttt{ViGov-GraphRAG-200} ($N=200$).}
   \label{fig:expanded_benchmarks}
 \end{figure}
@@ -524,32 +525,32 @@ Bảng~\ref{tab:rag_200_ablation} cho thấy mức cải thiện đơn điệu r
   \centering
   \begin{subfigure}[b]{0.485\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/app_overview.png}
+    \includegraphics[width=\textwidth]{figures/app_overview.jpg}
     \caption{Tab 1: Bảng điều khiển Toàn cảnh Mạng lưới (SNA)}
   \end{subfigure}
   \hfill
   \begin{subfigure}[b]{0.485\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/app_profile.png}
+    \includegraphics[width=\textwidth]{figures/app_profile.jpg}
     \caption{Tab 2: Khám phá Chân dung 360$^\circ$ Chính trị gia}
   \end{subfigure}
   \par\smallskip
   \begin{subfigure}[b]{0.485\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/app_chat.png}
+    \includegraphics[width=\textwidth]{figures/app_chat.jpg}
     \caption{Tab 3: Trợ lý Hỏi đáp Multi-hop GraphRAG}
   \end{subfigure}
   \hfill
   \begin{subfigure}[b]{0.485\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figures/app_simulator.png}
+    \includegraphics[width=\textwidth]{figures/app_simulator.jpg}
     \caption{Tab 4: Mô phỏng Thuật toán trực tiếp (WebGL + WASM)}
   \end{subfigure}
   \caption{Nền tảng phân tích mạng và hỏi đáp GraphRAG 4 phân hệ xây dựng bằng FastAPI và Graph Nexus 1.0 (WebGL + Rust WASM).}
   \label{fig:webapp}
 \end{figure}
 
-\textbf{Giao thức Tái lập Thực nghiệm.} Toàn bộ mã nguồn, lược đồ CSV (\texttt{nodes\_person.csv}: 16 trường; \texttt{edges.csv}: 30 trường; tài liệu hóa trong \texttt{docs/schema.md}), cấu hình sáp nhập (\texttt{config/*\_2025.json}), danh sách gói cố định (\texttt{requirements.txt}), các bộ đối chuẩn (\texttt{data/eval/}), mã sinh biểu đồ (\texttt{stats/generate\_paper\_figures\_en.py}, \texttt{stats/generate\_slide\_figures\_vi.py}), phân tích dọc và xã hội học (\texttt{stats/sociological\_temporal\_analysis.py}) cùng 12 bộ kiểm thử \texttt{pytest} (\texttt{tests/}, \textbf{90/90 bài kiểm thử đơn vị và tích hợp đạt}) đều được quản lý phiên bản đầy đủ. Các siêu tham số được ấn định nhất quán: ngưỡng \texttt{RapidFuzz} $= 0{,}88$, giao nhiệm kỳ nhiều ghế $\ge 30$ ngày, PageRank $\alpha = 0{,}85$, Louvain $\gamma_{\text{res}} = 1{,}0$ (\texttt{seed=42}), hạt giống Monte Carlo $1000$--$1029$ (ER), $2000$--$2029$ (Maslov--Sneppen), $3000$--$3009$ (DP theo chế độ), bổ sung vector cosine $\ge 0{,}52$ và Ollama \texttt{qwen2.5:3b}/\texttt{7b} (\texttt{Q4\_K\_M}, \texttt{temperature=0.0}, \texttt{repeat\_penalty=1.15}; yêu cầu phần cứng GPU 4--6\,GB VRAM, Neo4j 5.26 Community).
+\textbf{Giao thức Tái lập Thực nghiệm.} Toàn bộ mã nguồn, lược đồ CSV (\texttt{nodes\_person.csv}: 16 trường; \texttt{edges.csv}: 30 trường; tài liệu hóa trong \texttt{docs/schema.md}), cấu hình sáp nhập (\texttt{config/*\_2025.json}), danh sách gói cố định (\texttt{requirements.txt}), các bộ đối chuẩn (\texttt{data/eval/}), mã sinh biểu đồ (\texttt{stats/\allowbreak generate\_\allowbreak paper\_\allowbreak figures\_\allowbreak en.py}, \texttt{stats/\allowbreak generate\_\allowbreak slide\_\allowbreak figures\_\allowbreak vi.py}), phân tích dọc và xã hội học (\texttt{stats/\allowbreak sociological\_\allowbreak temporal\_\allowbreak analysis.py}) cùng 12 bộ kiểm thử \texttt{pytest} (\texttt{tests/}, \textbf{90/90 bài kiểm thử đơn vị và tích hợp đạt}) đều được quản lý phiên bản đầy đủ. Các siêu tham số được ấn định nhất quán: ngưỡng \texttt{RapidFuzz} $= 0{,}88$, giao nhiệm kỳ nhiều ghế $\ge 30$ ngày, PageRank $\alpha = 0{,}85$, Louvain $\gamma_{\text{res}} = 1{,}0$ (\texttt{seed=42}), hạt giống Monte Carlo $1000$--$1029$ (ER), $2000$--$2029$ (Maslov--Sneppen), $3000$--$3009$ (DP theo chế độ), bổ sung vector cosine $\ge 0{,}52$ và Ollama \texttt{qwen2.5:3b}/\texttt{7b} (\texttt{Q4\_K\_M}, \texttt{temperature=0.0}, \texttt{repeat\_penalty=1.15}; yêu cầu phần cứng GPU 4--6\,GB VRAM, Neo4j 5.26 Community).
 
 % ==============================================================================
 \section{Hạn chế, Đạo đức Nghiên cứu và Hướng phát triển}
