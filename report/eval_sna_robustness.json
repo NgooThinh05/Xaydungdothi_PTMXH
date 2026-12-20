@@ -1,0 +1,207 @@
+{
+  "observed": {
+    "N": 6401,
+    "M": 26146,
+    "L_gcc": 3.6923,
+    "C_gcc": 0.5055,
+    "T_gcc": 0.0862
+  },
+  "regimes": [
+    {
+      "regime": "A. Structural Only (no SU_KIEN)",
+      "typed_edges": 9106,
+      "simple_edges": 7898,
+      "gcc_nodes": 1677,
+      "gcc_pct": 26.2,
+      "isolated": 4477,
+      "num_components_non_iso": 76,
+      "avg_deg_gcc": 8.946,
+      "L_gcc": 3.8525,
+      "D_gcc": 11,
+      "C_gcc": 0.5215,
+      "T_gcc": 0.1555,
+      "sigma_er_gcc": 85.99,
+      "sigma_dp_gcc": 8.51,
+      "sigma_dp_sd": 0.33,
+      "louvain_comms": 28,
+      "modularity_Q": 0.581,
+      "k_max": 14,
+      "pr_spearman_vs_full": 0.6115,
+      "top20_overlap": 10
+    },
+    {
+      "regime": "B. Substantive (w/o THAM_DU_CUNG)",
+      "typed_edges": 12742,
+      "simple_edges": 10067,
+      "gcc_nodes": 2194,
+      "gcc_pct": 34.28,
+      "isolated": 4049,
+      "num_components_non_iso": 58,
+      "avg_deg_gcc": 9.007,
+      "L_gcc": 3.4123,
+      "D_gcc": 10,
+      "C_gcc": 0.4376,
+      "T_gcc": 0.1161,
+      "sigma_er_gcc": 109.33,
+      "sigma_dp_gcc": 4.71,
+      "sigma_dp_sd": 0.17,
+      "louvain_comms": 23,
+      "modularity_Q": 0.4639,
+      "k_max": 19,
+      "pr_spearman_vs_full": 0.6147,
+      "top20_overlap": 16
+    },
+    {
+      "regime": "C. Pure Dyadic (no Clique Projections)",
+      "typed_edges": 9030,
+      "simple_edges": 6661,
+      "gcc_nodes": 1696,
+      "gcc_pct": 26.5,
+      "isolated": 4683,
+      "num_components_non_iso": 11,
+      "avg_deg_gcc": 7.841,
+      "L_gcc": 3.0604,
+      "D_gcc": 8,
+      "C_gcc": 0.2837,
+      "T_gcc": 0.0875,
+      "sigma_er_gcc": 72.39,
+      "sigma_dp_gcc": 1.57,
+      "sigma_dp_sd": 0.03,
+      "louvain_comms": 16,
+      "modularity_Q": 0.41,
+      "k_max": 19,
+      "pr_spearman_vs_full": 0.511,
+      "top20_overlap": 15
+    },
+    {
+      "regime": "D. Full Graph (All 17 Relations)",
+      "typed_edges": 29685,
+      "simple_edges": 26146,
+      "gcc_nodes": 6401,
+      "gcc_pct": 100.0,
+      "isolated": 0,
+      "num_components_non_iso": 1,
+      "avg_deg_gcc": 8.169,
+      "L_gcc": 3.6923,
+      "D_gcc": 11,
+      "C_gcc": 0.5055,
+      "T_gcc": 0.0862,
+      "sigma_er_gcc": 447.61,
+      "sigma_dp_gcc": 6.57,
+      "sigma_dp_sd": 0.17,
+      "louvain_comms": 55,
+      "modularity_Q": 0.4728,
+      "k_max": 29,
+      "pr_spearman_vs_full": 1.0,
+      "top20_overlap": 20
+    }
+  ],
+  "temporal_slices": [
+    {
+      "period": "Pre-Merger (2021-08 to 2025-06)",
+      "active_nodes": 3209,
+      "typed_edges": 13553,
+      "simple_edges": 11950,
+      "gcc_nodes": 3154,
+      "gcc_pct_of_active": 98.29,
+      "L_gcc": 3.3313,
+      "D_gcc": 8,
+      "C_gcc": 0.4315,
+      "louvain_comms": 29,
+      "modularity_Q": 0.4577,
+      "k_max": 21,
+      "top5_pagerank": [
+        "Phạm Minh Chính",
+        "Vương Đình Huệ",
+        "Tô Lâm",
+        "Nguyễn Phú Trọng",
+        "Trần Hồng Hà"
+      ]
+    },
+    {
+      "period": "Post-Merger (2025-07 to 2026-12)",
+      "active_nodes": 5024,
+      "typed_edges": 18474,
+      "simple_edges": 16873,
+      "gcc_nodes": 4909,
+      "gcc_pct_of_active": 97.71,
+      "L_gcc": 4.1475,
+      "D_gcc": 11,
+      "C_gcc": 0.5097,
+      "louvain_comms": 43,
+      "modularity_Q": 0.5564,
+      "k_max": 20,
+      "top5_pagerank": [
+        "Phạm Minh Chính",
+        "Lê Minh Hưng",
+        "Tô Lâm",
+        "Trần Thanh Mẫn",
+        "Phạm Gia Túc"
+      ]
+    }
+  ],
+  "er_mc": {
+    "model": "Erdos-Renyi G(N, M)",
+    "n_mc": 30,
+    "gcc_ratio": {
+      "mean": 0.9997656616153724,
+      "sd": 0.0001956856017858195
+    },
+    "L": {
+      "mean": 4.413386736185047,
+      "sd": 0.0019049177876313765
+    },
+    "D": {
+      "mean": 7.833333333333333,
+      "sd": 0.46113303737741396
+    },
+    "C": {
+      "mean": 0.0012981722263106083,
+      "sd": 0.00015043725115048182
+    },
+    "T": {
+      "mean": 0.0012975480326676548,
+      "sd": 0.00012770719210781806
+    },
+    "sigma": {
+      "mean": 471.5566012124418,
+      "sd": 55.11642940293711
+    }
+  },
+  "dp_mc": {
+    "model": "Degree-Preserving Maslov-Sneppen",
+    "n_mc": 30,
+    "gcc_ratio": {
+      "mean": 0.9995417382700617,
+      "sd": 0.00030683402885978286
+    },
+    "L": {
+      "mean": 3.361642444544659,
+      "sd": 0.006069923176641779
+    },
+    "D": {
+      "mean": 8.7,
+      "sd": 0.5959634332684376
+    },
+    "C": {
+      "mean": 0.07010542704541149,
+      "sd": 0.0018603736338238044
+    },
+    "T": {
+      "mean": 0.025761733895036856,
+      "sd": 0.0006244565840629846
+    },
+    "sigma": {
+      "mean": 6.569323145376486,
+      "sd": 0.17354452306800908
+    }
+  },
+  "bias": {
+    "gini_degree": 0.5854,
+    "gini_news_mentions": 0.8248,
+    "spearman_news_vs_degree": 0.719,
+    "spearman_news_vs_pagerank": 0.641,
+    "spearman_news_vs_betweenness": 0.7124,
+    "top1pct_edge_incident_share": 0.2147
+  }
+}

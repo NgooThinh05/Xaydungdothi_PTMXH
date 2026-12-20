@@ -1,0 +1,313 @@
+[
+ {
+  "type": "Chức vụ hiện tại",
+  "question": "Tô Lâm hiện đang giữ những chức vụ nào?",
+  "gold": "Tổng Bí thư (từ 2024-08-03) và Chủ tịch nước (từ 2026-04-07)",
+  "must": [
+   "Tổng Bí thư",
+   "Chủ tịch nước"
+  ],
+  "answer": "**Tô Lâm** (Tổng Bí thư · Ban Chấp hành Trung ương Đảng; Chủ tịch nước · Chủ tịch nước):\n- **Đang đương nhiệm:** Tổng Bí thư · Ban Chấp hành Trung ương Đảng (2024-08-03–nay); Chủ tịch nước · Chủ tịch nước (2026-04-07–nay); Ủy viên Ban Thường vụ · Đảng ủy Công an Trung ương (2025-12-04–nay); Ủy viên Bộ Chính trị · Bộ Chính trị (2022-01-06–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Bí thư · Đảng ủy Công an Trung ương (2022-03-24–2024-06-11); Bộ trưởng · Bộ Công an (2016-04-09–2024-05-22).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 270.4,
+  "generation_ms": 0.0,
+  "latency_ms": 271,
+  "gpu": "",
+  "anchors": [
+   "Tô Lâm"
+  ]
+ },
+ {
+  "type": "Chức vụ hiện tại",
+  "question": "Lê Minh Hưng hiện giữ chức vụ gì?",
+  "gold": "Thủ tướng Chính phủ (từ 2026-04-07), Bí thư Đảng ủy Chính phủ",
+  "must": [
+   "Thủ tướng"
+  ],
+  "answer": "**Lê Minh Hưng** (Thủ tướng · Chính phủ; Bí thư · Đảng ủy Chính phủ):\n- **Đang đương nhiệm:** Thủ tướng · Chính phủ (2026-04-07–nay); Bí thư · Đảng ủy Chính phủ (2026-04-07–nay); Phó Chủ tịch · Hội đồng Quốc phòng và An ninh Việt Nam (2026-04-07–nay); Bí thư Trung ương Đảng · Ban Bí thư (2024-06-13–nay); Chánh Văn phòng · Văn phòng Trung ương (2022-01-28–nay); Ủy viên Bộ Chính trị · Bộ Chính trị (2024-05-18–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Trưởng ban · Ban Tổ chức Trung ương (2024-05-16–2026-04-08); Chánh Văn phòng · Văn phòng Trung ương Đảng (2022-02-01–2024-06-03).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 52.7,
+  "generation_ms": 0.0,
+  "latency_ms": 53,
+  "gpu": "",
+  "anchors": [
+   "Lê Minh Hưng"
+  ]
+ },
+ {
+  "type": "Chức vụ hiện tại",
+  "question": "Trần Thanh Mẫn đang giữ những chức vụ gì?",
+  "gold": "Chủ tịch Quốc hội (từ 2024-05-20), Bí thư Đảng ủy Quốc hội, Ủy viên Bộ Chính trị",
+  "must": [
+   "Chủ tịch Quốc hội|Chủ tịch · Quốc hội|Chủ tịch của Quốc hội",
+   "Đảng ủy Quốc hội"
+  ],
+  "answer": "**Trần Thanh Mẫn** (Bí thư · Đảng ủy Quốc hội; Chủ tịch · Quốc hội):\n- **Đang đương nhiệm:** Bí thư · Đảng ủy Quốc hội (2025-02-20–nay); Chủ tịch · Quốc hội (2024-05-20–nay); Ủy viên Bộ Chính trị · Bộ Chính trị (2022-01-14–nay).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 16.0,
+  "generation_ms": 0.0,
+  "latency_ms": 16,
+  "gpu": "",
+  "anchors": [
+   "Trần Thanh Mẫn"
+  ]
+ },
+ {
+  "type": "Chức vụ đã thôi",
+  "question": "Phan Văn Mãi hiện có còn là Chủ tịch UBND TP.HCM không? Hiện nay ông giữ chức vụ gì?",
+  "gold": "Không — đã thôi Chủ tịch UBND TP.HCM (2024–2025-03-05); hiện là Chủ nhiệm Ủy ban Kinh tế và Tài chính (từ 2026-04-06)",
+  "must": [
+   "Ủy ban Kinh tế và Tài chính",
+   "không còn|đã thôi|nguyên|không phải|kết thúc|2025-03-05|đến 2025"
+  ],
+  "answer": "**Phan Văn Mãi** (Chủ nhiệm · Ủy ban Kinh tế và Tài chính; Ủy viên · Ủy ban Thường vụ Quốc hội):\n- **Đang đương nhiệm:** Chủ nhiệm · Ủy ban Kinh tế và Tài chính (2025-10-14–nay); Ủy viên · Ủy ban Thường vụ Quốc hội (2025-02-18–nay); Đại biểu Quốc hội · Quốc hội (2021-05-23–nay); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2016-01-26–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Phó Bí thư · Thành ủy Thành phố Hồ Chí Minh (2023-12-29–2025-02-18); Chủ tịch · Ủy ban nhân dân thành phố Hồ Chí Minh (2022-01-05–2025-03-05); Phó Bí thư Thường trực · Thành ủy Thành phố Hồ Chí Minh (2021-06-01–2023-12-29); Bí thư · Tỉnh ủy Bến Tre (2019-07-12–2021-07-03).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 12.2,
+  "generation_ms": 0.0,
+  "latency_ms": 12,
+  "gpu": "",
+  "anchors": [
+   "Phan Văn Mãi"
+  ]
+ },
+ {
+  "type": "Chức vụ đã thôi",
+  "question": "Võ Văn Thưởng hiện còn là Chủ tịch nước không?",
+  "gold": "Không — giữ chức Chủ tịch nước 2023-03-02 đến 2024-03-21",
+  "must": [
+   "không|nguyên|đã thôi|kết thúc",
+   "2024"
+  ],
+  "answer": "**Võ Văn Thưởng** (Ủy viên Ban Thường vụ · Đảng ủy Công an Trung ương; Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng):\n- **Đang đương nhiệm:** Ủy viên Ban Thường vụ · Đảng ủy Công an Trung ương (2023-06-15–nay); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2022-11-14–nay); Ủy viên Bộ Chính trị · Bộ Chính trị (2022-01-08–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Chủ tịch · Hội đồng Quốc phòng và An ninh Việt Nam (2023-03-10–2025-10-02); Chủ tịch nước · Chủ tịch nước (2023-03-02–2024-03-21); Thường trực Ban Bí thư · Ban Bí thư (2021-02-05–2023-03-06).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 19.4,
+  "generation_ms": 0.0,
+  "latency_ms": 20,
+  "gpu": "",
+  "anchors": [
+   "Võ Văn Thưởng"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Đoàn Hồng Phong giữ chức Tổng Thanh tra Chính phủ trong giai đoạn nào?",
+  "gold": "2021-04-08 đến 2026-04-08",
+  "must": [
+   "2021",
+   "2026"
+  ],
+  "answer": "**Đoàn Hồng Phong** (Tổng Thanh tra · Chính phủ Việt Nam):\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Tổng Thanh tra · Thanh tra Chính phủ (2021-04-08–2026-04-08); Bí thư · Tỉnh ủy Nam Định (2015-09-24–2021-05-06); Chủ tịch · Ủy ban nhân dân tỉnh Nam Định (2014-06-23–2015-10-28); Phó Chủ tịch · Ủy ban nhân dân tỉnh Nam Định (2009–2014); Bí thư · Huyện ủy Ý Yên (2008–2009); Giám đốc · Sở Tài chính Nam Định (–2008); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2016-01-26–2026-01-22).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 51.5,
+  "generation_ms": 0.0,
+  "latency_ms": 52,
+  "gpu": "",
+  "anchors": [
+   "Đoàn Hồng Phong"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Lương Tam Quang giữ chức Bộ trưởng Bộ Công an từ khi nào?",
+  "gold": "Từ 2024-06-06",
+  "must": [
+   "2024"
+  ],
+  "answer": "**Lương Tam Quang** (Bí thư · Đảng ủy Công an Trung ương; Bộ trưởng · Bộ Công an):\n- **Đang đương nhiệm:** Bí thư · Đảng ủy Công an Trung ương (2024-06-11–nay); Bộ trưởng · Bộ Công an (2024-06-06–nay); Ủy viên Ban Thường vụ · Đảng ủy Chính phủ (2026-01-23–nay); Ủy viên Bộ Chính trị · Bộ Chính trị (2025-02-26–nay); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2022-01-14–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Thứ trưởng · Bộ Công an (2022-01-14–2024-06-06).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 52.2,
+  "generation_ms": 0.0,
+  "latency_ms": 52,
+  "gpu": "",
+  "anchors": [
+   "Lương Tam Quang"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Phạm Minh Chính giữ chức Thủ tướng Chính phủ trong giai đoạn nào?",
+  "gold": "2021-04-05 đến 2026-04-07",
+  "must": [
+   "2021",
+   "2026"
+  ],
+  "answer": "**Phạm Minh Chính** (Bí thư · Ban cán sự Đảng Chính phủ; Bí thư Ban cán sự đảng · Ban cán sự Đảng Chính phủ):\n- **Đang đương nhiệm:** Bí thư · Ban cán sự Đảng Chính phủ (2022-07-15–nay); Bí thư Ban cán sự đảng · Ban cán sự Đảng Chính phủ (2022-04-21–nay); Ủy viên Ban Thường vụ · Đảng ủy Công an Trung ương (2022-12-07–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Bí thư · Đảng ủy Chính phủ (2025-02-03–2026-04-07); Thủ tướng · Chính phủ (2021-04-05–2026-04-07); Phó Chủ tịch · Hội đồng Quốc phòng và An ninh Việt Nam (2021-04-05–2026-04-07); Ủy viên Bộ Chính trị · Bộ Chính trị (–2026-04-10).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 64.7,
+  "generation_ms": 0.0,
+  "latency_ms": 65,
+  "gpu": "",
+  "anchors": [
+   "Phạm Minh Chính"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Trần Cẩm Tú giữ chức Chủ nhiệm Ủy ban Kiểm tra Trung ương trong thời gian nào?",
+  "gold": "2018-05-09 đến 2025-01-23",
+  "must": [
+   "2018",
+   "2025"
+  ],
+  "answer": "**Trần Cẩm Tú** (Thường trực Ban Bí thư · Ban Bí thư; Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng):\n- **Đang đương nhiệm:** Thường trực Ban Bí thư · Ban Bí thư (2024-10-25–nay); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2025-10-16–nay); Ủy viên Bộ Chính trị · Bộ Chính trị (2022-01-08–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Chủ nhiệm · Ủy ban Kiểm tra Trung ương (2018-05-09–2025-01-23); Phó Chủ nhiệm · Ủy ban Kiểm tra Trung ương (2015-03-06–2018-05-09); Bí thư · Tỉnh ủy Thái Bình (2011-08-20–2015-03-06); Phó Chủ nhiệm · Ủy ban Kiểm tra Trung ương (2011-01-19–2011-08-20); Ủy viên · Ủy ban Kiểm tra Trung ương (2009-01-13–2011-01-19).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 12.9,
+  "generation_ms": 0.0,
+  "latency_ms": 13,
+  "gpu": "",
+  "anchors": [
+   "Trần Cẩm Tú"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Nguyễn Hòa Bình làm Chánh án Tòa án nhân dân tối cao từ năm nào đến năm nào?",
+  "gold": "2016 đến 2024",
+  "must": [
+   "2016",
+   "2024"
+  ],
+  "answer": "**Nguyễn Hòa Bình** (Phó Bí thư · Đảng ủy Chính phủ):\n- **Đang đương nhiệm:** Phó Bí thư · Đảng ủy Chính phủ (2025-12-01–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Phó Bí thư Thường trực · Đảng ủy Chính phủ (–2026-06-19); Phó Thủ tướng Thường trực · Chính phủ (2024-08-26–2026-04-08); Chánh án · Tòa án nhân dân tối cao (2016-04-08–2024-08-26); Bí thư Trung ương Đảng · Ban Bí thư (2016-01-27–2024-08-26); Viện trưởng · Viện kiểm sát nhân dân tối cao (2011-07-26–2016-04-08); Bí thư · Tỉnh ủy Quảng Ngãi (2010-06-05–2011-08-11); Ủy viên Bộ Chính trị · Bộ Chính trị (2021-01-31–2026-01-23).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 12.9,
+  "generation_ms": 0.0,
+  "latency_ms": 13,
+  "gpu": "",
+  "anchors": [
+   "Nguyễn Hòa Bình"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Bùi Thanh Sơn giữ chức Bộ trưởng Bộ Ngoại giao trong giai đoạn nào?",
+  "gold": "2021-04-08 đến 2025-10-24",
+  "must": [
+   "2021",
+   "2025"
+  ],
+  "answer": "**Bùi Thanh Sơn** (Nguyên Phó Thủ tướng · Chính phủ):\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Phó Thủ tướng · Chính phủ (2024-08-26–2026-04-08); Bộ trưởng · Bộ Ngoại giao (2021-04-08–2025-10-24); Thứ trưởng · Bộ Ngoại giao (2009-11-02–2021-04-08); Đại biểu Quốc hội · Quốc hội (2016-05-22–2026-03-21); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2016-01-26–2026-01-22).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 12.7,
+  "generation_ms": 0.0,
+  "latency_ms": 13,
+  "gpu": "",
+  "anchors": [
+   "Bùi Thanh Sơn"
+  ]
+ },
+ {
+  "type": "Lịch sử chức vụ",
+  "question": "Trước khi làm Chủ tịch UBND TP.HCM, Nguyễn Văn Được giữ chức vụ gì?",
+  "gold": "Bí thư Tỉnh ủy Long An (2020–2025), Chủ tịch HĐND tỉnh Long An",
+  "must": [
+   "Long An",
+   "Bí thư"
+  ],
+  "answer": "**Nguyễn Văn Được** (Chủ tịch · Ủy ban nhân dân thành phố Hồ Chí Minh; Phó Bí thư · Thành ủy Thành phố Hồ Chí Minh):\n- **Đang đương nhiệm:** Chủ tịch · Ủy ban nhân dân thành phố Hồ Chí Minh (2025-03-05–nay); Phó Bí thư · Thành ủy Thành phố Hồ Chí Minh (2025-02-19–nay); Ủy viên Trung ương Đảng · Ban Chấp hành Trung ương Đảng (2021-01-30–nay).\n- **Đã thôi giữ / Lịch sử nhiệm kỳ:** Chủ tịch · Hội đồng nhân dân tỉnh Long An (2020-11-11–2025-02-20); Bí thư · Tỉnh ủy Long An (2020-10-15–2025-02-19); Phó Bí thư Thường trực · Tỉnh ủy Long An (2019-04–2020-10); Phó Chủ tịch · Ủy ban nhân dân tỉnh Long An (2015-12-10–2019-04); Bí thư · Huyện ủy Tân Thạnh (2013-04–2016-01).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 15.7,
+  "generation_ms": 0.0,
+  "latency_ms": 16,
+  "gpu": "",
+  "anchors": [
+   "Nguyễn Văn Được"
+  ]
+ },
+ {
+  "type": "Kế nhiệm",
+  "question": "Ai là Tổng Thanh tra Chính phủ sau Đoàn Hồng Phong?",
+  "gold": "Nguyễn Quốc Đoàn (từ 2026-04-08)",
+  "must": [
+   "Nguyễn Quốc Đoàn"
+  ],
+  "answer": "### Tổng Thanh Tra Chính Phủ\n\nNgười giữ chức **Tổng Thanh Tra Chính Phủ** là **Nguyễn Quốc Đoàn** (ghi nhận gần nhất **2026-09-19**).\n- **Nguyễn Quốc Đoàn** — giữ chức *tổng thanh tra chính phủ* (đương nhiệm từ `2026-04-08`, ghi nhận gần nhất trên báo: `2026-09-19`).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 440.2,
+  "generation_ms": 0.0,
+  "latency_ms": 440,
+  "gpu": "",
+  "anchors": [
+   "Nguyễn Quốc Đoàn"
+  ]
+ },
+ {
+  "type": "Theo cơ quan",
+  "question": "Ai đang là Chủ tịch UBND TP.HCM?",
+  "gold": "Nguyễn Văn Được (từ 2025-03-05)",
+  "must": [
+   "Nguyễn Văn Được"
+  ],
+  "answer": "### Chủ Tịch Ủy Ban Nhân Dân Thành Phố Hồ Chí Minh\n\nNgười giữ chức **Chủ Tịch Ủy Ban Nhân Dân Thành Phố Hồ Chí Minh** là **Nguyễn Văn Được** (theo hồ sơ đương nhiệm).\n- **Nguyễn Văn Được** — giữ chức *chủ tịch ủy ban nhân dân thành phố hồ chí minh* (đương nhiệm từ `2025-03-05`).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 410.3,
+  "generation_ms": 0.0,
+  "latency_ms": 410,
+  "gpu": "",
+  "anchors": [
+   "Nguyễn Văn Được"
+  ]
+ },
+ {
+  "type": "Quan hệ 2 người",
+  "question": "Phạm Minh Chính và Trần Hồng Hà có quan hệ công tác gì với nhau?",
+  "gold": "Trần Hồng Hà là Phó Thủ tướng (2023–2026) dưới quyền Thủ tướng Phạm Minh Chính (cấp phó / lãnh đạo trực tiếp)",
+  "must": [
+   "Phó Thủ tướng"
+  ],
+  "answer": "**Phạm Minh Chính** và **Trần Hồng Hà** có liên kết trực tiếp:\n- **Phạm Minh Chính** chỉ đạo **Trần Hồng Hà** (2026-03-03).\n- **Phạm Minh Chính** lãnh đạo trực tiếp (Thủ tướng -> Phó Thủ tướng; Thủ tướng -> Bộ trưởng) **Trần Hồng Hà** (2021-04-05).",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": false,
+  "retrieval_ms": 42.5,
+  "generation_ms": 0.0,
+  "latency_ms": 43,
+  "gpu": "",
+  "anchors": [
+   "Phạm Minh Chính",
+   "Trần Hồng Hà"
+  ]
+ }
+]

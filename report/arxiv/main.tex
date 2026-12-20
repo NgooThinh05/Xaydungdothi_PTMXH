@@ -1,0 +1,578 @@
+\documentclass{article}
+
+\usepackage{arxiv}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5,T1]{fontenc}
+  % Render Vietnamese UTF-8 proper nouns cleanly under pdfLaTeX via T5 encoding
+  \newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+\else
+  \usepackage{fontspec}
+  \newcommand{\vn}[1]{#1}
+\fi
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\pdfstringdefDisableCommands{%
+  \def\vn#1{#1}%
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Constructing and Analyzing the Vietnamese Political-Administrative Network},
+  pdfauthor={Nguyen Duc Manh, Ngo Duc Thinh}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\archbox}[3]{%
+  {\setlength{\fboxsep}{4.5pt}\setlength{\fboxrule}{0.65pt}%
+  \fcolorbox{#1}{#2}{\parbox[c][1.36cm][c]{3.55cm}{\centering\scriptsize\linespread{1.04}\selectfont #3}}}%
+}
+
+\title{Constructing and Analyzing the Vietnamese Political--Administrative Network via Hybrid Rule-Based NLP, Monopartite Knowledge Graphs, and Multi-Hop GraphRAG}
+
+\shorttitle{Vietnamese Political--Administrative Network \& Hybrid GraphRAG}
+\headeright{arXiv Preprint (cs.SI / cs.CL)}
+
+\author{
+  \vn{Nguyễn Đức Mạnh}\thanks{Equal contribution. Supervised by Dr.\ \vn{Trần Mai Vũ} (VNU-UET). Primary arXiv category: \texttt{cs.SI} (cross-list: \texttt{cs.CL}, \texttt{cs.IR}). Source code, schemas, and evaluation scripts: \url{https://github.com/NgooThinh05/Xaydungdothi_PTMXH}.} \\
+  Faculty of Information Technology \\
+  VNU University of Engineering and Technology \\
+  Hanoi, Vietnam \\
+  \texttt{23020547@vnu.edu.vn}
+  \And
+  \vn{Ngô Đức Thịnh}\footnotemark[1] \\
+  Faculty of Information Technology \\
+  VNU University of Engineering and Technology \\
+  Hanoi, Vietnam \\
+  \texttt{23020574@vnu.edu.vn}
+}
+
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Operational interactions in public governance---executive directives, personnel appointments, transfers, and inter-agency coordination---are scattered across tens of thousands of news reports that static organizational charts and dense vector Retrieval-Augmented Generation (RAG) cannot connect. We present an end-to-end, auditable framework for extracting, validating, analyzing, and querying a large-scale social and operational network of Vietnamese political and administrative actors. From 25,247 deduplicated news articles (654,423 sentences, August 2021--December 2026) cross-referenced against 3,134 Wikipedia/Wikidata tenure profiles, we develop a two-speed Vietnamese Information Extraction (IE) pipeline integrating gazetteers, appositive \texttt{Title-Chain} tenure logic, selective VnCoreNLP routing, and bitemporal consolidation across Vietnam's 2025 ministerial and provincial mergers ($63 \rightarrow 34$ units). Across a 150-sentence multi-outlet NER suite, the 600-sentence \texttt{ViGov-EventBench-600} benchmark (28 news domains, 80 negative controls including 28 trigger-bearing non-event hard negatives, 100 syntactic-loophole sentences), and 104 cross-audited edges, our domain-scoped pipeline outperforms zero-shot GLiNER and \texttt{Qwen2.5-7B} (\texttt{PER} F1 $0.96$ vs.\ $0.44$/$0.64$; \texttt{ORG} overlap/exact F1 $0.95/0.90$ vs.\ $0.56$/$0.58$), achieves $98.83\%$ event-detection F1 ($98.68\%$ on the pure 78-sentence human-curated subset; $100\%$ negative specificity; $98.88\%$ unseen-article test F1; $93.82\%$ agent and $92.74\%$ target accuracy), and reaches $95.2\%$ edge precision (LLM-as-a-judge cross-audit Gwet's $\text{AC1}=0.8116$). Projecting records into an audited monopartite \texttt{:Person} graph retains the 6,401-node Giant Connected Component ($89.05\%$ of 7,188 cleaned candidates) with 29,685 typed edges (26,146 simple edges; $0\%$ reciprocity on all 10 non-succession directed predicates). Exhaustive 20.48M-pair BFS, Monte Carlo null tests ($n_{\text{MC}}=30$), and clique-projection ablations confirm genuine small-worldness against Erd\H{o}s--R\'enyi ($\sigma_{\text{ER}}=447.61$; MC $471.56 \pm 55.12$), degree-preserving Maslov--Sneppen rewiring ($\sigma_{\text{DP}}=6.57 \pm 0.17 \gg 1$, $L=3.6923$, $C=0.5055$), and pure dyadic graphs removing all clique projections ($\sigma_{\text{DP}}=1.57 \pm 0.03 > 1$). Longitudinal 4-era and annual analyses (2021--2026) track three distinct governance regimes---the 2024 leadership-transition and disciplinary peak (\texttt{MIEN\_NHIEM} $+327\%$, \texttt{KY\_LUAT} peaking at 150), the 2025 Resolution 18 restructuring surge (\texttt{BO\_NHIEM} $3.5\times$, \texttt{DIEU\_DONG} $6.1\times$), and post-merger modular boundary hardening ($Q: 0.4854 \rightarrow 0.5463$; binary pre/post-July 2025 $Q: 0.4577 \rightarrow 0.5564$) with sharp Top-20 leadership turnover ($16/20 \rightarrow 7/20$). Quantitative political-sociology audits further uncover a $1,340\times$ Borgatti--Everett core--periphery density gradient (47-leader 29-Core at $77.71\%$ density vs.\ $0.058\%$ periphery), Weberian degree disassortativity ($r = -0.1982$ on pure dyads), Liaison-dominated Gould--Fernandez brokerage ($34.2\%$ of 206,526 open triads), dual-scale institutional mixing (Central Party openness $\text{EI}=+0.62$ vs.\ Central--Provincial stratification $\text{EI}=-0.44$ bridged by cadre circulation spanning $51.1\%$ of the 29-Core), and high-centrality disciplinary reach. Finally, our Dual-Backend (Neo4j/NetworkX) Hybrid GraphRAG engine with 17,847 vectors and dynamic bitemporal aliases lifts strict blind Recall@5 from $22.19\%$ (Vector-only RAG, $0\%$ guardrail abstention) to $92.19\%$ (Subgraph Recall $93.44\%$, P@5 $66.96\%$, MRR $0.813$, $98.1\%$ evidence coverage, $100.0\%$ adversarial abstention) on \texttt{ViGov-GraphRAG-200} and achieves $14/15$ historical tenure accuracy under both local \texttt{Qwen2.5-3B} ($1.1$\,s median) and \texttt{Qwen2.5-7B} ($5.3$\,s), served via a 4-tab WebGL/Rust WASM platform.
+\end{abstract}
+
+\keywords{Social Network Analysis, Temporal Network Evolution, Computational Political Sociology, Structural Holes, Knowledge Graph, Vietnamese Information Extraction, Null-Network Models, Hybrid GraphRAG, Small Language Models}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Public-administration networks combine relatively stable \emph{structural relations} (office incumbency, deputy hierarchies, term succession) documented in encyclopedic sources with dynamic \emph{operational relations} (directives, appointments, rotations, inspections, disciplinary actions) reported daily across fragmented news articles. Dense vector RAG \citep{lewis2020retrieval} retrieves isolated passages but cannot reconstruct multi-hop relational chains across intermediate officials or compute global topological invariants.
+
+Grounded strictly in observable public records---mainstream Vietnamese journalism and public office biographies---we investigate three research questions:
+\begin{enumerate}
+  \item \textbf{Longitudinal Dynamics and Political-Shock Adaptation:} How do network scale, governance event regimes (directives, appointments, transfers, disciplinary sanctions), leadership centrality trajectories, and community modularity evolve year-by-year and across institutional eras spanning the 2024 leadership transition and Vietnam's July 2025 administrative consolidations?
+  \item \textbf{Null-Controlled Topology and Sociological Governance Mechanisms:} Does triadic closure survive heavy-tailed degree controls and bipartite clique removal \citep{latapy2008basic}, and what do core--periphery density gradients \citep{borgatti2000models}, structural holes \citep{burt1992structural}, Gould--Fernandez brokerage \citep{gould1989structures}, Krackhardt E--I mixing \citep{krackhardt1988informal}, cadre circulation, and media-salience skew reveal about party--state coordination?
+  \item \textbf{Verifiable Multi-Hop GraphRAG under Compact SLMs:} How effectively can local Small Language Models ($\le 9$B parameters) answer entity, bitemporal, multi-hop, and global queries with high factual grounding when paired with deterministic graph routing and dynamic bitemporal alias resolution?
+\end{enumerate}
+
+Our contributions address methodological, empirical, and systems challenges across four pillars:
+\begin{itemize}
+  \item \textbf{Deduplicated 25,247-Article Corpus, Bitemporal Tenure Consolidation, and Ablated Vietnamese IE:} We assemble 25,247 cleaned articles (654,423 sentences, 2021--2026) using URL + RapidFuzz ($0.88$) deduplication and targeted gap-filling ($<5$ links). Component ablations and document-disjoint holdout tests demonstrate the necessity of our Wikipedia gazetteer ($+0.319$ \texttt{ORG} F1), cross-clause-guarded \texttt{Title-Chain} parser ($+0.266$ \texttt{GIU\_CHUC\_VU} F1), and selective VnCoreNLP routing (\texttt{PER} F1 $0.96$, \texttt{ORG} overlap/exact F1 $0.95/0.90$), while bitemporal valid-time consolidation (including self-promotion closure and interval intersection on leadership edges) preserves pre- and post-2025 administrative boundaries ($63 \rightarrow 34$ provinces).
+  \item \textbf{Audited Monopartite \texttt{:Person} Knowledge Graph:} After filtering private-sector homonym noise and resolving 476 duplicate profiles, we project multi-source records into the 6,401-node Giant Connected Component ($89.05\%$ of 7,188 cleaned candidates) and 29,685 typed edges (11 asymmetric directed, 6 symmetric undirected; 0 dangling/self-loop edges, and $0.0\%$ reverse-direction duplicates on all 10 non-succession directed predicates).
+  \item \textbf{Null-Controlled, Longitudinal Temporal, and Quantitative Sociological SNA:} Beyond exact all-pairs BFS ($L = 3.6923$) and dual Monte Carlo null models ($n_{\text{MC}} = 30$: $\sigma_{\text{DP}} = 6.57 \pm 0.17$; pure dyadic $\sigma_{\text{DP}} = 1.57 \pm 0.03 > 1$), we perform multi-era and annual temporal evolution tracking (2021--2026 turnover, event regimes, and leader trajectories) alongside formal sociological measurements---Borgatti--Everett core--periphery block density, Newman assortativity ($r = -0.1982$ pure dyadic), Burt structural holes, Gould--Fernandez brokerage across 206,526 open triads, Krackhardt E--I institutional mixing, cadre circulation, multiplexity, disciplinary footprint, and Goffman front-stage media-salience audits.
+  \item \textbf{Blind Multi-Benchmark Hybrid GraphRAG and WebGL/WASM Platform:} Evaluated via a leak-free blind harness separating strict Top-5 Recall from Subgraph Recall on \texttt{ViGov-GraphRAG-200} (160 in-scope + 40 adversarial queries), a 10-query multi-hop SLM benchmark, and a 15-query historical tenure probe comparing deterministic templates ($15/15$) against local \texttt{Qwen2.5-3B} ($14/15$, $1.1$\,s) and \texttt{Qwen2.5-7B} ($14/15$, $5.3$\,s), deployed in an offline-capable FastAPI + Graph Nexus 1.0 (WebGL/Rust WASM) system.
+\end{itemize}
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Complex Networks, Null Models, and Monopartite Projections.} Canonical small-world theory \citep{watts1998collective} compares empirical clustering $C$ and path length $L$ against Erd\H{o}s--R\'enyi (ER) random graphs \citep{erdos1960evolution} via the Humphries--Gurney index $\sigma$ \citep{humphries2008network}. However, two structural confounds inflate clustering in real socio-political projections: (i) heavy-tailed hubs increase random triangle counts relative to Poisson ER baselines, requiring Maslov--Sneppen degree-preserving rewiring \citep{maslov2002specificity}; and (ii) one-mode projections of bipartite actor--event or actor--organization graphs induce dense cliques \citep{latapy2008basic}. We control for both confounds via dual Monte Carlo null models and a 4-regime ablation down to pure dyadic edges, alongside PageRank \citep{page1999pagerank}, exact Brandes Betweenness \citep{freeman1977set,brandes2001faster}, Newman--Louvain modularity \citep{newman2006modularity,blondel2008fast}, and $k$-Core decomposition \citep{seidman1983network} over NetworkX \citep{hagberg2008exploring}.
+
+\textbf{Sociological Network Theory in Political and Bureaucratic Systems.} Topological metrics acquire substantive meaning only when anchored in social theory. Classic structural sociology contrasts Coleman's \emph{social closure} \citep{coleman1988social}---dense local triangles fostering collective consensus and accountability---with Granovetter's \emph{weak-tie bridging} \citep{granovetter1973strength} and Burt's \emph{structural holes} \citep{burt1992structural}, where low-constraint brokers span otherwise disconnected clusters. Within institutional hierarchies, Borgatti--Everett core--periphery models \citep{borgatti2000models} formalize elite cohesion versus peripheral sparsity; Newman's degree assortativity \citep{newman2002assortative} distinguishes egalitarian assortative social networks ($r > 0$) from hierarchical disassortative command networks ($r < 0$); Krackhardt's E--I index \citep{krackhardt1988informal} quantifies boundary homophily versus cross-unit integration; and Gould--Fernandez typology \citep{gould1989structures} separates internal Coordinators from cross-boundary Gatekeepers, Representatives, and Liaisons. We pair these instruments with neo-institutional organizational consolidation \citep{dimaggio1983iron} and Goffman's dramaturgical distinction between front-stage public performance and back-stage coordination \citep{goffman1959presentation} to interpret Vietnam's 2021--2026 administrative evolution.
+
+\textbf{Vietnamese Information Extraction and Reliability Auditing.} General Vietnamese NLP toolkits and benchmarks---including VnCoreNLP \citep{vu2018vncorenlp}, PhoBERT \citep{nguyen2020phobert}, Vietnamese domain NER \citep{truong2021covid19}, and zero-shot generalist NER such as GLiNER \citep{zaratiana2024gliner}---struggle with long appositive administrative titles and time-varying jurisdictions unless paired with domain gazetteers, bitemporal validity semantics \citep{snodgrass1995tsql2}, and ACE~2005-style \citep{doddington2004automatic} role constraints. To audit high-precision extractors where class skew ($>90\%$ positive labels) induces Cohen's $\kappa$ prevalence paradox, we report Wilson intervals \citep{wilson1927probable}, Gwet's AC1 \citep{gwet2008computing}, and PABAK.
+
+\textbf{GraphRAG and Small Language Models.} Dense vector RAG \citep{lewis2020retrieval,reimers2019sentence} lacks multi-hop relational traversal. Whereas Microsoft GraphRAG \citep{edge2024local} relies on large cloud LLMs for community summarization, we pair an audited monopartite property graph queried via Cypher \citep{francis2018cypher} and a 17,847-vector store with quantized local \texttt{Qwen2.5} SLMs ($\le 9$B) \citep{yang2024qwen25}, dynamic bitemporal alias resolution, deterministic career/temporal/event routers, and undirected-to-directed hop restoration.
+
+% ==============================================================================
+\section{Corpus Construction, Bitemporal Modeling, and Vietnamese IE}
+\label{sec:nlp}
+
+Figure~\ref{fig:architecture} illustrates our closed-loop pipeline from news and encyclopedic ingestion to bitemporal monopartite projection, null-controlled SNA, and Hybrid GraphRAG serving.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begingroup
+\setlength{\tabcolsep}{3.5pt}%
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabular}{@{}ccccc@{}}
+  \archbox{blue!55!black}{blue!5}{\textbf{1. Corpus \& Enrichment}\par 25,247 News Articles\par (654,423 sents, 2021--2026)\par 3,134 Wiki Pages + Gap Crawl}
+  & {\large $\longrightarrow$} &
+  \archbox{blue!55!black}{blue!5}{\textbf{2. Two-Speed Viet.\ IE}\par NFC + RapidFuzz ($0.88$)\par Gazetteer + VnCoreNLP\par Bitemporal \texttt{Title-Chain}}
+  & {\large $\longrightarrow$} &
+  \archbox{teal!60!black}{teal!6}{\textbf{3. Monopartite KG}\par 6,401 \texttt{:Person} (GCC)\par 29,685 edges (17 types)\par Neo4j 5.26 $\leftrightarrow$ NetworkX} \\
+  & & & {\large $\swarrow$} & {\large $\updownarrow$} \\
+  \archbox{orange!65!black}{orange!6}{\textbf{6. Graph Nexus App}\par FastAPI + WebGL/Rust WASM\par 4 Tabs: SNA, 360$^\circ$ Profile,\par Chatbot, Live Simulator}
+  & {\large $\longleftarrow$} &
+  \archbox{orange!65!black}{orange!6}{\textbf{5. 7-Mode GraphRAG}\par 17,847 MiniLM Vectors\par Dynamic Bitemporal Aliases\par \texttt{Qwen2.5-3B/7B} (\texttt{Q4\_K\_M})}
+  & {\large $\longleftarrow$} &
+  \archbox{teal!60!black}{teal!6}{\textbf{4. Exact \& Null SNA}\par 20.48M Pairs: $L=3.6923$\par $\sigma_{\text{ER}}=447.6$, $\sigma_{\text{DP}}=6.57$\par Pure Dyadic $\sigma_{\text{DP}}=1.57$}
+\end{tabular}%
+\endgroup
+}
+\caption{End-to-end architecture integrating the 25,247-article news corpus, Wikipedia/Wikidata identity backbone, bitemporal Vietnamese IE, monopartite \texttt{:Person} graph, null- and clique-controlled SNA, and \texttt{Qwen2.5} Hybrid GraphRAG.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{25,247-Article Corpus, Syndication Deduplication, and Enrichment Loop}
+After cleaning and two-stage deduplication (snapshot December 9, 2026), the corpus contains \textbf{25,247 political and domestic-affairs articles} yielding \textbf{654,423 sentences} published between August 31, 2021 and December 9, 2026 ($11,497$ articles or $45.5\%$ from 2026). By source stream, the Government Portal (\vn{Báo Chính phủ}, \texttt{baochinhphu.vn}) contributes $17,452$ main-stream plus $403$ targeted gap-filling articles ($17,855$ total, $70.7\%$), supplemented by \vn{Báo Mới} ($5,111$), \vn{VnExpress} ($1,101$), \vn{Thanh Niên} ($841$), and regional outlets ($339$).
+
+To prevent syndicated reposts from distorting edge weights, \texttt{preprocess/\allowbreak build\_\allowbreak corpus.py} and \texttt{extraction/\allowbreak textnorm.py} apply: (1) Unicode NFC composition and modern Vietnamese tone normalization (\vn{oà} $\rightarrow$ \vn{òa}, \vn{uỷ} $\rightarrow$ \vn{ủy}); (2) exact URL deduplication followed by normalized-title \texttt{RapidFuzz} deduplication at cutoff \textbf{$0.88$} within $\pm 1$-day windows, guarded by ordinal-number conflict checks (\texttt{\_has\_\allowbreak ordinal\_\allowbreak conflict}) so numbered sessions or decrees are never collapsed; and (3) abbreviation-protected sentence segmentation (\vn{TP.}, \vn{PGS.TS.}, \vn{QĐ-TTg.}). Entities with $<5$ extracted links trigger targeted search queries (\texttt{crawler/\allowbreak crawl\_\allowbreak targeted.py}) cross-referenced against 3,134 Wikipedia ``\vn{Thông tin viên chức}'' pages and Wikidata QIDs.
+
+\subsection{Two-Speed Hybrid IE and Bitemporal Administrative Merger Management}
+Our six-layer package (\texttt{vnpol\_ie/\allowbreak pipeline.py}) processes text in two modes: \texttt{fast} mode ($\sim 606$--$900$ sentences/s in pure Python) executes prefix-trie gazetteer matching, surname-pattern NER, cross-clause- and list-guarded appositive title-chain parsing (\texttt{extraction/\allowbreak title\_\allowbreak chain.py}, preventing title spillover across multi-official enumerations and province-suffix tokens), 12 passive/negation-aware syntactic relation rules (\texttt{extraction/\allowbreak relations.py}), and \texttt{underthesea}-assisted event-argument chunking (\texttt{extraction/\allowbreak event\_\allowbreak extractor.py}); \texttt{selective} mode routes structurally ambiguous sentences through batched VnCoreNLP (\texttt{wseg, pos, ner}) \citep{vu2018vncorenlp} before relation pairing. Historical figures (\vn{Hồ Chí Minh}, \vn{Võ Nguyên Giáp}), foreign leaders, private-sector commercial companies (\vn{Công ty TNHH} / private LLCs), and anonymized legal initials (\vn{Nguyễn Văn A.}) are filtered out.
+
+\textbf{Bitemporal Handling of 2025 Administrative Mergers.} Vietnam enacted major institutional consolidations in 2025, including 24 central ministry/committee mergers (Resolution \texttt{176/2025/QH15}, effective January--March 2025; \texttt{config/\allowbreak org\_\allowbreak mergers\_2025.json}) and the consolidation of 63 provinces/municipalities into 34 provincial units (Resolution \texttt{202/2025/QH15}, effective July 1, 2025; \texttt{config/\allowbreak provinces\_2025.json}). Overwriting historical jurisdictions with post-merger names would corrupt pre-2025 career records. We therefore enforce four bitemporal invariants in \texttt{consolidate\_\allowbreak positions()} and graph projection (\texttt{graph/\allowbreak build\_graph.py}, audited across 151 closed tenures in \texttt{data/eval/\allowbreak position\_\allowbreak closures\_\allowbreak audit.csv}):
+\begin{enumerate}
+  \item \textbf{Observation Time ($t_{\text{pub}}$) vs.\ Valid Time ($[t_v^s, t_v^e]$):} A news mention at publication date $t_{\text{pub}}$ is treated as a point observation rather than an unbounded incumbency; honorifics ``\vn{nguyên}'' (former) bound $t_v^e \le t_{\text{pub}}$ (\texttt{current=False}), and news office assertions are re-verified against their verbatim source clause to prevent appositive cross-attachment.
+  \item \textbf{Automatic Single-Seat \& Self-Promotion Closure:} Open single-seat tenures (\texttt{--nay}) close automatically when a successor assumes the same \texttt{(role, org\_id)} $\ge 30$ days later (112 closures), upon an explicit exit event (\texttt{MIEN\_NHIEM}, \texttt{DIEU\_DONG}, \texttt{KY\_LUAT}; 18 closures), upon internal self-promotion from Deputy to Agency Head at the same organ (17 closures, e.g., closing Deputy Minister tenures upon appointment as Minister), or upon single-article conflict with a verified Wikipedia incumbent (4 closures). For multi-seat offices, \texttt{find\_\allowbreak tenure\_\allowbreak overlap} requires $\ge 30$ days of strict overlap.
+  \item \textbf{Leadership Interval Intersection:} Structural hierarchy edges (\texttt{LANH\_DAO\_TRUC\_TIEP}, \texttt{CAP\_PHO}) intersect the subordinate's term with the superior's actual office interval $[t_v^s, t_v^e]$, eliminating premature start-date inheritance (e.g., scoping \vn{Tô Lâm} $\rightarrow$ \vn{Trần Hồng Hà} to \texttt{2024-08-03}--\texttt{2026-01-22} rather than 2011).
+  \item \textbf{Historical Jurisdiction Preservation:} Career timelines (\texttt{danh\_\allowbreak sach\_\allowbreak chuc\_vu}) preserve verbatim pre-merger province and ministry names paired with closed intervals (e.g., retaining \vn{Long An} for 2020--2025 tenures prior to its July 2025 merger into \vn{Tây Ninh}), while merger tables resolve post-effective-date aliases dynamically at query time.
+\end{enumerate}
+
+% ==============================================================================
+\section{Monopartite Person Knowledge Graph and Vertex Accounting}
+\label{sec:graph}
+
+\subsection{Monopartite Projection and Exact Vertex Accounting}
+In an initial 4-label multipartite prototype built on an earlier 16,757-article snapshot (\texttt{report/stats.md}: 10,222 nodes comprising 6,413 \texttt{Person}, 2,053 \texttt{ChucVu}, 1,692 \texttt{Organization}, and 64 \texttt{Province} vertices), organizational super-nodes such as ``\vn{Chính phủ}'' distorted path metrics while leaving 3,668 isolated vertices ($64.0\%$ GCC). We instead project all institutional, positional, event, and locality records into a 1-mode \textbf{monopartite \texttt{:Person} property graph} $G = (V, E_{\text{dir}} \cup E_{\text{sym}})$.
+
+\textbf{Origin of the 6,401 Vertices.} Expanding the corpus to 25,247 articles, filtering private-sector commercial entities (\vn{Công ty TNHH}), and resolving 476 duplicate split profiles yields a cleaned candidate pool of \textbf{7,188 \texttt{:Person} profiles}. To ensure topological validity without isolated artifacts, \texttt{graph/\allowbreak build\_graph.py} extracts the Giant Connected Component, pruning \textbf{787 isolated nodes and 2--3-node micro-islands} ($7,188 - 787 = \mathbf{6,401}$, retaining \textbf{$89.05\%$} of all cleaned candidates and $100\%$ connectivity within the retained graph). All 6,401 retained vertices carry \texttt{verification\_status = linked}, consisting of \textbf{1,029 Wikipedia-anchored profiles} (\texttt{per:...}) and \textbf{5,372 news-corroborated officials} (\texttt{per:news:...}, disambiguated via agency--province context).
+
+\begin{table}[!htbp]
+\centering
+\caption{Distribution of all 29,685 \texttt{(:Person)-[r]-\allowbreak (:Person)} edges across 4 semantic groups and 17 active relation types (\emph{Asym.}: directed \texttt{src $\rightarrow$ dst}, 8,188 edges; \emph{Sym.}: undirected \texttt{src $\leftrightarrow$ dst}, 21,497 edges).}
+\label{tab:edge_schema}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}llcrrcY@{}}
+\toprule
+\textbf{Edge Group} & \textbf{Relation Type} & \textbf{Dir.} & \textbf{Edges} & \textbf{Share} & \textbf{Recip.} & \textbf{Semantics \& Key Edge Properties} \\
+\midrule
+\multirow{10}{*}{\shortstack[l]{Event\\(\texttt{SU\_KIEN})\\20,579 (69.32\%)}}
+  & \texttt{THAM\_DU\_CUNG}       & Sym.  & 16,943 & 57.08\% & 0.0\% & Co-attendance in news event (\texttt{date}, \texttt{evidence}) \\
+  & \texttt{BO\_NHIEM}           & Asym. &  1,063 &  3.58\% & 0.0\% & Appointing authority $\rightarrow$ appointee (\texttt{legal\_doc}, \texttt{role}) \\
+  & \texttt{CHI\_DAO}            & Asym. &    811 &  2.73\% & 0.0\% & Executive directive (\texttt{action\_content}, \texttt{deadline}) \\
+  & \texttt{BAO\_CAO\_DE\_XUAT}  & Asym. &    466 &  1.57\% & 0.0\% & Upward reporting / proposal (\texttt{action\_content}) \\
+  & \texttt{DIEU\_DONG}          & Asym. &    424 &  1.43\% & 0.0\% & Personnel transfer / rotation (\texttt{role}, \texttt{legal\_doc}) \\
+  & \texttt{KY\_LUAT}            & Asym. &    288 &  0.97\% & 0.0\% & Disciplinary decision (\texttt{penalty\_form}, \texttt{violation\_reason}) \\
+  & \texttt{CHU\_TRI}            & Asym. &    277 &  0.93\% & 0.0\% & Chairing session with unit heads (\texttt{action\_content}) \\
+  & \texttt{MIEN\_NHIEM}         & Asym. &    128 &  0.43\% & 0.0\% & Dismissal / relief of duty (\texttt{role}, \texttt{legal\_doc}) \\
+  & \texttt{TIEP\_GAP\_MAT}      & Sym.  &    118 &  0.40\% & 0.0\% & Bilateral meeting / reception (\texttt{date}, \texttt{evidence}) \\
+  & \texttt{KIEM\_TRA}           & Asym. &     61 &  0.21\% & 0.0\% & Inspection / supervision (\texttt{org\_name}, \texttt{evidence}) \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Position\\(\texttt{CHUC\_VU})\\7,040 (23.72\%)}}
+  & \texttt{LANH\_DAO\_TRUC\_TIEP} & Asym. & 2,659 &  8.96\% & 0.0\% & Direct superior $\rightarrow$ subordinate (interval-intersected) \\
+  & \texttt{CUNG\_CHUC\_VU}        & Sym.  & 2,370 &  7.98\% & 0.0\% & Overlapping multi-seat office peers ($\ge 30$\,d, \texttt{org\_name}) \\
+  & \texttt{KE\_NHIEM}            & Asym. & 1,038 &  3.50\% & 2.5\% & Successor $\rightarrow$ predecessor (13 multi-office swap pairs) \\
+  & \texttt{CAP\_PHO}             & Asym. &   973 &  3.28\% & 0.0\% & Deputy $\rightarrow$ agency head (\texttt{role}, interval-intersected) \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Agency (\texttt{CO\_QUAN})\\2,023 (6.81\%)}}
+  & \texttt{CUNG\_CO\_QUAN}        & Sym.  & 1,299 &  4.38\% & 0.0\% & Shared agency tenure ($\ge 30$\,d, \texttt{org\_name}, \texttt{start}, \texttt{end}) \\
+  & \texttt{PHOI\_HOP}            & Sym.  &   724 &  2.44\% & 0.0\% & Inter-agency coordination (\texttt{org\_name}, \texttt{evidence}) \\
+\midrule
+Locality (\texttt{DIA\_PHUONG})
+  & \texttt{CUNG\_DIA\_PHUONG}    & Sym.  &     43 &  0.14\% & 0.0\% & Shared provincial jurisdiction (\texttt{province}) \\
+\midrule
+\textbf{Total} & \textbf{11 Asym. / 6 Sym.} & --- & \textbf{29,685} & \textbf{100.0\%} & --- & \textbf{6,401-node GCC (26,146 simple undirected edges)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Directionality Audit, Rank-Hierarchy Pruning, and Structural Integrity}
+Table~\ref{tab:edge_schema} summarizes all \textbf{29,685 typed edges} (collapsing parallel multi-edges into \textbf{26,146 simple undirected edges} $G_u = (V, E_u)$, $\langle k \rangle = 8.169$). Applying rank-hierarchy constraints and asymmetric reciprocity resolution in \texttt{build\_graph.py} eliminates all inverted directives/appointments and resolves bidirectional conflicts across every command and hierarchical predicate: semantic role-swap auditing (\texttt{report/\allowbreak edge\_\allowbreak direction\_\allowbreak audit.md}) confirms \textbf{0.0\%} reverse duplicates across all 21,497 symmetric edges and \textbf{0.0\%} reciprocity across all 10 non-succession directed predicates, retaining only 13 legitimate multi-office reciprocal swaps on \texttt{KE\_NHIEM} ($2.5\%$). Structural validation (\texttt{graph/\allowbreak validate\_graph.py}) verifies \textbf{0 dangling endpoints}, \textbf{0 self-loops}, and \textbf{0 overlapping \texttt{KE\_NHIEM}/\texttt{CUNG\_CHUC\_VU} conflicts}.
+
+% ==============================================================================
+\section{Social Network Analysis, Temporal Evolution, and Sociological Interpretation}
+\label{sec:sna}
+
+\subsection{Exact 20.48M-Pair Distance Profile and Dual Monte Carlo Null Models}
+Exhaustive chunked CSR sparse-matrix BFS across all $\binom{6,401}{2} = \mathbf{20,483,200}$ unordered pairs on $G_u$ yields $0$ disconnected pairs, exact mean path length \textbf{$L = 3.6923$}, median $4$ hops, and diameter $D = 11$: $1,308,686$ pairs ($6.39\%$) lie within $1$--$2$ hops, $15,725,127$ ($76.77\%$) lie at $3$--$4$ hops (\textbf{$83.16\%$ within $\le 4$ hops}), and $3,449,387$ ($16.84\%$) require $\ge 5$ hops (only $0.06\%$ at $\ge 8$ hops).
+
+\textbf{Separating Hub Heterogeneity from Genuine Triadic Closure.} Against the theoretical ER baseline ($L_{\text{rand}} \approx \ln N / \ln \langle k \rangle = 4.1727$, $C_{\text{rand}} \approx \langle k \rangle / N = 0.00128$), observed clustering $C = 0.5055$ (transitivity $T = 0.0862$) yields $\sigma_{\text{ER,theory}} = (C/C_{\text{rand}})/(L/L_{\text{rand}}) = \mathbf{447.61}$. Because $G_u$ has a heavy-tailed degree sequence (max degree $942$), Poisson ER graphs underestimate random triangle formation induced purely by hubs. We therefore execute $n_{\text{MC}} = 30$ independent Monte Carlo realizations (fixed seeds $1000$--$1029$ and $2000$--$2029$, evaluating exact all-pairs $L$ and $C$ on each realization's GCC) under two null models (Table~\ref{tab:null_models}, Figure~\ref{fig:small_world}):
+\begin{enumerate}
+  \item \textbf{Erd\H{o}s--R\'enyi $G(N, M)$ ($N=6,401, M=26,146$):} Produces GCC coverage $99.98\% \pm 0.02\%$, $L_{\text{ER}} = 4.4134 \pm 0.0019$, and $C_{\text{ER}} = 0.00130 \pm 0.00015$, confirming $\sigma_{\text{ER,MC}} = \mathbf{471.56 \pm 55.12}$.
+  \item \textbf{Degree-Preserving Maslov--Sneppen Rewiring \citep{maslov2002specificity}:} Applies $2M = 52,292$ double-edge swaps per trial while preserving every vertex's exact degree $k_u$ ($99.95\% \pm 0.03\%$ GCC). Hub heterogeneity alone compresses random path length to $L_{\text{DP}} = 3.3616 \pm 0.0061$ and raises baseline clustering $54.0\times$ to $C_{\text{DP}} = 0.07011 \pm 0.00186$. Crucially, observed clustering ($0.5055$) remains \textbf{$7.21\times$ higher than degree-preserving expectation} ($>234$ SDs above $C_{\text{DP}}$, $\lambda_{\text{DP}} = 1.098$), yielding \textbf{$\sigma_{\text{DP}} = 6.57 \pm 0.17 \gg 1$}.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Monte Carlo null-network comparison ($n_{\text{MC}} = 30$, mean $\pm$ SD evaluated on each realization's GCC) separating hub-driven clustering from genuine institutional triadic closure.}
+\label{tab:null_models}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Network / Null Model} & \textbf{GCC Coverage (\%)} & \textbf{Exact $L_{\text{GCC}}$} & \textbf{Clustering $C_{\text{GCC}}$} & \textbf{Transitivity $T$} & \textbf{Small-Worldness $\sigma$} \\
+\midrule
+Observed \texttt{:Person} Graph ($G_u$) & $100.00\%$ & $\mathbf{3.6923}$ & $\mathbf{0.5055}$ & $0.0862$ & --- \\
+Erd\H{o}s--R\'enyi Theory $G(N,p)$      & ---        & $4.1727$          & $0.00128$         & ---      & $\mathbf{447.61}$ \\
+Erd\H{o}s--R\'enyi MC $G(N,M)$ ($n=30$) & $99.98 \pm 0.02\%$ & $4.4134 \pm 0.0019$ & $0.00130 \pm 0.00015$ & $0.00130 \pm 0.00013$ & $\mathbf{471.56 \pm 55.12}$ \\
+Maslov--Sneppen Degree-Pres.\ ($n=30$)  & $99.95 \pm 0.03\%$ & $3.3616 \pm 0.0061$ & $0.07011 \pm 0.00186$ & $0.02576 \pm 0.00062$ & $\mathbf{6.57 \pm 0.17}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/sna_small_world_en.png}
+  \caption{Dual null-model small-world verification ($N = 6,401$, $n_{\text{MC}}=30$): exact path length $L$ (left), log-scale clustering $C$ showing $7.21\times$ excess even over Maslov--Sneppen degree-preserving rewiring (center), and $\sigma_{\text{ER}}$ vs.\ degree-controlled $\sigma_{\text{DP}} = 6.57 \pm 0.17 \gg 1$ (right).}
+  \label{fig:small_world}
+\end{figure}
+
+\subsection{Four-Regime Clique-Projection Audit}
+One-mode projections of bipartite actor--event and actor--affiliation graphs mechanically inject triangles through projected cliques \citep{latapy2008basic}. To separate genuine dyadic triadic closure from both co-attendance (\texttt{THAM\_DU\_CUNG}: $57.08\%$) and shared-affiliation cliques (\texttt{CUNG\_CHUC\_VU}, \texttt{CUNG\_CO\_QUAN}, \texttt{CUNG\_DIA\_PHUONG}), we evaluate \emph{both} $\sigma_{\text{ER}}$ and Maslov--Sneppen $\sigma_{\text{DP}}$ across four nested edge regimes (Table~\ref{tab:edge_sensitivity}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Four-regime topological sensitivity analysis controlling for both co-attendance (Regime~B) and \emph{all} bipartite-to-monopartite clique projections (Regime~C: pure dyadic interactions only), reporting both ER and Maslov--Sneppen $\sigma_{\text{DP}}$.}
+\label{tab:edge_sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Graph Regime} & \textbf{Typed $E$} & \textbf{Simple $M$} & \textbf{GCC (\%)} & \textbf{$L_{\text{GCC}}$} & \textbf{$C_{\text{GCC}}$} & \textbf{$\sigma_{\text{ER}}$} & \textbf{$\sigma_{\text{DP}}$} & \textbf{Mod.\ $Q$} & \textbf{$k_{\max}$} & \textbf{PR $\rho$ (Top-20)} \\
+\midrule
+A. Structural Only (no \texttt{SU\_KIEN}) & 9,106 & 7,898 & 1,677 (26.2\%) & 3.853 & 0.5215 & 85.99 & \textbf{8.51 $\pm$ 0.33} & 0.5810 & 14 & 0.612 (10/20) \\
+B. Substantive (w/o \texttt{THAM\_DU\_CUNG}) & 12,742 & 10,067 & 2,194 (34.3\%) & 3.412 & 0.4376 & 109.33 & \textbf{4.71 $\pm$ 0.17} & 0.4639 & 19 & 0.615 (16/20) \\
+C. \textbf{Pure Dyadic (no Clique Proj.)} & 9,030 & 6,661 & 1,696 (26.5\%) & 3.060 & \textbf{0.2837} & 72.39 & \textbf{1.57 $\pm$ 0.03} & 0.4100 & 19 & 0.511 (15/20) \\
+D. Full Graph (All 17 Relations) & 29,685 & 26,146 & \textbf{6,401 (100\%)} & 3.692 & 0.5055 & 447.61 & \textbf{6.57 $\pm$ 0.17} & 0.4728 & 29 & 1.000 (20/20) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:edge_sensitivity} cleanly decomposes the full graph's apparent small-worldness ($\sigma_{\text{ER}} = 447.61$) into three distinct mechanisms: (1) heavy-tailed degree heterogeneity ($\sim 68\times$: $\sigma_{\text{ER}} = 447.61 \rightarrow \sigma_{\text{DP}} = 6.57$), (2) bipartite clique projections ($\sim 4.2\times$: removing \texttt{THAM\_DU\_CUNG} lowers $\sigma_{\text{DP}}$ to $4.71$, and removing \emph{all} four clique-projected predicates in Regime~C lowers $C_{\text{GCC}}$ to $0.2837$ and $\sigma_{\text{DP}}$ to $1.57$), and (3) \textbf{genuine residual dyadic triadic closure}: even on pure person-to-person dyadic interactions with exact degree control, \textbf{$\sigma_{\text{DP}} = 1.57 \pm 0.03 > 1$} ($>19$ SDs above $1.0$), preserving 15 of the Top-20 PageRank leaders. Rather than inventing triadic closure, \texttt{THAM\_DU\_CUNG} connects $4,207$ regional and departmental officials lacking formal decree records into the main component (expanding $N_{\text{GCC}}$ from $2,194$ to $6,401$).
+
+\subsection{Longitudinal Temporal Network Evolution (2021--2026)}
+\label{sec:temporal}
+Static cumulative aggregation obscures how political networks absorb leadership transitions and organizational shocks. Exploiting our bitemporal tenure intervals and per-event ISO timestamps (\texttt{stats/\allowbreak sociological\_temporal\_analysis.py}), we track the network across \textbf{four institutional eras} (active bitemporal graphs, Table~\ref{tab:temporal_slices}) and \textbf{five press-active annual snapshots} (2022--2026 events-only graphs, Figure~\ref{fig:temporal_evolution}):
+
+\begin{table}[!htbp]
+\centering
+\caption{Longitudinal evolution across four Vietnamese institutional eras (active bitemporal graphs) and the binary Pre- vs.\ Post-July 1, 2025 Merger cut, reporting scale, exact $L_{\text{GCC}}$, clustering $C$, modularity $Q$, max $k$-core, and Newman degree assortativity $r$.}
+\label{tab:temporal_slices}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrl@{}}
+\toprule
+\textbf{Institutional Era / Cut} & \textbf{Active $N$} & \textbf{Simple $M$} & \textbf{GCC (\%)} & \textbf{$L_{\text{GCC}}$} & \textbf{$C_{\text{GCC}}$} & \textbf{Comms ($Q$)} & \textbf{$k_{\max}$} & \textbf{Assort.\ $r$} & \textbf{Top-3 Media-Observed PageRank} \\
+\midrule
+E1: 13th Cong.\ (2021--2023)     & 2,494 &  8,235 & 98.3\% & 3.473 & 0.4069 & 38 (0.4854) & 21 & $-0.1196$ & \vn{P.M. Chính, V.Đ. Huệ, N.P. Trọng} \\
+E2: Transition Wave (2024)       & 1,704 &  6,197 & 96.0\% & 3.402 & 0.4114 & 24 (0.4732) & 19 & $\mathbf{-0.1368}$ & \vn{P.M. Chính, T.T. Mẫn, V.Đ. Huệ} \\
+E3: Pre-Merger Prep (H1 2025)    & 1,541 &  5,206 & 94.8\% & 3.585 & 0.3710 & 33 (0.5051) & 17 & $-0.0933$ & \vn{P.M. Chính, T.T. Mẫn, Tô Lâm} \\
+E4: Post-Merger (H2 2025--2026)  & 5,093 & 18,379 & 96.7\% & 4.032 & \textbf{0.5101} & 48 (\textbf{0.5463}) & 25 & $-0.0444$ & \vn{L.M. Hưng, P.M. Chính, Tô Lâm} \\
+\midrule
+Binary Pre-Merger (21-08--25-06) & 3,209 & 11,950 & 98.3\% & 3.331 & 0.4315 & 29 (0.4577) & 21 & $-0.1283$ & \vn{P.M. Chính, V.Đ. Huệ, Tô Lâm} \\
+Binary Post-Merger (25-07--26-12)& 5,024 & 16,873 & 97.7\% & 4.147 & 0.5097 & 43 (\textbf{0.5564}) & 20 & $-0.0451$ & \vn{P.M. Chính, L.M. Hưng, Tô Lâm} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/sna_temporal_evolution_en.png}
+  \caption{Longitudinal temporal evolution (2021--2026): (A) annual dated governance event regimes capturing the 2024 disciplinary/dismissal peak, 2025 appointment/transfer restructuring surge, and 2026 horizontal coordination boom; (B) 4-era modularity $Q$ and clustering $C$ surge post-July 2025; and (C) annual events-only PageRank rank trajectories of six key leaders mirroring real succession.}
+  \label{fig:temporal_evolution}
+\end{figure}
+
+\textbf{Three Distinct Governance Regimes and Turnover Dynamics.} Disaggregating dated events year-by-year (Figure~\ref{fig:temporal_evolution}A) reveals clear structural regime shifts tightly synchronized with political milestones:
+\begin{enumerate}
+  \item \emph{2024 Leadership Transition \& Anti-Corruption Peak (E2):} Relative to 2023, dismissals (\texttt{MIEN\_NHIEM}) quadruple ($11 \rightarrow 47$, $+327\%$), disciplinary sanctions (\texttt{KY\_LUAT}) peak at $150$ ($+79\%$), office successions (\texttt{KE\_NHIEM}) nearly triple ($83 \rightarrow 221$), and executive directives (\texttt{CHI\_DAO}) rise $+76\%$ ($366 \rightarrow 644$). Topologically, community modularity dips to its four-era minimum ($Q = 0.4732$) while degree disassortativity sharpens to its strongest negative level ($r = -0.1368$), reflecting centralized emergency steering across sectoral lines.
+  \item \emph{2025 Resolution 18-NQ/TW Restructuring \& July 1 Mergers (E3--E4):} As national bandwidth pivots from disciplinary purges (\texttt{KY\_LUAT} drops to $29$) toward executing Vietnam's historic ministerial consolidation (February 2025) and provincial consolidation ($63 \rightarrow 34$, July 1, 2025), formal appointments (\texttt{BO\_NHIEM}) surge $3.5\times$ ($190 \rightarrow 669$), cadre transfers (\texttt{DIEU\_DONG}) jump $6.1\times$ ($45 \rightarrow 276$), successions peak at $334$, and directives reach $940$.
+  \item \emph{2026 14th Congress \& Post-Merger Operational Consolidation (E4):} Active participation expands sharply to $5,093$ officials ($4,248$ in events-only 2026), clustering increases ($0.3710 \rightarrow 0.5101$), and modularity rises to $Q = 0.5463$ ($Q = 0.6354$ events-only; $+0.0987$ across the binary July 1 cut, $0.4577 \rightarrow 0.5564$). Concurrently, horizontal and bottom-up operational workflows explode---\texttt{PHOI\_HOP} climbs $5.3\times$ over 2022 ($123 \rightarrow 651$) and \texttt{BAO\_CAO\_DE\_XUAT} rises $4.1\times$ ($176 \rightarrow 729$)---signaling intensive inter-unit synchronization inside the newly consolidated apparatus.
+\end{enumerate}
+
+\textbf{Persistence, Turnover, and Individual Centrality Trajectories.} Across consecutive events-only years, year-over-year node Jaccard persistence remains moderate ($0.207$--$0.262$) and edge Jaccard stays highly dynamic ($0.039$--$0.066$) because daily news ties turn over continuously around a stable institutional backbone. Crucially, however, \textbf{Top-20 PageRank leadership retention drops precipitously} from $16/20$ during $2023 \rightarrow 2024$ (Spearman $\rho = 0.421$ on shared nodes) to \textbf{$9/20$ during $2024 \rightarrow 2025$} ($\rho = 0.341$) and \textbf{$7/20$ during $2025 \rightarrow 2026$} ($8/20$ across E3 $\rightarrow$ E4), quantitatively capturing generational cabinet renewal. Individual events-only rank trajectories (Figure~\ref{fig:temporal_evolution}C) track institutional transitions directly: \vn{Trần Thanh Mẫn} climbs from \#20 (2022) and \#16 (2023) to \#2 (2024, elected National Assembly Chairman); \vn{Lương Tam Quang} jumps from \#83 (2023) to \#8 (2024, appointed Minister of Public Security); \vn{Lê Minh Hưng} rises from \#15 (2024) to \#3 (2025, heading Central Organization restructuring) and \#1 (2026, Prime Minister); \vn{Tô Lâm} stabilizes at \#2--\#3 from 2024 onward; while \vn{Nguyễn Phú Trọng} and \vn{Vương Đình Huệ} exit the active top ranks after mid-2024.
+
+\subsection{Centrality, Louvain Communities, and the 29-Core}
+Table~\ref{tab:top_leaders} and Figure~\ref{fig:rankings_deg} report cumulative 2021--2026 weighted undirected PageRank ($\alpha = 0.85$), exact Brandes Betweenness, and asymmetric Out/In-Degrees. \vn{Phạm Minh Chính} leads cumulative PageRank ($0.02964$, degree $942$) and Betweenness ($0.25043$), followed by \vn{Lê Minh Hưng} ($0.01611$, degree $451$), \vn{Tô Lâm} ($0.01558$, Betweenness $0.10923$, degree $608$), and \vn{Trần Thanh Mẫn} ($0.01139$, degree $505$), with marked directive Out/In asymmetry ($733/144$, $431/100$, and $567/59$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Top 10 officials by cumulative 2021--2026 media-observed weighted PageRank ($\alpha = 0.85$), exact Brandes Betweenness, and asymmetric degrees.}
+\label{tab:top_leaders}
+\footnotesize
+\begin{tabular}{@{}clrrrrrcl@{}}
+\toprule
+\textbf{Rank} & \textbf{Official (\texttt{:Person})} & \textbf{PageRank} & \textbf{Betweenness} & \textbf{Deg.} & \textbf{Out} & \textbf{In} & \textbf{$k$-Core} & \textbf{Comm.} \\
+\midrule
+1 & \vn{Phạm Minh Chính} & \textbf{0.02964} & \textbf{0.25043} & \textbf{942} & \textbf{733} & \textbf{144} & 29 & C4 \\
+2 & \vn{Lê Minh Hưng} & 0.01611 & 0.08817 & 451 & 431 & 100 & 29 & C1 \\
+3 & \vn{Tô Lâm} & 0.01558 & 0.10923 & 608 & 567 & 59 & 29 & C1 \\
+4 & \vn{Trần Thanh Mẫn} & 0.01139 & 0.08069 & 505 & 303 & 81 & 29 & C0 \\
+5 & \vn{Trần Hồng Hà} & 0.00796 & 0.03509 & 253 & 105 & 24 & 29 & C4 \\
+6 & \vn{Trần Cẩm Tú} & 0.00672 & 0.04987 & 333 & 100 & 10 & 29 & C0 \\
+7 & \vn{Vương Đình Huệ} & 0.00634 & 0.04842 & 354 & 288 & 64 & 29 & C0 \\
+8 & \vn{Trần Lưu Quang} & 0.00622 & 0.04108 & 283 & 86 & 40 & 29 & C4 \\
+9 & \vn{Nguyễn Phú Trọng} & 0.00612 & 0.04904 & 438 & 227 & 9 & 29 & C3 \\
+10 & \vn{Nguyễn Văn Thắng} & 0.00523 & 0.01503 & 179 & 33 & 48 & 29 & C4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/sna_top_rankings_en.png}
+    \caption{Top 10 actors by PageRank ($\alpha=0.85$), exact Brandes Betweenness, Out-Degree, and In-Degree.}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/sna_degree_distribution_en.png}
+    \caption{Heavy-tailed log--log degree distributions (left) and edge counts across all 17 relation types (right).}
+  \end{subfigure}
+  \caption{Media-observed centrality rankings and degree/relation distributions across the 6,401-node \texttt{:Person} network.}
+  \label{fig:rankings_deg}
+\end{figure}
+
+Weighted Louvain clustering ($\gamma_{\text{res}} = 1.0$) identifies \textbf{55 communities} ($Q = 0.4728$; auto-labeled from top-30 PageRank sector shares $\ge 35\%$), separating central legislative/Party/executive/defense/security blocs (C0: $634$, C1: $618$, C2: $453$, C3: $429$, C4: $424$) from regional clusters led by Ho Chi Minh City (C5: $388$), Hanoi (C6: $288$), diplomacy/line ministries (C7: $260$), \vn{Đồng Tháp}--\vn{Tây Ninh} (C8: $255$), and \vn{Cà Mau}--\vn{Cần Thơ} (C9: $236$) (Figure~\ref{fig:comm_kcore}). Recursive $k$-Core peeling isolates an innermost \textbf{$29$-Core of 47 national leaders} sharing \textbf{$840 / 1,081$ internal links ($77.71\%$ density)}, mean internal distance $1.22$ hops, and diameter $2$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/sna_communities_kcore_en.png}
+  \caption{Top 10 Louvain communities ($Q = 0.4728$, left) and $k$-Core shell distribution peaking at the 47-leader $29$-Core ($77.71\%$ internal density, right).}
+  \label{fig:comm_kcore}
+\end{figure}
+
+\subsection{Quantitative Sociological and Institutional Interpretation}
+\label{sec:sociology}
+To translate topological statistics into substantive political sociology, we compute five formal social-network instruments on the 6,401-node graph and the 2,370-official institutionally attributed subgraph (14,518 attributed edges, covering $100\%$ of the 29-Core and Top-100 PageRank leaders; Table~\ref{tab:sociological_metrics} and Figure~\ref{fig:sociological_structure}):
+
+\begin{table}[!htbp]
+\centering
+\caption{Borgatti--Everett 3-tier Core--Periphery stratification, Burt structural-hole autonomy (full 6,401-node graph), and Krackhardt E--I institutional mixing across five state spheres (2,370 attributed officials; 14,518 attributed edges).}
+\label{tab:sociological_metrics}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr|lrrr@{}}
+\toprule
+\multicolumn{7}{c|}{\textbf{A. Core--Periphery Stratification \& Structural Holes ($N=6,401$)}} & \multicolumn{4}{c}{\textbf{B. Institutional Sphere Mixing (5 Spheres)}} \\
+\cmidrule(r){1-7}\cmidrule(l){8-11}
+\textbf{Structural Tier} & \textbf{Nodes (\%)} & \textbf{Mean $k$} & \textbf{PR Share} & \textbf{Intra-Dens.} & \textbf{Eff.\ Size} & \textbf{Constr.\ (med)} & \textbf{Institutional Sphere} & \textbf{Nodes} & \textbf{Ext./Int.\ $E$} & \textbf{Krack.\ E--I} \\
+\midrule
+Inner Core ($k = 29$) & 47 (0.73\%) & 192.0 & 21.62\% & \textbf{77.71\%} & 173.73 & \textbf{0.0155} & Central Party & 256 & 3,596 / 839 & \textbf{$+0.6216$} \\
+Semi-Periphery ($10$--$28$) & 293 (4.58\%) & 41.1 & 20.19\% & 4.66\% & 33.36 & 0.0460 & Defense \& Security & 273 & 1,612 / 553 & $+0.4891$ \\
+Periphery ($k \le 9$) & 6,061 (94.69\%) & 5.2 & 58.19\% & \textbf{0.058\%} & 3.23 & \textbf{0.3958} & Legislative \& State & 245 & 2,688 / 977 & $+0.4668$ \\
+\cmidrule(r){1-7}
+\multicolumn{7}{l|}{\emph{Cross-tier densities:} Core--Semi $19.45\%$ ($2,679$ $E$); Core--Periph $1.64\%$ ($4,665$ $E$, $17.8\%$ share).} & Central Government & 348 & 3,702 / 1,447 & $+0.4379$ \\
+\multicolumn{7}{l|}{\emph{Newman Degree Assortativity $r$:} Full $-0.0792$; Subst.\ $-0.0974$; \textbf{Pure Dyadic $-0.1982$}.} & Provincial / Local & 1,248 & 3,992 / 2,907 & \textbf{$+0.1573$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/sna_sociological_structure_en.png}
+  \caption{Quantitative political-sociology structure: (A) row-normalized institutional sphere mixing matrix annotated with Krackhardt E--I indices (highlighting Central Party openness $+0.62$ vs.\ Provincial internal clustering $42.1\%$); (B) Borgatti--Everett $1,340\times$ core--periphery density gradient paired with median Burt Constraint; and (C) Gould--Fernandez brokerage breakdown across 206,526 open directed triads with Central--Provincial cadre circulation rates.}
+  \label{fig:sociological_structure}
+\end{figure}
+
+\textbf{1. Core--Periphery Elite Cohesion and Democratic-Centralist Interlocking.} Partitioning $G_u$ into a Borgatti--Everett three-tier block model \citep{borgatti2000models} reveals an extraordinary \textbf{$1,340\times$ intra-tier density gradient}: the $47$-leader Inner Core ($k=29$, just $0.73\%$ of all vertices) concentrates $21.62\%$ of total network PageRank with $77.71\%$ internal density ($840/1,081$ possible links, diameter $2$), compared with $4.66\%$ in the Semi-Periphery ($293$ ministers, deputy ministers, and major provincial secretaries; $20.19\%$ PageRank) and $0.058\%$ across the $6,061$-node Periphery. Crucially, the Inner Core maintains a $19.45\%$ tie density to the Semi-Periphery ($2,679$ edges) and directly anchors $17.84\%$ of all network edges into the Periphery ($4,665$ Core--Periphery edges). Sociologically, this structure operationalizes \emph{Coleman-style normative closure} \citep{coleman1988social} inside the collective leadership apex (Politburo, Secretariat, Cabinet, and National Assembly Standing Committee) so consensus decisions diffuse across all top principals within $1$--$2$ hops, while star-like downward spokes project executive alignment across ministerial and regional tiers.
+
+\textbf{2. Weberian Hierarchy, Burt Structural Holes, and Gould--Fernandez Brokerage.} Unlike egalitarian social-media or co-authorship networks that exhibit positive degree assortativity ($r > 0$) \citep{newman2002assortative}, the Vietnamese political--administrative graph is consistently \textbf{degree-disassortative}: $r = -0.0792$ overall, $-0.0974$ on substantive edges, and \textbf{$r = -0.1982$ on Pure Dyadic interactions (Regime~C)}. Negative assortativity is the direct structural signature of Weberian bureaucratic hierarchy, where high-degree institutional principals systematically direct, appoint, and oversee lower-degree subordinates rather than connecting solely to equal-degree hubs. Evaluating \emph{Burt's structural holes} \citep{burt1992structural} further uncovers a \textbf{$25.5\times$ structural autonomy gap}: median Burt Constraint rises from $0.0155$ in the Inner Core (mean Effective Size $173.73$) to $0.0460$ in the Semi-Periphery and $0.3958$ in the Periphery. Remarkably, \vn{Trần Cẩm Tú} ranks \#6 in PageRank yet holds the \textbf{second-lowest Burt Constraint in the entire network ($0.0063$, $97.8\%$ efficiency)}, outperforming higher-degree hubs because Central Inspection and Secretariat oversight bridges non-redundant provincial and ministerial pockets \citep{granovetter1973strength}. Across all \textbf{206,526 open directed substantive triads} ($a \to b \to c$, $a \not\to c$), \emph{Gould--Fernandez brokerage} \citep{gould1989structures} (Figure~\ref{fig:sociological_structure}C) is overwhelmingly cross-boundary: \textbf{Liaisons} mediating between two distinct spheres account for \textbf{$34.24\%$} ($70,715$ triads), followed by \textbf{Representatives} ($22.45\%$) and \textbf{Gatekeepers} ($21.80\%$), whereas intra-sphere \textbf{Coordinators} represent only $10.92\%$. Role specialization aligns cleanly with institutional mandates: executive and Party apex hubs (\vn{Phạm Minh Chính}: $20,878$ Liaison triads; \vn{Tô Lâm}: $7,374$; \vn{Lê Minh Hưng}: $6,913$; \vn{Trần Thanh Mẫn}: $5,738$) act primarily as cross-branch \emph{Liaisons}, whereas sectoral chiefs (\vn{Vương Đình Huệ}: $4,437$ Gatekeeper triads in Legislature; \vn{Phan Văn Giang}: $926$ Gatekeeper triads in Defense \& Security) function primarily as \emph{Gatekeepers} channeling external Party--Cabinet directives into specialized domains.
+
+\textbf{3. Dual-Scale Institutional Homophily and Cadre Circulation (\vn{Luân chuyển cán bộ}).} Evaluating Krackhardt's E--I index \citep{krackhardt1988informal} reveals a striking two-level institutional architecture. \emph{Horizontally across the five functional spheres}, the network is externally integrative (overall $\text{EI} = +0.0738$, $7,795$ external vs.\ $6,723$ internal edges), led by \textbf{Central Party ($\text{EI} = +0.6216$)}---quantitatively confirming the Party center's role as the meta-integrating nucleus linking Government ($+0.4379$), Legislature ($+0.4668$), Defense \& Security ($+0.4891$), and Provinces. \emph{Vertically across the Central--Provincial boundary}, however, strong territorial homophily dominates (\textbf{binary Central--Provincial $\text{EI} = -0.4436$}, with $42.1\%$ of Provincial/Local ties remaining internal; Figure~\ref{fig:sociological_structure}A). Two formal governance mechanisms prevent provincial siloing: (i) \textbf{asymmetric top-down vertical steering} on appointments (\texttt{BO\_NHIEM}: $360$ Central$\rightarrow$Provincial vs.\ $16$ reverse), rotations (\texttt{DIEU\_DONG}: $126$ vs.\ $5$), and directives (\texttt{CHI\_DAO}: $198$ vs.\ $15$); and (ii) \textbf{rotational cadre circulation} (\vn{luân chuyển cán bộ}): while $33.53\%$ ($345/1,029$) of Wikipedia-anchored officials hold careers spanning both Central and Provincial offices, that dual-tier share rises to \textbf{$51.06\%$ ($24/47$) inside the 29-Core} and \textbf{$56.00\%$ ($28/50$) in the Top-50 PageRank}, demonstrating empirically that cross-tier rotation accumulates bridging social capital vital for entry into the national elite core.
+
+\textbf{4. Post-Merger Bureaucratic Consolidation and Boundary Hardening.} Viewed through neo-institutional organizational theory \citep{dimaggio1983iron}, the sharp $+0.0987$ modularity surge following Vietnam's July 1, 2025 consolidation of provinces ($63 \rightarrow 34$) and super-ministries ($Q: 0.4577 \rightarrow 0.5564$; $0.4854 \rightarrow 0.5463$ across E1--E4; $0.6354$ in 2026 events-only) combined with milder disassortativity ($r: -0.1368 \rightarrow -0.0444$) reflects \emph{institutional rationalization under boundary restructuring}: merging overlapping agencies and enlarging provincial jurisdictions initially intensifies intra-unit coordination among newly fused teams (raising $C$ from $0.3710$ to $0.5101$ and sharpening modular boundaries $Q$) while offloading inter-bloc harmonization onto executive Liaison hubs.
+
+\textbf{5. Relational Multiplexity, High-Centrality Accountability, and Front-Stage Media Visibility.} Across all 26,146 unique pairs, $9.21\%$ ($2,407$ pairs) are multiplex ($\ge 2$ distinct relation types). Formally mandated vertical authority activates observable operational ties far more strongly than horizontal peer status: $20.91\%$ of \texttt{LANH\_DAO\_TRUC\_TIEP} pairs and $19.28\%$ of \texttt{KE\_NHIEM} pairs also share press-reported events, versus only $4.60\%$ of \texttt{CUNG\_CHUC\_VU} peer pairs ($13.75\%$ across all structural pairs). Examining accountability ties (\texttt{KY\_LUAT}: $288$ edges targeting $216$ officials) shows that disciplinary enforcement is strongly vertical and centralized---$63.5\%$ ($183/288$) originate from Central Party bodies and $65.3\%$ cross the Central--Provincial boundary ($144$ Central$\rightarrow$Provincial vs.\ $1$ reverse, $\text{EI}=+0.3063$). Crucially, disciplined officials are \emph{not} marginal outsiders: they average \textbf{$52.6\%$ higher degree ($12.25$ vs.\ $8.03$)} and \textbf{$38.5\%$ higher $k$-core ($6.37$ vs.\ $4.60$, including $3$ members of the 29-Core)} than non-disciplined actors, providing network-level evidence of top-down anti-corruption enforcement reaching structurally embedded hubs. Finally, interpreting coverage inequality---news-mention Gini \textbf{$0.8248$}, degree Gini \textbf{$0.5854$} (top $1\%$ holding $21.47\%$ of degree volume), strong article-to-centrality correlations (degree $\rho = 0.7190$, PageRank $\rho = 0.6410$, Betweenness $\rho = 0.7124$), and $61.5\%$ ($12,649/20,579$) of event edges originating from \texttt{baochinhphu.vn}---through Goffman's dramaturgical lens \citep{goffman1959presentation} establishes an essential epistemological boundary: press-derived networks capture \textbf{front-stage public governance performance} (institutional signaling, statutory approvals, and public directives) rather than unobservable back-stage informal politics.
+
+% ==============================================================================
+\section{Hybrid Multi-Hop GraphRAG with Local Qwen2.5 SLMs}
+\label{sec:graphrag}
+
+Our GraphRAG engine (\texttt{rag/\allowbreak graph\_rag.py}) decouples graph retrieval from language generation:
+\begin{enumerate}
+  \item \textbf{Dynamic Bitemporal Entity Linking and 7-Mode Intent Router:} \texttt{link\_entities} chains exact word-boundary person lookup, dynamic incumbency-verified (\texttt{--nay}) office/agency head indexing synchronized with \texttt{config/\allowbreak org\_\allowbreak mergers\_2025.json} (eliminating static hardcoded personnel aliases), bare-location context guards, and vector fallback. \texttt{classify\_intent} routes queries into \texttt{out\_of\_scope}, full-span-checked \texttt{missing\_entity} abstention, interval-aware \texttt{temporal\_factoid} resolution, ISO-date/relation \texttt{event\_filter}, single-person career-timeline routing (preventing career questions mentioning a past office from being misrouted as a pair path to the current officeholder), \texttt{multi\_hop\_pair}, \texttt{multi\_hop\_chain} (with regex-validated read-only Text-to-Cypher \citep{francis2018cypher}), and \texttt{global\_summary} (integrating internal semantic event-to-graph lookup when no lexical entity anchor is named).
+  \item \textbf{Dual-Backend Isomorphism and 17,847-Vector Store:} Neo4j 5.26 and the synchronized RAM NetworkX backend \citep{hagberg2008exploring} ingest the identical validated CSV tables (\texttt{nodes\_person.csv}, \texttt{edges.csv}), guaranteeing isomorphic shortest-path sets with live backend health reporting (\texttt{neo4j\_online}) and $2$\,s driver failover. An L2-normalized NumPy \texttt{float32} store (\texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-\allowbreak L12-v2}, 384-d, $<2$\,ms exact cosine search) indexes 6,401 node profiles, 11,391 event records, and 55 Louvain community summaries.
+  \item \textbf{Undirected Path Discovery $\rightarrow$ Directed Edge Restoration + Local SLMs:} To capture common-authority bridges ($A \leftarrow P \rightarrow B$) while surfacing structural hierarchy on direct pairs, \texttt{multi\_hop\_pair} discovers shortest paths on undirected $G_u$, restores directed predicates, structural roles (\texttt{LANH\_DAO\_TRUC\_TIEP}, \texttt{CAP\_PHO}, \texttt{KE\_NHIEM}), dates, and verbatim news sentences, and formats active vs.\ closed career spans explicitly before local 4-bit \texttt{Qwen2.5-3B/7B-Instruct} synthesis (\texttt{Q4\_K\_M}, \texttt{temperature=0.0}, \texttt{repeat\_penalty=1.15}, CJK/subword spelling sanitizer).
+\end{enumerate}
+
+% ==============================================================================
+\section{Experimental Evaluation and Component Ablations}
+\label{sec:eval}
+
+\subsection{NLP Protocols, ViGov-EventBench-600 Generalization, and Ablations}
+We evaluate across three complementary IE suites (Figure~\ref{fig:expanded_benchmarks}A):
+\begin{itemize}
+  \item \textbf{Suite 1 --- 150-Sentence Multi-Outlet NER \& Officeholding Benchmark (\texttt{data/eval/\allowbreak ie\_pilot/}):} 150 sentences across \textbf{145 articles from 29 news domains} (\texttt{baochinhphu.vn}: 82, \texttt{vnexpress.net}: 14, \texttt{baotintuc.vn}: 11, \texttt{thanhnien.vn}: 7, 25 national/provincial outlets: 36; 2024--2026), partitioned deterministically by document via $\text{SHA-256}(\texttt{doc\_id}) \bmod 3$ into \textbf{102 Dev} and \textbf{48 Unseen-Document Holdout} sentences. Because the ontology targets domestic political actors and public agencies, zero-shot generalist models (GLiNER, \texttt{Qwen2.5-7B}) incur precision penalties when tagging non-political citizens or commercial entities; we therefore report \emph{both} relaxed token-overlap ($\ge 0.6$) and strict exact-span \texttt{ORG} scores in Table~\ref{tab:nlp_ablation}.
+  \item \textbf{Suite 2 --- \texttt{ViGov-EventBench-600} (\texttt{data/eval/\allowbreak event\_\allowbreak benchmark\_600.jsonl}):} Combines \textbf{78 human-curated gold sentences} (\texttt{event\_\allowbreak benchmark\_gold.jsonl}) with \textbf{522 semi-automatically curated and pattern-audited stratified sentences} across \textbf{28 news domains} ($605.9$ sentences/s CPU throughput): \textbf{520 positive operational sentences} spanning all 11 event predicates (including \textbf{100 complex syntactic-loophole sentences}: \texttt{LH1} subject ellipsis [16], \texttt{LH2} multi-target disciplinary coordination [6], \texttt{LH4} nested ``\vn{nguyên}'' appositions [51], \texttt{LH5} cross-sentence discourse [27]) plus \textbf{80 negative controls (\texttt{NONE})}---comprising \textbf{28 trigger-bearing non-event hard negatives} (regulatory rules, negated/unapproved clauses, and non-political mentions containing action verbs like ``\vn{bổ nhiệm}'', ``\vn{kỷ luật}'', ``\vn{báo cáo}'') alongside 52 non-event political actor mentions, balanced across $(\texttt{baochinhphu.vn} \text{ [447]} \text{ vs.\ non-gov press [153]}) \times (\text{2021--2025 [354]} \text{ vs.\ 2026 [246]})$ and split by article via $\text{SHA-256}(\texttt{url})$ into \textbf{389 Dev} and \textbf{211 Unseen-Article Test} sentences. Agent scoring enforces strict surface or verified-incumbent office matching (no non-empty tautology), and slot precision penalizes spurious predictions uniformly across all 8 argument slots on fully annotated items. On the pure \textbf{78-sentence human-curated subset}, our pipeline attains \textbf{$98.68\%$ Event Detection F1} ($P=100.0\%, R=97.40\%$), \textbf{$97.40\%$ Agent ($75/77$)}, and \textbf{$97.18\%$ Target ($69/71$)} accuracy.
+  \item \textbf{Suite 3 --- 104-Edge Stratified Precision \& Blind LLM-as-a-Judge Cross-Audit (\texttt{data/eval/\allowbreak self\_\allowbreak review\_\allowbreak claude.csv}):} Up to 10 edges per upstream news predicate. Author-audited Rater~1 (Claude) achieves \textbf{95.2\% precision (99/104; 95\% Wilson CI: $[89.2\%, 97.9\%]$)}. An independent blinded LLM-as-a-judge Rater~2 (\texttt{Qwen2.5-7B-Instruct} via \texttt{extraction/\allowbreak slm\_\allowbreak rater2\_eval.py}, supplied with verbatim evidence sentences and verified \texttt{nodes\_person.csv} office profiles without defaulting missing JSON outputs) yields $n=103$ valid paired judgments with \textbf{84.47\% observed agreement}, \textbf{Gwet's $\text{AC1} = 0.8116$}, and \textbf{$\text{PABAK} = 0.6893$} (Cohen's $\kappa = 0.1372$ under $>90\%$ positive prevalence). We emphasize that this measures AI-assisted cross-audit consistency rather than multi-human inter-annotator agreement.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Domain-scoped NER baseline comparison and component/holdout ablation on Suite~1 (150 sentences across 29 outlets; P / R / F1), reporting both token-overlap and strict exact-span \texttt{ORG} metrics.}
+\label{tab:nlp_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System / Ablation Configuration} & \textbf{\texttt{PER} (P / R / F1)} & \textbf{\texttt{ORG} Overlap (P / R / F1)} & \textbf{\texttt{ORG} Exact (P / R / F1)} & \textbf{\texttt{GIU\_CHUC\_VU+tgt}} \\
+\midrule
+GLiNER multi-v2.1 \citep{zaratiana2024gliner} (zero-shot, $\text{thr}=0.3$)   & 0.31 / 0.77 / 0.44 & 0.40 / 0.90 / 0.56 & --- & --- \\
+Qwen2.5-7B-Instruct (zero-shot)                   & 0.44 / 0.92 / 0.60 & 0.34 / 0.75 / 0.47 & --- & --- \\
+Qwen2.5-7B-Instruct (domain prompt-tuned)         & 0.48 / 0.97 / 0.64 & 0.43 / 0.90 / 0.58 & --- & --- \\
+\midrule
+Ours (\texttt{fast}) \textbf{w/o Wikipedia Gazetteer} & 1.00 / 0.92 / 0.96 & 1.00 / \textbf{0.46} / \textbf{0.63} & --- & 1.00 / 0.98 / 0.99 \\
+Ours (\texttt{fast}) \textbf{w/o \texttt{Title-Chain} Parser} & 1.00 / 0.89 / 0.94 & 0.99 / 0.89 / 0.94 & --- & 0.97 / \textbf{0.54} / \textbf{0.70} \\
+Ours (\texttt{fast}: Gazetteer + Regex + \texttt{Title-Chain}, All 150) & 1.00 / 0.92 / 0.96 & 0.99 / 0.91 / 0.95 & 0.93 / 0.86 / \textbf{0.90} & 0.98 / 0.98 / 0.98 \\
+\quad --- \emph{Dev Split ($n = 102$ sentences)}  & 1.00 / 0.90 / 0.95 & 0.99 / 0.94 / 0.97 & 0.93 / 0.89 / 0.91 & 0.98 / 0.98 / 0.98 \\
+\quad --- \emph{Unseen-Document Holdout ($n = 48$)} & \textbf{1.00 / 1.00 / 1.00} & \textbf{1.00 / 0.81 / 0.89} & \textbf{0.95 / 0.77 / 0.85} & \textbf{1.00 / 1.00 / 1.00} \\
+\textbf{Full Hybrid (+ Selective VnCoreNLP)}      & \textbf{1.00 / 0.93 / 0.96} & \textbf{0.99 / 0.88 / 0.93} & --- & \textbf{0.98 / 0.98 / 0.98} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:nlp_ablation} confirms every NLP component's contribution: ablating the Wikipedia gazetteer collapses \texttt{ORG} recall from $91.3\%$ to $46.1\%$ (F1 $0.950 \rightarrow 0.631$); ablating \texttt{Title-Chain} slashes officeholding relation (\texttt{GIU\_CHUC\_VU+target}) recall from $98.3\%$ to $54.2\%$ (F1 $0.983 \rightarrow 0.696$). Under strict exact-span matching, \texttt{ORG} achieves $0.90$ F1 overall ($0.85$ F1 on the 48-sentence unseen-document holdout, with $1.00$ precision/recall on \texttt{PER} and \texttt{GIU\_CHUC\_VU+target}). Enabling \texttt{Selective VnCoreNLP} lifts \texttt{PER} recall slightly ($0.92 \rightarrow 0.93$) while modestly reducing \texttt{ORG} recall ($0.91 \rightarrow 0.88$) due to occasional splitting of long ministry names; thus \texttt{fast} mode serves bulk ingestion while \texttt{selective} mode handles low-confidence disambiguation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Per-predicate Event Detection P/R/F1 and uniformly FP-penalized per-slot Argument Extraction P/R/F1 on \texttt{ViGov-EventBench-600} ($N = 600$: 520 positive + 80 negative controls including 28 trigger-bearing hard negatives; Event Detection $\text{P}=100.0\%, \text{R}=97.69\%, \text{F1}=98.83\%$, Specificity $80/80=100.0\%$; Agent $471/502=93.82\%$, Target $460/496=92.74\%$).}
+\label{tab:event_full_prf}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr|lrrrr@{}}
+\toprule
+\textbf{Event Predicate} & \textbf{Gold} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{Argument Slot} & \textbf{Gold} & \textbf{Strict F1} & \textbf{Relax.\ P/R} & \textbf{Relax.\ F1} \\
+\midrule
+\texttt{CHI\_DAO}           & 117 & 0.974 & 0.974 & \textbf{0.974} & \texttt{action\_content} & 163 & 0.338 & 0.677 / 0.822 & \textbf{0.742} \\
+\texttt{BO\_NHIEM}$^\dagger$ &  98 & 0.690 & 1.000 & 0.817          & \texttt{appoint\_type}   & 156 & 0.907 & 0.910 / 0.904 & \textbf{0.907} \\
+\texttt{KY\_LUAT}           &  79 & 0.988 & 1.000 & \textbf{0.994} & \texttt{role}            & 147 & 0.914 & 0.979 / 0.946 & \textbf{0.962} \\
+\texttt{CHU\_TRI}           &  65 & 0.954 & 0.954 & \textbf{0.954} & \texttt{legal\_doc}      & 104 & 0.960 & 0.990 / 0.933 & \textbf{0.960} \\
+\texttt{DIEU\_DONG}$^\dagger$ &  57 & 0.671 & 0.965 & 0.791          & \texttt{tenure}          &  82 & 0.945 & 0.951 / 0.939 & \textbf{0.945} \\
+\texttt{PHOI\_HOP}          &  27 & 0.963 & 0.963 & \textbf{0.963} & \texttt{penalty\_form}   &  48 & 0.869 & 0.863 / 0.917 & \textbf{0.889} \\
+\texttt{LAM\_VIEC\_VOI}     &  19 & 0.944 & 0.895 & \textbf{0.919} & \texttt{urgency}         &  38 & 0.825 & 0.786 / 0.868 & \textbf{0.825} \\
+\texttt{KIEM\_TRA} / \texttt{MIEN\_NHIEM} & 36 & 0.973 & 1.000 & \textbf{0.986} & \texttt{deadline} & 22 & 0.800 & 1.000 / 0.818 & \textbf{0.900} \\
+\texttt{BAO\_CAO} / \texttt{THANH\_TRA}   & 22 & 0.778 & 0.955 & \textbf{0.857} & \multicolumn{5}{l}{\scriptsize $^\dagger$Compound decrees (``transfer \& appoint'') emit both predicates against single gold tags.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:event_full_prf} and Figure~\ref{fig:expanded_benchmarks}A demonstrate stable generalization on \texttt{ViGov-EventBench-600}: Event Detection F1 remains invariant across \textbf{Dev ($98.81\%$, $n=389$) vs.\ Unseen-Article Test ($98.88\%$, $n=211$)}, \textbf{Human-Curated Gold-78 ($98.68\%$)}, \textbf{\texttt{baochinhphu.vn} ($98.63\%$, $n=447$) vs.\ Non-Government Press ($99.56\%$, $n=153$)}, \textbf{2021--2025 ($98.55\%$, $n=354$) vs.\ 2026 ($99.27\%$, $n=246$)}, and \textbf{100 Complex Loophole sentences ($98.99\%$)}, rejecting all 80 negatives including all 28 trigger-bearing non-event hard negatives ($100.0\%$ specificity). Under uniform FP slot penalization, structured slots (\texttt{role}, \texttt{legal\_doc}, \texttt{tenure}, \texttt{appoint\_type}, \texttt{deadline}) achieve $0.900$--$0.962$ Relaxed F1 while free-text \texttt{action\_content} reaches $0.742$ Relaxed F1. Ablating the gazetteer collapses Event Detection F1 from $98.83\%$ to $\mathbf{21.92\%}$ ($12.31\%$ recall), while ablating appositive title-coreference drops F1 to $\mathbf{82.88\%}$ ($70.77\%$ recall).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/expanded_benchmarks_en.png}
+  \caption{Expanded benchmark evaluation: (A) \texttt{ViGov-EventBench-600} ($N=600$) generalization across Human-Gold 78, unseen articles, non-government press, syntactic loopholes, and ablations; (B) blind, leak-free \texttt{ViGov-GraphRAG-200} ($N=200$) comparison showing strict Top-5 Recall, Subgraph Recall, and Guardrail accuracy.}
+  \label{fig:expanded_benchmarks}
+\end{figure}
+
+\subsection{GraphRAG Evaluation: Blind ViGov-GraphRAG-200 and Local SLM Grounding}
+To evaluate retrieval, multi-hop synthesis, semantic policy bridging, and adversarial abstention without metadata leakage, we benchmark four architectures on \textbf{\texttt{ViGov-GraphRAG-200}} (\texttt{data/eval/\allowbreak graphrag\_\allowbreak benchmark\_200.json}, \texttt{rag/\allowbreak evaluate\_\allowbreak graphrag\_200.py}): \textbf{200 stratified queries} across five 40-query categories---(1) \emph{Entity \& Bitemporal Profile} (40), (2) \emph{Strict Temporal Incumbency \& Succession} (40, requiring exact single-incumbent identification for current-office queries rather than accepting predecessors), (3) \emph{Multi-Hop Path} (40: 15 1-hop, 15 2-hop bridges, 10 institutional-alias endpoints), (4) \emph{Global Community, Date-Filter \& Unanchored Semantic Policy-Topic} (40), and (5) \emph{Adversarial Guardrail} (40: 20 off-topic prompts + 20 fabricated-official pairs). The harness evaluates deterministic retrieval and template responses (\texttt{use\_slm=False}) blindly from \texttt{engine.ask()} outputs after embedder warm-up, reporting \emph{both} \textbf{Strict Top-5 Recall (R@5)} and \textbf{Subgraph Recall (SubR)} alongside \emph{Context Lexical Grounding} (verifying every mentioned person and date is present in retrieved context; Table~\ref{tab:rag_200_ablation}, Figure~\ref{fig:expanded_benchmarks}B).
+
+\begin{table}[!htbp]
+\centering
+\caption{Blind four-architecture retrieval and deterministic template ablation (\texttt{use\_slm=False}, post-warmup latencies) on \texttt{ViGov-GraphRAG-200} (160 in-scope + 40 adversarial queries). \emph{R@5}: Strict Top-5 Entity Recall; \emph{SubR}: Full Subgraph Recall; \emph{Evid.}: Evidence Coverage; \emph{Grd.}: Context Entity/Date Lexical Grounding; \emph{Guard.}: Adversarial Abstention Accuracy (40 queries).}
+\label{tab:rag_200_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Architecture Variant} & \textbf{R@5} & \textbf{SubR} & \textbf{P@5} & \textbf{MRR} & \textbf{Evid.} & \textbf{Grd.} & \textbf{Guard.} & \textbf{Cat1} & \textbf{Cat2} & \textbf{Cat3} & \textbf{Cat4} & \textbf{Lat.\ (P95)} \\
+\midrule
+1. Vector-Only Top-5 (MiniLM)      & 22.19\% & 26.87\% &  5.88\% & 0.144 & 100.0\% & 100.0\% & \textbf{0.0\%}   &   5.0\% &  35.0\% &  6.3\% & 42.5\% & 92.2 (171.7)\,ms \\
+2. Hybrid \textbf{w/o Routers \& Guards} & 86.56\% & 89.06\% & 41.46\% & 0.745 &  99.4\% & 100.0\% & \textbf{0.0\%}   & 100.0\% &  87.5\% & 98.8\% & 60.0\% & 33.0 (51.7)\,ms \\
+3. Graph-Only (\textbf{w/o Vectors})     & 90.31\% & 92.81\% & 66.08\% & 0.796 & \textbf{85.0\%} & 100.0\% & \textbf{100.0\%} & 100.0\% &  95.0\% & 98.8\% & 67.5\% & 42.9 (240.8)\,ms \\
+4. \textbf{Full Hybrid GraphRAG}   & \textbf{92.19\%} & \textbf{93.44\%} & \textbf{66.96\%} & \textbf{0.813} & \textbf{98.1\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{95.0\%} & \textbf{98.8\%} & \textbf{75.0\%} & 48.5 (215.7)\,ms \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:rag_200_ablation} demonstrates monotonic gains across every retrieval metric with zero oracle leakage: (1) \emph{Graph vs.\ Vector:} Vector-only Top-5 RAG achieves just $22.19\%$ Strict R@5 ($6.3\%$ on Multi-Hop, $0\%$ connected subgraphs, $0/40$ adversarial abstention; its $100\%$ Lexical Grounding simply reflects verbatim echoing without synthesis); (2) \emph{7-Mode Routers, Dynamic Aliases \& Guardrails:} restoring Temporal, Event-Filter, Career, Merger-Alias, and Guardrail routers over Variant~2 lifts Strict R@5 by $+5.63$\,pp ($86.56\% \rightarrow 92.19\%$), Precision@5 by $+25.50$\,pp ($41.46\% \rightarrow 66.96\%$), Cat~4 by $+15.0$\,pp ($60.0\% \rightarrow 75.0\%$), and adversarial abstention from $0.0\%$ to $\mathbf{100.0\%}$ ($40/40$); and (3) \emph{Vector--Graph Synergy:} over Graph-Only (Variant~3), Full Hybrid's internal semantic event-to-graph lookup improves every single metric---Strict R@5 ($90.31\% \rightarrow 92.19\%$), Subgraph Recall ($92.81\% \rightarrow 93.44\%$, including $100.0\%$ on Cat~2), Precision@5 ($66.08\% \rightarrow 66.96\%$), MRR ($0.796 \rightarrow 0.813$), Cat~4 ($67.5\% \rightarrow 75.0\%$), and Evidence Coverage ($85.0\% \rightarrow 98.1\%$, $+13.1$\,pp)---at $48.5$\,ms mean CPU latency.
+
+\textbf{End-to-End Local SLM Synthesis (10 Multi-Hop + 15 Historical Tenure Queries).} On the 10-query multi-hop/global benchmark with local \texttt{qwen2.5:3b} (\texttt{report/\allowbreak eval\_\allowbreak graphrag\_\allowbreak comparison.md}), Hybrid GraphRAG retrieves \textbf{10/10 structural paths} (mean $10.5$ nodes, $12.6$ edges, $6.5$ news evidences; $41$\,ms graph retrieval vs.\ $134$\,ms vector retrieval; $2.0$\,s mean total time) with \textbf{100.0\% Entity Lexical Grounding (20/20)} and \textbf{62.5\% Date Lexical Grounding (5/8)}---reflecting occasional day-of-month paraphrasing drift by 4-bit 3B in multi-event summaries, whereas deterministic graph templates incur zero date drift. On the 15-query historical tenure and relational probe (\texttt{rag/\allowbreak eval\_\allowbreak slm\_accuracy.py}, all logs persisted in \texttt{report/\allowbreak eval\_\allowbreak slm\_\allowbreak accuracy\_\{fallback,slm,7b\}.\{json,md\}}), career-query intent routing and explicit active/closed bitemporal span formatting yield: \textbf{15/15 (100.0\%)} for deterministic templates ($0.05$\,s median), \textbf{14/15 (93.3\%)} for local 4-bit \textbf{\texttt{Qwen2.5-3B}} ($1.1$\,s median, $2.16$\,GB VRAM, matching every exact term start/end year across Q1--Q11 and Q13--Q15), and \textbf{14/15 (93.3\%)} for local \textbf{\texttt{Qwen2.5-7B}} ($5.3$\,s median, $2.30$\,GB VRAM with hybrid offload); the sole strict-keyword miss on Q12 for both SLMs occurred because each selected a valid alternate pre-chairmanship office (\vn{Phó Bí thư Thành ủy TP.HCM} for 3B; \vn{Phó Chủ tịch UBND tỉnh Long An} for 7B) rather than \vn{Bí thư Tỉnh ủy Long An}.
+
+% ==============================================================================
+\section{Interactive Web Platform and Reproducibility Specification}
+\label{sec:app}
+
+\textbf{Graph Nexus 1.0 WebGL + WASM Platform.} The system is deployed as an offline-ready 4-tab FastAPI application (\texttt{app/server.py}, Figure~\ref{fig:webapp}) with live Dual-Backend health reporting (\texttt{Neo4j 5.26} vs.\ \texttt{NetworkX RAM}): (1) \emph{SNA Overview Dashboard} serving live metrics, the 3-column Observed / ER MC / Maslov--Sneppen DP null table, relation counts, and $k$-Core distributions; (2) \emph{360$^\circ$ Node Profile Explorer} with log-scaled SNA radar charts, bitemporal career timelines, and clickable 1--2-hop ego-network news modals; (3) \emph{Multi-Hop GraphRAG Chatbot} with Vector-RAG comparison, hop-colored subgraphs, collapsible news citations, and read-only Cypher inspection; and (4) \emph{Live Algorithm Simulator} running multi-target BFS, PageRank, Louvain, $k$-Core, Betweenness, and in-browser Rust WASM Closeness/Eigenvector centrality.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_overview.png}
+    \caption{Tab 1: SNA Overview Dashboard}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_profile.png}
+    \caption{Tab 2: 360$^\circ$ Node Profile Explorer}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_chat.png}
+    \caption{Tab 3: Multi-hop GraphRAG Chatbot}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_simulator.png}
+    \caption{Tab 4: Live Algorithm Simulator (WebGL + WASM)}
+  \end{subfigure}
+  \caption{The 4-tab FastAPI + Graph Nexus 1.0 (WebGL + Rust WASM) interactive analytics and GraphRAG platform.}
+  \label{fig:webapp}
+\end{figure}
+
+\textbf{Reproducibility Protocol.} All code, normalized schemas (\texttt{nodes\_person.csv}: 16 fields; \texttt{edges.csv}: 30 fields including \texttt{directed}, \texttt{event\_date}, \texttt{legal\_doc}, \texttt{evidence}; documented in \texttt{docs/schema.md}), merger configs (\texttt{config/*\_2025.json}), pinned dependencies (\texttt{requirements.txt}), evaluation benchmarks (\texttt{data/eval/}), figure generation (\texttt{stats/generate\_paper\_figures\_en.py}), longitudinal and sociological auditing (\texttt{stats/sociological\_temporal\_analysis.py}), and 12 \texttt{pytest} verification suites (\texttt{tests/}, \textbf{90 passing unit and integration tests}) are version-controlled in our repository. Exact hyperparameters are fixed across runs: \texttt{RapidFuzz} title cutoff $= 0.88$, minimum multi-seat tenure overlap $= 30$ days, PageRank $\alpha = 0.85$, Louvain $\gamma_{\text{res}} = 1.0$ (\texttt{seed=42}), Monte Carlo null seeds $1000$--$1029$ (ER), $2000$--$2029$ (Maslov--Sneppen), and $3000$--$3009$ (per-regime DP), vector supplement cosine $\ge 0.52$, and Ollama \texttt{qwen2.5:3b}/\texttt{7b} (\texttt{Q4\_K\_M}, \texttt{temperature=0.0}, \texttt{repeat\_penalty=1.15}, hardware target: 4--6\,GB VRAM GPU, Neo4j 5.26 Community).
+
+% ==============================================================================
+\section{Limitations, Ethical Considerations, and Future Work}
+\label{sec:limitations}
+
+\textbf{Limitations and Future Work.} Three limitations warrant transparent discussion: (1) \emph{Media-Salience Skew:} with \texttt{baochinhphu.vn} providing $70.7\%$ of articles ($61.5\%$ of event edges; news-mention Gini $0.8248$), central cabinet workflows are sampled more densely than district/provincial tiers, and 787 isolated candidates pruned during GCC extraction require broader provincial-press ingestion; (2) \emph{Multi-Human Recall and IAA Annotation:} while \texttt{ViGov-EventBench-600} (78 human-gold + 522 semi-automatically curated sentences across 28 domains including 28 trigger-bearing non-event controls), the 150-sentence NER suite, and the 104-edge LLM-as-a-judge cross-audit validate precision, negative specificity, and holdout stability, recruiting multiple independent human annotators on raw full-article text is required to establish true document-level recall and human-to-human inter-annotator agreement; and (3) \emph{Compact-SLM Date Fidelity and Native Bitemporal Indexes:} while \texttt{Qwen2.5-3B} achieves $14/15$ historical tenure accuracy and $100\%$ entity grounding, its $62.5\%$ date-copying fidelity in open-ended multi-event summaries highlights the need for constrained decoding or native Neo4j temporal interval indexes paired with fine-tuned PhoBERT \citep{nguyen2020phobert} extractors.
+
+\textbf{Ethical Considerations and Data Licensing.} All textual records and biographical profiles in this study are derived exclusively from publicly accessible, official Vietnamese news portals and public Wikipedia/Wikidata articles; no private, personal, or non-public records are collected or inferred. Because the graph captures sensitive public-administration events (including disciplinary actions \texttt{KY\_LUAT} and dismissals \texttt{MIEN\_NHIEM}), every extracted edge stores its verbatim source sentence and URL for auditability, and all SNA metrics must be interpreted strictly as measures of media-observed institutional workflow connectivity rather than personal evaluations or latent political authority. Code and evaluation suites are released solely for transparent academic research in computational social science and Vietnamese NLP.
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an end-to-end, empirically audited framework for constructing, analyzing, and querying the Vietnamese political--administrative network from 25,247 news articles (654,423 sentences) and 3,134 Wikipedia profiles. Through bitemporal tenure consolidation, cross-clause-guarded hybrid Vietnamese IE ($98.83\%$ F1, $100\%$ negative specificity across 28 trigger-bearing hard negatives, $98.68\%$ on pure Human-Gold 78, and $98.88\%$ unseen-article test F1 on \texttt{ViGov-EventBench-600}; $95.2\%$ edge precision, cross-audit $\text{AC1}=0.8116$), and monopartite projection (6,401-node GCC, 29,685 edges, $0\%$ reciprocity across all 10 non-succession directed predicates), we established small-world topology under three nested controls ($n_{\text{MC}}=30$: $\sigma_{\text{ER}} = 447.61$, Maslov--Sneppen $\sigma_{\text{DP}} = 6.57 \pm 0.17$, and pure dyadic $\sigma_{\text{DP}} = 1.57 \pm 0.03 > 1$ without any clique projections). Longitudinal 4-era and annual analyses (2021--2026) traced Vietnam's governance transition from the 2024 disciplinary/dismissal wave (\texttt{MIEN\_NHIEM} $+327\%$, \texttt{KY\_LUAT} peaking at 150) through the 2025 Resolution 18 restructuring surge (\texttt{BO\_NHIEM} $3.5\times$, \texttt{DIEU\_DONG} $6.1\times$) to post-merger modular boundary hardening ($Q: 0.4577 \rightarrow 0.5564$; 4-era $0.4854 \rightarrow 0.5463$) and generational Top-20 turnover ($16/20 \rightarrow 7/20$). Grounded in structural sociology, our measurements uncovered a $1,340\times$ Borgatti--Everett core--periphery density gradient around a 47-leader $29$-Core ($77.71\%$ density), Weberian degree disassortativity ($r = -0.1982$ pure dyadic), Liaison-dominated Gould--Fernandez brokerage ($34.2\%$ of 206,526 open triads), Central Party cross-sphere integration ($\text{EI} = +0.62$) balancing Central--Provincial localization ($\text{EI} = -0.44$) via rotational cadre circulation ($51.1\%$ of the 29-Core), high-centrality disciplinary reach, and front-stage media-salience boundaries. Paired with a blind-evaluated Dual-Backend Hybrid GraphRAG engine ($92.19\%$ Strict R@5, $93.44\%$ Subgraph Recall, $66.96\%$ P@5, $98.1\%$ evidence coverage, and $100.0\%$ adversarial abstention on \texttt{ViGov-GraphRAG-200}; $14/15$ historical tenure accuracy with local \texttt{Qwen2.5-3B/7B} and $15/15$ deterministic templates) and Graph Nexus WebGL/WASM analytics, our work provides a reproducible foundation for computational social science and grounded Vietnamese GraphRAG.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

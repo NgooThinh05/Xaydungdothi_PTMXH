@@ -1,0 +1,315 @@
+[
+ {
+  "type": "Chức vụ hiện tại",
+  "question": "Tô Lâm hiện đang giữ những chức vụ nào?",
+  "gold": "Tổng Bí thư (từ 2024-08-03) và Chủ tịch nước (từ 2026-04-07)",
+  "must": [
+   "Tổng Bí thư",
+   "Chủ tịch nước"
+  ],
+  "answer": "Tô Lâm hiện đang giữ chức vụ Tổng Bí thư Ban Chấp hành Trung ương Đảng, Chủ tịch nước và Ủy viên Bộ Chính trị.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 1130.3,
+  "generation_ms": 21321.7,
+  "latency_ms": 23159,
+  "gpu": "2301 MiB, 17 %",
+  "anchors": [
+   "Tô Lâm"
+  ]
+ },
+ {
+  "type": "Chức vụ hiện tại",
+  "question": "Lê Minh Hưng hiện giữ chức vụ gì?",
+  "gold": "Thủ tướng Chính phủ (từ 2026-04-07), Bí thư Đảng ủy Chính phủ",
+  "must": [
+   "Thủ tướng"
+  ],
+  "answer": "Lê Minh Hưng hiện giữ chức vụ Thủ tướng Chính phủ, Bí thư Đảng ủy Chính phủ và Phó Chủ tịch Hội đồng Quốc phòng và An ninh Việt Nam.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 427.1,
+  "generation_ms": 4306.2,
+  "latency_ms": 5266,
+  "gpu": "2301 MiB, 16 %",
+  "anchors": [
+   "Lê Minh Hưng"
+  ]
+ },
+ {
+  "type": "Chức vụ hiện tại",
+  "question": "Trần Thanh Mẫn đang giữ những chức vụ gì?",
+  "gold": "Chủ tịch Quốc hội (từ 2024-05-20), Bí thư Đảng ủy Quốc hội, Ủy viên Bộ Chính trị",
+  "must": [
+   "Chủ tịch Quốc hội|Chủ tịch · Quốc hội|Chủ tịch của Quốc hội",
+   "Đảng ủy Quốc hội"
+  ],
+  "answer": "Trần Thanh Mẫn đang giữ chức Bí thư Đảng ủy Quốc hội, Chủ tịch Quốc hội và là Ủy viên Bộ Chính trị.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 181.7,
+  "generation_ms": 5041.1,
+  "latency_ms": 5312,
+  "gpu": "2301 MiB, 15 %",
+  "anchors": [
+   "Trần Thanh Mẫn"
+  ]
+ },
+ {
+  "type": "Chức vụ đã thôi",
+  "question": "Phan Văn Mãi hiện có còn là Chủ tịch UBND TP.HCM không? Hiện nay ông giữ chức vụ gì?",
+  "gold": "Không — đã thôi Chủ tịch UBND TP.HCM (2024–2025-03-05); hiện là Chủ nhiệm Ủy ban Kinh tế và Tài chính (từ 2026-04-06)",
+  "must": [
+   "Ủy ban Kinh tế và Tài chính",
+   "không còn|đã thôi|nguyên|không phải|kết thúc|2025-03-05|đến 2025"
+  ],
+  "answer": "Phan Văn Mãi không còn là Chủ tịch UBND TP.HCM. Hiện nay ông giữ chức vụ Chủ nhiệm Ủy ban Kinh tế và Tài chính, Ủy viên Ủy ban Thường vụ Quốc hội.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 141.6,
+  "generation_ms": 5651.0,
+  "latency_ms": 5896,
+  "gpu": "2301 MiB, 22 %",
+  "anchors": [
+   "Phan Văn Mãi"
+  ]
+ },
+ {
+  "type": "Chức vụ đã thôi",
+  "question": "Võ Văn Thưởng hiện còn là Chủ tịch nước không?",
+  "gold": "Không — giữ chức Chủ tịch nước 2023-03-02 đến 2024-03-21",
+  "must": [
+   "không|nguyên|đã thôi|kết thúc",
+   "2024"
+  ],
+  "answer": "Võ Văn Thưởng không còn là Chủ tịch nước. Ông đã kết thúc nhiệm kỳ từ ngày 21 tháng 3 năm 2024.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 88.5,
+  "generation_ms": 4478.7,
+  "latency_ms": 4982,
+  "gpu": "2301 MiB, 18 %",
+  "anchors": [
+   "Võ Văn Thưởng"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Đoàn Hồng Phong giữ chức Tổng Thanh tra Chính phủ trong giai đoạn nào?",
+  "gold": "2021-04-08 đến 2026-04-08",
+  "must": [
+   "2021",
+   "2026"
+  ],
+  "answer": "Tổng Thanh tra Chính phủ Đoàn Hồng Phong giữ chức vụ này từ 8/4/2021 đến 8/4/2026.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 176.0,
+  "generation_ms": 4838.6,
+  "latency_ms": 5109,
+  "gpu": "2301 MiB, 18 %",
+  "anchors": [
+   "Đoàn Hồng Phong"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Lương Tam Quang giữ chức Bộ trưởng Bộ Công an từ khi nào?",
+  "gold": "Từ 2024-06-06",
+  "must": [
+   "2024"
+  ],
+  "answer": "Lương Tam Quang giữ chức Bộ trưởng Bộ Công an từ ngày 6 tháng 6 năm 2024.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 211.7,
+  "generation_ms": 3510.9,
+  "latency_ms": 3800,
+  "gpu": "2301 MiB, 15 %",
+  "anchors": [
+   "Lương Tam Quang"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Phạm Minh Chính giữ chức Thủ tướng Chính phủ trong giai đoạn nào?",
+  "gold": "2021-04-05 đến 2026-04-07",
+  "must": [
+   "2021",
+   "2026"
+  ],
+  "answer": "Phạm Minh Chính giữ chức Thủ tướng Chính phủ từ 5 tháng 4 năm 2021 đến 7 tháng 4 năm 2026.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 260.8,
+  "generation_ms": 4566.4,
+  "latency_ms": 4908,
+  "gpu": "2301 MiB, 18 %",
+  "anchors": [
+   "Phạm Minh Chính"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Trần Cẩm Tú giữ chức Chủ nhiệm Ủy ban Kiểm tra Trung ương trong thời gian nào?",
+  "gold": "2018-05-09 đến 2025-01-23",
+  "must": [
+   "2018",
+   "2025"
+  ],
+  "answer": "Trần Cẩm Tú giữ chức Chủ nhiệm Ủy ban Kiểm tra Trung ương từ 09/05/2018 đến 23/01/2025.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 77.1,
+  "generation_ms": 6470.1,
+  "latency_ms": 6909,
+  "gpu": "2303 MiB, 26 %",
+  "anchors": [
+   "Trần Cẩm Tú"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Nguyễn Hòa Bình làm Chánh án Tòa án nhân dân tối cao từ năm nào đến năm nào?",
+  "gold": "2016 đến 2024",
+  "must": [
+   "2016",
+   "2024"
+  ],
+  "answer": "Nguyễn Hòa Bình làm Chánh án Tòa án nhân dân tối cao từ năm 2016 đến năm 2024.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 45.1,
+  "generation_ms": 4521.7,
+  "latency_ms": 4641,
+  "gpu": "2303 MiB, 20 %",
+  "anchors": [
+   "Nguyễn Hòa Bình"
+  ]
+ },
+ {
+  "type": "Nhiệm kỳ",
+  "question": "Bùi Thanh Sơn giữ chức Bộ trưởng Bộ Ngoại giao trong giai đoạn nào?",
+  "gold": "2021-04-08 đến 2025-10-24",
+  "must": [
+   "2021",
+   "2025"
+  ],
+  "answer": "Bùi Thanh Sơn giữ chức Bộ trưởng Bộ Ngoại giao từ 8/4/2021 đến 24/10/2025.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 55.5,
+  "generation_ms": 4670.6,
+  "latency_ms": 4809,
+  "gpu": "2303 MiB, 19 %",
+  "anchors": [
+   "Bùi Thanh Sơn"
+  ]
+ },
+ {
+  "type": "Lịch sử chức vụ",
+  "question": "Trước khi làm Chủ tịch UBND TP.HCM, Nguyễn Văn Được giữ chức vụ gì?",
+  "gold": "Bí thư Tỉnh ủy Long An (2020–2025), Chủ tịch HĐND tỉnh Long An",
+  "must": [
+   "Long An",
+   "Bí thư"
+  ],
+  "answer": "Trước khi làm Chủ tịch UBND TP.HCM, Nguyễn Văn Được giữ chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Long An từ năm 2015 đến 2019.",
+  "auto_ok": false,
+  "missing": [
+   "Bí thư"
+  ],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 73.5,
+  "generation_ms": 5628.8,
+  "latency_ms": 6107,
+  "gpu": "2303 MiB, 24 %",
+  "anchors": [
+   "Nguyễn Văn Được"
+  ]
+ },
+ {
+  "type": "Kế nhiệm",
+  "question": "Ai là Tổng Thanh tra Chính phủ sau Đoàn Hồng Phong?",
+  "gold": "Nguyễn Quốc Đoàn (từ 2026-04-08)",
+  "must": [
+   "Nguyễn Quốc Đoàn"
+  ],
+  "answer": "Sau Đoàn Hồng Phong là Nguyễn Quốc Đoàn. Ông đương nhiệm từ ngày 8 tháng 4 năm 2026 đến nay.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 1030.1,
+  "generation_ms": 4836.4,
+  "latency_ms": 5943,
+  "gpu": "2303 MiB, 16 %",
+  "anchors": [
+   "Nguyễn Quốc Đoàn"
+  ]
+ },
+ {
+  "type": "Theo cơ quan",
+  "question": "Ai đang là Chủ tịch UBND TP.HCM?",
+  "gold": "Nguyễn Văn Được (từ 2025-03-05)",
+  "must": [
+   "Nguyễn Văn Được"
+  ],
+  "answer": "Chủ tịch UBND TP.HCM hiện tại là Nguyễn Văn Được, kể từ 2025-03-05.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 282.7,
+  "generation_ms": 4626.4,
+  "latency_ms": 5407,
+  "gpu": "2329 MiB, 0 %",
+  "anchors": [
+   "Nguyễn Văn Được"
+  ]
+ },
+ {
+  "type": "Quan hệ 2 người",
+  "question": "Phạm Minh Chính và Trần Hồng Hà có quan hệ công tác gì với nhau?",
+  "gold": "Trần Hồng Hà là Phó Thủ tướng (2023–2026) dưới quyền Thủ tướng Phạm Minh Chính (cấp phó / lãnh đạo trực tiếp)",
+  "must": [
+   "Phó Thủ tướng"
+  ],
+  "answer": "Phạm Minh Chính từng lãnh đạo trực tiếp Trần Hồng Hà khi ông Trần Hồng Hà là Phó Thủ tướng. Phạm Minh Chính cũng chỉ đạo Trần Hồng Hà trong vai trò Trưởng Ban Chỉ đạo quốc gia về IUU.",
+  "auto_ok": true,
+  "missing": [],
+  "forbidden_hit": [],
+  "slm_used": true,
+  "retrieval_ms": 5347.1,
+  "generation_ms": 8401.2,
+  "latency_ms": 17818,
+  "gpu": "2329 MiB, 0 %",
+  "anchors": [
+   "Phạm Minh Chính",
+   "Trần Hồng Hà"
+  ]
+ }
+]

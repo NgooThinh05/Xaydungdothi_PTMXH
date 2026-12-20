@@ -76,7 +76,7 @@ RANK_ALT = "|".join(map(re.escape, sorted(RANKS, key=len, reverse=True)))
 PRE = r"(?P<pre>(?:[Nn]guyên|[Qq]uyền|[Tt]ân|[Cc]ựu|[Cc]ố) )?"
 TITLE_END_RE = re.compile(rf"(?:^|[\s,(]){PRE}(?P<t>{TITLE_ALT})\s*$", re.I)
 TITLE_START_RE = re.compile(rf"^\s*{PRE}(?P<t>{TITLE_ALT}){E}", re.I)
-RANK_HON_END_RE = re.compile(rf"(?:^|[\s,(])(?P<t>{RANK_ALT}|{HONOR})\s*$")
+RANK_HON_END_RE = re.compile(rf"(?:^|[\s,(])(?P<t>{RANK_ALT}|{HONOR})\s*:?\s*$")
 TITLE_ANY_RE = re.compile(rf"{B}(?P<t>{TITLE_ALT}){E}")
 # Cụm "Thứ nhất", "khóa XV", "nhiệm kỳ 2020-2025" có thể chen giữa cơ quan và tên
 WITH_BEFORE_RE = re.compile(r"(?:^|[.;:]\s*|\s)(?:[Vv]ới|[Đđ]ối với)\s+(?:(?:ông|bà|đồng chí|đại tá|thượng tá|trung tá|thiếu tá|thiếu tướng|trung tướng)\s+)?$")

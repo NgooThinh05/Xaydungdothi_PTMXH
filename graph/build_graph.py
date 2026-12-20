@@ -32,6 +32,7 @@ from event_extractor import extract_event_arguments  # noqa: E402
 from event_identity import EVENT_RELS  # noqa: E402
 from relation_schema import is_symmetric  # noqa: E402
 from textnorm import norm_text, slug  # noqa: E402
+from title_chain import extract_giu  # noqa: E402
 
 PROC = ROOT / "data" / "processed"
 OUT = PROC / "graph"
@@ -60,6 +61,11 @@ EDGE_GROUP_MAP = {
 }
 
 HISTORICAL_ORG_RE = re.compile(r"việt nam cộng hòa|quốc gia việt nam|đế quốc việt nam|đông dương thuộc pháp", re.I)
+PRIVATE_COMPANY_RE = re.compile(
+    r"^(?:công ty\s+(?:tnhh(?!\s+nhà nước)|một thành viên|mtv\b|cổ phần|cp\b|liên doanh|tư nhân|hợp danh)|"
+    r"doanh nghiệp tư nhân\b|hợp tác xã\b|nhà hàng\b|khách sạn\b|hộ kinh doanh\b)",
+    re.I,
+)
 ACADEMIC_PREFIX_RE = re.compile(r"^(?:GS\.?\s*TS\.?|PGS\.?\s*TS\.?|TS\.?|ThS\.?|Đại tướng|Thượng tướng|Trung tướng|Thiếu tướng)\s+", re.I)
 
 
@@ -222,9 +228,12 @@ CANON_ORG_HEADS = {
     "org:ban_to_chuc_trung_uong": ["per:le_minh_hung"],
     "org:bo_cong_an": ["per:luong_tam_quang", "per:to_lam"],
     "org:bo_quoc_phong": ["per:phan_van_giang"],
-    "org:bo_tai_chinh": ["per:ho_duc_phoc", "per:nguyen_van_thang"],
-    "org:bo_xay_dung": ["per:nguyen_thanh_nghi", "per:tran_hong_minh"],
-    "org:bo_noi_vu": ["per:pham_thi_thanh_tra"],
+    "org:bo_tai_chinh": ["per:ngo_van_tuan", "per:nguyen_van_thang_chinh_khach", "per:ho_duc_phoc"],
+    "org:bo_xay_dung": ["per:tran_hong_minh", "per:nguyen_thanh_nghi"],
+    "org:bo_noi_vu": ["per:nguyen_tien_hai_chinh_khach", "per:do_thanh_binh", "per:pham_thi_thanh_tra"],
+    "org:bo_ngoai_giao": ["per:le_hoai_trung", "per:bui_thanh_son"],
+    "org:bo_tu_phap": ["per:hoang_thanh_tung_chinh_khach", "per:nguyen_hai_ninh", "per:le_thanh_long"],
+    "org:bo_giao_duc_va_dao_tao": ["per:hoang_minh_son", "per:nguyen_kim_son"],
 }
 
 
@@ -365,13 +374,22 @@ def norm_role(role: str, org_name: str = "", org_id: str = "") -> tuple[str, str
     if r == "Phó":
         r = "Cấp phó"
     r = (r[:1].upper() + r[1:]) if r else ""
+    on_low = norm_text(org_name).lower()
+    if on_low.startswith(("đảng ủy", "tỉnh ủy", "thành ủy", "huyện ủy", "quận ủy", "thị ủy", "đảng bộ")):
+        rl = r.lower()
+        if rl in ("bí thư đảng ủy", "bí thư tỉnh ủy", "bí thư thành ủy", "bí thư huyện ủy", "bí thư quận ủy", "bí thư thị ủy"):
+            r = "Bí thư"
+        elif rl in ("phó bí thư đảng ủy", "phó bí thư tỉnh ủy", "phó bí thư thành ủy", "phó bí thư huyện ủy"):
+            r = "Phó Bí thư"
+        elif rl in ("phó bí thư thường trực đảng ủy", "phó bí thư thường trực tỉnh ủy", "phó bí thư thường trực thành ủy"):
+            r = "Phó Bí thư Thường trực"
     return SPECIAL.get((org_id, r), r), pre
 
 
 def role_kind(r: str) -> str:
-    if r.startswith(("Ủy viên", "Đại biểu", "Thành viên")):
+    if r.startswith(("Ủy viên", "Đại biểu", "Thành viên", "Thẩm phán", "Kiểm sát viên", "Trợ lý", "Thư ký")):
         return "Thành viên"
-    if r.startswith("Phó") or r.startswith("Cấp phó") or " phó" in r.lower():
+    if r.startswith(("Phó", "Cấp phó", "Thứ trưởng")) or " phó" in r.lower():
         return "Cấp phó"
     return "Cấp trưởng"
 
@@ -617,6 +635,26 @@ def consolidate_positions(
                 succ = next(x["src"] for x in by_pos[(r["role"], r["dst"])] if bound(x.get("start", ""), False) == min(later))
                 closure_log.append({"person": r["src"], "role": r["role"], "org": orgs[r["dst"]]["name"], "start": r.get("start", ""),
                                     "closed_at": close_at.isoformat(), "rule": f"successor:{succ}", "evidence": ""})
+        # 4a-bis. Tự thăng chức trong cùng cơ quan: khi cùng 1 người nhậm chức Cấp trưởng (Bộ trưởng, Chủ tịch, Bí thư, Giám đốc...)
+        # tại đúng cơ quan đó sau >= 1 ngày, tự động đóng nhiệm kỳ Cấp phó (Thứ trưởng, Phó...) đang mở của chính họ tại cơ quan đó.
+        if close_at is None and role_kind(r["role"]) == "Cấp phó" and orgs[r["dst"]].get("cu_the") != "False":
+            later_self_head = [
+                bound(x.get("start", ""), False)
+                for x in merged
+                if x["src"] == r["src"]
+                and x["dst"] == r["dst"]
+                and role_kind(x["role"]) == "Cấp trưởng"
+                and (bound(x.get("start", ""), False) or date.min) > rs
+            ]
+            later_self_head = [dt_h for dt_h in later_self_head if dt_h is not None]
+            if later_self_head:
+                close_at = min(later_self_head)
+                stats["closed_by_self_promotion"] += 1
+                closure_log.append({
+                    "person": r["src"], "role": r["role"], "org": orgs[r["dst"]]["name"],
+                    "start": r.get("start", ""), "closed_at": close_at.isoformat(),
+                    "rule": "self_promotion_to_head", "evidence": "",
+                })
         if (close_at is None and (r.get("source") or "").startswith("http") and r.get("_nobs", 1) < 2
                 and not is_multi_seat_role(r["role"], r["dst"]) and orgs[r["dst"]].get("cu_the") != "False"):
             # Một bài báo đơn lẻ mâu thuẫn với người đương nhiệm theo nguồn có cấu trúc (Wikipedia) đã nhận chức trước đó
@@ -791,7 +829,18 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
         or bool(junk_person_re.search(norm_text(p.get("name", ""))))
         or ((p.get("birth_year") or "").strip().isdigit() and int(p["birth_year"]) < 1930)
     }
-    bad_oids = {oid for oid, o in orgs.items() if HISTORICAL_ORG_RE.search(o.get("name", ""))}
+    priv_oids = {oid for oid, o in orgs.items() if PRIVATE_COMPANY_RE.search(norm_text(o.get("name", "")))}
+    bad_oids = {oid for oid, o in orgs.items() if HISTORICAL_ORG_RE.search(o.get("name", ""))} | priv_oids
+    if priv_oids:
+        priv_pos_holders = {
+            e["src"] for e in edges
+            if e["rel"] == "GIU_CHUC_VU" and e["dst"] in priv_oids and e["src"].startswith("per:news:")
+        }
+        state_pos_holders = {
+            e["src"] for e in edges
+            if e["rel"] == "GIU_CHUC_VU" and e["dst"] not in bad_oids
+        }
+        bad_pids |= (priv_pos_holders - state_pos_holders)
     persons = {pid: p for pid, p in persons.items() if pid not in bad_pids}
     orgs = {oid: o for oid, o in orgs.items() if oid not in bad_oids}
     edges = [e for e in edges if e["src"] not in bad_pids and e["dst"] not in bad_pids and e["src"] not in bad_oids and e["dst"] not in bad_oids]
@@ -848,6 +897,43 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
             # 3) Chặn cạnh tin tức gán chức vụ đỉnh cho nút Wikipedia (chỉ tin Wikipedia cho Tứ trụ / Bộ Chính trị)
             if is_news_edge and dst_id in _TOP_NATIONAL_ORGS and r_raw in _NEWS_FORBIDDEN_TOP_ROLES:
                 continue
+            # 4) Kiểm chứng bằng chứng câu gốc cho cạnh GIU_CHUC_VU từ báo chí: loại bỏ lỗi đồng tham chiếu sai người
+            #    và lỗi gán nhầm chức danh của nhân vật khác đứng cùng câu (VD: Vũ Hồng Văn -> Tô Lâm, Vũ Hải Sản -> Lương Tam Quang)
+            if is_news_edge:
+                o_raw_name = orgs.get(dst_id, {}).get("name", "")
+                if o_raw_name and org_key(o_raw_name) in GENERIC_ORG_KEYS:
+                    continue
+                ev_txt = norm_text(e.get("evidence") or "")
+                pname = persons.get(src_id, {}).get("name", "")
+                w_obs = int(float(e.get("weight") or 1))
+                if ev_txt and pname and w_obs <= 5:
+                    if pname.lower() not in ev_txt.lower():
+                        continue
+                    on_norm = org_key(o_raw_name)
+                    all_g = extract_giu(ev_txt, [pname])
+                    mine = [g for g in all_g if g["agent"].lower() == pname.lower()]
+                    others = [
+                        g for g in all_g
+                        if g["agent"].lower() != pname.lower() and pname.lower() not in g["agent"].lower()
+                    ]
+
+                    def _matches_org(g_item: dict) -> bool:
+                        go = org_key(g_item.get("target", ""))
+                        return bool(len(go) >= 8 and len(on_norm) >= 8 and (go in on_norm or on_norm in go))
+
+                    if not any(_matches_org(g) for g in mine) and any(_matches_org(g) for g in others):
+                        continue
+                    r_head = r_raw.lower().split()[0] if r_raw else ""
+                    if mine and not any(_matches_org(g) or (r_head and r_head in g["role"].lower()) for g in mine):
+                        continue
+                    # Chặn mẫu giới từ kết thúc bằng dấu phẩy trước kính ngữ + tên người:
+                    # "Theo quyết định của Chủ tịch UBND TP.HCM, ông/bà X..." (Chủ tịch không phải là X!)
+                    if not mine and re.search(
+                        rf",\s*(?:ông|bà|đồng\s+chí|anh|chị)\s+{re.escape(pname)}\b",
+                        ev_txt,
+                        flags=re.IGNORECASE,
+                    ):
+                        continue
         cleaned_edges.append(e)
     edges = cleaned_edges
     persons, edges, person_remap = resolve_duplicate_persons(persons, edges, orgs)
@@ -1239,7 +1325,48 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
                         event_id=e.get("event_id", ""),
                     )
 
-    # Khử mâu thuẫn hai chiều của KE_NHIEM
+    # Khử mâu thuẫn hai chiều của KE_NHIEM và giao khoảng hiệu lực Bitemporal cho LANH_DAO_TRUC_TIEP / CAP_PHO
+    def _intersect_leader_tenure(leader_id: str, role_hint: str, raw_start: str, raw_end: str) -> tuple[str, str, bool]:
+        """Giao khoảng [raw_start, raw_end] của cạnh cấp trên/cấp phó với nhiệm kỳ lãnh đạo thực tế của leader_id.
+        Trả về (eff_start, eff_end, valid). Loại bỏ lỗi gán mốc 2011 của cấp dưới cho nhiệm kỳ Tổng Bí thư 2024+."""
+        h_list = [h for h in person_pos_history.get(leader_id, []) if h["kind"] == "Cấp trưởng"]
+        if role_hint:
+            rh = role_hint.lower().strip()
+            matched_h = [
+                h for h in h_list
+                if h["role"].lower().startswith(rh) or rh.startswith(h["role"].lower())
+                or h["hien_thi"].lower().startswith(rh)
+            ]
+            if matched_h:
+                h_list = matched_h
+        dated_h = []
+        for h in h_list:
+            hs, _ = parse_tenure_bound(h.get("start", ""), is_end=False)
+            he, _ = parse_tenure_bound(h.get("end", ""), is_end=True)
+            if h.get("current") and he is None:
+                he = today
+            if hs is not None:
+                dated_h.append((hs, he or today, bool(h.get("current") and not h.get("end"))))
+        if not dated_h:
+            return raw_start, raw_end, True
+        es, _ = parse_tenure_bound(raw_start, is_end=False)
+        ee, _ = parse_tenure_bound(raw_end, is_end=True)
+        raw_open = not bool(raw_end)
+        best_pair: tuple[date, date, bool] | None = None
+        best_span = -1
+        for hs, he, h_open in dated_h:
+            ov_s = max(es, hs) if es else hs
+            ov_e = min(ee, he) if ee else he
+            if ov_s <= ov_e:
+                span = (ov_e - ov_s).days
+                if span > best_span:
+                    best_span = span
+                    best_pair = (ov_s, ov_e, raw_open and h_open)
+        if best_pair is None:
+            return raw_start, raw_end, False
+        ov_s, ov_e, still_open = best_pair
+        return ov_s.isoformat(), ("" if still_open else ov_e.isoformat()), True
+
     for (s, rel, d), recs in pp_struct.items():
         if rel == "KE_NHIEM" and (d, rel, s) in pp_struct:
             s1 = min((r.get("start", "") for r in recs if r.get("start")), default="")
@@ -1252,11 +1379,27 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
             if ro and ro not in roles:
                 roles.append(ro)
         starts = sorted(r["start"] for r in recs if r.get("start"))
+        ends = sorted(r["end"] for r in recs if r.get("end"))
+        all_closed = bool(recs) and all(bool(r.get("end")) or str(r.get("current", "")) == "False" for r in recs)
+        eff_start = starts[0] if starts else ""
+        eff_end = ends[-1] if (all_closed and ends) else ""
+        if rel in ("LANH_DAO_TRUC_TIEP", "CAP_PHO"):
+            first_role = roles[0] if roles else ""
+            if rel == "LANH_DAO_TRUC_TIEP":
+                hint = first_role.split("->")[0].strip() if "->" in first_role else ""
+                eff_start, eff_end, ok_iv = _intersect_leader_tenure(s, hint, eff_start, eff_end)
+            else:
+                hint = first_role.split("->")[-1].strip() if "->" in first_role else ""
+                eff_start, eff_end, ok_iv = _intersect_leader_tenure(d, hint, eff_start, eff_end)
+            if not ok_iv:
+                continue
         rec_events = []
         for r in recs:
             ro = norm_text(r.get("role") or "")
             to_o = orgs.get(r.get("to_org", ""), {}).get("name", "") or r.get("org_name", "")
             dt_r = r.get("event_date") or r.get("date") or r.get("start") or ""
+            if eff_start and (not dt_r or dt_r < eff_start):
+                dt_r = eff_start
             rec_events.append({
                 "event_id": r.get("event_id", ""),
                 "date": dt_r,
@@ -1269,7 +1412,8 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
             s, rel, d,
             weight=len(recs),
             role="; ".join(roles[:2]),
-            start=starts[0] if starts else "",
+            start=eff_start,
+            end=eff_end,
             source=recs[0].get("source", ""),
             extra_events=rec_events,
         )
@@ -1394,19 +1538,54 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
                                 date=dt, evidence=ev_txt, source=src_url, event_id=ev_id,
                             )
 
-    # 3F) Khử nhiễu cạnh nghịch đảo trên các quan hệ bất đối xứng chặt
-    #     - Giữ nguyên KE_NHIEM (có thể xảy ra hoán đổi chức vụ thật ở 2 cơ quan/nhiệm kỳ khác nhau).
-    #     - Với BAO_CAO_DE_XUAT, CHI_DAO, CHU_TRI, CAP_PHO, LANH_DAO_TRUC_TIEP:
-    #       khi tồn tại đồng thời A->B và B->A, loại bỏ chiều nhiễu có trọng số yếu hơn rõ rệt hoặc
-    #       mâu thuẫn trực tiếp với quan hệ cấp trên/cấp dưới (LANH_DAO_TRUC_TIEP / CHI_DAO).
-    strict_asym_rels = ("BAO_CAO_DE_XUAT", "CAP_PHO", "CHI_DAO", "CHU_TRI", "LANH_DAO_TRUC_TIEP")
+    # 3F) Khử nhiễu thứ bậc & cạnh nghịch đảo trên toàn bộ 11 quan hệ bất đối xứng
+    def _person_rank_tier(pid: str) -> int:
+        best = 0
+        for h in person_pos_history.get(pid, []):
+            rl = h["role"].lower()
+            ht = h["hien_thi"].lower()
+            on = h["org_name"].lower()
+            if rl in ("tổng bí thư", "chủ tịch nước", "thủ tướng", "thủ tướng chính phủ", "chủ tịch quốc hội") or ht in (
+                "tổng bí thư", "chủ tịch nước", "thủ tướng", "chủ tịch quốc hội"
+            ):
+                return 5
+            if any(ht.startswith(x) or rl.startswith(x) for x in (
+                "thường trực ban bí thư", "ủy viên bộ chính trị", "bí thư trung ương đảng",
+                "phó chủ tịch nước", "phó thủ tướng", "phó chủ tịch quốc hội",
+            )) or (rl == "chủ tịch" and "mặt trận tổ quốc" in on and "tỉnh" not in on and "thành phố" not in on):
+                best = max(best, 4)
+            elif any(rl.startswith(x) for x in (
+                "bộ trưởng", "trưởng ban", "chủ nhiệm", "chánh văn phòng trung ương",
+                "chánh án", "viện trưởng", "tổng kiểm toán", "tổng thanh tra", "thống đốc",
+            )) or (rl == "bí thư" and any(k in on for k in ("tỉnh ủy", "thành ủy", "đảng ủy chính phủ", "đảng ủy quốc hội", "đảng ủy công an", "quân ủy"))):
+                best = max(best, 3)
+            elif any(rl.startswith(x) for x in (
+                "thứ trưởng", "phó trưởng ban", "phó chủ nhiệm", "phó bí thư", "tổng cục trưởng", "tư lệnh", "chính ủy",
+            )) or (rl == "chủ tịch" and any(k in on for k in ("ủy ban nhân dân", "hội đồng nhân dân"))):
+                best = max(best, 2)
+            elif any(rl.startswith(x) for x in ("phó chủ tịch", "giám đốc", "cục trưởng", "vụ trưởng")):
+                best = max(best, 1)
+        return best
+
+    rank_tiers = {pid: _person_rank_tier(pid) for pid in persons}
     pruned_reverse = Counter()
 
     def _edge_w(key: tuple[str, str, str]) -> int:
         ev = pair_edges[key].get("_events") or []
         return len(ev) if ev else max(1, int(pair_edges[key].get("weight") or 1))
 
-    for rel in strict_asym_rels:
+    # 3F.1: Chặn lỗi trích xuất bị động ngược chiều khi cấp dưới (tier <= 2) "bổ nhiệm/miễn nhiệm/điều động/kỷ luật" Tứ trụ (tier 5)
+    for k_ed in list(pair_edges.keys()):
+        u_ed, r_ed, v_ed = k_ed
+        if r_ed in ("BO_NHIEM", "MIEN_NHIEM", "DIEU_DONG", "KY_LUAT") and rank_tiers.get(u_ed, 0) <= 2 and rank_tiers.get(v_ed, 0) == 5:
+            del pair_edges[k_ed]
+            pruned_reverse[f"{r_ed}_rank_inversion"] += 1
+
+    # 3F.2: Phân giải triệt để mọi cặp 2 chiều A->B & B->A trên các quan hệ bất đối xứng
+    downward_rels = ("LANH_DAO_TRUC_TIEP", "BO_NHIEM", "MIEN_NHIEM", "DIEU_DONG", "KY_LUAT", "CHI_DAO", "CHU_TRI", "KIEM_TRA")
+    upward_rels = ("CAP_PHO", "BAO_CAO_DE_XUAT")
+
+    for rel in downward_rels + upward_rels + ("KE_NHIEM",):
         rel_keys = [k for k in list(pair_edges.keys()) if k[1] == rel]
         visited_pairs: set[tuple[str, str]] = set()
         for u, _, v in rel_keys:
@@ -1418,44 +1597,32 @@ def main(news_first: bool = True, min_people: int = MIN_PERSON_COUNT):
             visited_pairs.add(canon)
             w_uv = _edge_w((u, rel, v))
             w_vu = _edge_w((v, rel, u))
+            tu, tv = rank_tiers.get(u, 0), rank_tiers.get(v, 0)
 
-            drop_key: tuple[str, str, str] | None = None
-            if rel in ("CAP_PHO", "LANH_DAO_TRUC_TIEP"):
-                if w_uv > w_vu:
-                    drop_key = (v, rel, u)
-                elif w_vu > w_uv:
-                    drop_key = (u, rel, v)
-                elif rel == "CAP_PHO":
-                    # Dùng LANH_DAO_TRUC_TIEP làm chuẩn thứ bậc (cấp trên -> cấp dưới => cấp dưới CAP_PHO cấp trên)
-                    u_leads_v = (u, "LANH_DAO_TRUC_TIEP", v) in pair_edges
-                    v_leads_u = (v, "LANH_DAO_TRUC_TIEP", u) in pair_edges
-                    if v_leads_u and not u_leads_v:
-                        drop_key = (v, rel, u)
-                    elif u_leads_v and not v_leads_u:
-                        drop_key = (u, rel, v)
+            if rel == "KE_NHIEM":
+                s_uv = {x.strip().lower() for x in (pair_edges[(u, rel, v)].get("role") or "").split(";") if x.strip()}
+                s_vu = {x.strip().lower() for x in (pair_edges[(v, rel, u)].get("role") or "").split(";") if x.strip()}
+                # Chỉ giữ 2 chiều nếu thực sự hoán đổi ở 2 chức vụ khác hẳn nhau (không giao nhau bất kỳ chức danh nào)
+                if s_uv and s_vu and not (s_uv & s_vu) and not any(a in b or b in a for a in s_uv for b in s_vu):
+                    continue
+                st_uv = pair_edges[(u, rel, v)].get("start") or ""
+                st_vu = pair_edges[(v, rel, u)].get("start") or ""
+                score_uv = (st_uv, w_uv, deg[u], u < v)
+                score_vu = (st_vu, w_vu, deg[v], v < u)
+            elif rel in downward_rels:
+                u_leads_v = 1 if (u, "LANH_DAO_TRUC_TIEP", v) in pair_edges else 0
+                v_leads_u = 1 if (v, "LANH_DAO_TRUC_TIEP", u) in pair_edges else 0
+                score_uv = (w_uv, u_leads_v, tu - tv, deg[u] - deg[v], u < v)
+                score_vu = (w_vu, v_leads_u, tv - tu, deg[v] - deg[u], v < u)
             else:
-                # BAO_CAO_DE_XUAT, CHI_DAO, CHU_TRI
-                if w_uv >= 2 * w_vu or (w_uv >= 3 and w_vu == 1):
-                    drop_key = (v, rel, u)
-                elif w_vu >= 2 * w_uv or (w_vu >= 3 and w_uv == 1):
-                    drop_key = (u, rel, v)
-                elif rel == "BAO_CAO_DE_XUAT":
-                    # Cấp dưới báo cáo cấp trên (ngược chiều LANH_DAO_TRUC_TIEP / CHI_DAO)
-                    u_sup_v = (u, "LANH_DAO_TRUC_TIEP", v) in pair_edges or (u, "CHI_DAO", v) in pair_edges
-                    v_sup_u = (v, "LANH_DAO_TRUC_TIEP", u) in pair_edges or (v, "CHI_DAO", u) in pair_edges
-                    if v_sup_u and not u_sup_v:
-                        drop_key = (v, rel, u)
-                    elif u_sup_v and not v_sup_u:
-                        drop_key = (u, rel, v)
-                elif rel == "CHI_DAO":
-                    u_sup_v = (u, "LANH_DAO_TRUC_TIEP", v) in pair_edges
-                    v_sup_u = (v, "LANH_DAO_TRUC_TIEP", u) in pair_edges
-                    if u_sup_v and not v_sup_u:
-                        drop_key = (v, rel, u)
-                    elif v_sup_u and not u_sup_v:
-                        drop_key = (u, rel, v)
+                # Upward (CAP_PHO, BAO_CAO_DE_XUAT): chiều chuẩn là cấp dưới -> cấp trên
+                v_leads_u = 1 if ((v, "LANH_DAO_TRUC_TIEP", u) in pair_edges or (v, "CHI_DAO", u) in pair_edges) else 0
+                u_leads_v = 1 if ((u, "LANH_DAO_TRUC_TIEP", v) in pair_edges or (u, "CHI_DAO", v) in pair_edges) else 0
+                score_uv = (w_uv, v_leads_u, tv - tu, deg[v] - deg[u], u < v)
+                score_vu = (w_vu, u_leads_v, tu - tv, deg[u] - deg[v], v < u)
 
-            if drop_key and drop_key in pair_edges:
+            drop_key = (v, rel, u) if score_uv >= score_vu else (u, rel, v)
+            if drop_key in pair_edges:
                 del pair_edges[drop_key]
                 pruned_reverse[rel] += 1
 

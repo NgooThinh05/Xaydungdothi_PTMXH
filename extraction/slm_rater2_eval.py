@@ -106,6 +106,16 @@ def judge_row(
     ]
     if article_ctx and article_ctx.get("title"):
         parts.append(f"Tiêu đề bài báo: {article_ctx['title']}")
+    if article_ctx and article_ctx.get("text"):
+        prev_ctx = extract_prev_context(article_ctx["text"], row.get("evidence", ""))
+        if prev_ctx:
+            parts.append(f"Ngữ cảnh câu liền trước: {prev_ctx}")
+    src_role = person_roles.get(row.get("src", ""), "")
+    dst_role = person_roles.get(row.get("dst", ""), "")
+    if src_role:
+        parts.append(f"Hồ sơ Chủ thể ({row['src_name']}): {src_role}")
+    if dst_role:
+        parts.append(f"Hồ sơ Đối tượng ({row['dst_name']}): {dst_role}")
     parts.append(f"Câu bằng chứng: {row['evidence'][:450]}")
 
     payload = {
@@ -124,8 +134,10 @@ def judge_row(
         r.raise_for_status()
         content = (r.json().get("message") or {}).get("content", "").strip()
         data = json.loads(content)
-        val = int(data.get("label", 1))
-        return 1 if val == 1 else 0
+        if "label" not in data:
+            return -1
+        val = int(data["label"])
+        return 1 if val == 1 else (0 if val == 0 else -1)
     except Exception:
         return -1
 

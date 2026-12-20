@@ -1,0 +1,129 @@
+% arxiv.sty - Clean preprint style compatible with arXiv and Overleaf (TeX Live 2020-2026)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arxiv}[2026/12/18 Clean arXiv preprint style]
+
+\RequirePackage{iftex}
+
+% Page geometry (passed directly to avoid \newgeometry hooks in TeX Live 2026)
+\RequirePackage[
+  letterpaper,
+  textheight=9in,
+  textwidth=6.5in,
+  top=1in,
+  headheight=14pt,
+  headsep=25pt,
+  footskip=30pt
+]{geometry}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\sloppy
+
+% Header & footer
+\RequirePackage{fancyhdr}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyheadoffset{0pt}
+
+\def\@date{\today}
+\lhead{\scshape \footnotesize Preprint}
+\rhead{\scshape \footnotesize \@date}
+\cfoot{\thepage}
+
+% Safe header setters (do NOT overwrite fancyhdr's \rhead command)
+\newcommand{\headeright}[1]{\rhead{\scshape \footnotesize #1}}
+\newcommand{\shorttitle}[1]{\lhead{\scshape \footnotesize #1}}
+
+% Font defaults (Times/Helvetica under pdfLaTeX; OpenType default under XeLaTeX/LuaLaTeX)
+\ifPDFTeX
+  \renewcommand{\rmdefault}{ptm}
+  \renewcommand{\sfdefault}{phv}
+\fi
+
+% Title formatting
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    \renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@maketitle
+    \@thanks
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+\newcommand{\@toptitlebar}{%
+  \hrule height 2\p@
+  \vskip 0.22in
+  \vskip -\parskip
+}
+\newcommand{\@bottomtitlebar}{%
+  \vskip 0.26in
+  \vskip -\parskip
+  \hrule height 1\p@
+  \vskip 0.09in
+}
+
+\providecommand{\@maketitle}{}
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.08in
+    \@toptitlebar
+    \centering
+    {\LARGE\scshape \@title\par}
+    \@bottomtitlebar
+    {\textsc{Preprint --- Technical Report}\par}
+    \vskip 0.08in
+    \def\And{%
+      \end{tabular}\hfil\linebreak[0]\hfil%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+    }
+    \def\AND{%
+      \end{tabular}\hfil\linebreak[4]\hfil%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+    }
+    \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\@author\end{tabular}%
+    \vskip 0.28in \@minus 0.08in
+    {\centering \@date\par}
+    \vskip 0.18in
+  }%
+}
+
+% Abstract environment
+\renewenvironment{abstract}{%
+  \centerline{\large \bfseries \scshape Abstract}%
+  \begin{quote}%
+}{%
+  \end{quote}%
+}
+
+% Keywords macro
+\newcommand{\keywords}[1]{%
+  \par\vspace{0.4em}\noindent\textbf{Keywords:} #1\par
+}
+
+% Body spacing
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+
+\setlength{\parskip}{5.2\p@}
+\setlength{\parindent}{0\p@}
+
+\endinput

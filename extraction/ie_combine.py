@@ -23,7 +23,36 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "kaggle"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ie_pilot_eval import DIR, GIU, norm, overlap  # noqa: E402
-from ner_student import clean_entities, uniq  # noqa: E402
+try:
+    from ner_student import clean_entities, uniq  # noqa: E402
+except ImportError:
+    _HONOR_STRIP_RE = re.compile(
+        r"^(?:đồng chí|ông|bà|gs\.?\s*ts\.?|pgs\.?\s*ts\.?|ts\.?|ths\.?|đại tướng|thượng tướng|trung tướng|thiếu tướng|đại tá)\s+",
+        re.I,
+    )
+
+    def uniq(ents: list[dict]) -> list[dict]:
+        seen: set[tuple[str, str]] = set()
+        out: list[dict] = []
+        for e in ents:
+            key = (e.get("type", ""), norm(e.get("text", "")))
+            if key[1] and key not in seen:
+                seen.add(key)
+                out.append(e)
+        return out
+
+    def clean_entities(sent: str, ents: list[dict]) -> list[dict]:
+        out: list[dict] = []
+        s_low = sent.lower()
+        for e in ents:
+            t = (e.get("text") or "").strip(" ,.;:()\"'")
+            et = e.get("type", "")
+            if et == "PER":
+                t = _HONOR_STRIP_RE.sub("", t).strip()
+            if not t or t.lower() not in s_low:
+                continue
+            out.append({**e, "text": t})
+        return uniq(out)
 from title_chain import TITLE_RE, extract_giu  # noqa: E402
 
 

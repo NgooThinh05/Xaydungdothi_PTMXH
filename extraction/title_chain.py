@@ -158,11 +158,13 @@ def _role(m) -> tuple[str, str]:
     return t, pre
 
 
-def _parse_segment(seg: str, at_start: bool):
+def _parse_segment(seg: str, at_start: bool, full_match: bool = False):
     """Đoạn 'chức danh + cơ quan' -> (title, pre, org) hoặc None.
 
     at_start: chức danh phải đứng đầu đoạn (sau kính ngữ); ngược lại lấy chức danh đầu tiên mà phần sau nó
-    toàn là tên cơ quan (đoạn chức danh trước tên người, ví dụ 'Sáng 24/9 Phó bí thư ... Hà Nội')."""
+    toàn là tên cơ quan (đoạn chức danh trước tên người, ví dụ 'Sáng 24/9 Phó bí thư ... Hà Nội').
+    full_match: khi duyệt ngược chuỗi chức danh trước tên người, bắt buộc toàn bộ đoạn phải là chức danh + cơ quan
+    (không được bỏ qua mệnh đề động từ phía sau như 'Trưởng Đoàn ĐBQH ... khẳng định ... chỉ đạo của Tổng Bí thư')."""
     seg = FILLER_RE.sub("", seg.strip())
     if at_start:
         m = TITLE_AT_START.match(seg)
@@ -176,8 +178,8 @@ def _parse_segment(seg: str, at_start: bool):
             continue  # "tăng trưởng", "đại biểu" viết thường -> không phải chức danh
         rest = FILLER_RE.sub("", seg[m.end():]).strip()
         org = _org_prefix(rest)
-        if not at_start and org != rest.strip(" ,;:()"):
-            continue  # còn chữ khác sau cơ quan -> không phải cụm chức danh đứng ngay trước tên
+        if (not at_start or full_match) and org != rest.strip(" ,;:()"):
+            continue  # còn chữ khác sau cơ quan -> không phải cụm chức danh thuần túy
         t, pre = _role(m)
         # chức danh dài hơn có thể đã nuốt một phần tên cơ quan ("Chủ nhiệm Ủy ban Kiểm tra" + "Tỉnh ủy X")
         return t, pre, _expand_org(t, org)
@@ -215,15 +217,25 @@ def _person_spans(sentence: str, persons) -> list[tuple[int, int, str]]:
             continue  # chỉ người Việt Nam (Lawrence Wong, Sonexay Siphandone ... bỏ)
         for m in re.finditer(rf"(?<![\w]){re.escape(name)}(?![\w])", sentence):
             spans.append((m.start(), m.end(), name))
-    # tên luật bắt được mà danh sách đầu vào thiếu. Địa danh hoặc tên nước đứng đầu một chuỗi
-    # dài hơn ("tỉnh Cao Bằng Lê Hải Hòa") thì bỏ phần địa danh rồi dò lại; tên trùng địa danh ("Nguyễn Hòa Bình") giữ.
-    masked = sentence
-    prov_re, pos = _prov_re(), 0
+    # Đánh dấu các khoảng địa danh đứng sau từ chỉ đơn vị hành chính ("tỉnh An Giang", "TP. Tây Ninh", "Thành ủy Bắc Ninh")
+    # để âm tiết cuối của tỉnh ("Giang", "Ninh", "Bình"...) không dính vào họ tên người đứng ngay sau ("Giang Lê Văn Phước").
+    prov_re = _prov_re()
+    admin_prov_spans = []
+    for pm in prov_re.finditer(sentence):
+        before_p = sentence[max(0, pm.start() - 22):pm.start()]
+        if ORG_BEFORE_NAME.search(before_p):
+            admin_prov_spans.append((pm.start(), pm.end()))
+    pos = 0
     while True:
-        m = NAME_RE.search(masked, pos)
+        m = NAME_RE.search(sentence, pos)
         if not m:
             break
-        pm = prov_re.match(masked, m.start()) or COUNTRY_RE.match(masked, m.start())
+        # Nếu bắt đầu bên trong một cụm địa danh hành chính ("tỉnh An [Giang] Lê Văn Phước"), nhảy qua hết địa danh để dò tên người thật
+        hit_ap = next((pe for ps, pe in admin_prov_spans if ps <= m.start() < pe), None)
+        if hit_ap is not None:
+            pos = hit_ap
+            continue
+        pm = prov_re.match(sentence, m.start()) or COUNTRY_RE.match(sentence, m.start())
         if pm and pm.end() < m.end():
             pos = pm.end()
             continue
@@ -270,23 +282,48 @@ def extract_giu(sentence: str, persons=(), context=()) -> list[dict]:
         # ---- A. chức danh trước tên
         left = s[prev_end:a]
         hm = HON_END.search(left)
+        had_hon_before_name = bool(hm)
         if hm:
             left = left[:hm.start()]
+        # Kiểm tra xem tên hiện tại có chuỗi chức danh đồng vị ngữ theo sau (", Chức danh ...") hay không
+        right_peek = s[b:next_start]
+        m_rp = re.match(r"\s*,\s*", right_peek)
+        has_after_title = bool(m_rp and _parse_segment(_split_segments(right_peek[m_rp.end():])[0], at_start=True))
         if left.strip() and not re.search(r"[,;:(]\s*$", left) and not re.search(r"\s(?:và|với|cùng)\s*$", left):
             segs = re.split(r"\s*([,;:(])\s*", left)
             # segs = [text, delim, text, delim, ..., last]
             texts, delims = segs[0::2], segs[1::2]
-            last = _parse_segment(texts[-1], at_start=False)
+            # Chặn ăn nhầm appositive phía sau người đứng trước trong danh sách kiểu:
+            # "Thượng tướng Vũ Hải Sản, Thứ trưởng Bộ Quốc phòng, Thượng tướng Lương Tam Quang, Thứ trưởng Bộ Công an"
+            steals_prev_post_title = (
+                prev_end > 0
+                and len(texts) == 2
+                and not texts[0].strip()
+                and delims[0] == ","
+                and (has_after_title or had_hon_before_name)
+            )
+            last = None if steals_prev_post_title else _parse_segment(texts[-1], at_start=False)
             if last:
                 got_before.append(last)
                 k = len(texts) - 2
                 while k >= 0 and delims[k] == ",":
-                    p = _parse_segment(texts[k], at_start=True)
-                    if not p:
+                    # Nếu k == 0 và prev_end > 0 mà texts[0] rỗng (", Chức danh1, Chức danh2 Tên2" ngay sau Tên1),
+                    # đây là appositive phía sau Tên1 chứ không phải phía trước Tên2 -> dừng ở đoạn cuối!
+                    if k == 0 and prev_end > 0 and not texts[0].strip():
                         break
-                    # đoạn trước phải là cả đoạn chức danh (không chèn chữ khác)
-                    got_before.insert(0, p)
-                    k -= 1
+                    p_full = _parse_segment(texts[k], at_start=True, full_match=True)
+                    if p_full:
+                        if k == 1 and prev_end > 0 and not texts[0].strip():
+                            # Chuỗi mở đầu ngay bằng dấu phẩy sau tên người trước (", UVTW, Bí thư ... Tên2") -> thuộc người trước
+                            break
+                        got_before.insert(0, p_full)
+                        k -= 1
+                        continue
+                    # Đoạn có mệnh đề phía trước nhưng kết thúc bằng chức danh đứng trước dấu phẩy ("... chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm")
+                    p_tail = _parse_segment(texts[k], at_start=False)
+                    if p_tail:
+                        got_before.insert(0, p_tail)
+                    break
         chain_orgs = [p[2] for p in got_before]
         for p in got_before:
             add(name, p, chain_orgs, "before")

@@ -1,0 +1,121 @@
+% arxiv_vi.sty - Clean Vietnamese academic preprint style for Overleaf (pdfLaTeX / XeLaTeX / LuaLaTeX)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arxiv_vi}[2026/12/20 Clean Vietnamese academic preprint style]
+
+\RequirePackage{iftex}
+
+\RequirePackage[
+  a4paper,
+  textheight=23.6cm,
+  textwidth=16.5cm,
+  top=2.4cm,
+  headheight=14pt,
+  headsep=22pt,
+  footskip=28pt
+]{geometry}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\sloppy
+
+% Header & footer
+\RequirePackage{fancyhdr}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyheadoffset{0pt}
+
+\def\@date{\today}
+\lhead{\footnotesize\itshape Bản thảo khoa học}
+\rhead{\footnotesize\itshape \@date}
+\cfoot{\thepage}
+
+\newcommand{\headeright}[1]{\rhead{\footnotesize\itshape #1}}
+\newcommand{\shorttitle}[1]{\lhead{\footnotesize\itshape #1}}
+
+% Title formatting (avoid \scshape on Vietnamese diacritics for crisp T5 rendering)
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    \renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@maketitle
+    \@thanks
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+\newcommand{\@toptitlebar}{%
+  \hrule height 2\p@
+  \vskip 0.20in
+  \vskip -\parskip
+}
+\newcommand{\@bottomtitlebar}{%
+  \vskip 0.24in
+  \vskip -\parskip
+  \hrule height 1\p@
+  \vskip 0.08in
+}
+
+\providecommand{\@maketitle}{}
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.06in
+    \@toptitlebar
+    \centering
+    {\LARGE\bfseries \@title\par}
+    \@bottomtitlebar
+    {\small\bfseries BẢN THẢO BÀI BÁO KHOA HỌC --- BÁO CÁO NGHIÊN CỨU\par}
+    \vskip 0.08in
+    \def\And{%
+      \end{tabular}\hfil\linebreak[0]\hfil%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{22\p@}\ignorespaces%
+    }
+    \def\AND{%
+      \end{tabular}\hfil\linebreak[4]\hfil%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{22\p@}\ignorespaces%
+    }
+    \begin{tabular}[t]{c}\bfseries\rule{\z@}{22\p@}\@author\end{tabular}%
+    \vskip 0.24in \@minus 0.08in
+    {\centering \@date\par}
+    \vskip 0.16in
+  }%
+}
+
+% Abstract environment in Vietnamese
+\renewenvironment{abstract}{%
+  \centerline{\large\bfseries Tóm tắt}%
+  \begin{quote}%
+}{%
+  \end{quote}%
+}
+
+% Keywords macro in Vietnamese
+\newcommand{\keywords}[1]{%
+  \par\vspace{0.4em}\noindent\textbf{Từ khóa:} #1\par
+}
+
+% Body spacing
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+
+\setlength{\parskip}{5.2\p@}
+\setlength{\parindent}{0\p@}
+
+\endinput

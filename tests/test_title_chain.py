@@ -97,3 +97,15 @@ def test_org_stops_before_verb_and_dotted_province():
 def test_no_title_no_event():
     assert triples("Tăng trưởng kinh tế của Nguyễn Văn An đạt cao.") == set()
     assert triples("Người sử dụng lao động có trách nhiệm đóng bảo hiểm xã hội.") == set()
+
+
+def test_cross_clause_does_not_steal_previous_person_titles():
+    s = ("Tại buổi lễ, đồng chí Vũ Hồng Văn, Ủy viên Trung ương Đảng, Bí thư Thành ủy, "
+         "Trưởng Đoàn đại biểu Quốc hội thành phố Đồng Nai khẳng định Đảng bộ thành phố Đồng Nai "
+         "sẽ thực hiện cho bằng được ý kiến chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm.")
+    got = triples(s)
+    assert ("Vũ Hồng Văn", "Bí thư", "Thành ủy Đồng Nai") in got
+    assert ("Tô Lâm", "Tổng Bí thư", "Ban Chấp hành Trung ương Đảng") in got
+    assert ("Tô Lâm", "Chủ tịch nước", "Chủ tịch nước") in got
+    assert not any(a == "Tô Lâm" and "Đồng Nai" in t for a, _, t in got)
+

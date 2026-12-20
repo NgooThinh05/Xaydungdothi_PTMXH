@@ -49,7 +49,16 @@ def gpu_snapshot() -> str:
 
 def main() -> None:
     use_slm = "--no-slm" not in sys.argv
+    model_override = None
+    tag_override = None
+    for i_arg, tok in enumerate(sys.argv[1:], 1):
+        if tok == "--model" and i_arg + 1 < len(sys.argv):
+            model_override = sys.argv[i_arg + 1]
+        elif tok == "--tag" and i_arg + 1 < len(sys.argv):
+            tag_override = sys.argv[i_arg + 1]
     engine = GraphRAGEngine(load_embedder=True)
+    if model_override:
+        engine.slm.model = model_override
     info = engine.slm.health(force=True)
     active = bool(use_slm and info["available"])
     if active:
@@ -74,7 +83,7 @@ def main() -> None:
             print(f"      thiếu={miss} sai={bad}", flush=True)
     engine.close()
 
-    tag = "slm" if active else "fallback"
+    tag = tag_override or ("slm" if active else "fallback")
     out_json = ROOT / "report" / f"eval_slm_accuracy_{tag}.json"
     out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     lat = sorted(r["latency_ms"] for r in rows)

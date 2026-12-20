@@ -147,8 +147,9 @@ def test_temporal_factoid_and_junk_person_filter():
             assert "thủ tướng" not in (ttv.get("chuc_vu") or "").lower()
         tax = eng.by_norm_name.get("tô ân xô")
         if tax:
-            assert "tổng bí thư" not in (tax.get("chuc_vu") or "").lower()
-            assert "chủ tịch nước" not in (tax.get("chuc_vu") or "").lower()
+            # Không được gán nhầm chức vụ đỉnh "Tổng Bí thư" / "Chủ tịch nước" (chức "Trợ lý Tổng Bí thư" là hợp lệ)
+            tax_roles = [r.strip().lower() for r in (tax.get("chuc_vu") or "").split(";") if r.strip()]
+            assert all(not r.startswith(("tổng bí thư", "chủ tịch nước")) for r in tax_roles)
 
         # Câu hỏi "Chủ tịch nước hiện tại" phải đi vào nhánh temporal_factoid và KHÔNG trả về Đặng Thị Ngọc Thịnh
         res = eng.ask("Chủ tịch nước hiện tại", use_slm=False)
@@ -156,7 +157,126 @@ def test_temporal_factoid_and_junk_person_filter():
         assert res["anchor_entities"]
         assert res["anchor_entities"][0]["name"] != "Đặng Thị Ngọc Thịnh"
         assert "Đặng Thị Ngọc Thịnh" not in res["answer"].split("\n")[2]
+
+        # Câu hỏi giai đoạn nhiều năm phải được định tuyến temporal_factoid
+        res_span = eng.ask("Ai giữ chức Thủ tướng Chính phủ giai đoạn 2021-2025?", use_slm=False)
+        assert res_span["mode"] == "temporal_factoid"
+        assert any(a["id"] == "per:pham_minh_chinh" for a in res_span["anchor_entities"])
+
+        # Guardrail: tên giả có tiền tố trùng tên 2 chữ trong đồ thị phải báo missing_entity, câu du lịch phải out_of_scope
+        res_fake = eng.ask("Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Bùi Thanh Ngoài Đồ Thị.", use_slm=False)
+        assert res_fake["mode"] == "missing_entity"
+        res_oos = eng.ask("Gợi ý lịch trình du lịch Đà Lạt 3 ngày 2 đêm tự túc giá rẻ.", use_slm=False)
+        assert res_oos["mode"] == "out_of_scope"
     finally:
         eng.close()
+
+
+def test_bitemporal_cleanup_and_asymmetry_invariants():
+    import csv
+    from collections import defaultdict
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    nodes = {
+        r["id"]: r
+        for r in csv.DictReader((root / "data" / "processed" / "graph" / "nodes_person.csv").open(encoding="utf-8"))
+    }
+    edges = list(csv.DictReader((root / "data" / "processed" / "graph" / "edges.csv").open(encoding="utf-8")))
+
+    # 1) Không còn doanh nghiệp tư nhân Công ty TNHH (trừ doanh nghiệp/tổng công ty nhà nước MTV)
+    for r in nodes.values():
+        org_l = (r.get("co_quan") or "").lower()
+        if "công ty tnhh" in org_l:
+            assert any(k in org_l for k in ("nhà nước", "một thành viên", "mtv", "tổng công ty", "quốc gia"))
+
+    # 2) Không gán nhầm chức vụ Tỉnh ủy Đồng Nai / Bộ Ngoại giao cho Tô Lâm
+    tl_hist = (nodes["per:to_lam"].get("danh_sach_chuc_vu") or "").lower()
+    assert "đồng nai" not in tl_hist
+    assert "bộ ngoại giao" not in tl_hist
+
+    # 3) Tự đóng nhiệm kỳ cấp phó khi tự thăng chức (Lương Tam Quang)
+    ltq_hist = nodes["per:luong_tam_quang"].get("danh_sach_chuc_vu") or ""
+    assert "2024-06-06" in ltq_hist
+
+    # 4) Cạnh LANH_DAO_TRUC_TIEP Tô Lâm -> Trần Hồng Hà phải giao khoảng thời gian (2024-08-03–2026-01-22), không lấy 2011
+    tl_thh = [
+        e for e in edges
+        if e["rel"] == "LANH_DAO_TRUC_TIEP" and e["src"] == "per:to_lam" and e["dst"] == "per:tran_hong_ha_chinh_khach"
+    ]
+    assert tl_thh and (tl_thh[0].get("start") or "") == "2024-08-03"
+    assert (tl_thh[0].get("end") or "") == "2026-01-22"
+
+    # 5) 0% cạnh hai chiều nghịch lý trên toàn bộ 10 loại quan hệ có hướng ngoài KE_NHIEM
+    by_rel: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for e in edges:
+        if str(e.get("directed") or "").lower() == "true" and e["rel"] != "KE_NHIEM":
+            by_rel[e["rel"]].add((e["src"], e["dst"]))
+    for rel, pairs in by_rel.items():
+        recip = [p for p in pairs if (p[1], p[0]) in pairs]
+        assert not recip, f"Reciprocal contradiction found on {rel}: {recip[:3]}"
+
+
+def test_career_routing_dynamic_aliases_and_date_formatting(monkeypatch):
+    from rag.graph_rag import COMMON_ALIASES, GraphRAGEngine
+
+    eng = GraphRAGEngine(load_embedder=False)
+    try:
+        # Bảng alias động đồng bộ từ config/org_mergers_2025.json
+        assert "bộ tài nguyên và môi trường" in COMMON_ALIASES
+        assert "bộ kế hoạch và đầu tư" in COMMON_ALIASES
+        assert COMMON_ALIASES["bộ kế hoạch và đầu tư"] == COMMON_ALIASES.get("bộ tài chính")
+
+        # Câu hỏi giai đoạn nhiệm kỳ 1 cá nhân định tuyến về multi_hop_chain với đúng 1 thực thể neo
+        res = eng.ask("Phạm Minh Chính giữ chức Thủ tướng Chính phủ trong giai đoạn nào?", use_slm=False)
+        assert res["mode"] == "multi_hop_chain"
+        assert len(res["anchor_entities"]) == 1
+        assert res["anchor_entities"][0]["id"] == "per:pham_minh_chinh"
+        assert "2021" in res["answer"]
+
+        # Context gửi SLM phân biệt chính xác khoảng ngày ISO YYYY-MM-DD–nay là [ĐANG ĐƯƠNG NHIỆM HIỆN NAY]
+        captured: dict[str, str] = {}
+
+        def _fake_generate(sys_p: str, usr_p: str, **_kwargs) -> str:
+            captured["user"] = usr_p
+            return "Tô Lâm hiện là Tổng Bí thư."
+
+        monkeypatch.setattr(eng.slm, "health", lambda timeout=1.5: {"available": True, "model": "mock"})
+        monkeypatch.setattr(eng.slm, "generate", _fake_generate)
+        res_slm = eng.ask("Tô Lâm hiện giữ chức vụ gì?", use_slm=True)
+        assert res_slm["slm_used"] is True
+        assert "[ĐANG ĐƯƠNG NHIỆM HIỆN NAY]" in captured["user"]
+        assert "2024-08-03 đến nay" in captured["user"]
+    finally:
+        eng.close()
+
+
+def test_api_health_and_overview_robustness(monkeypatch):
+    import app.server as srv
+    from rag.graph_rag import GraphRAGEngine
+
+    eng = GraphRAGEngine(load_embedder=False)
+    try:
+        monkeypatch.setattr(srv, "engine", eng)
+        health = srv.api_health()
+        assert health["status"] == "ok"
+        assert health["neo4j_connected"] is bool(eng.neo4j_online)
+        assert health["backend_mode"] == ("neo4j_bolt" if eng.neo4j_online else "networkx_in_memory")
+
+        overview = srv.api_overview()
+        rob = overview.get("robustness") or {}
+        assert "dp_mc" in rob and "er_mc" in rob
+        assert rob["dp_mc"]["sigma"]["mean"] > 1.0
+        assert "temporal_slices" in rob and len(rob["temporal_slices"]) >= 2
+
+        st = overview.get("sociological_temporal") or {}
+        assert len(st.get("temporal_eras") or {}) == 4
+        soc = st.get("sociological") or {}
+        assert soc["assortativity_r"]["C_pure_dyadic"] < 0
+        assert soc["gould_fernandez_brokerage"]["role_shares_pct"]["liaison"] > 30.0
+        assert soc["cadre_circulation"]["core29_dual_pct"] > 50.0
+    finally:
+        eng.close()
+
 
 

@@ -1,104 +1,87 @@
-# Mạng lưới Chính trị gia & Cơ quan Quản lý Nhà nước Việt Nam
+# Constructing and Analyzing the Vietnamese Political–Administrative Network (`vnpol-ie` & Hybrid GraphRAG)
 
-Đồ thị tri thức kết nối lãnh đạo bộ ngành / địa phương với cơ quan nhà nước và tập đoàn trọng điểm,
-xây dựng từ Wikipedia tiếng Việt và tin tức Thời sự – Nội chính, lưu trong **Neo4j**.
-Schema chi tiết: [docs/schema.md](docs/schema.md).
+Framework khép kín xây dựng, kiểm định, phân tích mạng xã hội (SNA) và truy vấn suy luận đa bước (Multi-hop Hybrid GraphRAG) trên mạng lưới chính trị – hành chính Việt Nam từ **25.247 bài báo chính thống** (654.423 câu, 08/2021–12/2026) đối chiếu với **3.134 hồ sơ Wikipedia/Wikidata**.
 
-## Cấu trúc thư mục
+- **Bài báo LaTeX (arXiv Preprint):** [`report/overleaf_arxiv/main.tex`](report/overleaf_arxiv/main.tex)
+- **Đặc tả Schema Đồ thị 1-Mode `:Person`:** [`docs/schema.md`](docs/schema.md)
+- **Đặc tả Pipeline Ngữ liệu & IE:** [`docs/news_pipeline.md`](docs/news_pipeline.md)
 
-```
-config/        alias cơ quan, sáp nhập bộ ngành & tỉnh 2025
-gazetteer/     thu thập + bóc tách Wikipedia -> nút/cạnh khung + gazetteer cho NER
-crawler/       crawl tin tức (Báo Mới, Báo Chính phủ, VnExpress, ...)
-preprocess/    làm sạch, tách câu, lọc câu ứng viên
-extraction/    NER + liên kết thực thể + trích xuất quan hệ (rule -> PhoBERT)
-graph/         schema Cypher + script nạp Neo4j
-stats/         thống kê mạng -> report/stats.md, report/figures/
-data/          raw/ (không đưa lên git), interim/, processed/ (CSV nạp Neo4j)
-```
+---
 
-## Cài đặt
+## 1. Kiến trúc Hệ thống
+
+1. **Ngữ liệu & Khử trùng (`crawler/`, `preprocess/`, `gazetteer/`):** Chuẩn hóa Unicode NFC + dấu thanh tiếng Việt, khử trùng URL + tiêu đề `RapidFuzz (0.88)` có bảo vệ số thứ tự kỳ họp/nghị quyết, crawl lấp khoảng trống (`<5` liên kết) kết hợp 3.134 infobox Wikipedia.
+2. **Thư viện Trích xuất Hai Tốc độ (`vnpol_ie/`, `extraction/`):** Kết hợp từ điển tiền tố Gazetteer, bộ phân tích chuỗi chức danh đồng vị ngữ `Title-Chain`, định tuyến chọn lọc `VnCoreNLP`, 12 luật quan hệ có kiểm soát bị động/phủ định, bóc tách 8 tham số sự kiện và hợp nhất nhiệm kỳ **Bitemporal** xuyên đợt sáp nhập bộ ngành & tỉnh thành năm 2025 ($63 \rightarrow 34$ tỉnh/thành).
+3. **Đồ thị Đồng nhất Monopartite `:Person` (`graph/`):** Chiếu toàn bộ dữ liệu sang đồ thị 1-mode `:Person` (100% thành phần liên thông lớn nhất GCC, 17 loại quan hệ thuộc 4 nhóm ngữ nghĩa `SU_KIEN`, `CHUC_VU`, `CO_QUAN`, `DIA_PHUONG`; 0 nút mồ côi, 0 tự khuyên, 0 mâu thuẫn ngược chiều thứ bậc).
+4. **Phân tích Mạng xã hội & Mô hình Null (`stats/`):** Vét cạn đường đi ngắn nhất bằng ma trận thưa CSR, Brandes Betweenness đa luồng, kiểm định Monte Carlo ($n_{\text{MC}}=30$) với cả Erdős–Rényi $G(N,M)$ và **Maslov–Sneppen bảo toàn bậc**, kiểm định độ nhạy loại bỏ cạnh chiếu clique (`THAM_DU_CUNG`, `CUNG_*`), lát cắt động Trước/Sau sáp nhập 2025, phân cụm Louvain và phân rã hạt nhân $k$-Core.
+5. **7-Mode Dual-Backend Hybrid GraphRAG (`rag/`):** Tự động đồng bộ giữa **Neo4j 5.26** và **NetworkX In-Memory**; kết hợp Vector Store `paraphrase-multilingual-MiniLM-L12-v2`, bảng bí danh cơ quan bitemporal động và mô hình ngôn ngữ nhỏ cục bộ (`Qwen2.5-3B` / `Qwen2.5-7B` qua Ollama).
+6. **Nền tảng Web 4 Tab (`app/`):** FastAPI + **Graph Nexus 1.0 (WebGL + Rust WASM)** gồm: *(1) Toàn cảnh SNA*, *(2) Chân dung 360° Node*, *(3) Trợ lý Multi-hop GraphRAG*, *(4) Mô phỏng Thuật toán trực tiếp*.
+
+---
+
+## 2. Cài đặt Môi trường
 
 ```bash
-conda create -n mxh python=3.11 -y && conda activate mxh
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
+
 pip install -r requirements.txt
-cp .env.example .env
-docker compose up -d          # Neo4j 5.26 + APOC + GDS, Browser: http://localhost:7474
+
+# (Tùy chọn) Khởi chạy Neo4j 5.26 Community + APOC + GDS qua Docker
+docker compose up -d
+# Nếu không bật Docker/Neo4j, hệ thống tự động chạy 100% trên NetworkX In-Memory Backend.
+
+# (Tùy chọn) Khởi chạy SLM cục bộ qua Ollama
+ollama pull qwen2.5:3b
 ```
 
-## Chạy pipeline
+---
 
+## 3. Tái lập Toàn bộ Pipeline & Thực nghiệm trong Bài báo
+
+### 3.1. Dựng đồ thị sạch, kiểm định toàn vẹn, chạy SNA & lập chỉ mục Vector
 ```bash
-# 1) Khung mạng từ Wikipedia
-cd gazetteer
-python s01_collect_pages.py   # duyệt cây thể loại -> danh sách trang
-python s02_fetch_pages.py     # tải wikitext (+ Wikidata QID)
-python s03_parse_infobox.py   # bóc tách infobox "Thông tin viên chức"
-python s04_build_gazetteer.py # chuẩn hoá, sinh nodes_*.csv / edges_wiki.csv / gazetteer_*.json
-# (tuỳ chọn) vòng mở rộng: chạy lại s02 -> s03 -> s04 để tải các người được liên kết trong infobox
-cd ..
-
-# 2) Tin tức: crawl bổ sung -> gộp corpus -> NER + liên kết thực thể + trích quan hệ bằng luật
-#    (corpus Báo Mới của nhóm đặt tại data/raw/news/baomoi/baomoi_political_corpus.jsonl)
-python crawler/crawl_news.py                 # baochinhphu, baochinhphu_search, vnexpress -> data/raw/news/*.jsonl
-# Crawl bù theo người/cơ quan chưa có cạnh sự kiện (xem kế hoạch trước khi tải)
-python crawler/crawl_targeted.py plan --people 50 --orgs 50
-python crawler/crawl_targeted.py crawl --max-queries 20 --pages 1 --dry-run
-python crawler/crawl_targeted.py crawl --max-queries 20 --pages 1
-python preprocess/build_corpus.py            # -> data/interim/news_docs.jsonl (khử trùng, tách câu)
-# Đối chiếu bộ GitHub bổ sung; chỉ sinh bảng ứng viên, không tự nạp Neo4j
-python preprocess/audit_github_supplement.py
-python extraction/relations.py               # -> data/processed/edges_news.csv, nodes_*_news.csv, data/eval/sample_to_label.csv
-
-# 3) Dựng đồ thị cuối (khử trùng, mô hình Người – Chức vụ – Cơ quan) -> nạp Neo4j -> thống kê
-python graph/build_graph.py                  # -> data/processed/graph/*.csv
-python graph/load_neo4j.py --reset
-python stats/graph_stats.py
-
-# 3b) Xem toàn bộ mạng trên một màn hình (WebGL, chạy offline): viz/index.html
-cd viz && npm install --no-bin-links && cd ..   # một lần (gói graphology cho bố cục ForceAtlas2)
-python viz/build_view.py && xdg-open viz/index.html
-
-# 4) Đánh giá: điền cột label (1/0) trong data/eval/sample_to_label.csv rồi
-python extraction/evaluate.py                # -> report/eval_precision.md
+python graph/build_graph.py                 # Hợp nhất bitemporal & xuất data/processed/graph/*.csv
+python graph/validate_graph.py              # Kiểm định schema, 0 nút cô lập, chuẩn hóa cạnh đối xứng
+python stats/audit_edge_direction.py        # Kiểm toán hướng & tỷ lệ reciprocity -> report/edge_direction_audit.md
+python stats/sna_analysis.py                # Tính vét cạn SNA -> report/sna_summary.json, report/sna_report.md
+python rag/build_vector_index.py            # Sinh Vector Store -> data/vector_store/kg_*.{npy,json}
 ```
 
-## Công cụ
-| Việc | Công cụ |
-|---|---|
-| Thu thập Wikipedia | MediaWiki Action API (`requests`, giới hạn tốc độ + cache) |
-| Bóc tách wikitext / infobox | `mwparserfromhell`, regex |
-| Chuẩn hoá thực thể | `unicodedata` (NFC), từ điển alias, `rapidfuzz` |
-| Crawl tin tức | `requests`, `BeautifulSoup`, `trafilatura` |
-| NLP tiếng Việt (bài giữa kỳ) | Không dùng thư viện ngoài: chuẩn hoá dấu + tách câu bằng regex, NER bằng gazetteer + mẫu tên/chức danh, trích quan hệ bằng luật (`extraction/`) |
-| NLP tiếng Việt (bài cuối kỳ, dự kiến) | PhoBERT (`vinai/phobert-base-v2`) phân loại quan hệ, học từ nhãn luật + nhãn thủ công |
-| CSDL đồ thị | Neo4j 5.26 Community + APOC + Graph Data Science (Docker) |
-| Thống kê / hình | `networkx`, `matplotlib`, Neo4j Browser |
-
-Mô tả chi tiết nguồn, ràng buộc crawl, NER, liên kết thực thể, đồng tham chiếu,
-luật quan hệ và cách đo độ phủ: [docs/news_pipeline.md](docs/news_pipeline.md).
-
-### Chạy đồ thị lấy người từ báo trước
-
+### 3.2. Chạy các bộ Benchmark Thực nghiệm & Sinh Biểu đồ Bài báo
 ```bash
-python preprocess/build_corpus.py
-python extraction/relations.py
-python extraction/family.py
-python graph/build_graph.py --news-first
-python crawler/crawl_targeted.py plan --people 50 --orgs 0 --min-relations 1
-python crawler/crawl_targeted.py crawl --max-queries 20 --pages 1
-# Sau khi có bài mới: chạy lại bốn bước đầu, rồi nạp Neo4j khi dịch vụ hoạt động.
-python graph/load_neo4j.py
+# 1) Đánh giá NER & Chức vụ trên 150 câu đa nguồn báo (Exact & Overlap F1, Dev/Holdout)
+python extraction/ie_pilot_eval.py build
+python extraction/ie_pilot_eval.py current --mode fast --split all
+python extraction/ie_pilot_eval.py current --mode fast --split holdout
+
+# 2) Đánh giá Trích xuất Sự kiện & 8 Tham số trên ViGov-EventBench-600 (600 câu, 29 tên miền)
+python extraction/evaluate_benchmark_600.py
+
+# 3) Kiểm định Monte Carlo Null Models (ER + Maslov-Sneppen), 4 chế độ cắt cạnh & Lát cắt thời gian 2025
+python stats/evaluate_sna_robustness.py --n-mc 30
+
+# 4) Đánh giá mù 4 kiến trúc truy xuất & Guardrail trên ViGov-GraphRAG-200 (Strict R@5 & Subgraph Recall)
+python rag/evaluate_graphrag_200.py
+
+# 5) Đánh giá tổng hợp câu trả lời End-to-End cùng SLM cục bộ (10 câu Multi-hop + 15 câu Nhiệm kỳ)
+python rag/compare_rag_vs_graphrag.py
+python rag/eval_slm_accuracy.py
+
+# 6) Sinh toàn bộ biểu đồ tiếng Anh chuẩn xuất bản cho bài báo LaTeX
+python stats/generate_paper_figures_en.py
 ```
 
-Các bài crawl bổ sung chỉ khớp tên được lưu để rà soát, chưa nhập corpus.
-`event_id` giữ riêng từng lần trích sự kiện; `event_date` là ngày ghi rõ trong câu,
-`date` là ngày đăng bài. Quan hệ gia đình chỉ sinh từ câu nêu rõ hai người và
-được đánh dấu là ứng viên cần rà soát.
+### 3.3. Chạy Bộ Kiểm thử Đơn vị & Tích hợp (`pytest`)
+```bash
+python -m pytest -q
+```
 
-Trong Neo4j Browser, dùng [truy vấn một người](graph/cypher/browser_focus.cypher)
-để xem láng giềng và chuỗi Người → Chức vụ → Cơ quan; có thể nhập
-[bảng màu Browser](graph/browser_style.grass) bằng lệnh `:style`. Browser cho phép
-nhấp đúp node để mở rộng quan hệ. Giao diện [HTML](viz/index.html) làm nổi bật
-láng giềng và làm mờ phần còn lại khi nhấp node; chạy `python viz/build_view_csv.py`
-để cập nhật giao diện trực tiếp từ CSV đã dựng.
+### 3.4. Khởi chạy Ứng dụng Web Tương tác 4 Tab
+```bash
+python -m uvicorn app.server:app --host 127.0.0.1 --port 8000
+```
+Mở trình duyệt tại `http://127.0.0.1:8000`.

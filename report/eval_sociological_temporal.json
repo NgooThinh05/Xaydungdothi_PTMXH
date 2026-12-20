@@ -1,0 +1,3365 @@
+{
+  "temporal_yearly_active": {
+    "2021": {
+      "N": 864,
+      "M": 1866,
+      "typed_events": 3226,
+      "GCC_N": 848,
+      "GCC_pct": 98.15,
+      "avg_deg": 4.319,
+      "L_gcc": 3.6122,
+      "diameter": 9,
+      "C_gcc": 0.2694,
+      "n_comms": 24,
+      "Q": 0.6334,
+      "k_max": 8,
+      "k_max_nodes": 9,
+      "assortativity_r": -0.1663,
+      "rel_counts": {
+        "CHI_DAO": 1,
+        "BO_NHIEM": 6,
+        "DIEU_DONG": 1,
+        "MIEN_NHIEM": 0,
+        "KY_LUAT": 0,
+        "KE_NHIEM": 731,
+        "PHOI_HOP": 0,
+        "BAO_CAO_DE_XUAT": 0,
+        "KIEM_TRA": 0,
+        "THAM_DU_CUNG": 8
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.06538,
+          "degree": 238
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.03322,
+          "degree": 176
+        },
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.02174,
+          "degree": 84
+        },
+        {
+          "id": "per:nguyen_thi_kim_ngan",
+          "name": "Nguyễn Thị Kim Ngân",
+          "pagerank": 0.01066,
+          "degree": 76
+        },
+        {
+          "id": "per:nguyen_xuan_phuc",
+          "name": "Nguyễn Xuân Phúc",
+          "pagerank": 0.00967,
+          "degree": 57
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.00877,
+          "degree": 31
+        },
+        {
+          "id": "per:phan_van_giang",
+          "name": "Phan Văn Giang",
+          "pagerank": 0.00806,
+          "degree": 30
+        },
+        {
+          "id": "per:bui_thanh_son",
+          "name": "Bùi Thanh Sơn",
+          "pagerank": 0.00733,
+          "degree": 19
+        },
+        {
+          "id": "per:do_van_chien",
+          "name": "Đỗ Văn Chiến",
+          "pagerank": 0.00688,
+          "degree": 22
+        },
+        {
+          "id": "per:nguyen_dac_vinh",
+          "name": "Nguyễn Đắc Vinh",
+          "pagerank": 0.00446,
+          "degree": 19
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 3,
+          "pagerank": 0.02174,
+          "degree": 84
+        },
+        "per:to_lam": {
+          "rank": 6,
+          "pagerank": 0.00877,
+          "degree": 31
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 2,
+          "pagerank": 0.03322,
+          "degree": 176
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 1,
+          "pagerank": 0.06538,
+          "degree": 238
+        },
+        "per:tran_thanh_man": {
+          "rank": 354,
+          "pagerank": 0.00091,
+          "degree": 3
+        },
+        "per:le_minh_hung": {
+          "rank": 188,
+          "pagerank": 0.00139,
+          "degree": 7
+        },
+        "per:luong_cuong": {
+          "rank": 757,
+          "pagerank": 0.0004,
+          "degree": 1
+        },
+        "per:tran_cam_tu": {
+          "rank": 99,
+          "pagerank": 0.00178,
+          "degree": 8
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 167,
+          "pagerank": 0.00146,
+          "degree": 7
+        },
+        "per:phan_van_giang": {
+          "rank": 7,
+          "pagerank": 0.00806,
+          "degree": 30
+        },
+        "per:luong_tam_quang": {
+          "rank": 275,
+          "pagerank": 0.00109,
+          "degree": 4
+        }
+      },
+      "label": "Post-13th Congress Structural Baseline",
+      "window": "2021-01..2021-12"
+    },
+    "2022": {
+      "N": 1843,
+      "M": 5251,
+      "typed_events": 8399,
+      "GCC_N": 1802,
+      "GCC_pct": 97.78,
+      "avg_deg": 5.698,
+      "L_gcc": 3.6408,
+      "diameter": 9,
+      "C_gcc": 0.3547,
+      "n_comms": 35,
+      "Q": 0.5427,
+      "k_max": 15,
+      "k_max_nodes": 32,
+      "assortativity_r": -0.0966,
+      "rel_counts": {
+        "CHI_DAO": 343,
+        "BO_NHIEM": 274,
+        "DIEU_DONG": 103,
+        "MIEN_NHIEM": 14,
+        "KY_LUAT": 142,
+        "KE_NHIEM": 692,
+        "PHOI_HOP": 123,
+        "BAO_CAO_DE_XUAT": 181,
+        "KIEM_TRA": 28,
+        "THAM_DU_CUNG": 4224
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.02371,
+          "degree": 203
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.02126,
+          "degree": 279
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.01486,
+          "degree": 236
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01445,
+          "degree": 121
+        },
+        {
+          "id": "per:vu_duc_dam",
+          "name": "Vũ Đức Đam",
+          "pagerank": 0.01114,
+          "degree": 74
+        },
+        {
+          "id": "per:le_van_thanh_chinh_khach",
+          "name": "Lê Văn Thành",
+          "pagerank": 0.01075,
+          "degree": 83
+        },
+        {
+          "id": "per:pham_binh_minh",
+          "name": "Phạm Bình Minh",
+          "pagerank": 0.00924,
+          "degree": 76
+        },
+        {
+          "id": "per:nguyen_xuan_phuc",
+          "name": "Nguyễn Xuân Phúc",
+          "pagerank": 0.00912,
+          "degree": 93
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "pagerank": 0.00891,
+          "degree": 111
+        },
+        {
+          "id": "per:phan_van_giang",
+          "name": "Phan Văn Giang",
+          "pagerank": 0.00842,
+          "degree": 75
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.02371,
+          "degree": 203
+        },
+        "per:to_lam": {
+          "rank": 4,
+          "pagerank": 0.01445,
+          "degree": 121
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 3,
+          "pagerank": 0.01486,
+          "degree": 236
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 2,
+          "pagerank": 0.02126,
+          "degree": 279
+        },
+        "per:tran_thanh_man": {
+          "rank": 26,
+          "pagerank": 0.00464,
+          "degree": 52
+        },
+        "per:le_minh_hung": {
+          "rank": 14,
+          "pagerank": 0.00664,
+          "degree": 47
+        },
+        "per:luong_cuong": {
+          "rank": 60,
+          "pagerank": 0.00216,
+          "degree": 23
+        },
+        "per:tran_cam_tu": {
+          "rank": 9,
+          "pagerank": 0.00891,
+          "degree": 111
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 110,
+          "pagerank": 0.00122,
+          "degree": 17
+        },
+        "per:phan_van_giang": {
+          "rank": 10,
+          "pagerank": 0.00842,
+          "degree": 75
+        },
+        "per:luong_tam_quang": {
+          "rank": 96,
+          "pagerank": 0.00143,
+          "degree": 17
+        }
+      },
+      "label": "Steady Governance & Press Baseline",
+      "window": "2022-01..2022-12"
+    },
+    "2023": {
+      "N": 1762,
+      "M": 5533,
+      "typed_events": 8432,
+      "GCC_N": 1705,
+      "GCC_pct": 96.77,
+      "avg_deg": 6.28,
+      "L_gcc": 3.5059,
+      "diameter": 9,
+      "C_gcc": 0.3975,
+      "n_comms": 39,
+      "Q": 0.4801,
+      "k_max": 17,
+      "k_max_nodes": 49,
+      "assortativity_r": -0.1239,
+      "rel_counts": {
+        "CHI_DAO": 399,
+        "BO_NHIEM": 191,
+        "DIEU_DONG": 58,
+        "MIEN_NHIEM": 13,
+        "KY_LUAT": 93,
+        "KE_NHIEM": 740,
+        "PHOI_HOP": 134,
+        "BAO_CAO_DE_XUAT": 245,
+        "KIEM_TRA": 11,
+        "THAM_DU_CUNG": 4256
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.03183,
+          "degree": 263
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.02287,
+          "degree": 291
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.01758,
+          "degree": 280
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.01412,
+          "degree": 118
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.01206,
+          "degree": 95
+        },
+        {
+          "id": "per:vo_van_thuong",
+          "name": "Võ Văn Thưởng",
+          "pagerank": 0.01112,
+          "degree": 112
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.00953,
+          "degree": 98
+        },
+        {
+          "id": "per:tran_van_son",
+          "name": "Trần Văn Sơn",
+          "pagerank": 0.00945,
+          "degree": 87
+        },
+        {
+          "id": "per:le_minh_khai",
+          "name": "Lê Minh Khái",
+          "pagerank": 0.0086,
+          "degree": 70
+        },
+        {
+          "id": "per:nguyen_chi_dung_chinh_khach",
+          "name": "Nguyễn Chí Dũng",
+          "pagerank": 0.00833,
+          "degree": 69
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.03183,
+          "degree": 263
+        },
+        "per:to_lam": {
+          "rank": 7,
+          "pagerank": 0.00953,
+          "degree": 98
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 3,
+          "pagerank": 0.01758,
+          "degree": 280
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 2,
+          "pagerank": 0.02287,
+          "degree": 291
+        },
+        "per:tran_thanh_man": {
+          "rank": 17,
+          "pagerank": 0.00521,
+          "degree": 52
+        },
+        "per:le_minh_hung": {
+          "rank": 27,
+          "pagerank": 0.00446,
+          "degree": 42
+        },
+        "per:luong_cuong": {
+          "rank": 80,
+          "pagerank": 0.00184,
+          "degree": 23
+        },
+        "per:tran_cam_tu": {
+          "rank": 15,
+          "pagerank": 0.00552,
+          "degree": 65
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 4,
+          "pagerank": 0.01412,
+          "degree": 118
+        },
+        "per:phan_van_giang": {
+          "rank": 13,
+          "pagerank": 0.00619,
+          "degree": 71
+        },
+        "per:luong_tam_quang": {
+          "rank": 72,
+          "pagerank": 0.00201,
+          "degree": 30
+        }
+      },
+      "label": "Mid-Term Policy Execution",
+      "window": "2023-01..2023-12"
+    },
+    "2024": {
+      "N": 1704,
+      "M": 6197,
+      "typed_events": 10012,
+      "GCC_N": 1636,
+      "GCC_pct": 96.01,
+      "avg_deg": 7.273,
+      "L_gcc": 3.402,
+      "diameter": 10,
+      "C_gcc": 0.4114,
+      "n_comms": 24,
+      "Q": 0.4732,
+      "k_max": 19,
+      "k_max_nodes": 56,
+      "assortativity_r": -0.1368,
+      "rel_counts": {
+        "CHI_DAO": 685,
+        "BO_NHIEM": 301,
+        "DIEU_DONG": 67,
+        "MIEN_NHIEM": 62,
+        "KY_LUAT": 176,
+        "KE_NHIEM": 990,
+        "PHOI_HOP": 307,
+        "BAO_CAO_DE_XUAT": 376,
+        "KIEM_TRA": 3,
+        "THAM_DU_CUNG": 3617
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.04027,
+          "degree": 342
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.02014,
+          "degree": 206
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.01929,
+          "degree": 263
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01923,
+          "degree": 220
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.01522,
+          "degree": 125
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.0138,
+          "degree": 161
+        },
+        {
+          "id": "per:nguyen_chi_dung_chinh_khach",
+          "name": "Nguyễn Chí Dũng",
+          "pagerank": 0.01,
+          "degree": 95
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.00976,
+          "degree": 202
+        },
+        {
+          "id": "per:luong_tam_quang",
+          "name": "Lương Tam Quang",
+          "pagerank": 0.00834,
+          "degree": 84
+        },
+        {
+          "id": "per:ho_duc_phoc",
+          "name": "Hồ Đức Phớc",
+          "pagerank": 0.0082,
+          "degree": 64
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.04027,
+          "degree": 342
+        },
+        "per:to_lam": {
+          "rank": 4,
+          "pagerank": 0.01923,
+          "degree": 220
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 8,
+          "pagerank": 0.00976,
+          "degree": 202
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 3,
+          "pagerank": 0.01929,
+          "degree": 263
+        },
+        "per:tran_thanh_man": {
+          "rank": 2,
+          "pagerank": 0.02014,
+          "degree": 206
+        },
+        "per:le_minh_hung": {
+          "rank": 26,
+          "pagerank": 0.00419,
+          "degree": 51
+        },
+        "per:luong_cuong": {
+          "rank": 36,
+          "pagerank": 0.00331,
+          "degree": 39
+        },
+        "per:tran_cam_tu": {
+          "rank": 13,
+          "pagerank": 0.0072,
+          "degree": 95
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 5,
+          "pagerank": 0.01522,
+          "degree": 125
+        },
+        "per:phan_van_giang": {
+          "rank": 21,
+          "pagerank": 0.00463,
+          "degree": 73
+        },
+        "per:luong_tam_quang": {
+          "rank": 9,
+          "pagerank": 0.00834,
+          "degree": 84
+        }
+      },
+      "label": "Top-Leadership Transition & Anti-Corruption Peak",
+      "window": "2024-01..2024-12"
+    },
+    "2025": {
+      "N": 2253,
+      "M": 8240,
+      "typed_events": 13892,
+      "GCC_N": 2127,
+      "GCC_pct": 94.41,
+      "avg_deg": 7.315,
+      "L_gcc": 3.5115,
+      "diameter": 10,
+      "C_gcc": 0.4473,
+      "n_comms": 36,
+      "Q": 0.5137,
+      "k_max": 22,
+      "k_max_nodes": 48,
+      "assortativity_r": -0.1198,
+      "rel_counts": {
+        "CHI_DAO": 1002,
+        "BO_NHIEM": 915,
+        "DIEU_DONG": 342,
+        "MIEN_NHIEM": 74,
+        "KY_LUAT": 56,
+        "KE_NHIEM": 1282,
+        "PHOI_HOP": 455,
+        "BAO_CAO_DE_XUAT": 385,
+        "KIEM_TRA": 1,
+        "THAM_DU_CUNG": 4329
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.04831,
+          "degree": 463
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01704,
+          "degree": 281
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.01611,
+          "degree": 317
+        },
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "pagerank": 0.01154,
+          "degree": 172
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.01005,
+          "degree": 126
+        },
+        {
+          "id": "per:nguyen_van_thang_chinh_khach",
+          "name": "Nguyễn Văn Thắng",
+          "pagerank": 0.00825,
+          "degree": 107
+        },
+        {
+          "id": "per:nguyen_hoa_binh",
+          "name": "Nguyễn Hòa Bình",
+          "pagerank": 0.00757,
+          "degree": 141
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.00717,
+          "degree": 139
+        },
+        {
+          "id": "per:bui_thi_minh_hoai",
+          "name": "Bùi Thị Minh Hoài",
+          "pagerank": 0.00647,
+          "degree": 118
+        },
+        {
+          "id": "per:tran_hong_minh",
+          "name": "Trần Hồng Minh",
+          "pagerank": 0.00614,
+          "degree": 55
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.04831,
+          "degree": 463
+        },
+        "per:to_lam": {
+          "rank": 2,
+          "pagerank": 0.01704,
+          "degree": 281
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 94,
+          "pagerank": 0.00143,
+          "degree": 32
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 75,
+          "pagerank": 0.00178,
+          "degree": 48
+        },
+        "per:tran_thanh_man": {
+          "rank": 3,
+          "pagerank": 0.01611,
+          "degree": 317
+        },
+        "per:le_minh_hung": {
+          "rank": 4,
+          "pagerank": 0.01154,
+          "degree": 172
+        },
+        "per:luong_cuong": {
+          "rank": 45,
+          "pagerank": 0.00269,
+          "degree": 52
+        },
+        "per:tran_cam_tu": {
+          "rank": 41,
+          "pagerank": 0.00296,
+          "degree": 58
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 5,
+          "pagerank": 0.01005,
+          "degree": 126
+        },
+        "per:phan_van_giang": {
+          "rank": 22,
+          "pagerank": 0.0043,
+          "degree": 91
+        },
+        "per:luong_tam_quang": {
+          "rank": 13,
+          "pagerank": 0.00538,
+          "degree": 94
+        }
+      },
+      "label": "Resolution 18-NQ/TW & July 1 Admin Mergers",
+      "window": "2025-01..2025-12"
+    },
+    "2026": {
+      "N": 4761,
+      "M": 16512,
+      "typed_events": 25206,
+      "GCC_N": 4533,
+      "GCC_pct": 95.21,
+      "avg_deg": 6.936,
+      "L_gcc": 4.2144,
+      "diameter": 11,
+      "C_gcc": 0.5017,
+      "n_comms": 58,
+      "Q": 0.582,
+      "k_max": 24,
+      "k_max_nodes": 61,
+      "assortativity_r": -0.0006,
+      "rel_counts": {
+        "CHI_DAO": 995,
+        "BO_NHIEM": 872,
+        "DIEU_DONG": 303,
+        "MIEN_NHIEM": 60,
+        "KY_LUAT": 135,
+        "KE_NHIEM": 1200,
+        "PHOI_HOP": 651,
+        "BAO_CAO_DE_XUAT": 754,
+        "KIEM_TRA": 38,
+        "THAM_DU_CUNG": 13545
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "pagerank": 0.01844,
+          "degree": 316
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.0133,
+          "degree": 418
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.01245,
+          "degree": 375
+        },
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.01227,
+          "degree": 344
+        },
+        {
+          "id": "per:pham_gia_tuc",
+          "name": "Phạm Gia Túc",
+          "pagerank": 0.00725,
+          "degree": 183
+        },
+        {
+          "id": "per:pham_thi_thanh_tra",
+          "name": "Phạm Thị Thanh Trà",
+          "pagerank": 0.0045,
+          "degree": 153
+        },
+        {
+          "id": "per:news:tran_sy_thanh__ha_noi",
+          "name": "Trần Sỹ Thanh",
+          "pagerank": 0.00425,
+          "degree": 127
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "pagerank": 0.00408,
+          "degree": 105
+        },
+        {
+          "id": "per:phan_van_giang",
+          "name": "Phan Văn Giang",
+          "pagerank": 0.00397,
+          "degree": 140
+        },
+        {
+          "id": "per:luong_tam_quang",
+          "name": "Lương Tam Quang",
+          "pagerank": 0.00375,
+          "degree": 125
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 4,
+          "pagerank": 0.01227,
+          "degree": 344
+        },
+        "per:to_lam": {
+          "rank": 2,
+          "pagerank": 0.0133,
+          "degree": 418
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 151,
+          "pagerank": 0.00076,
+          "degree": 41
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 152,
+          "pagerank": 0.00076,
+          "degree": 48
+        },
+        "per:tran_thanh_man": {
+          "rank": 3,
+          "pagerank": 0.01245,
+          "degree": 375
+        },
+        "per:le_minh_hung": {
+          "rank": 1,
+          "pagerank": 0.01844,
+          "degree": 316
+        },
+        "per:luong_cuong": {
+          "rank": 52,
+          "pagerank": 0.00151,
+          "degree": 54
+        },
+        "per:tran_cam_tu": {
+          "rank": 8,
+          "pagerank": 0.00408,
+          "degree": 105
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 43,
+          "pagerank": 0.0018,
+          "degree": 88
+        },
+        "per:phan_van_giang": {
+          "rank": 9,
+          "pagerank": 0.00397,
+          "degree": 140
+        },
+        "per:luong_tam_quang": {
+          "rank": 10,
+          "pagerank": 0.00375,
+          "degree": 125
+        }
+      },
+      "label": "14th Congress & Post-Merger Consolidation",
+      "window": "2026-01..2026-12"
+    }
+  },
+  "temporal_yearly_events_only": {
+    "2021": {
+      "N": 539,
+      "M": 854,
+      "typed_events": 1045,
+      "GCC_N": 515,
+      "GCC_pct": 95.55,
+      "avg_deg": 3.169,
+      "L_gcc": 3.3748,
+      "diameter": 9,
+      "C_gcc": 0.2212,
+      "n_comms": 20,
+      "Q": 0.6659,
+      "k_max": 8,
+      "k_max_nodes": 9,
+      "assortativity_r": -0.2629,
+      "rel_counts": {
+        "CHI_DAO": 1,
+        "BO_NHIEM": 6,
+        "DIEU_DONG": 1,
+        "MIEN_NHIEM": 0,
+        "KY_LUAT": 0,
+        "KE_NHIEM": 173,
+        "PHOI_HOP": 0,
+        "BAO_CAO_DE_XUAT": 0,
+        "KIEM_TRA": 0,
+        "THAM_DU_CUNG": 8
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.11849,
+          "degree": 234
+        },
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.04124,
+          "degree": 82
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.038,
+          "degree": 79
+        },
+        {
+          "id": "per:phan_van_giang",
+          "name": "Phan Văn Giang",
+          "pagerank": 0.01394,
+          "degree": 20
+        },
+        {
+          "id": "per:bui_thanh_son",
+          "name": "Bùi Thanh Sơn",
+          "pagerank": 0.01293,
+          "degree": 17
+        },
+        {
+          "id": "per:do_van_chien",
+          "name": "Đỗ Văn Chiến",
+          "pagerank": 0.0108,
+          "degree": 18
+        },
+        {
+          "id": "per:nguyen_kim_son",
+          "name": "Nguyễn Kim Sơn",
+          "pagerank": 0.00806,
+          "degree": 11
+        },
+        {
+          "id": "per:le_tan_toi",
+          "name": "Lê Tấn Tới",
+          "pagerank": 0.00727,
+          "degree": 11
+        },
+        {
+          "id": "per:le_minh_khai",
+          "name": "Lê Minh Khái",
+          "pagerank": 0.0064,
+          "degree": 9
+        },
+        {
+          "id": "per:tran_tuan_anh",
+          "name": "Trần Tuấn Anh",
+          "pagerank": 0.00631,
+          "degree": 10
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 2,
+          "pagerank": 0.04124,
+          "degree": 82
+        },
+        "per:to_lam": {
+          "rank": 38,
+          "pagerank": 0.00358,
+          "degree": 6
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 3,
+          "pagerank": 0.038,
+          "degree": 79
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 1,
+          "pagerank": 0.11849,
+          "degree": 234
+        },
+        "per:tran_thanh_man": {
+          "rank": 150,
+          "pagerank": 0.00167,
+          "degree": 3
+        },
+        "per:le_minh_hung": {
+          "rank": 133,
+          "pagerank": 0.0018,
+          "degree": 2
+        },
+        "per:luong_cuong": {
+          "rank": 466,
+          "pagerank": 0.00067,
+          "degree": 1
+        },
+        "per:tran_cam_tu": {
+          "rank": 94,
+          "pagerank": 0.00225,
+          "degree": 4
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 296,
+          "pagerank": 0.00106,
+          "degree": 2
+        },
+        "per:phan_van_giang": {
+          "rank": 4,
+          "pagerank": 0.01394,
+          "degree": 20
+        },
+        "per:luong_tam_quang": {
+          "rank": 366,
+          "pagerank": 0.00071,
+          "degree": 1
+        }
+      },
+      "label": "Post-13th Congress Structural Baseline"
+    },
+    "2022": {
+      "N": 1508,
+      "M": 3840,
+      "typed_events": 5413,
+      "GCC_N": 1457,
+      "GCC_pct": 96.62,
+      "avg_deg": 5.093,
+      "L_gcc": 4.1533,
+      "diameter": 12,
+      "C_gcc": 0.3504,
+      "n_comms": 55,
+      "Q": 0.5506,
+      "k_max": 13,
+      "k_max_nodes": 38,
+      "assortativity_r": -0.0433,
+      "rel_counts": {
+        "CHI_DAO": 322,
+        "BO_NHIEM": 233,
+        "DIEU_DONG": 94,
+        "MIEN_NHIEM": 12,
+        "KY_LUAT": 134,
+        "KE_NHIEM": 85,
+        "PHOI_HOP": 123,
+        "BAO_CAO_DE_XUAT": 176,
+        "KIEM_TRA": 28,
+        "THAM_DU_CUNG": 3619
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.02812,
+          "degree": 163
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01786,
+          "degree": 103
+        },
+        {
+          "id": "per:vu_duc_dam",
+          "name": "Vũ Đức Đam",
+          "pagerank": 0.01303,
+          "degree": 70
+        },
+        {
+          "id": "per:le_van_thanh_chinh_khach",
+          "name": "Lê Văn Thành",
+          "pagerank": 0.01277,
+          "degree": 78
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "pagerank": 0.01184,
+          "degree": 103
+        },
+        {
+          "id": "per:nguyen_xuan_phuc",
+          "name": "Nguyễn Xuân Phúc",
+          "pagerank": 0.01143,
+          "degree": 91
+        },
+        {
+          "id": "per:le_minh_khai",
+          "name": "Lê Minh Khái",
+          "pagerank": 0.01082,
+          "degree": 52
+        },
+        {
+          "id": "per:pham_binh_minh",
+          "name": "Phạm Bình Minh",
+          "pagerank": 0.01079,
+          "degree": 75
+        },
+        {
+          "id": "per:bui_thi_minh_hoai",
+          "name": "Bùi Thị Minh Hoài",
+          "pagerank": 0.01023,
+          "degree": 71
+        },
+        {
+          "id": "per:tran_van_son",
+          "name": "Trần Văn Sơn",
+          "pagerank": 0.01009,
+          "degree": 47
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.02812,
+          "degree": 163
+        },
+        "per:to_lam": {
+          "rank": 2,
+          "pagerank": 0.01786,
+          "degree": 103
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 11,
+          "pagerank": 0.00973,
+          "degree": 85
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 14,
+          "pagerank": 0.0093,
+          "degree": 73
+        },
+        "per:tran_thanh_man": {
+          "rank": 20,
+          "pagerank": 0.00602,
+          "degree": 50
+        },
+        "per:le_minh_hung": {
+          "rank": 13,
+          "pagerank": 0.00937,
+          "degree": 46
+        },
+        "per:luong_cuong": {
+          "rank": 54,
+          "pagerank": 0.00256,
+          "degree": 22
+        },
+        "per:tran_cam_tu": {
+          "rank": 5,
+          "pagerank": 0.01184,
+          "degree": 103
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 102,
+          "pagerank": 0.00127,
+          "degree": 14
+        },
+        "per:phan_van_giang": {
+          "rank": 12,
+          "pagerank": 0.00958,
+          "degree": 59
+        },
+        "per:luong_tam_quang": {
+          "rank": 112,
+          "pagerank": 0.00116,
+          "degree": 13
+        }
+      },
+      "label": "Steady Governance & Press Baseline"
+    },
+    "2023": {
+      "N": 1242,
+      "M": 3176,
+      "typed_events": 4596,
+      "GCC_N": 1186,
+      "GCC_pct": 95.49,
+      "avg_deg": 5.114,
+      "L_gcc": 3.918,
+      "diameter": 13,
+      "C_gcc": 0.3804,
+      "n_comms": 40,
+      "Q": 0.5057,
+      "k_max": 13,
+      "k_max_nodes": 32,
+      "assortativity_r": -0.1377,
+      "rel_counts": {
+        "CHI_DAO": 366,
+        "BO_NHIEM": 133,
+        "DIEU_DONG": 46,
+        "MIEN_NHIEM": 11,
+        "KY_LUAT": 84,
+        "KE_NHIEM": 83,
+        "PHOI_HOP": 134,
+        "BAO_CAO_DE_XUAT": 233,
+        "KIEM_TRA": 11,
+        "THAM_DU_CUNG": 3046
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.04496,
+          "degree": 213
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.02258,
+          "degree": 114
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.01882,
+          "degree": 89
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.01574,
+          "degree": 128
+        },
+        {
+          "id": "per:vo_van_thuong",
+          "name": "Võ Văn Thưởng",
+          "pagerank": 0.01476,
+          "degree": 99
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.01386,
+          "degree": 77
+        },
+        {
+          "id": "per:tran_van_son",
+          "name": "Trần Văn Sơn",
+          "pagerank": 0.01321,
+          "degree": 63
+        },
+        {
+          "id": "per:le_minh_khai",
+          "name": "Lê Minh Khái",
+          "pagerank": 0.01195,
+          "degree": 52
+        },
+        {
+          "id": "per:nguyen_chi_dung_chinh_khach",
+          "name": "Nguyễn Chí Dũng",
+          "pagerank": 0.01125,
+          "degree": 51
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.011,
+          "degree": 61
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.04496,
+          "degree": 213
+        },
+        "per:to_lam": {
+          "rank": 10,
+          "pagerank": 0.011,
+          "degree": 61
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 4,
+          "pagerank": 0.01574,
+          "degree": 128
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 6,
+          "pagerank": 0.01386,
+          "degree": 77
+        },
+        "per:tran_thanh_man": {
+          "rank": 16,
+          "pagerank": 0.00728,
+          "degree": 39
+        },
+        "per:le_minh_hung": {
+          "rank": 17,
+          "pagerank": 0.00678,
+          "degree": 34
+        },
+        "per:luong_cuong": {
+          "rank": 80,
+          "pagerank": 0.00173,
+          "degree": 14
+        },
+        "per:tran_cam_tu": {
+          "rank": 13,
+          "pagerank": 0.00842,
+          "degree": 57
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 2,
+          "pagerank": 0.02258,
+          "degree": 114
+        },
+        "per:phan_van_giang": {
+          "rank": 18,
+          "pagerank": 0.00667,
+          "degree": 35
+        },
+        "per:luong_tam_quang": {
+          "rank": 83,
+          "pagerank": 0.00164,
+          "degree": 15
+        }
+      },
+      "label": "Mid-Term Policy Execution"
+    },
+    "2024": {
+      "N": 1243,
+      "M": 3083,
+      "typed_events": 4812,
+      "GCC_N": 1193,
+      "GCC_pct": 95.98,
+      "avg_deg": 4.961,
+      "L_gcc": 3.5036,
+      "diameter": 10,
+      "C_gcc": 0.3409,
+      "n_comms": 34,
+      "Q": 0.4932,
+      "k_max": 13,
+      "k_max_nodes": 22,
+      "assortativity_r": -0.1833,
+      "rel_counts": {
+        "CHI_DAO": 644,
+        "BO_NHIEM": 190,
+        "DIEU_DONG": 45,
+        "MIEN_NHIEM": 47,
+        "KY_LUAT": 150,
+        "KE_NHIEM": 221,
+        "PHOI_HOP": 307,
+        "BAO_CAO_DE_XUAT": 364,
+        "KIEM_TRA": 3,
+        "THAM_DU_CUNG": 1924
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.06133,
+          "degree": 281
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.03175,
+          "degree": 187
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.02572,
+          "degree": 180
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.02502,
+          "degree": 101
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.02051,
+          "degree": 137
+        },
+        {
+          "id": "per:nguyen_chi_dung_chinh_khach",
+          "name": "Nguyễn Chí Dũng",
+          "pagerank": 0.01387,
+          "degree": 59
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.01341,
+          "degree": 49
+        },
+        {
+          "id": "per:luong_tam_quang",
+          "name": "Lương Tam Quang",
+          "pagerank": 0.01177,
+          "degree": 67
+        },
+        {
+          "id": "per:ho_duc_phoc",
+          "name": "Hồ Đức Phớc",
+          "pagerank": 0.01159,
+          "degree": 34
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "pagerank": 0.01138,
+          "degree": 86
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.06133,
+          "degree": 281
+        },
+        "per:to_lam": {
+          "rank": 3,
+          "pagerank": 0.02572,
+          "degree": 180
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 23,
+          "pagerank": 0.00504,
+          "degree": 41
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 7,
+          "pagerank": 0.01341,
+          "degree": 49
+        },
+        "per:tran_thanh_man": {
+          "rank": 2,
+          "pagerank": 0.03175,
+          "degree": 187
+        },
+        "per:le_minh_hung": {
+          "rank": 15,
+          "pagerank": 0.00689,
+          "degree": 39
+        },
+        "per:luong_cuong": {
+          "rank": 29,
+          "pagerank": 0.00396,
+          "degree": 26
+        },
+        "per:tran_cam_tu": {
+          "rank": 10,
+          "pagerank": 0.01138,
+          "degree": 86
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 4,
+          "pagerank": 0.02502,
+          "degree": 101
+        },
+        "per:phan_van_giang": {
+          "rank": 28,
+          "pagerank": 0.00404,
+          "degree": 30
+        },
+        "per:luong_tam_quang": {
+          "rank": 8,
+          "pagerank": 0.01177,
+          "degree": 67
+        }
+      },
+      "label": "Top-Leadership Transition & Anti-Corruption Peak"
+    },
+    "2025": {
+      "N": 1688,
+      "M": 4595,
+      "typed_events": 7188,
+      "GCC_N": 1538,
+      "GCC_pct": 91.11,
+      "avg_deg": 5.444,
+      "L_gcc": 3.6791,
+      "diameter": 11,
+      "C_gcc": 0.4381,
+      "n_comms": 43,
+      "Q": 0.5452,
+      "k_max": 15,
+      "k_max_nodes": 34,
+      "assortativity_r": -0.1448,
+      "rel_counts": {
+        "CHI_DAO": 940,
+        "BO_NHIEM": 669,
+        "DIEU_DONG": 276,
+        "MIEN_NHIEM": 51,
+        "KY_LUAT": 29,
+        "KE_NHIEM": 334,
+        "PHOI_HOP": 455,
+        "BAO_CAO_DE_XUAT": 367,
+        "KIEM_TRA": 1,
+        "THAM_DU_CUNG": 2292
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.06716,
+          "degree": 370
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.02182,
+          "degree": 174
+        },
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "pagerank": 0.01949,
+          "degree": 156
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.01568,
+          "degree": 160
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.01464,
+          "degree": 80
+        },
+        {
+          "id": "per:nguyen_van_thang_chinh_khach",
+          "name": "Nguyễn Văn Thắng",
+          "pagerank": 0.01081,
+          "degree": 61
+        },
+        {
+          "id": "per:nguyen_van_phong",
+          "name": "Nguyễn Văn Phong",
+          "pagerank": 0.01008,
+          "degree": 93
+        },
+        {
+          "id": "per:tran_hong_minh",
+          "name": "Trần Hồng Minh",
+          "pagerank": 0.00992,
+          "degree": 43
+        },
+        {
+          "id": "per:nguyen_hoa_binh",
+          "name": "Nguyễn Hòa Bình",
+          "pagerank": 0.00917,
+          "degree": 108
+        },
+        {
+          "id": "per:bui_thi_minh_hoai",
+          "name": "Bùi Thị Minh Hoài",
+          "pagerank": 0.00883,
+          "degree": 91
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.06716,
+          "degree": 370
+        },
+        "per:to_lam": {
+          "rank": 2,
+          "pagerank": 0.02182,
+          "degree": 174
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 1436,
+          "pagerank": 0.00016,
+          "degree": 1
+        },
+        "per:vuong_dinh_hue": {
+          "rank": null,
+          "pagerank": 0.0,
+          "degree": 0
+        },
+        "per:tran_thanh_man": {
+          "rank": 4,
+          "pagerank": 0.01568,
+          "degree": 160
+        },
+        "per:le_minh_hung": {
+          "rank": 3,
+          "pagerank": 0.01949,
+          "degree": 156
+        },
+        "per:luong_cuong": {
+          "rank": 49,
+          "pagerank": 0.00284,
+          "degree": 27
+        },
+        "per:tran_cam_tu": {
+          "rank": 32,
+          "pagerank": 0.00423,
+          "degree": 41
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 5,
+          "pagerank": 0.01464,
+          "degree": 80
+        },
+        "per:phan_van_giang": {
+          "rank": 39,
+          "pagerank": 0.0036,
+          "degree": 43
+        },
+        "per:luong_tam_quang": {
+          "rank": 28,
+          "pagerank": 0.00443,
+          "degree": 44
+        }
+      },
+      "label": "Resolution 18-NQ/TW & July 1 Admin Mergers"
+    },
+    "2026": {
+      "N": 4248,
+      "M": 11705,
+      "typed_events": 15771,
+      "GCC_N": 3984,
+      "GCC_pct": 93.79,
+      "avg_deg": 5.511,
+      "L_gcc": 4.613,
+      "diameter": 12,
+      "C_gcc": 0.4895,
+      "n_comms": 47,
+      "Q": 0.6354,
+      "k_max": 15,
+      "k_max_nodes": 44,
+      "assortativity_r": -0.012,
+      "rel_counts": {
+        "CHI_DAO": 906,
+        "BO_NHIEM": 548,
+        "DIEU_DONG": 221,
+        "MIEN_NHIEM": 27,
+        "KY_LUAT": 107,
+        "KE_NHIEM": 172,
+        "PHOI_HOP": 651,
+        "BAO_CAO_DE_XUAT": 729,
+        "KIEM_TRA": 38,
+        "THAM_DU_CUNG": 9951
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "pagerank": 0.02407,
+          "degree": 292
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01461,
+          "degree": 307
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.01192,
+          "degree": 210
+        },
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.00916,
+          "degree": 158
+        },
+        {
+          "id": "per:pham_gia_tuc",
+          "name": "Phạm Gia Túc",
+          "pagerank": 0.00884,
+          "degree": 167
+        },
+        {
+          "id": "per:news:tran_sy_thanh__ha_noi",
+          "name": "Trần Sỹ Thanh",
+          "pagerank": 0.00564,
+          "degree": 105
+        },
+        {
+          "id": "per:pham_thi_thanh_tra",
+          "name": "Phạm Thị Thanh Trà",
+          "pagerank": 0.005,
+          "degree": 118
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "pagerank": 0.00472,
+          "degree": 89
+        },
+        {
+          "id": "per:ho_quoc_dung",
+          "name": "Hồ Quốc Dũng",
+          "pagerank": 0.00426,
+          "degree": 77
+        },
+        {
+          "id": "per:hoang_minh_son",
+          "name": "Hoàng Minh Sơn",
+          "pagerank": 0.0041,
+          "degree": 58
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 4,
+          "pagerank": 0.00916,
+          "degree": 158
+        },
+        "per:to_lam": {
+          "rank": 2,
+          "pagerank": 0.01461,
+          "degree": 307
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 702,
+          "pagerank": 0.00028,
+          "degree": 9
+        },
+        "per:vuong_dinh_hue": {
+          "rank": null,
+          "pagerank": 0.0,
+          "degree": 0
+        },
+        "per:tran_thanh_man": {
+          "rank": 3,
+          "pagerank": 0.01192,
+          "degree": 210
+        },
+        "per:le_minh_hung": {
+          "rank": 1,
+          "pagerank": 0.02407,
+          "degree": 292
+        },
+        "per:luong_cuong": {
+          "rank": 59,
+          "pagerank": 0.00121,
+          "degree": 27
+        },
+        "per:tran_cam_tu": {
+          "rank": 8,
+          "pagerank": 0.00472,
+          "degree": 89
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 67,
+          "pagerank": 0.00116,
+          "degree": 30
+        },
+        "per:phan_van_giang": {
+          "rank": 13,
+          "pagerank": 0.00372,
+          "degree": 77
+        },
+        "per:luong_tam_quang": {
+          "rank": 16,
+          "pagerank": 0.0034,
+          "degree": 68
+        }
+      },
+      "label": "14th Congress & Post-Merger Consolidation"
+    }
+  },
+  "temporal_eras": {
+    "E1_2021_2023": {
+      "N": 2494,
+      "M": 8235,
+      "typed_events": 15370,
+      "GCC_N": 2452,
+      "GCC_pct": 98.32,
+      "avg_deg": 6.604,
+      "L_gcc": 3.473,
+      "diameter": 10,
+      "C_gcc": 0.4069,
+      "n_comms": 38,
+      "Q": 0.4854,
+      "k_max": 21,
+      "k_max_nodes": 43,
+      "assortativity_r": -0.1196,
+      "rel_counts": {
+        "CHI_DAO": 722,
+        "BO_NHIEM": 430,
+        "DIEU_DONG": 153,
+        "MIEN_NHIEM": 25,
+        "KY_LUAT": 227,
+        "KE_NHIEM": 998,
+        "PHOI_HOP": 257,
+        "BAO_CAO_DE_XUAT": 421,
+        "KIEM_TRA": 39,
+        "THAM_DU_CUNG": 7883
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.0313,
+          "degree": 376
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.02221,
+          "degree": 338
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.01646,
+          "degree": 364
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.0121,
+          "degree": 156
+        },
+        {
+          "id": "per:tran_van_son",
+          "name": "Trần Văn Sơn",
+          "pagerank": 0.00938,
+          "degree": 97
+        },
+        {
+          "id": "per:le_minh_khai",
+          "name": "Lê Minh Khái",
+          "pagerank": 0.0093,
+          "degree": 92
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "pagerank": 0.00876,
+          "degree": 160
+        },
+        {
+          "id": "per:vo_van_thuong",
+          "name": "Võ Văn Thưởng",
+          "pagerank": 0.00873,
+          "degree": 132
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.00851,
+          "degree": 122
+        },
+        {
+          "id": "per:nguyen_xuan_phuc",
+          "name": "Nguyễn Xuân Phúc",
+          "pagerank": 0.00793,
+          "degree": 138
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.0313,
+          "degree": 376
+        },
+        "per:to_lam": {
+          "rank": 4,
+          "pagerank": 0.0121,
+          "degree": 156
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 3,
+          "pagerank": 0.01646,
+          "degree": 364
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 2,
+          "pagerank": 0.02221,
+          "degree": 338
+        },
+        "per:tran_thanh_man": {
+          "rank": 24,
+          "pagerank": 0.00506,
+          "degree": 71
+        },
+        "per:le_minh_hung": {
+          "rank": 18,
+          "pagerank": 0.00599,
+          "degree": 69
+        },
+        "per:luong_cuong": {
+          "rank": 72,
+          "pagerank": 0.00182,
+          "degree": 31
+        },
+        "per:tran_cam_tu": {
+          "rank": 7,
+          "pagerank": 0.00876,
+          "degree": 160
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 9,
+          "pagerank": 0.00851,
+          "degree": 122
+        },
+        "per:phan_van_giang": {
+          "rank": 11,
+          "pagerank": 0.00776,
+          "degree": 100
+        },
+        "per:luong_tam_quang": {
+          "rank": 90,
+          "pagerank": 0.00148,
+          "degree": 31
+        }
+      },
+      "label": "Era 1: 13th Congress Consolidation (2021–2023)",
+      "window": "2021-01..2023-12"
+    },
+    "E2_2024": {
+      "N": 1704,
+      "M": 6197,
+      "typed_events": 10012,
+      "GCC_N": 1636,
+      "GCC_pct": 96.01,
+      "avg_deg": 7.273,
+      "L_gcc": 3.402,
+      "diameter": 10,
+      "C_gcc": 0.4114,
+      "n_comms": 24,
+      "Q": 0.4732,
+      "k_max": 19,
+      "k_max_nodes": 56,
+      "assortativity_r": -0.1368,
+      "rel_counts": {
+        "CHI_DAO": 685,
+        "BO_NHIEM": 301,
+        "DIEU_DONG": 67,
+        "MIEN_NHIEM": 62,
+        "KY_LUAT": 176,
+        "KE_NHIEM": 990,
+        "PHOI_HOP": 307,
+        "BAO_CAO_DE_XUAT": 376,
+        "KIEM_TRA": 3,
+        "THAM_DU_CUNG": 3617
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.04027,
+          "degree": 342
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.02014,
+          "degree": 206
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "pagerank": 0.01929,
+          "degree": 263
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01923,
+          "degree": 220
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.01522,
+          "degree": 125
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.0138,
+          "degree": 161
+        },
+        {
+          "id": "per:nguyen_chi_dung_chinh_khach",
+          "name": "Nguyễn Chí Dũng",
+          "pagerank": 0.01,
+          "degree": 95
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "pagerank": 0.00976,
+          "degree": 202
+        },
+        {
+          "id": "per:luong_tam_quang",
+          "name": "Lương Tam Quang",
+          "pagerank": 0.00834,
+          "degree": 84
+        },
+        {
+          "id": "per:ho_duc_phoc",
+          "name": "Hồ Đức Phớc",
+          "pagerank": 0.0082,
+          "degree": 64
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.04027,
+          "degree": 342
+        },
+        "per:to_lam": {
+          "rank": 4,
+          "pagerank": 0.01923,
+          "degree": 220
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 8,
+          "pagerank": 0.00976,
+          "degree": 202
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 3,
+          "pagerank": 0.01929,
+          "degree": 263
+        },
+        "per:tran_thanh_man": {
+          "rank": 2,
+          "pagerank": 0.02014,
+          "degree": 206
+        },
+        "per:le_minh_hung": {
+          "rank": 26,
+          "pagerank": 0.00419,
+          "degree": 51
+        },
+        "per:luong_cuong": {
+          "rank": 36,
+          "pagerank": 0.00331,
+          "degree": 39
+        },
+        "per:tran_cam_tu": {
+          "rank": 13,
+          "pagerank": 0.0072,
+          "degree": 95
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 5,
+          "pagerank": 0.01522,
+          "degree": 125
+        },
+        "per:phan_van_giang": {
+          "rank": 21,
+          "pagerank": 0.00463,
+          "degree": 73
+        },
+        "per:luong_tam_quang": {
+          "rank": 9,
+          "pagerank": 0.00834,
+          "degree": 84
+        }
+      },
+      "label": "Era 2: Leadership Transition & Discipline Wave (2024)",
+      "window": "2024-01..2024-12"
+    },
+    "E3_2025_H1": {
+      "N": 1541,
+      "M": 5206,
+      "typed_events": 7171,
+      "GCC_N": 1461,
+      "GCC_pct": 94.81,
+      "avg_deg": 6.757,
+      "L_gcc": 3.5853,
+      "diameter": 9,
+      "C_gcc": 0.371,
+      "n_comms": 33,
+      "Q": 0.5051,
+      "k_max": 17,
+      "k_max_nodes": 44,
+      "assortativity_r": -0.0933,
+      "rel_counts": {
+        "CHI_DAO": 411,
+        "BO_NHIEM": 432,
+        "DIEU_DONG": 142,
+        "MIEN_NHIEM": 34,
+        "KY_LUAT": 35,
+        "KE_NHIEM": 976,
+        "PHOI_HOP": 182,
+        "BAO_CAO_DE_XUAT": 132,
+        "KIEM_TRA": 1,
+        "THAM_DU_CUNG": 2107
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.0464,
+          "degree": 304
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.01852,
+          "degree": 232
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01258,
+          "degree": 178
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "pagerank": 0.01097,
+          "degree": 98
+        },
+        {
+          "id": "per:luong_tam_quang",
+          "name": "Lương Tam Quang",
+          "pagerank": 0.00883,
+          "degree": 81
+        },
+        {
+          "id": "per:nguyen_van_thang_chinh_khach",
+          "name": "Nguyễn Văn Thắng",
+          "pagerank": 0.00784,
+          "degree": 77
+        },
+        {
+          "id": "per:nguyen_hoa_binh",
+          "name": "Nguyễn Hòa Bình",
+          "pagerank": 0.00682,
+          "degree": 82
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.00643,
+          "degree": 88
+        },
+        {
+          "id": "per:tran_hong_minh",
+          "name": "Trần Hồng Minh",
+          "pagerank": 0.00624,
+          "degree": 42
+        },
+        {
+          "id": "per:nguyen_chi_dung_chinh_khach",
+          "name": "Nguyễn Chí Dũng",
+          "pagerank": 0.00623,
+          "degree": 86
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 1,
+          "pagerank": 0.0464,
+          "degree": 304
+        },
+        "per:to_lam": {
+          "rank": 3,
+          "pagerank": 0.01258,
+          "degree": 178
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 51,
+          "pagerank": 0.00245,
+          "degree": 31
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 33,
+          "pagerank": 0.00323,
+          "degree": 48
+        },
+        "per:tran_thanh_man": {
+          "rank": 2,
+          "pagerank": 0.01852,
+          "degree": 232
+        },
+        "per:le_minh_hung": {
+          "rank": 35,
+          "pagerank": 0.00321,
+          "degree": 44
+        },
+        "per:luong_cuong": {
+          "rank": 54,
+          "pagerank": 0.00238,
+          "degree": 35
+        },
+        "per:tran_cam_tu": {
+          "rank": 57,
+          "pagerank": 0.00235,
+          "degree": 33
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 4,
+          "pagerank": 0.01097,
+          "degree": 98
+        },
+        "per:phan_van_giang": {
+          "rank": 11,
+          "pagerank": 0.00611,
+          "degree": 77
+        },
+        "per:luong_tam_quang": {
+          "rank": 5,
+          "pagerank": 0.00883,
+          "degree": 81
+        }
+      },
+      "label": "Era 3: Pre-Merger Ministry Restructuring (H1 2025)",
+      "window": "2025-01..2025-06"
+    },
+    "E4_2025H2_2026": {
+      "N": 5093,
+      "M": 18379,
+      "typed_events": 30811,
+      "GCC_N": 4926,
+      "GCC_pct": 96.72,
+      "avg_deg": 7.217,
+      "L_gcc": 4.0315,
+      "diameter": 11,
+      "C_gcc": 0.5101,
+      "n_comms": 48,
+      "Q": 0.5463,
+      "k_max": 25,
+      "k_max_nodes": 60,
+      "assortativity_r": -0.0444,
+      "rel_counts": {
+        "CHI_DAO": 1567,
+        "BO_NHIEM": 1318,
+        "DIEU_DONG": 497,
+        "MIEN_NHIEM": 97,
+        "KY_LUAT": 156,
+        "KE_NHIEM": 1407,
+        "PHOI_HOP": 924,
+        "BAO_CAO_DE_XUAT": 1002,
+        "KIEM_TRA": 38,
+        "THAM_DU_CUNG": 15459
+      },
+      "top10_pagerank": [
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "pagerank": 0.01909,
+          "degree": 400
+        },
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "pagerank": 0.0187,
+          "degree": 475
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "pagerank": 0.01503,
+          "degree": 498
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "pagerank": 0.01265,
+          "degree": 442
+        },
+        {
+          "id": "per:pham_gia_tuc",
+          "name": "Phạm Gia Túc",
+          "pagerank": 0.00667,
+          "degree": 188
+        },
+        {
+          "id": "per:news:tran_sy_thanh__ha_noi",
+          "name": "Trần Sỹ Thanh",
+          "pagerank": 0.00474,
+          "degree": 170
+        },
+        {
+          "id": "per:pham_thi_thanh_tra",
+          "name": "Phạm Thị Thanh Trà",
+          "pagerank": 0.00453,
+          "degree": 163
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "pagerank": 0.00443,
+          "degree": 182
+        },
+        {
+          "id": "per:nguyen_van_thang_chinh_khach",
+          "name": "Nguyễn Văn Thắng",
+          "pagerank": 0.00432,
+          "degree": 138
+        },
+        {
+          "id": "per:bui_thi_minh_hoai",
+          "name": "Bùi Thị Minh Hoài",
+          "pagerank": 0.00408,
+          "degree": 150
+        }
+      ],
+      "tracked_leaders": {
+        "per:pham_minh_chinh": {
+          "rank": 2,
+          "pagerank": 0.0187,
+          "degree": 475
+        },
+        "per:to_lam": {
+          "rank": 3,
+          "pagerank": 0.01503,
+          "degree": 498
+        },
+        "per:nguyen_phu_trong": {
+          "rank": 185,
+          "pagerank": 0.00066,
+          "degree": 41
+        },
+        "per:vuong_dinh_hue": {
+          "rank": 188,
+          "pagerank": 0.00065,
+          "degree": 48
+        },
+        "per:tran_thanh_man": {
+          "rank": 4,
+          "pagerank": 0.01265,
+          "degree": 442
+        },
+        "per:le_minh_hung": {
+          "rank": 1,
+          "pagerank": 0.01909,
+          "degree": 400
+        },
+        "per:luong_cuong": {
+          "rank": 52,
+          "pagerank": 0.00177,
+          "degree": 67
+        },
+        "per:tran_cam_tu": {
+          "rank": 11,
+          "pagerank": 0.00402,
+          "degree": 114
+        },
+        "per:tran_hong_ha_chinh_khach": {
+          "rank": 17,
+          "pagerank": 0.00311,
+          "degree": 109
+        },
+        "per:phan_van_giang": {
+          "rank": 13,
+          "pagerank": 0.00367,
+          "degree": 143
+        },
+        "per:luong_tam_quang": {
+          "rank": 15,
+          "pagerank": 0.00346,
+          "degree": 132
+        }
+      },
+      "label": "Era 4: Post-Merger Consolidation (H2 2025–2026)",
+      "window": "2025-07..2026-12"
+    }
+  },
+  "yearly_transitions_events_only": [
+    {
+      "from": "2022",
+      "to": "2023",
+      "shared_nodes": 472,
+      "new_nodes": 770,
+      "exited_nodes": 1036,
+      "node_jaccard": 0.2072,
+      "node_retention": 0.313,
+      "edge_jaccard": 0.0566,
+      "top20_pr_overlap": 11,
+      "shared_pr_spearman": 0.5057
+    },
+    {
+      "from": "2023",
+      "to": "2024",
+      "shared_nodes": 512,
+      "new_nodes": 731,
+      "exited_nodes": 730,
+      "node_jaccard": 0.2595,
+      "node_retention": 0.4122,
+      "edge_jaccard": 0.0663,
+      "top20_pr_overlap": 16,
+      "shared_pr_spearman": 0.4212
+    },
+    {
+      "from": "2024",
+      "to": "2025",
+      "shared_nodes": 609,
+      "new_nodes": 1079,
+      "exited_nodes": 634,
+      "node_jaccard": 0.2623,
+      "node_retention": 0.4899,
+      "edge_jaccard": 0.0551,
+      "top20_pr_overlap": 9,
+      "shared_pr_spearman": 0.3405
+    },
+    {
+      "from": "2025",
+      "to": "2026",
+      "shared_nodes": 1067,
+      "new_nodes": 3181,
+      "exited_nodes": 621,
+      "node_jaccard": 0.2191,
+      "node_retention": 0.6321,
+      "edge_jaccard": 0.0389,
+      "top20_pr_overlap": 7,
+      "shared_pr_spearman": 0.3706
+    }
+  ],
+  "era_transitions": [
+    {
+      "from": "E1_2021_2023",
+      "to": "E2_2024",
+      "shared_nodes": 1261,
+      "new_nodes": 443,
+      "exited_nodes": 1233,
+      "node_jaccard": 0.4293,
+      "node_retention": 0.5056,
+      "edge_jaccard": 0.3439,
+      "top20_pr_overlap": 12,
+      "shared_pr_spearman": 0.6997
+    },
+    {
+      "from": "E2_2024",
+      "to": "E3_2025_H1",
+      "shared_nodes": 1295,
+      "new_nodes": 246,
+      "exited_nodes": 409,
+      "node_jaccard": 0.6641,
+      "node_retention": 0.76,
+      "edge_jaccard": 0.5618,
+      "top20_pr_overlap": 14,
+      "shared_pr_spearman": 0.8163
+    },
+    {
+      "from": "E3_2025_H1",
+      "to": "E4_2025H2_2026",
+      "shared_nodes": 1451,
+      "new_nodes": 3642,
+      "exited_nodes": 90,
+      "node_jaccard": 0.28,
+      "node_retention": 0.9416,
+      "edge_jaccard": 0.2269,
+      "top20_pr_overlap": 8,
+      "shared_pr_spearman": 0.641
+    }
+  ],
+  "sociological": {
+    "assortativity_r": {
+      "A_structural_only": -0.0466,
+      "B_substantive": -0.0974,
+      "C_pure_dyadic": -0.1982,
+      "D_full_graph": -0.0792
+    },
+    "core_periphery": {
+      "tier_profiles": {
+        "Inner Core (k=29)": {
+          "nodes": 47,
+          "node_share_pct": 0.73,
+          "mean_degree": 192.0,
+          "median_degree": 134.0,
+          "mean_pagerank": 0.004601,
+          "pagerank_share_pct": 21.62,
+          "mean_betweenness": 0.0242
+        },
+        "Semi-Periphery (10<=k<=28)": {
+          "nodes": 293,
+          "node_share_pct": 4.58,
+          "mean_degree": 41.11,
+          "median_degree": 33.0,
+          "mean_pagerank": 0.000689,
+          "pagerank_share_pct": 20.19,
+          "mean_betweenness": 0.00248
+        },
+        "Periphery (k<=9)": {
+          "nodes": 6061,
+          "node_share_pct": 94.69,
+          "mean_degree": 5.15,
+          "median_degree": 4.0,
+          "mean_pagerank": 9.6e-05,
+          "pagerank_share_pct": 58.19,
+          "mean_betweenness": 0.00014
+        }
+      },
+      "block_density_matrix": {
+        "Inner Core (k=29)": {
+          "Inner Core (k=29)": {
+            "edges": 840,
+            "possible": 1081,
+            "density": 0.777058,
+            "density_pct": 77.706,
+            "edge_share_pct": 3.21
+          },
+          "Semi-Periphery (10<=k<=28)": {
+            "edges": 2679,
+            "possible": 13771,
+            "density": 0.194539,
+            "density_pct": 19.454,
+            "edge_share_pct": 10.25
+          },
+          "Periphery (k<=9)": {
+            "edges": 4665,
+            "possible": 284867,
+            "density": 0.016376,
+            "density_pct": 1.638,
+            "edge_share_pct": 17.84
+          }
+        },
+        "Semi-Periphery (10<=k<=28)": {
+          "Inner Core (k=29)": {
+            "edges": 2679,
+            "possible": 13771,
+            "density": 0.194539,
+            "density_pct": 19.454,
+            "edge_share_pct": 10.25
+          },
+          "Semi-Periphery (10<=k<=28)": {
+            "edges": 1993,
+            "possible": 42778,
+            "density": 0.046589,
+            "density_pct": 4.659,
+            "edge_share_pct": 7.62
+          },
+          "Periphery (k<=9)": {
+            "edges": 5380,
+            "possible": 1775873,
+            "density": 0.003029,
+            "density_pct": 0.303,
+            "edge_share_pct": 20.58
+          }
+        },
+        "Periphery (k<=9)": {
+          "Inner Core (k=29)": {
+            "edges": 4665,
+            "possible": 284867,
+            "density": 0.016376,
+            "density_pct": 1.638,
+            "edge_share_pct": 17.84
+          },
+          "Semi-Periphery (10<=k<=28)": {
+            "edges": 5380,
+            "possible": 1775873,
+            "density": 0.003029,
+            "density_pct": 0.303,
+            "edge_share_pct": 20.58
+          },
+          "Periphery (k<=9)": {
+            "edges": 10589,
+            "possible": 18364830,
+            "density": 0.000577,
+            "density_pct": 0.058,
+            "edge_share_pct": 40.5
+          }
+        }
+      }
+    },
+    "institutional_spheres": {
+      "node_counts": {
+        "Provincial / Local": 1248,
+        "Legislative & State": 245,
+        "Central Party": 256,
+        "Defense & Security": 273,
+        "Unattributed": 4031,
+        "Central Government": 348
+      },
+      "binary_tier_counts": {
+        "Provincial": 1326,
+        "Central": 1044,
+        "Unattributed": 4031
+      },
+      "ei_5spheres": {
+        "attributed_edges": 14518,
+        "external": 7795,
+        "internal": 6723,
+        "overall_ei": 0.0738,
+        "by_group": {
+          "Central Government": {
+            "external": 3702,
+            "internal": 1447,
+            "ei_index": 0.4379
+          },
+          "Central Party": {
+            "external": 3596,
+            "internal": 839,
+            "ei_index": 0.6216
+          },
+          "Defense & Security": {
+            "external": 1612,
+            "internal": 553,
+            "ei_index": 0.4891
+          },
+          "Legislative & State": {
+            "external": 2688,
+            "internal": 977,
+            "ei_index": 0.4668
+          },
+          "Provincial / Local": {
+            "external": 3992,
+            "internal": 2907,
+            "ei_index": 0.1573
+          }
+        },
+        "mixing_matrix": {
+          "Central Government": {
+            "Central Party": 1062,
+            "Provincial / Local": 1408,
+            "Defense & Security": 440,
+            "Legislative & State": 792,
+            "Central Government": 1447
+          },
+          "Central Party": {
+            "Provincial / Local": 1293,
+            "Central Government": 1062,
+            "Legislative & State": 826,
+            "Central Party": 839,
+            "Defense & Security": 415
+          },
+          "Defense & Security": {
+            "Central Party": 415,
+            "Provincial / Local": 489,
+            "Defense & Security": 553,
+            "Central Government": 440,
+            "Legislative & State": 268
+          },
+          "Legislative & State": {
+            "Provincial / Local": 802,
+            "Legislative & State": 977,
+            "Central Party": 826,
+            "Central Government": 792,
+            "Defense & Security": 268
+          },
+          "Provincial / Local": {
+            "Provincial / Local": 2907,
+            "Legislative & State": 802,
+            "Central Party": 1293,
+            "Defense & Security": 489,
+            "Central Government": 1408
+          }
+        }
+      },
+      "ei_central_provincial": {
+        "attributed_edges": 14518,
+        "external": 4039,
+        "internal": 10479,
+        "overall_ei": -0.4436,
+        "by_group": {
+          "Central": {
+            "external": 4039,
+            "internal": 7359,
+            "ei_index": -0.2913
+          },
+          "Provincial": {
+            "external": 4039,
+            "internal": 3120,
+            "ei_index": 0.1284
+          }
+        },
+        "mixing_matrix": {
+          "Central": {
+            "Provincial": 4039,
+            "Central": 7359
+          },
+          "Provincial": {
+            "Provincial": 3120,
+            "Central": 4039
+          }
+        }
+      },
+      "ei_by_relation": {
+        "LANH_DAO_TRUC_TIEP": {
+          "attributed_edges": 2656,
+          "sphere_ei": 0.1807,
+          "central_prov_ei": -0.3931,
+          "central_prov_ext_pct": 30.35
+        },
+        "CAP_PHO": {
+          "attributed_edges": 970,
+          "sphere_ei": 0.0887,
+          "central_prov_ei": -0.268,
+          "central_prov_ext_pct": 36.6
+        },
+        "KE_NHIEM": {
+          "attributed_edges": 1038,
+          "sphere_ei": 0.1464,
+          "central_prov_ei": -0.3391,
+          "central_prov_ext_pct": 33.04
+        },
+        "CUNG_CHUC_VU": {
+          "attributed_edges": 2335,
+          "sphere_ei": -0.6403,
+          "central_prov_ei": -0.767,
+          "central_prov_ext_pct": 11.65
+        },
+        "CUNG_CO_QUAN": {
+          "attributed_edges": 1255,
+          "sphere_ei": -0.4343,
+          "central_prov_ei": -0.643,
+          "central_prov_ext_pct": 17.85
+        },
+        "CHI_DAO": {
+          "attributed_edges": 789,
+          "sphere_ei": 0.2269,
+          "central_prov_ei": -0.4601,
+          "central_prov_ext_pct": 27.0
+        },
+        "BO_NHIEM": {
+          "attributed_edges": 862,
+          "sphere_ei": 0.42,
+          "central_prov_ei": -0.1276,
+          "central_prov_ext_pct": 43.62
+        },
+        "DIEU_DONG": {
+          "attributed_edges": 346,
+          "sphere_ei": 0.2254,
+          "central_prov_ei": -0.2428,
+          "central_prov_ext_pct": 37.86
+        },
+        "PHOI_HOP": {
+          "attributed_edges": 717,
+          "sphere_ei": 0.325,
+          "central_prov_ei": -0.6151,
+          "central_prov_ext_pct": 19.25
+        },
+        "BAO_CAO_DE_XUAT": {
+          "attributed_edges": 451,
+          "sphere_ei": 0.3215,
+          "central_prov_ei": -0.7029,
+          "central_prov_ext_pct": 14.86
+        },
+        "THAM_DU_CUNG": {
+          "attributed_edges": 5760,
+          "sphere_ei": 0.2639,
+          "central_prov_ei": -0.4448,
+          "central_prov_ext_pct": 27.76
+        },
+        "KY_LUAT": {
+          "attributed_edges": 222,
+          "sphere_ei": 0.6757,
+          "central_prov_ei": 0.3063,
+          "central_prov_ext_pct": 65.32
+        }
+      }
+    },
+    "cadre_circulation": {
+      "dual_central_provincial_officials": 374,
+      "wiki_dual_count": 345,
+      "wiki_total": 1029,
+      "wiki_dual_pct": 33.53,
+      "core29_dual_count": 24,
+      "core29_dual_pct": 51.06,
+      "top50_pr_dual_count": 28,
+      "top50_pr_dual_pct": 56.0,
+      "directed_tier_flows": {
+        "DIEU_DONG": {
+          "Central -> Provincial": 126,
+          "Central -> Central": 195,
+          "Provincial -> Provincial": 20,
+          "Provincial -> Central": 5
+        },
+        "BO_NHIEM": {
+          "Central -> Provincial": 360,
+          "Central -> Central": 458,
+          "Provincial -> Provincial": 28,
+          "Provincial -> Central": 16
+        },
+        "CHI_DAO": {
+          "Provincial -> Provincial": 17,
+          "Central -> Central": 559,
+          "Central -> Provincial": 198,
+          "Provincial -> Central": 15
+        },
+        "KY_LUAT": {
+          "Central -> Central": 69,
+          "Central -> Provincial": 144,
+          "Provincial -> Central": 1,
+          "Provincial -> Provincial": 8
+        }
+      }
+    },
+    "burt_structural_holes": {
+      "by_core_periphery_tier": {
+        "Inner Core (k=29)": {
+          "mean_effective_size": 173.73,
+          "median_constraint": 0.0155,
+          "mean_efficiency": 0.859
+        },
+        "Semi-Periphery (10<=k<=28)": {
+          "mean_effective_size": 33.36,
+          "median_constraint": 0.046,
+          "mean_efficiency": 0.755
+        },
+        "Periphery (k<=9)": {
+          "mean_effective_size": 3.23,
+          "median_constraint": 0.3958,
+          "mean_efficiency": 0.629
+        }
+      },
+      "top_effective_size": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "sphere": "Central Government",
+          "degree": 942,
+          "effective_size": 930.58,
+          "efficiency": 0.988,
+          "constraint": 0.0058,
+          "betweenness": 0.25043
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "sphere": "Central Party",
+          "degree": 608,
+          "effective_size": 592.056,
+          "efficiency": 0.974,
+          "constraint": 0.0081,
+          "betweenness": 0.10923
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "sphere": "Legislative & State",
+          "degree": 505,
+          "effective_size": 491.17,
+          "efficiency": 0.973,
+          "constraint": 0.0084,
+          "betweenness": 0.08069
+        },
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "sphere": "Central Government",
+          "degree": 451,
+          "effective_size": 436.051,
+          "efficiency": 0.967,
+          "constraint": 0.0094,
+          "betweenness": 0.08817
+        },
+        {
+          "id": "per:nguyen_phu_trong",
+          "name": "Nguyễn Phú Trọng",
+          "sphere": "Central Party",
+          "degree": 438,
+          "effective_size": 422.767,
+          "efficiency": 0.965,
+          "constraint": 0.0138,
+          "betweenness": 0.04904
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "sphere": "Legislative & State",
+          "degree": 354,
+          "effective_size": 339.955,
+          "efficiency": 0.96,
+          "constraint": 0.0087,
+          "betweenness": 0.04842
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "sphere": "Central Party",
+          "degree": 333,
+          "effective_size": 325.745,
+          "efficiency": 0.978,
+          "constraint": 0.0063,
+          "betweenness": 0.04987
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "sphere": "Central Party",
+          "degree": 283,
+          "effective_size": 269.021,
+          "efficiency": 0.951,
+          "constraint": 0.0108,
+          "betweenness": 0.04108
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "sphere": "Central Government",
+          "degree": 253,
+          "effective_size": 236.241,
+          "efficiency": 0.934,
+          "constraint": 0.0088,
+          "betweenness": 0.03509
+        },
+        {
+          "id": "per:bui_thi_minh_hoai",
+          "name": "Bùi Thị Minh Hoài",
+          "sphere": "Central Party",
+          "degree": 212,
+          "effective_size": 196.972,
+          "efficiency": 0.929,
+          "constraint": 0.0146,
+          "betweenness": 0.02108
+        },
+        {
+          "id": "per:nguyen_manh_cuong_nghe_an",
+          "name": "Nguyễn Mạnh Cường",
+          "sphere": "Provincial / Local",
+          "degree": 187,
+          "effective_size": 183.631,
+          "efficiency": 0.982,
+          "constraint": 0.0129,
+          "betweenness": 0.01958
+        },
+        {
+          "id": "per:pham_gia_tuc",
+          "name": "Phạm Gia Túc",
+          "sphere": "Central Government",
+          "degree": 201,
+          "effective_size": 182.711,
+          "efficiency": 0.909,
+          "constraint": 0.0137,
+          "betweenness": 0.02435
+        },
+        {
+          "id": "per:news:tran_sy_thanh__ha_noi",
+          "name": "Trần Sỹ Thanh",
+          "sphere": "Central Party",
+          "degree": 187,
+          "effective_size": 178.754,
+          "efficiency": 0.956,
+          "constraint": 0.014,
+          "betweenness": 0.02601
+        },
+        {
+          "id": "per:nguyen_hoa_binh",
+          "name": "Nguyễn Hòa Bình",
+          "sphere": "Central Government",
+          "degree": 192,
+          "effective_size": 175.354,
+          "efficiency": 0.913,
+          "constraint": 0.012,
+          "betweenness": 0.02515
+        },
+        {
+          "id": "per:phan_van_giang",
+          "name": "Phan Văn Giang",
+          "sphere": "Defense & Security",
+          "degree": 184,
+          "effective_size": 164.739,
+          "efficiency": 0.895,
+          "constraint": 0.0129,
+          "betweenness": 0.01467
+        }
+      ],
+      "lowest_constraint_brokers": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "sphere": "Central Government",
+          "degree": 942,
+          "effective_size": 930.58,
+          "efficiency": 0.988,
+          "constraint": 0.0058,
+          "k_core": 29
+        },
+        {
+          "id": "per:tran_cam_tu",
+          "name": "Trần Cẩm Tú",
+          "sphere": "Central Party",
+          "degree": 333,
+          "effective_size": 325.745,
+          "efficiency": 0.978,
+          "constraint": 0.0063,
+          "k_core": 29
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "sphere": "Central Party",
+          "degree": 608,
+          "effective_size": 592.056,
+          "efficiency": 0.974,
+          "constraint": 0.0081,
+          "k_core": 29
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "sphere": "Legislative & State",
+          "degree": 505,
+          "effective_size": 491.17,
+          "efficiency": 0.973,
+          "constraint": 0.0084,
+          "k_core": 29
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "sphere": "Legislative & State",
+          "degree": 354,
+          "effective_size": 339.955,
+          "efficiency": 0.96,
+          "constraint": 0.0087,
+          "k_core": 29
+        },
+        {
+          "id": "per:le_van_thanh_chinh_khach",
+          "name": "Lê Văn Thành",
+          "sphere": "Central Party",
+          "degree": 169,
+          "effective_size": 160.586,
+          "efficiency": 0.95,
+          "constraint": 0.0088,
+          "k_core": 28
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "sphere": "Central Government",
+          "degree": 253,
+          "effective_size": 236.241,
+          "efficiency": 0.934,
+          "constraint": 0.0088,
+          "k_core": 29
+        },
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "sphere": "Central Government",
+          "degree": 451,
+          "effective_size": 436.051,
+          "efficiency": 0.967,
+          "constraint": 0.0094,
+          "k_core": 29
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "sphere": "Central Party",
+          "degree": 283,
+          "effective_size": 269.021,
+          "efficiency": 0.951,
+          "constraint": 0.0108,
+          "k_core": 29
+        },
+        {
+          "id": "per:nguyen_anh_tuan_chinh_khach",
+          "name": "Nguyễn Anh Tuấn",
+          "sphere": "Central Party",
+          "degree": 164,
+          "effective_size": 158.159,
+          "efficiency": 0.964,
+          "constraint": 0.012,
+          "k_core": 24
+        },
+        {
+          "id": "per:nguyen_hoa_binh",
+          "name": "Nguyễn Hòa Bình",
+          "sphere": "Central Government",
+          "degree": 192,
+          "effective_size": 175.354,
+          "efficiency": 0.913,
+          "constraint": 0.012,
+          "k_core": 29
+        },
+        {
+          "id": "per:nguyen_van_phong",
+          "name": "Nguyễn Văn Phong",
+          "sphere": "Provincial / Local",
+          "degree": 120,
+          "effective_size": 117.817,
+          "efficiency": 0.982,
+          "constraint": 0.0121,
+          "k_core": 15
+        },
+        {
+          "id": "per:nguyen_van_thang_chinh_khach",
+          "name": "Nguyễn Văn Thắng",
+          "sphere": "Central Government",
+          "degree": 179,
+          "effective_size": 157.279,
+          "efficiency": 0.879,
+          "constraint": 0.0124,
+          "k_core": 29
+        },
+        {
+          "id": "per:nguyen_manh_cuong_nghe_an",
+          "name": "Nguyễn Mạnh Cường",
+          "sphere": "Provincial / Local",
+          "degree": 187,
+          "effective_size": 183.631,
+          "efficiency": 0.982,
+          "constraint": 0.0129,
+          "k_core": 20
+        },
+        {
+          "id": "per:nguyen_xuan_phuc",
+          "name": "Nguyễn Xuân Phúc",
+          "sphere": "Legislative & State",
+          "degree": 158,
+          "effective_size": 144.937,
+          "efficiency": 0.917,
+          "constraint": 0.0129,
+          "k_core": 29
+        }
+      ]
+    },
+    "gould_fernandez_brokerage": {
+      "directed_substantive_edges": 8261,
+      "total_brokerage_triads": 206526,
+      "role_counts": {
+        "coordinator": 22549,
+        "itinerant": 21864,
+        "gatekeeper": 45027,
+        "representative": 46370,
+        "liaison": 70716
+      },
+      "role_shares_pct": {
+        "coordinator": 10.92,
+        "itinerant": 10.59,
+        "gatekeeper": 21.8,
+        "representative": 22.45,
+        "liaison": 34.24
+      },
+      "top_brokers": [
+        {
+          "id": "per:pham_minh_chinh",
+          "name": "Phạm Minh Chính",
+          "sphere": "Central Government",
+          "coordinator": 4236,
+          "itinerant": 5316,
+          "gatekeeper": 9716,
+          "representative": 11970,
+          "liaison": 20878,
+          "total": 52116,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:le_minh_hung",
+          "name": "Lê Minh Hưng",
+          "sphere": "Central Government",
+          "coordinator": 1412,
+          "itinerant": 1613,
+          "gatekeeper": 2352,
+          "representative": 5771,
+          "liaison": 6913,
+          "total": 18061,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:tran_thanh_man",
+          "name": "Trần Thanh Mẫn",
+          "sphere": "Legislative & State",
+          "coordinator": 2269,
+          "itinerant": 1488,
+          "gatekeeper": 4807,
+          "representative": 3691,
+          "liaison": 5738,
+          "total": 17993,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:to_lam",
+          "name": "Tô Lâm",
+          "sphere": "Central Party",
+          "coordinator": 1006,
+          "itinerant": 2123,
+          "gatekeeper": 2853,
+          "representative": 3670,
+          "liaison": 7374,
+          "total": 17026,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:vuong_dinh_hue",
+          "name": "Vương Đình Huệ",
+          "sphere": "Legislative & State",
+          "coordinator": 2590,
+          "itinerant": 1071,
+          "gatekeeper": 4437,
+          "representative": 2519,
+          "liaison": 3015,
+          "total": 13632,
+          "dominant_role": "gatekeeper"
+        },
+        {
+          "id": "per:nguyen_van_thang_chinh_khach",
+          "name": "Nguyễn Văn Thắng",
+          "sphere": "Central Government",
+          "coordinator": 659,
+          "itinerant": 798,
+          "gatekeeper": 1249,
+          "representative": 1539,
+          "liaison": 1798,
+          "total": 6043,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:phan_van_giang",
+          "name": "Phan Văn Giang",
+          "sphere": "Defense & Security",
+          "coordinator": 305,
+          "itinerant": 140,
+          "gatekeeper": 926,
+          "representative": 270,
+          "liaison": 605,
+          "total": 2246,
+          "dominant_role": "gatekeeper"
+        },
+        {
+          "id": "per:nguyen_manh_hung_thieu_tuong",
+          "name": "Nguyễn Mạnh Hùng",
+          "sphere": "Central Government",
+          "coordinator": 281,
+          "itinerant": 175,
+          "gatekeeper": 525,
+          "representative": 478,
+          "liaison": 641,
+          "total": 2100,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:nguyen_hai_ninh_chinh_khach",
+          "name": "Nguyễn Hải Ninh",
+          "sphere": "Central Party",
+          "coordinator": 67,
+          "itinerant": 383,
+          "gatekeeper": 271,
+          "representative": 402,
+          "liaison": 868,
+          "total": 1991,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:nguyen_quoc_toan",
+          "name": "Nguyễn Quốc Toản",
+          "sphere": "Defense & Security",
+          "coordinator": 63,
+          "itinerant": 387,
+          "gatekeeper": 426,
+          "representative": 229,
+          "liaison": 741,
+          "total": 1846,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:tran_hong_ha_chinh_khach",
+          "name": "Trần Hồng Hà",
+          "sphere": "Central Government",
+          "coordinator": 162,
+          "itinerant": 118,
+          "gatekeeper": 241,
+          "representative": 625,
+          "liaison": 684,
+          "total": 1830,
+          "dominant_role": "liaison"
+        },
+        {
+          "id": "per:tran_luu_quang",
+          "name": "Trần Lưu Quang",
+          "sphere": "Central Party",
+          "coordinator": 60,
+          "itinerant": 286,
+          "gatekeeper": 233,
+          "representative": 274,
+          "liaison": 753,
+          "total": 1606,
+          "dominant_role": "liaison"
+        }
+      ]
+    },
+    "multiplexity": {
+      "total_unique_pairs": 26146,
+      "multiplex_pairs_ge2": 2407,
+      "multiplex_pct": 9.21,
+      "distribution": {
+        "1": 23739,
+        "2": 1639,
+        "3": 547,
+        "4": 143,
+        "5": 42,
+        "6": 24,
+        "7": 7,
+        "8": 4,
+        "9": 1
+      },
+      "structural_pairs": 7898,
+      "event_pairs": 19334,
+      "structural_and_event_pairs": 1086,
+      "pct_structural_with_event": 13.75,
+      "structural_rel_event_overlap": {
+        "LANH_DAO_TRUC_TIEP": {
+          "pairs": 2659,
+          "with_event_tie": 556,
+          "pct": 20.91
+        },
+        "CAP_PHO": {
+          "pairs": 973,
+          "with_event_tie": 143,
+          "pct": 14.7
+        },
+        "CUNG_CHUC_VU": {
+          "pairs": 2370,
+          "with_event_tie": 109,
+          "pct": 4.6
+        },
+        "CUNG_CO_QUAN": {
+          "pairs": 1299,
+          "with_event_tie": 79,
+          "pct": 6.08
+        },
+        "KE_NHIEM": {
+          "pairs": 1027,
+          "with_event_tie": 198,
+          "pct": 19.28
+        }
+      }
+    },
+    "disciplinary_footprint": {
+      "n_disciplined_targets": 216,
+      "n_ky_luat_edges": 288,
+      "target_mean_degree": 12.25,
+      "other_mean_degree": 8.03,
+      "target_mean_kcore": 6.37,
+      "other_mean_kcore": 4.6,
+      "target_in_core29": 3,
+      "source_spheres": {
+        "Central Government": 84,
+        "Central Party": 159,
+        "Provincial / Local": 13,
+        "Legislative & State": 28,
+        "Defense & Security": 4
+      },
+      "target_spheres": {
+        "Provincial / Local": 106,
+        "Central Party": 13,
+        "Unattributed": 64,
+        "Central Government": 24,
+        "Legislative & State": 5,
+        "Defense & Security": 4
+      }
+    }
+  }
+}

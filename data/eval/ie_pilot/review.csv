@@ -1,0 +1,368 @@
+﻿sid,kind,type,agent_or_text,target,role,ok,fix,sentence
+S001,ENT,PER,Tô Lâm,,,,,"Phát biểu tại Chương trình, Tổng Bí thư, Chủ tịch nước Tô Lâm khẳng định, giá trị sâu xa của sự kiện lịch sử Quốc hội thông qua Hiến pháp đầu tiên là gắn thành quả độc lập dân tộc với quyền làm chủ của Nhân dân và việc tổ chức bộ máy chính quyền bằng Hiến pháp."
+S001,ENT,ORG,Quốc hội,,,,,
+S001,EVENT,GIU_CHUC_VU,Tô Lâm,,Tổng Bí thư,,,
+S001,EVENT,GIU_CHUC_VU,Tô Lâm,,Chủ tịch nước,,,
+S001,EVENT,PHAT_BIEU,Tô Lâm,giá trị việc Quốc hội thông qua Hiến pháp đầu tiên,,,,
+S002,ENT,PER,Tô Lâm,,,,,"Tổng Bí thư, Chủ tịch nước Tô Lâm cho biết hướng tới xây dựng hệ thống cảng biển hiện đại, xanh, thông minh; tăng cường kết nối cảng biển với đường thủy nội địa, đường sắt và các phương thức vận tải khác; đồng thời từng bước nâng cao hiệu quả kết nối với các chuỗi cung ứng và mạng lưới thương mại toàn cầu."
+S002,EVENT,GIU_CHUC_VU,Tô Lâm,,Tổng Bí thư,,,
+S002,EVENT,GIU_CHUC_VU,Tô Lâm,,Chủ tịch nước,,,
+S002,EVENT,PHAT_BIEU,Tô Lâm,phát triển hệ thống cảng biển hiện đại,,,,
+S003,ENT,PER,Nguyễn Ngọc Sâm,,,,,"Thừa ủy quyền của Chủ tịch nước, ông Nguyễn Ngọc Sâm, Phó chủ tịch UBND tỉnh Quảng Ngãi, trao Huân chương Lao động hạng Ba cho ông Võ Văn Thanh."
+S003,ENT,PER,Võ Văn Thanh,,,,,
+S003,ENT,ORG,UBND tỉnh Quảng Ngãi,,,,,
+S003,EVENT,GIU_CHUC_VU,Nguyễn Ngọc Sâm,UBND tỉnh Quảng Ngãi,Phó Chủ tịch,,,
+S003,EVENT,TRAO_TANG,Nguyễn Ngọc Sâm,Võ Văn Thanh,Huân chương Lao động hạng Ba,,,
+S004,ENT,PER,Trần Thanh Mẫn,,,,,"Chiều 2/11, tiếp tục chương trình làm việc tại Kỳ họp thứ Hai, Quốc hội khóa XVI, dưới sự chủ trì của Chủ tịch Quốc hội Trần Thanh Mẫn và sự điều hành của Phó Chủ tịch Quốc hội Nguyễn Khắc Định, Quốc hội thảo luận về dự án Luật Luật sư (sửa đổi) và dự án Luật Nuôi con nuôi (sửa đổi)."
+S004,ENT,PER,Nguyễn Khắc Định,,,,,
+S004,ENT,ORG,Quốc hội,,,,,
+S004,EVENT,GIU_CHUC_VU,Trần Thanh Mẫn,Quốc hội,Chủ tịch Quốc hội,,,
+S004,EVENT,GIU_CHUC_VU,Nguyễn Khắc Định,Quốc hội,Phó Chủ tịch Quốc hội,,,
+S004,EVENT,CHU_TRI,Trần Thanh Mẫn,"phiên thảo luận Kỳ họp thứ Hai, Quốc hội khóa XVI",,,,
+S004,EVENT,CHU_TRI,Nguyễn Khắc Định,"phiên thảo luận Kỳ họp thứ Hai, Quốc hội khóa XVI",điều hành,,,
+S005,EVENT,PHAT_BIEU,~Tổng Bí thư,sức mạnh đại đoàn kết,,,,"Tổng Bí thư nhấn mạnh, sức mạnh đại đoàn kết bắt đầu từ những điều rất gần gũi, mộc mạc: niềm tin và tình người."
+S006,ENT,PER,Lưu Đình Phúc,,,,,"Ông Lưu Đình Phúc đã có thâm niên nhiều năm làm công tác quản lý báo chí, xuất bản và là tác giả của nhiều công trình nghiên cứu về báo chí, truyền thông."
+S007,EVENT,CHI_DAO,~Phó Thủ tướng,hai bên Việt Nam - Palestine,đề nghị tăng cường hợp tác,,,"Phó Thủ tướng đề nghị thời gian tới, hai bên làm sâu sắc và hiệu quả hơn quan hệ hợp tác, tập trung vào tăng cường trao đổi đoàn cấp cao; mở rộng hợp tác thương mại, tạo điều kiện để doanh nghiệp hai nước giao lưu, trao đổi, tìm hiểu thị trường và xúc tiến đầu tư."
+S008,ENT,PER,Nguyễn Trường Sanh,,,,,Mặc dù đã ly hôn nhưng Nguyễn Trường Sanh vẫn quay lại ở nhờ nhà vợ cũ.
+S009,ENT,ORG,UBND tỉnh Tuyên Quang,,,,,"Chủ tịch UBND tỉnh Tuyên Quang vừa ban hành văn bản chỉ đạo các sở, ban, ngành và UBND các xã, phường về việc tăng cường giải pháp phòng ngừa tội phạm và vi phạm pháp luật liên quan đến hoạt động “tín dụng đen” nhằm bảo đảm an ninh trật tự trên địa bàn."
+S009,EVENT,KY_BAN_HANH,~Chủ tịch UBND tỉnh Tuyên Quang,văn bản chỉ đạo phòng ngừa tội phạm tín dụng đen,,,,
+S009,EVENT,CHI_DAO,~Chủ tịch UBND tỉnh Tuyên Quang,"các sở, ban, ngành và UBND các xã, phường",,,,
+S010,EVENT,CHI_DAO,~Thủ tướng,nhiệm vụ thúc đẩy phát triển kinh tế - xã hội,chỉ thị,,,"Thủ tướng chỉ thị các nhiệm vụ, giải pháp trọng tâm thúc đẩy phát triển kinh tế - xã hội"
+S011,EVENT,PHAT_BIEU,Phạm Thị Thanh Trà,"kết quả tìm kiếm, quy tập hài cốt liệt sĩ",,,,"Ghi nhận kết quả trong 5 năm qua, Phó Thủ tướng cho rằng, những kết quả này không chỉ có giá trị về số lượng mà quan trọng hơn là giá trị tinh thần, nhân văn sâu sắc, góp phần hàn gắn vết thương chiến tranh, củng cố niềm tin của nhân dân, giáo dục truyền thống yêu nước và lòng biết ơn cho các thế hệ hôm nay và mai sau."
+S012,ENT,ORG,Bộ GD&ĐT,,,,,"Để đảm bảo thực hiện nhiệm vụ được giao, Phó Thủ tướng đề nghị Bộ GD&ĐT tiếp tục tăng cường tinh thần trách nhiệm, theo dõi, đôn đốc, nhắc nhở, giải quyết vướng mắc."
+S012,EVENT,CHI_DAO,~Phó Thủ tướng,Bộ GD&ĐT,,,,
+S013,ENT,ORG,Chính phủ,,,,,"Phương án bố trí, sử dụng phải gắn với yêu cầu cơ cấu lại, nâng cao chất lượng đội ngũ cán bộ, công chức cấp xã theo tinh thần Chỉ thị số 18/CT-TTg ngày 08/5/2026 của Thủ tướng Chính phủ về nâng cao chất lượng cán bộ, công chức chính quyền địa phương cấp xã, đáp ứng yêu cầu của tình hình mới, theo hướng:"
+S014,ENT,PER,Phạm Thị Thanh Trà,,,,,"Phát biểu tại hội nghị, Phó Thủ tướng Phạm Thị Thanh Trà ghi nhận tinh thần trách nhiệm, sự đoàn kết, thống nhất và phối hợp chặt chẽ của Ban Thường vụ Tỉnh ủy Lào Cai trong quá trình thực hiện nhiệm vụ."
+S014,ENT,ORG,Ban Thường vụ Tỉnh ủy Lào Cai,,,,,
+S014,EVENT,GIU_CHUC_VU,Phạm Thị Thanh Trà,,Phó Thủ tướng,,,
+S014,EVENT,PHAT_BIEU,Phạm Thị Thanh Trà,Ban Thường vụ Tỉnh ủy Lào Cai,ghi nhận,,,
+S015,ENT,ORG,Đại sứ quán Việt Nam tại Algeria,,,,,"Đại sứ quán và bộ phận Thương vụ Việt Nam tại Algeria luôn sẵn sàng hỗ trợ doanh nghiệp trong kết nối thông tin, tìm kiếm đối tác và xúc tiến thương mại."
+S015,ENT,ORG,Thương vụ Việt Nam tại Algeria,,,,,
+S016,ENT,ORG,Bộ Nông nghiệp và Phát triển nông thôn,,,,,"Bộ Nông nghiệp và Phát triển nông thôn chịu trách nhiệm toàn diện về nội dung thẩm định, tính đầy đủ, chính xác, hợp lệ của hồ sơ, tài liệu, số liệu và các nội dung trình Thủ tướng Chính phủ xem xét, quyết định chủ trương chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án."
+S016,ENT,ORG,Chính phủ,,,,,
+S017,ENT,PER,Lê Tấn Dũng,,,,,"Xét nội dung, tính chất, mức độ, hậu quả, nguyên nhân vi phạm; căn cứ quy định của Đảng, UBKT Trung ương quyết định thi hành kỷ luật Cảnh cáo các đồng chí Lê Tấn Dũng, Doãn Mậu Diệp."
+S017,ENT,PER,Doãn Mậu Diệp,,,,,
+S017,ENT,ORG,UBKT Trung ương,,,,,
+S017,EVENT,KY_LUAT,UBKT Trung ương,Lê Tấn Dũng,Cảnh cáo,,,
+S017,EVENT,KY_LUAT,UBKT Trung ương,Doãn Mậu Diệp,Cảnh cáo,,,
+S018,ENT,ORG,Cổng Thông tin điện tử Chính phủ,,,,,"Theo Phó Thủ tướng Thường trực, Cổng Thông tin điện tử Chính phủ đã làm tốt việc dẫn dắt, định hướng dư luận, phát huy vai trò là cầu nối hữu hiệu giữa Chính phủ với người dân, doanh nghiệp, xã hội, bạn bè quốc tế, là diễn đàn tương tác hiệu quả giữa cơ quan hành chính nhà nước với người dân, doanh nghiệp."
+S018,ENT,ORG,Chính phủ,,,,,
+S018,EVENT,PHAT_BIEU,~Phó Thủ tướng Thường trực,Cổng Thông tin điện tử Chính phủ,đánh giá,,,
+S019,ENT,ORG,Đại học Bách khoa Hà Nội,,,,,"Đến nay, Đại học Bách khoa Hà Nội xây dựng mạng lưới 300.000 cựu sinh viên toàn cầu, quy mô đào tạo 42.000 sinh viên, hợp tác hơn 100 đối tác quốc tế, tham gia 10 mạng lưới quốc tế và triển khai 68 chương trình đào tạo đại học, 42 chương trình đào tạo thạc sĩ, 28 chương trình đào tạo tiến sĩ."
+S020,ENT,PER,Phạm Minh Chính,,,,,(Chinhphu.vn) - Thủ tướng Chính phủ Phạm Minh Chính vừa ký Quyết định số 1041/QĐ-TTg phân công Phó Chủ tịch Thường trực Ủy ban sông Mê Công Việt Nam.
+S020,ENT,ORG,Chính phủ,,,,,
+S020,ENT,ORG,Ủy ban sông Mê Công Việt Nam,,,,,
+S020,EVENT,GIU_CHUC_VU,Phạm Minh Chính,Chính phủ,Thủ tướng,,,
+S020,EVENT,KY_BAN_HANH,Phạm Minh Chính,Quyết định số 1041/QĐ-TTg,,,,
+S020,EVENT,BO_NHIEM,Phạm Minh Chính,,Phó Chủ tịch Thường trực Ủy ban sông Mê Công Việt Nam (không nêu tên),,,
+S021,ENT,ORG,Ban Bí thư,,,,,"Về công tác xây dựng Báo cáo chính trị Đại hội và sửa đổi Điều lệ, sau khi tiếp thu ý kiến chỉ đạo của Ban Bí thư, Ban Thường trực Ủy ban Trung ương MTTQ Việt Nam đã chỉnh sửa dự thảo Báo cáo chính trị và dự thảo Điều lệ MTTQViệt Nam (sửa đổi, bổ sung)."
+S021,ENT,ORG,Ban Thường trực Ủy ban Trung ương MTTQ Việt Nam,,,,,
+S021,EVENT,CHI_DAO,Ban Bí thư,Ban Thường trực Ủy ban Trung ương MTTQ Việt Nam,,,,
+S022,ENT,ORG,Ủy ban nhân dân tỉnh Khánh Hòa,,,,,Giao Chủ tịch Ủy ban nhân dân tỉnh Khánh Hòa quyết định đầu tư Dự án khi cấp có thẩm quyền chưa quyết định điều chỉnh chủ trương đầu tư và phê duyệt điều chỉnh dự án điện hạt nhân Ninh Thuận theo quy định của pháp luật.
+S023,NONE,,,,,,,"Mỗi vị Tăng Ni cần thực sự là tấm gương về giới hạnh, trí tuệ và trách nhiệm; mỗi ngôi chùa cần là nơi nuôi dưỡng đời sống tâm linh lành mạnh, lan tỏa những giá trị tốt đẹp của đạo Phật; mỗi người Phật tử cần là một công dân tốt, tích cực đóng góp cho cộng đồng và xã hội."
+S024,EVENT,PHAT_BIEU,~Tổng Bí thư,đầu tư y tế và giáo dục,,,,"Trong y tế và giáo dục, Tổng Bí thư nhấn mạnh 3 yếu tố cần đầu tư đồng bộ, đó là cơ sở hạ tầng; đội ngũ thầy cô, thầy thuốc; chương trình đào tạo."
+S025,ENT,PER,Nguyễn Trường Thắng,,,,,"Thượng tướng Nguyễn Trường Thắng đánh giá cao và trân trọng cảm ơn Đại sứ quán đã hỗ trợ tích cực, hiệu quả trong quá trình triển khai các hoạt động hợp tác quốc phòng với Liên bang Nga."
+S025,EVENT,PHAT_BIEU,Nguyễn Trường Thắng,Đại sứ quán Việt Nam tại Liên bang Nga,cảm ơn,,,
+S026,ENT,ORG,Bộ Công an,,,,,"Là một trong những cơ quan tham mưu cho Bộ Công an, Chính phủ, các đồng chí phải chủ động rà soát, tham mưu cho Chính phủ, Thủ tướng Chính phủ chỉ đạo các bộ ngành khẩn trương thực hiện việc này, tạo điều kiện thuận lợi, giảm chi phí cho người dân và doanh nghiệp."
+S026,ENT,ORG,Chính phủ,,,,,
+S027,NONE,,,,,,,"Đồng thời, phải có cơ chế đột phá để thúc đẩy khởi nghiệp sáng tạo, ứng dụng khoa học công nghệ, biến Lâm Đồng thành một trung tâm đổi mới sáng tạo của khu vực, theo đúng tinh thần Nghị quyết số 57-NQ/TW."
+S028,ENT,PER,Phạm Minh Chính,,,,,"Thủ tướng Phạm Minh Chính cũng ghi nhận đóng góp của ông Bùi Thanh Sơn - người đã gắn bó cả sự nghiệp với ngành Ngoại giao, dẫn dắt ngành đạt nhiều thành tựu quan trọng trong thời gian qua."
+S028,ENT,PER,Bùi Thanh Sơn,,,,,
+S028,EVENT,GIU_CHUC_VU,Phạm Minh Chính,,Thủ tướng,,,
+S028,EVENT,PHAT_BIEU,Phạm Minh Chính,Bùi Thanh Sơn,ghi nhận đóng góp,,,
+S029,EVENT,CHI_DAO,"~Tổng Bí thư, Chủ tịch nước",đại biểu Quốc hội,,,,"Tổng Bí thư, Chủ tịch nước yêu cầu mỗi đại biểu cần gắn bó với cử tri, phản ánh trung thực nguyện vọng chính đáng, đồng thời xem xét những vấn đề từ lợi ích chung của đất nước."
+S030,NONE,,,,,,,d) Doanh nhân đang làm việc tại các doanh nghiệp khác: giữ chức vụ từ Phó Trưởng phòng hoặc tương đương trở lên; Kế toán trưởng.
+S031,ENT,ORG,Sở Giao dịch chứng khoán Hà Nội,,,,,"Sau khi giao dịch hạn ngạch phát thải khí nhà kính, tín chỉ các-bon được xác lập, Sở Giao dịch chứng khóan Hà Nội có trách nhiệm cung cấp kết quả giao dịch cho Tổng công ty lưu ký và bù trừ chứng khóan Việt Nam để thanh toán giao dịch."
+S031,ENT,ORG,Tổng công ty lưu ký và bù trừ chứng khoán Việt Nam,,,,,
+S032,ENT,ORG,UBND TP.Hà Nội,,,,,"Qua kiểm tra, trung tâm xác định ông B. không thuộc danh sách người hưởng lương hưu, trợ cấp BHXH cần bổ sung văn bản ủy quyền trong đợt cao điểm liên ngành đang triển khai theo Kế hoạch số 271 ngày 10.7.2026 của UBND TP.Hà Nội."
+S033,ENT,ORG,Tiểu ban An ninh - Y tế,,,,,"Tiểu ban An ninh - Y tế do Bộ Công an chủ trì, gồm đại diện lãnh đạo các Bộ: Công an, Ngoại giao, Quốc phòng, Tài chính, Xây dựng và Ủy ban nhân dân thành phố Hà Nội là thành viên."
+S033,ENT,ORG,Bộ Công an,,,,,
+S033,ENT,ORG,Ủy ban nhân dân thành phố Hà Nội,,,,,
+S033,EVENT,CHU_TRI,Bộ Công an,Tiểu ban An ninh - Y tế,,,,
+S034,EVENT,CHI_DAO,"~Tổng Bí thư, Chủ tịch nước",tỉnh Đồng Nai,kiến tạo mô hình tăng trưởng mới,,,"Tổng Bí thư, Chủ tịch nước yêu cầu kiến tạo mô hình tăng trưởng mới, đưa Đồng Nai vượt khỏi giới hạn của một trung tâm công nghiệp truyền thống."
+S035,ENT,PER,Vũ Hải Quang,,,,,Ông Vũ Hải Quang từng công tác tại Tổng cục An ninh - Bộ Công an (1992-1998); Phó Tổng Giám đốc Tổng công ty Emico - Đài TNVN (1998-2014); Giám đốc Trung tâm kỹ thuật Phát thanh Truyền hình - Đài TNVN (từ 2014).
+S035,ENT,ORG,Tổng cục An ninh,,,,,
+S035,ENT,ORG,Bộ Công an,,,,,
+S035,ENT,ORG,Tổng công ty Emico,,,,,
+S035,ENT,ORG,Đài TNVN,,,,,
+S035,ENT,ORG,Trung tâm kỹ thuật Phát thanh Truyền hình,,,,,
+S035,EVENT,GIU_CHUC_VU,Vũ Hải Quang,Tổng công ty Emico,Phó Tổng Giám đốc (nguyên),,,
+S035,EVENT,GIU_CHUC_VU,Vũ Hải Quang,Trung tâm kỹ thuật Phát thanh Truyền hình - Đài TNVN,Giám đốc,,,
+S036,ENT,ORG,Quân khu 9,,,,,"Thay mặt lãnh đạo Đảng, Nhà nước, Tổng Bí thư nhiệt liệt chúc mừng những chiến công, thành tích to lớn, sự lớn mạnh của lực lượng vũ trang Quân khu 9; chúc mừng Quân khu 9 được nhận danh hiệu đơn vị Anh hùng Lực lượng vũ trang nhân dân - phần thưởng cao quý của Đảng và Nhà nước trao tặng."
+S036,EVENT,PHAT_BIEU,~Tổng Bí thư,Quân khu 9,chúc mừng,,,
+S036,EVENT,TRAO_TANG,Nhà nước,Quân khu 9,danh hiệu Anh hùng Lực lượng vũ trang nhân dân,,,
+S037,ENT,PER,Phạm Minh Tuấn,,,,,"Những kết quả nghiên cứu, trao đổi tại Hội thảo cần tiếp tục được tổng hợp, chọn lọc và vận dụng vào quá trình xây dựng, hoàn thiện các chương trình, kế hoạch chuyển đổi số của tỉnh trong thời gian tới, ông Phạm Minh Tuấn nhấn mạnh."
+S037,EVENT,PHAT_BIEU,Phạm Minh Tuấn,vận dụng kết quả Hội thảo vào chuyển đổi số của tỉnh,,,,
+S038,EVENT,CHI_DAO,~Chủ tịch UBND tỉnh Gia Lai,"Chủ tịch UBND các xã, phường","chỉ đạo kiểm tra, rà soát khu dân cư",,,"Đặc biệt, Chủ tịch UBND các xã, phường, nhất là khu vực phía Đông tỉnh, phải trực tiếp chỉ đạo kiểm tra, rà soát các khu dân cư ven sông, suối, vùng trũng thấp, khu vực có nguy cơ ngập sâu, chia cắt, lũ quét, sạt lở đất."
+S039,ENT,PER,Nguyễn Chí Dũng,,,,,"Phó Thủ tướng Chính phủ Nguyễn Chí Dũng vừa ký Quyết định số 2439/QĐ-TTg ngày 4/11/2025 ban hành Khung kiến trúc dữ liệu quốc gia, Khung quản trị, quản lý dữ liệu quốc gia, Từ điển dữ liệu dùng chung (Phiên bản 1.0)."
+S039,ENT,ORG,Chính phủ,,,,,
+S039,EVENT,GIU_CHUC_VU,Nguyễn Chí Dũng,Chính phủ,Phó Thủ tướng,,,
+S039,EVENT,KY_BAN_HANH,Nguyễn Chí Dũng,Quyết định số 2439/QĐ-TTg,,,,
+S040,ENT,PER,Nguyễn Khắc Định,,,,,"Tiếp đó, dưới sự điều hành của Phó Chủ tịch Quốc hội Nguyễn Khắc Định, Quốc hội nghe:"
+S040,ENT,ORG,Quốc hội,,,,,
+S040,EVENT,GIU_CHUC_VU,Nguyễn Khắc Định,Quốc hội,Phó Chủ tịch Quốc hội,,,
+S040,EVENT,CHU_TRI,Nguyễn Khắc Định,phiên họp Quốc hội,điều hành,,,
+S041,ENT,PER,Mai Sơn,,,,,"Ông Mai Sơn, Ủy viên Ban Thường vụ Tỉnh ủy Bắc Giang nhiệm kỳ 2020 - 2025, Phó Chủ tịch Thường trực Ủy ban nhân dân tỉnh Bắc Giang nhiệm kỳ 2021 - 2026."
+S041,ENT,ORG,Tỉnh ủy Bắc Giang,,,,,
+S041,ENT,ORG,Ủy ban nhân dân tỉnh Bắc Giang,,,,,
+S041,EVENT,GIU_CHUC_VU,Mai Sơn,Tỉnh ủy Bắc Giang,Ủy viên Ban Thường vụ,,,
+S041,EVENT,GIU_CHUC_VU,Mai Sơn,Ủy ban nhân dân tỉnh Bắc Giang,Phó Chủ tịch Thường trực,,,
+S042,ENT,PER,Phan Văn Giang,,,,,"Sáng nay (26/7), tại Lâm Đồng, Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, Phó Thủ tướng Chính phủ, Bộ trưởng Bộ Quốc phòng, dự Lễ công bố sản phẩm nhôm thỏi đầu tiên của Việt Nam."
+S042,ENT,ORG,Bộ Chính trị,,,,,
+S042,ENT,ORG,Chính phủ,,,,,
+S042,ENT,ORG,Bộ Quốc phòng,,,,,
+S042,EVENT,GIU_CHUC_VU,Phan Văn Giang,Bộ Chính trị,Ủy viên,,,
+S042,EVENT,GIU_CHUC_VU,Phan Văn Giang,Chính phủ,Phó Thủ tướng,,,
+S042,EVENT,GIU_CHUC_VU,Phan Văn Giang,Bộ Quốc phòng,Bộ trưởng,,,
+S042,EVENT,THAM_DU,Phan Văn Giang,Lễ công bố sản phẩm nhôm thỏi đầu tiên của Việt Nam,,,,
+S043,ENT,PER,Nguyễn Thị Hà,,,,,"Bà Nguyễn Thị Hà, Phó Chủ tịch Hội LHPN tỉnh Nghệ An"
+S043,ENT,ORG,Hội LHPN tỉnh Nghệ An,,,,,
+S043,EVENT,GIU_CHUC_VU,Nguyễn Thị Hà,Hội LHPN tỉnh Nghệ An,Phó Chủ tịch,,,
+S044,EVENT,PHAT_BIEU,~Phó Thủ tướng,tiến độ thi công công trình,,,,"""Với khối lượng công việc rất nhiều, điều kiện về thời tiết, lao động, thi công, vận chuyển khó lần này các công trình được thực hiện với tiến độ nhanh chưa từng thấy"", Phó Thủ tướng chia sẻ."
+S045,ENT,PER,Lê Minh Hưng,,,,,"Thủ tướng Lê Minh Hưng khẳng định Việt Nam luôn coi trọng quan hệ với Pháp, một trong những đối tác quan trọng hàng đầu của Việt Nam tại châu Âu và là Đối tác chiến lược toàn diện đầu tiên của Việt Nam trong Liên minh châu Âu (EU)."
+S045,ENT,ORG,Liên minh châu Âu,,,,,
+S045,EVENT,GIU_CHUC_VU,Lê Minh Hưng,,Thủ tướng,,,
+S045,EVENT,PHAT_BIEU,Lê Minh Hưng,quan hệ Việt Nam - Pháp,,,,
+S046,ENT,PER,Trần Văn Bảy,,,,,"7- Ông Trần Văn Bảy, Ủy viên Ban Chấp hành Đảng bộ Thành phố Hồ Chí Minh nhiệm kỳ 2025-2030, Phó Chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh nhiệm kỳ 2021-2026."
+S046,ENT,ORG,Đảng bộ Thành phố Hồ Chí Minh,,,,,
+S046,ENT,ORG,Ủy ban nhân dân Thành phố Hồ Chí Minh,,,,,
+S046,EVENT,GIU_CHUC_VU,Trần Văn Bảy,Đảng bộ Thành phố Hồ Chí Minh,Ủy viên Ban Chấp hành,,,
+S046,EVENT,GIU_CHUC_VU,Trần Văn Bảy,Ủy ban nhân dân Thành phố Hồ Chí Minh,Phó Chủ tịch,,,
+S047,ENT,PER,Bùi Hoàng Phương,,,,,"Phát biểu sau khi được bầu, ông Bùi Hoàng Phương nói đây là vinh dự lớn, đồng thời là trách nhiệm nặng nề trước Đảng bộ, chính quyền và người dân Quảng Trị."
+S047,EVENT,BAU,HĐND tỉnh Quảng Trị,Bùi Hoàng Phương,Chủ tịch UBND tỉnh,,,
+S047,EVENT,PHAT_BIEU,Bùi Hoàng Phương,trách nhiệm sau khi được bầu,,,,
+S048,ENT,PER,Phạm Minh Chính,,,,,(Chinhphu.vn) - Thủ tướng Chính phủ Phạm Minh Chính vừa ký các Quyết định bổ nhiệm 2 Thứ trưởng Bộ Xây dựng.
+S048,ENT,ORG,Chính phủ,,,,,
+S048,ENT,ORG,Bộ Xây dựng,,,,,
+S048,EVENT,GIU_CHUC_VU,Phạm Minh Chính,Chính phủ,Thủ tướng,,,
+S048,EVENT,KY_BAN_HANH,Phạm Minh Chính,Quyết định bổ nhiệm 2 Thứ trưởng Bộ Xây dựng,,,,
+S048,EVENT,BO_NHIEM,Phạm Minh Chính,,2 Thứ trưởng Bộ Xây dựng (không nêu tên),,,
+S049,ENT,ORG,Chính phủ,,,,,"Thủ tướng Chính phủ nhấn mạnh, là quốc gia có đường bờ biển dài, Việt Nam mong muốn thúc đẩy hợp tác với các nước, trong đó có EU, về phát triển biển bền vững như nghiên cứu biển, bảo vệ môi trường biển, kinh tế biển, khai thác thủy sản có trách nhiệm, bao gồm cả IUU."
+S049,ENT,ORG,EU,,,,,
+S049,EVENT,PHAT_BIEU,~Thủ tướng Chính phủ,hợp tác phát triển biển bền vững với EU,,,,
+S050,NONE,,,,,,,"Giám đốc các sở, ngành liên quan, cùng 168 Chủ tịch UBND xã, phường, đặc khu làm thành viên."
+S051,ENT,ORG,ASEAN,,,,,"Theo đó, Thủ tướng nêu 3 đề xuất trọng tâm cho ASEAN trong bối cảnh mới."
+S051,EVENT,PHAT_BIEU,Lê Minh Hưng,ASEAN,nêu 3 đề xuất,,,
+S052,ENT,PER,Nguyễn Quang Đức,,,,,"Đồng chí Nguyễn Quang Đức nhấn mạnh rằng, thước đo quan trọng của công tác dân vận không phải là số cuộc vận động hay đối thoại, mà là quyền làm chủ của Nhân dân được bảo đảm đến đâu, các nguyện vọng hợp pháp, chính đáng được giải quyết như thế nào, trí tuệ và sức sáng tạo của Nhân dân được khơi dậy ra sao."
+S052,EVENT,PHAT_BIEU,Nguyễn Quang Đức,thước đo công tác dân vận,,,,
+S053,ENT,PER,Lê Quang Đức,,,,,"Ông Lê Quang Đức cho biết xã đã số hóa 100% kết quả giải quyết thủ tục hành chính và phân công nhân sự tiếp nhận, giải quyết, trả kết quả đối với 302 thủ tục phi địa giới thuộc thẩm quyền của UBND xã."
+S053,EVENT,PHAT_BIEU,Lê Quang Đức,số hóa kết quả giải quyết thủ tục hành chính,,,,
+S054,ENT,ORG,Bộ Giao thông vận tải,,,,,"Thời gian qua, Bộ Giao thông vận tải và hai thành phố đã tích cực, nỗ lực triển khai đầu tư xây dựng một số tuyến đường sắt đô thị thí điểm, đến nay mới có duy nhất tuyến đường sắt đô thị số 2A Cát Linh - Hà Đông đưa vào khai thác năm 2021, bước đầu đã phát huy được hiệu quả của phương thức này."
+S055,ENT,PER,Tô Lâm,,,,,"Tại buổi tiếp, Tổng Bí thư, Chủ tịch nước Tô Lâm bày tỏ vui mừng về sự phát triển nhanh chóng, hiệu quả và thực chất của quan hệ Việt Nam - Nhật Bản kể từ khi nâng cấp lên Đối tác chiến lược toàn diện với sự tin cậy chính trị cao, hợp tác kinh tế là trụ cột quan trọng, hợp tác khoa học công nghệ có nhiều triển khai thực chất."
+S055,EVENT,GIU_CHUC_VU,Tô Lâm,,Tổng Bí thư,,,
+S055,EVENT,GIU_CHUC_VU,Tô Lâm,,Chủ tịch nước,,,
+S055,EVENT,PHAT_BIEU,Tô Lâm,quan hệ Việt Nam - Nhật Bản,,,,
+S056,ENT,ORG,Chính phủ,,,,,Phấn đấu giải ngân đạt 100% kế hoạch vốn Thủ tướng Chính phủ giao.
+S057,ENT,PER_FOREIGN,Sonexay Siphandone,,,,,"Nhân dịp Tết cổ truyền Bính Ngọ, Thủ tướng Lào Sonexay Siphandone chúc Chính phủ Việt Nam và nhân dân Việt Nam những lời chúc mừng tốt đẹp nhất, chúc quan hệ hữu nghị vĩ đại, đoàn kết đặc biệt, hợp tác toàn diện, gắn kết chiến lược Việt Nam - Lào trong giai đoạn phát triển mới."
+S057,ENT,ORG,Chính phủ Việt Nam,,,,,
+S058,ENT,PER,Nguyễn Hồng Diên,,,,,"Phát biểu kết luận nội dung phiên họp, Phó Chủ tịch Quốc hội Nguyễn Hồng Diên nêu rõ, Ủy ban Thường vụ Quốc hội thống nhất trình Quốc hội xem xét cho ý kiến đối với dự án Nghị quyết về chủ trương đầu tư 3 dự án tại Kỳ họp thứ Hai sau khi được tiếp thu, chỉnh lý theo kết luận của phiên họp này."
+S058,ENT,ORG,Quốc hội,,,,,
+S058,ENT,ORG,Ủy ban Thường vụ Quốc hội,,,,,
+S058,EVENT,GIU_CHUC_VU,Nguyễn Hồng Diên,Quốc hội,Phó Chủ tịch Quốc hội,,,
+S058,EVENT,PHAT_BIEU,Nguyễn Hồng Diên,kết luận phiên họp về dự án Nghị quyết chủ trương đầu tư 3 dự án,,,,
+S058,EVENT,BAO_CAO_DE_XUAT,Ủy ban Thường vụ Quốc hội,Quốc hội,trình,,,
+S059,ENT,PER,Bùi Đức Hinh,,,,,"Phó Bí thư Tỉnh ủy, Chủ tịch HĐND tỉnh Phú Thọ Bùi Đức Hinh nhấn mạnh, việc triển khai các dự án giao thông trọng điểm phải gắn với tổng thể mục tiêu phát triển kinh tế - xã hội của tỉnh, nhất là thực hiện Đề án tăng trưởng kinh tế ""2 con số"" giai đoạn 2026 - 2030, tầm nhìn đến năm 2045."
+S059,ENT,ORG,HĐND tỉnh Phú Thọ,,,,,
+S059,EVENT,GIU_CHUC_VU,Bùi Đức Hinh,Tỉnh ủy Phú Thọ,Phó Bí thư,,,
+S059,EVENT,GIU_CHUC_VU,Bùi Đức Hinh,HĐND tỉnh Phú Thọ,Chủ tịch,,,
+S059,EVENT,PHAT_BIEU,Bùi Đức Hinh,triển khai dự án giao thông trọng điểm,,,,
+S060,ENT,PER,Nguyễn Trọng Đông,,,,,"Sáng 24/9, Phó bí thư Thường trực Thành ủy Hà Nội Nguyễn Trọng Đông chủ trì hội nghị công bố và trao các quyết định của Ban Bí thư Trung ương Đảng và Ban Thường vụ Thành ủy Hà Nội về công tác cán bộ."
+S060,ENT,ORG,Thành ủy Hà Nội,,,,,
+S060,ENT,ORG,Ban Bí thư Trung ương Đảng,,,,,
+S060,ENT,ORG,Ban Thường vụ Thành ủy Hà Nội,,,,,
+S060,EVENT,GIU_CHUC_VU,Nguyễn Trọng Đông,Thành ủy Hà Nội,Phó Bí thư Thường trực,,,
+S060,EVENT,CHU_TRI,Nguyễn Trọng Đông,hội nghị công bố và trao quyết định về công tác cán bộ,,,,
+S061,ENT,PER_FOREIGN,Ronaldo,,,,,"Những phát biểu này làm tăng thêm sự bất định về tương lai quốc tế của Ronaldo, khi tiền đạo 41 tuổi đang vướng án đình chỉ của LĐBĐ Bồ Đào Nha (FPF)."
+S061,ENT,ORG,LĐBĐ Bồ Đào Nha,,,,,
+S062,ENT,PER,Phạm Minh Chính,,,,,Thủ tướng Chính phủ Phạm Minh Chính đã ký Chỉ thị số 18/CT-TTg về xây dựng kế hoạch tài chính 05 năm giai đoạn 2026 – 2030.
+S062,ENT,ORG,Chính phủ,,,,,
+S062,EVENT,GIU_CHUC_VU,Phạm Minh Chính,Chính phủ,Thủ tướng,,,
+S062,EVENT,KY_BAN_HANH,Phạm Minh Chính,Chỉ thị số 18/CT-TTg về kế hoạch tài chính 05 năm 2026-2030,,,,
+S063,ENT,PER,Nguyễn Bá Hoan,,,,,"Sau thời gian xét xử, HĐXX cấp sơ thẩm đã tuyên phạt bị cáo Nguyễn Bá Hoan (SN 1967, cựu Thứ trưởng Bộ Lao động - Thương binh và Xã hội) mức án 12 năm tù về tội ""Nhận hối lộ""."
+S063,ENT,ORG,Bộ Lao động - Thương binh và Xã hội,,,,,
+S063,EVENT,GIU_CHUC_VU,Nguyễn Bá Hoan,Bộ Lao động - Thương binh và Xã hội,Thứ trưởng (cựu),,,
+S063,EVENT,TO_TUNG,TAND TP Hà Nội,Nguyễn Bá Hoan,tuyên phạt 12 năm tù tội Nhận hối lộ,,,
+S064,ENT,ORG,ASEAN,,,,,"Một số nước trong khu vực ASEAN đẩy mạnh thu hút dự án về bán dẫn, dữ liệu, trí tuệ nhân tạo, điện tử, năng lượng sạch, tài chính quốc tế và đang rất thành công như Singapore, Indonesia, Malaysia, Thái Lan."
+S065,ENT,PER,Trần Hồng Hà,,,,,"(Chinhphu.vn) - Phó Thủ tướng Trần Hồng Hà ký Quyết định số 198/QĐ-TTg ngày 21/01/2025 về chủ trương đầu tư dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp Song Mai – Nghĩa Trung, tỉnh Bắc Giang (Dự án)."
+S065,EVENT,GIU_CHUC_VU,Trần Hồng Hà,,Phó Thủ tướng,,,
+S065,EVENT,KY_BAN_HANH,Trần Hồng Hà,Quyết định số 198/QĐ-TTg,,,,
+S066,ENT,PER,Huyền Lizzie,,,,,"Tập ba giới thiệu ẩm thực Hà Nội với chủ đề Thanh tao vị Hà Thành, với sự tham gia của diễn viên Huyền Lizzie, ca sĩ (S)TRONG Trọng Hiếu, 14 Casper và MC Trần Ngọc."
+S066,ENT,PER,Trọng Hiếu,,,,,
+S066,ENT,PER,Trần Ngọc,,,,,
+S067,ENT,ORG,Bộ Chính trị,,,,,"Mọi nhiệm vụ phải được thực hiện theo nguyên tắc: rõ người, rõ việc, rõ trách nhiệm, rõ tiến độ, rõ sản phẩm và rõ kết quả; tiếp tục thể chế hóa đầy đủ, kịp thời các chủ trương, nghị quyết của Trung ương, Bộ Chính trị, Ban Bí thư và giải quyết những vấn đề thực tiễn đang đặt ra."
+S067,ENT,ORG,Ban Bí thư,,,,,
+S068,ENT,PER,Tô Lâm,,,,,"Trong bài phát biểu tại sự kiện, Tổng Bí thư, Chủ tịch nước Tô Lâm không chỉ nhắc lại giá trị khai sinh của Hiến pháp năm 1946, mà còn đặt ra những định hướng lớn về thượng tôn Hiến pháp, phát huy quyền làm chủ của Nhân dân và hoàn thiện thể chế để đất nước tự tin bước vào giai đoạn phát triển, hội nhập mới."
+S068,EVENT,GIU_CHUC_VU,Tô Lâm,,Tổng Bí thư,,,
+S068,EVENT,GIU_CHUC_VU,Tô Lâm,,Chủ tịch nước,,,
+S068,EVENT,PHAT_BIEU,Tô Lâm,"thượng tôn Hiến pháp, hoàn thiện thể chế",,,,
+S069,NONE,,,,,,,"- Các tỉnh An Giang, Hưng Yên, Bắc Ninh, Tiền Giang, Lạng Sơn, Cao Bằng đẩy nhanh xây dựng các khu tái định cư tại các dự án Vành đai 4 - Vùng Thủ đô Hà Nội, An Hữu - Cao Lãnh, Châu Đốc - Cần Thơ - Sóc Trăng, Đồng Đăng - Trà Lĩnh, sớm ổn định cuộc sống của người dân."
+S070,ENT,PER,Tô Thị Tuyết Ngân,,,,,"Chị Tô Thị Tuyết Ngân, Phó Bí thư Tỉnh đoàn Khánh Hòa cho rằng: “Thanh thiếu niên là nhóm đối tượng thường xuyên sử dụng không gian mạng, có nhu cầu lớn về học tập, việc làm và giao lưu xã hội."
+S070,ENT,ORG,Tỉnh đoàn Khánh Hòa,,,,,
+S070,EVENT,GIU_CHUC_VU,Tô Thị Tuyết Ngân,Tỉnh đoàn Khánh Hòa,Phó Bí thư,,,
+S070,EVENT,PHAT_BIEU,Tô Thị Tuyết Ngân,thanh thiếu niên trên không gian mạng,,,,
+S071,ENT,ORG,Thành ủy Cao Bằng,,,,,"Trước khi đảm nhiệm chức vụ mới, ông từng kinh qua nhiều vị trí như Chánh Văn phòng UBND tỉnh, Phó chủ tịch UBND tỉnh và Bí thư Thành ủy Cao Bằng."
+S071,EVENT,GIU_CHUC_VU,Lê Hải Hòa,UBND tỉnh Cao Bằng,Chánh Văn phòng (nguyên),,,
+S071,EVENT,GIU_CHUC_VU,Lê Hải Hòa,UBND tỉnh Cao Bằng,Phó Chủ tịch (nguyên),,,
+S071,EVENT,GIU_CHUC_VU,Lê Hải Hòa,Thành ủy Cao Bằng,Bí thư (nguyên),,,
+S072,EVENT,PHAT_BIEU,Lê Minh Hưng,kết quả là nền tảng thực hiện Nghị quyết Đại hội XIV,,,,"Theo Thủ tướng, những kết quả này là nền tảng quan trọng để tạo chuyển biến mạnh mẽ, tăng tốc, bứt phá, phát triển nhanh, bền vững, thực hiện thắng lợi các nhiệm vụ, giải pháp, mục tiêu Nghị quyết Đại hội XIV của Đảng."
+S073,ENT,ORG,Phòng Cảnh sát giao thông Công an Tp.Hải Phòng,,,,,"Ngày 4/11, thông tin từ Phòng Cảnh sát giao thông (CSGT) Công an Tp.Hải Phòng cho biết, Đội CSGT đường bộ số 5 đã xác minh, xử lý trường hợp tài xế ô tô vi phạm quy định về bảo đảm an toàn giao thông đường sắt sau khi tiếp nhận phản ánh từ Công ty Cổ phần Thông tin tín hiệu đường sắt Hà Nội."
+S073,ENT,ORG,Đội CSGT đường bộ số 5,,,,,
+S073,ENT,ORG,Công ty Cổ phần Thông tin tín hiệu đường sắt Hà Nội,,,,,
+S074,ENT,PER,Bùi Thanh Sơn,,,,,Phó Thủ tướng Chính phủ Bùi Thanh Sơn làm Tổ trưởng Tổ công tác.
+S074,ENT,ORG,Chính phủ,,,,,
+S074,ENT,ORG,Tổ công tác,,,,,
+S074,EVENT,GIU_CHUC_VU,Bùi Thanh Sơn,Chính phủ,Phó Thủ tướng,,,
+S074,EVENT,GIU_CHUC_VU,Bùi Thanh Sơn,Tổ công tác,Tổ trưởng,,,
+S075,EVENT,PHAT_BIEU,~Phó Chủ tịch UBND thành phố,thứ tự ưu tiên nhiệm vụ,,,,"Theo Phó Chủ tịch UBND thành phố, các nhiệm vụ phải được xác định rõ thứ tự ưu tiên, sản phẩm đầu ra, nguồn lực thực hiện và khả năng tích hợp."
+S076,ENT,PER,Lữ Quang Ngời,,,,,"HĐND tỉnh cũng bầu ông Lữ Quang Ngời, Phó bí thư Tỉnh ủy, giữ chức Chủ tịch UBND tỉnh Cà Mau nhiệm kỳ 2026-2031."
+S076,ENT,ORG,UBND tỉnh Cà Mau,,,,,
+S076,EVENT,GIU_CHUC_VU,Lữ Quang Ngời,Tỉnh ủy Cà Mau,Phó Bí thư,,,
+S076,EVENT,BAU,HĐND tỉnh Cà Mau,Lữ Quang Ngời,Chủ tịch UBND tỉnh Cà Mau,,,
+S077,ENT,ORG,Lầu Năm Góc,,,,,Một trở ngại tiềm tàng khác chính là Lầu Năm Góc.
+S078,ENT,PER,Lê Mạnh Hùng,,,,,"Cùng đề cập yêu cầu giữ uy tín danh hiệu, Bộ trưởng Công Thương Lê Mạnh Hùng cho biết chương trình sẽ tiếp tục nâng tiêu chí theo chuẩn quốc tế, giám sát cả sau công nhận và kiên quyết đưa ra khỏi chương trình những trường hợp không còn xứng đáng."
+S078,EVENT,GIU_CHUC_VU,Lê Mạnh Hùng,Bộ Công Thương,Bộ trưởng,,,
+S078,EVENT,PHAT_BIEU,Lê Mạnh Hùng,chương trình Thương hiệu quốc gia,,,,
+S079,ENT,ORG,Đại học quốc gia Hà Nội,,,,,Tư tưởng ấy được khắc ghi trên bia đá Văn Miếu- Quốc Tử Giám- Trường Đại học đầu tiên của Việt Nam và được tiếp nối trong không gian phát triển của Đại học quốc gia Hà Nội.
+S080,NONE,,,,,,,"Với doanh nghiệp, người sử dụng lao động có thể chọn một trong ba phương án nghỉ: một ngày cuối năm Bính Ngọ và 4 ngày đầu năm Đinh Mùi, từ 5/2 đến 11/2; hai ngày cuối năm Bính Ngọ và 3 ngày đầu năm Đinh Mùi, từ 4/2 đến 10/2; hoặc 3 ngày cuối năm Bính Ngọ và hai ngày đầu năm Đinh Mùi, từ 3/2 đến 9/2."
+S081,ENT,PER,Hồ Văn Hà,,,,,"Ông Hồ Văn Hà, Phó chủ tịch UBND TP.Đồng Nai, kiến nghị Quốc hội xem xét Đồng Nai là đô thị đặc biệt và được áp dụng các cơ chế, chính sách theo luật Đô thị đặc biệt để cùng TP.HCM trở thành trung tâm kinh tế, cực tăng trưởng của cả nước."
+S081,ENT,ORG,UBND TP.Đồng Nai,,,,,
+S081,ENT,ORG,Quốc hội,,,,,
+S081,EVENT,GIU_CHUC_VU,Hồ Văn Hà,UBND TP.Đồng Nai,Phó Chủ tịch,,,
+S081,EVENT,BAO_CAO_DE_XUAT,Hồ Văn Hà,Quốc hội,kiến nghị Đồng Nai là đô thị đặc biệt,,,
+S082,NONE,,,,,,,"2- Xây dựng Trung tâm nghề cá lớn Đà Nẵng gắn với ngư trường biển Đông và Hoàng Sa tại phường Thọ Quang, quận Sơn Trà, thành phố Đà Nẵng."
+S083,ENT,PER,Trần Hồng Hà,,,,,(Chinhphu.vn) - Phó Thủ tướng Chính phủ Trần Hồng Hà đã ký văn bản số 1026/TTg-CN ngày 28/11/2024 của Thủ tướng Chính phủ về việc công nhận thành phố Phủ Lý mở rộng nội thành theo tiêu chí đô thị loại II trực thuộc tỉnh Hà Nam.
+S083,ENT,ORG,Chính phủ,,,,,
+S083,EVENT,GIU_CHUC_VU,Trần Hồng Hà,Chính phủ,Phó Thủ tướng,,,
+S083,EVENT,KY_BAN_HANH,Trần Hồng Hà,văn bản số 1026/TTg-CN,,,,
+S084,ENT,PER_FOREIGN,Lawrence Wong,,,,,"Thủ tướng Lawrence Wong khẳng định Việt Nam luôn là đối tác quan trọng của Singapore trong khu vực, nhấn mạnh việc ký kết và triển khai Chương trình hành động dịp này có ý nghĩa quan trọng, làm sâu sắc hợp tác hai nước trên nhiều lĩnh vực chiến lược."
+S085,ENT,PER,Lê Minh Hưng,,,,,"Tham dự gặp mặt có các đồng chí Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng: Lê Minh Hưng, Trưởng Ban Tổ chức Trung ương; Bùi Thị Minh Hoài, Chủ tịch Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam; Trịnh Văn Quyết, Trưởng Ban Tuyên giáo và Dân vận Trung ương; Phạm Gia Túc, Chánh Văn phòng Trung ương Đảng."
+S085,ENT,PER,Bùi Thị Minh Hoài,,,,,
+S085,ENT,PER,Trịnh Văn Quyết,,,,,
+S085,ENT,PER,Phạm Gia Túc,,,,,
+S085,ENT,ORG,Bộ Chính trị,,,,,
+S085,ENT,ORG,Ban Tổ chức Trung ương,,,,,
+S085,ENT,ORG,Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam,,,,,
+S085,ENT,ORG,Ban Tuyên giáo và Dân vận Trung ương,,,,,
+S085,ENT,ORG,Văn phòng Trung ương Đảng,,,,,
+S085,EVENT,GIU_CHUC_VU,Lê Minh Hưng,Ban Tổ chức Trung ương,Trưởng Ban,,,
+S085,EVENT,GIU_CHUC_VU,Bùi Thị Minh Hoài,Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam,Chủ tịch,,,
+S085,EVENT,GIU_CHUC_VU,Trịnh Văn Quyết,Ban Tuyên giáo và Dân vận Trung ương,Trưởng Ban,,,
+S085,EVENT,GIU_CHUC_VU,Phạm Gia Túc,Văn phòng Trung ương Đảng,Chánh Văn phòng,,,
+S085,EVENT,THAM_DU,Lê Minh Hưng,gặp mặt kỷ niệm 96 năm thành lập Đảng,,,,
+S085,EVENT,THAM_DU,Bùi Thị Minh Hoài,gặp mặt kỷ niệm 96 năm thành lập Đảng,,,,
+S085,EVENT,THAM_DU,Trịnh Văn Quyết,gặp mặt kỷ niệm 96 năm thành lập Đảng,,,,
+S085,EVENT,THAM_DU,Phạm Gia Túc,gặp mặt kỷ niệm 96 năm thành lập Đảng,,,,
+S086,ENT,ORG,Bộ Nông nghiệp và Môi trường,,,,,"Đồng thời, Bộ Nông nghiệp và Môi trường chủ trì, phối hợp với các địa phương và bộ, ngành có liên quan cập nhật Bảng tiến độ và báo cáo Thủ tướng Chính phủ định kỳ 02 tuần/lần trong giai đoạn cao điểm từ ngày 15 tháng 5 đến hết tháng 6 năm 2026, sau đó cập nhật hàng tháng hoặc theo yêu cầu của Thủ tướng Chính phủ."
+S086,ENT,ORG,Chính phủ,,,,,
+S087,ENT,PER,Nguyễn Đình Trung,,,,,"Bí thư Thành ủy Nguyễn Đình Trung yêu cầu cả hệ thống chính trị quyết liệt thực hiện mục tiêu này, gắn trách nhiệm người đứng đầu với kết quả tại từng địa bàn."
+S087,EVENT,GIU_CHUC_VU,Nguyễn Đình Trung,Thành ủy Huế,Bí thư,,,
+S087,EVENT,CHI_DAO,Nguyễn Đình Trung,cả hệ thống chính trị,thực hiện mục tiêu thành phố không ma túy,,,
+S088,NONE,,,,,,,"Bất lực trước những hoạt động của người đứng đầu tổ chức Đảng ở Hà Nội, mật thám Pháp gọi đồng chí là ""Đốc lý đỏ""."
+S089,NONE,,,,,,,"Khu vực phía Tây Nam Lâm Đồng hiện sở hữu nhiều tiềm năng phát triển, với lợi thế về sản xuất nông nghiệp, quỹ đất, nguồn lao động, công nghiệp chế biến, thương mại, dịch vụ và du lịch."
+S090,ENT,PER,Trần Thanh Mẫn,,,,,"(Chinhphu.vn) - Nhân dịp đầu Xuân Bính Ngọ, chiều 24/2, tại Nhà Quốc hội, Chủ tịch Quốc hội Trần Thanh Mẫn thăm, làm việc với Hội đồng Dân tộc về các nhiệm vụ trọng tâm trong năm 2026."
+S090,ENT,ORG,Quốc hội,,,,,
+S090,ENT,ORG,Hội đồng Dân tộc,,,,,
+S090,EVENT,GIU_CHUC_VU,Trần Thanh Mẫn,Quốc hội,Chủ tịch Quốc hội,,,
+S090,EVENT,LAM_VIEC_VOI,Trần Thanh Mẫn,Hội đồng Dân tộc,,,,
+S091,ENT,ORG,Chính phủ,,,,,"Chính phủ, Thủ tướng Chính phủ đã chỉ đạo triển khai đồng bộ các giải pháp quản lý giá, bảo đảm nguồn cung hàng hóa thiết yếu, phối hợp chặt chẽ chính sách tài khóa và tiền tệ, tăng cường thanh tra, kiểm tra và xử lý các hành vi đầu cơ, thao túng giá."
+S091,EVENT,CHI_DAO,Chính phủ,"giải pháp quản lý giá, bảo đảm nguồn cung",,,,
+S092,ENT,ORG,Quốc hội,,,,,"Nhân dịp Tết Bính Ngọ 2026, Chủ tịch Quốc hội Lào chúc Quốc hội và Nhân dân Việt Nam những lời chúc tốt đẹp nhất, chúc tình hữu nghị vĩ đại, đoàn kết đặc biệt, hợp tác toàn diện, gắn kết chiến lược giữa hai nước mãi mãi xanh tươi, đời đời bền vững."
+S093,ENT,PER,Huỳnh Thị Anh Thảo,,,,,Đại biểu Huỳnh Thị Anh Thảo (Đại biểu Quốc hội tỉnh Gia Lai) cho rằng quyền này cần đi kèm cơ chế khắc phục để không làm phát sinh ô nhiễm tại khu dân cư.
+S093,ENT,ORG,Quốc hội,,,,,
+S093,EVENT,GIU_CHUC_VU,Huỳnh Thị Anh Thảo,Đoàn ĐBQH tỉnh Gia Lai,Đại biểu Quốc hội,,,
+S093,EVENT,PHAT_BIEU,Huỳnh Thị Anh Thảo,quyền từ chối tiếp nhận rác cần cơ chế khắc phục,,,,
+S094,ENT,PER,Trần Cẩm Tú,,,,,"Về những đề xuất, kiến nghị, Thường trực Ban Bí thư Trần Cẩm Tú đề nghị các cơ quan hữu quan chủ động phối hợp giải quyết với tinh thần trách nhiệm, quyết liệt, tập trung xử lý dứt điểm không để vướng mắc, điểm nghẽn về các cơ chế, chính sách ảnh hưởng đến việc thực hiện nhiệm vụ chính trị của Viện Hàn lâm."
+S094,ENT,ORG,Ban Bí thư,,,,,
+S094,ENT,ORG,Viện Hàn lâm,,,,,
+S094,EVENT,GIU_CHUC_VU,Trần Cẩm Tú,Ban Bí thư,Thường trực Ban Bí thư,,,
+S094,EVENT,CHI_DAO,Trần Cẩm Tú,các cơ quan hữu quan,phối hợp giải quyết kiến nghị của Viện Hàn lâm,,,
+S095,ENT,ORG,Đài Truyền hình Việt Nam,,,,,"Công điện gửi Bộ trưởng các Bộ: Quốc phòng, Công an, Y tế, Nông nghiệp và Môi trường, Công Thương, Tài chính, Tư pháp, Văn hóa, Thể thao và Du lịch; Tổng Giám đốc: Đài Truyền hình Việt Nam, Đài Tiếng nói Việt Nam, Thông tấn xã Việt Nam và Chủ tịch Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương."
+S095,ENT,ORG,Đài Tiếng nói Việt Nam,,,,,
+S095,ENT,ORG,Thông tấn xã Việt Nam,,,,,
+S096,ENT,PER,Trần Hữu Linh,,,,,"Ông Trần Hữu Linh: Chương trình “Hàng Việt vì người Việt” giai đoạn 2026-2030 được ban hành với nhiều điểm mới so với các Chương trình, đề án phát triển thị trường trong nước gắn với Cuộc vận động “Người Việt Nam ưu tiên dùng hàng Việt Nam” trước đây."
+S096,EVENT,PHAT_BIEU,Trần Hữu Linh,Chương trình Hàng Việt vì người Việt 2026-2030,,,,
+S097,ENT,ORG,Chính phủ,,,,,"(Chinhphu.vn) - Đẩy nhanh tiến độ, hoàn thành cao nhất các mục tiêu phát triển kinh tế-xã hội năm 2025; tăng cường các biện pháp bảo đảm an toàn, an ninh hàng không;... là những thông tin chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ nổi bật tuần từ 9-15/8/2025."
+S098,ENT,PER,Nguyễn Thị Thu Lan,,,,,"Tham gia tiếp xúc cử tri có các đại biểu: Nguyễn Thị Thu Lan, Phó Chủ tịch Thường trực Ủy ban MTTQ Việt Nam thành phố; Lâm Quang Thành, Phó Trưởng ban Kinh tế - Ngân sách HĐND thành phố; Nguyễn Đình Tiên, Phó Trưởng ban Văn hóa - Xã hội HĐND thành phố."
+S098,ENT,PER,Lâm Quang Thành,,,,,
+S098,ENT,PER,Nguyễn Đình Tiên,,,,,
+S098,ENT,ORG,Ủy ban MTTQ Việt Nam thành phố,,,,,
+S098,ENT,ORG,Ban Kinh tế - Ngân sách HĐND thành phố,,,,,
+S098,ENT,ORG,Ban Văn hóa - Xã hội HĐND thành phố,,,,,
+S098,EVENT,GIU_CHUC_VU,Nguyễn Thị Thu Lan,Ủy ban MTTQ Việt Nam thành phố Đà Nẵng,Phó Chủ tịch Thường trực,,,
+S098,EVENT,GIU_CHUC_VU,Lâm Quang Thành,Ban Kinh tế - Ngân sách HĐND thành phố Đà Nẵng,Phó Trưởng ban,,,
+S098,EVENT,GIU_CHUC_VU,Nguyễn Đình Tiên,Ban Văn hóa - Xã hội HĐND thành phố Đà Nẵng,Phó Trưởng ban,,,
+S098,EVENT,THAM_DU,Nguyễn Thị Thu Lan,tiếp xúc cử tri phường Tam Kỳ,,,,
+S098,EVENT,THAM_DU,Lâm Quang Thành,tiếp xúc cử tri phường Tam Kỳ,,,,
+S098,EVENT,THAM_DU,Nguyễn Đình Tiên,tiếp xúc cử tri phường Tam Kỳ,,,,
+S099,ENT,PER,Nguyễn Văn Phong,,,,,"Sau những thay đổi, thành phố hiện có 3 Phó bí thư gồm các ông Nguyễn Văn Phong, Nguyễn Ngọc Tuấn và Trần Sỹ Thanh."
+S099,ENT,PER,Nguyễn Ngọc Tuấn,,,,,
+S099,ENT,PER,Trần Sỹ Thanh,,,,,
+S099,EVENT,GIU_CHUC_VU,Nguyễn Văn Phong,Thành ủy,Phó Bí thư,,,
+S099,EVENT,GIU_CHUC_VU,Nguyễn Ngọc Tuấn,Thành ủy,Phó Bí thư,,,
+S099,EVENT,GIU_CHUC_VU,Trần Sỹ Thanh,Thành ủy,Phó Bí thư,,,
+S100,NONE,,,,,,,"Một số địa phương có tỉ lệ giải ngân cao như Lào Cai, Thái Nguyên, Điện Biên."
+S101,NONE,,,,,,,"- Nhà, đất không sử dụng liên tục quá 12 tháng, trừ trường hợp đang triển khai thủ tục để thực hiện dự án đầu tư theo quy định của pháp luật mà không thuộc trường hợp thu hồi theo quy định của pháp luật về đất đai."
+S102,NONE,,,,,,,"Chiều 24.9, nhiều tuyến lộ nông thôn ở xã Khánh Bình ngập trên diện rộng, có đoạn nước dâng hơn 80 cm, giao thông gần như tê liệt."
+S103,NONE,,,,,,,"Theo thông tin phản ánh, khoảng 10h55 ngày 30/10/2026, tại Km46+769 tuyến đường sắt Gia Lâm – Hải Phòng, đoạn giao cắt với đường ngang thuộc địa phận xã Cẩm Giàng, Tp.Hải Phòng, một ô tô mang biển kiểm soát 89H-045xx đã vượt qua đường ngang khi đèn tín hiệu cảnh báo màu đỏ bật sáng."
+S104,NONE,,,,,,,"d) Các trường hợp quy định tại điểm c, điểm d, điểm đ, điểm e, điểm g khoản 1 Điều 39 Luật Bảo hiểm xã hội nhưng không bị coi là trốn đóng theo Nghị định này: số tiền chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp xác định theo quy định tại điểm a khoản 1 nêu trên."
+S105,ENT,PER_FOREIGN,Musk,,,,,"Mức chi này đưa ông Musk trở thành nhà tài trợ bầu cử lớn nhất năm 2026, đồng thời là nhà tài trợ cá nhân lớn nhất trong lịch sử bầu cử Mỹ, không tính các ứng viên tự chi tiền tranh cử."
+S106,ENT,ORG,"Ban Chính sách, chiến lược Trung ương",,,,,"Diễn đàn do Ban Chính sách, chiến lược Trung ương phối hợp với Bộ Tài chính, Ngân hàng Nhà nước và Hội Khoa học kinh tế Việt Nam tổ chức."
+S106,ENT,ORG,Bộ Tài chính,,,,,
+S106,ENT,ORG,Ngân hàng Nhà nước,,,,,
+S106,ENT,ORG,Hội Khoa học kinh tế Việt Nam,,,,,
+S106,EVENT,PHOI_HOP,"Ban Chính sách, chiến lược Trung ương",Bộ Tài chính,tổ chức Diễn đàn,,,
+S106,EVENT,PHOI_HOP,"Ban Chính sách, chiến lược Trung ương",Ngân hàng Nhà nước,tổ chức Diễn đàn,,,
+S106,EVENT,PHOI_HOP,"Ban Chính sách, chiến lược Trung ương",Hội Khoa học kinh tế Việt Nam,tổ chức Diễn đàn,,,
+S107,NONE,,,,,,,"Kết quả giảm phát thải, tín chỉ carbon rừng đã được trao đổi, chuyển nhượng theo hợp đồng hoặc trên sàn giao dịch carbon thì bên cung ứng hoặc đại diện chủ sở hữu kết quả giảm phát thải, tín chỉ carbon rừng không được trao đổi, chuyển nhượng cho các bên sử dụng khác."
+S108,ENT,ORG,Trung tâm Pháp luật và Tác quyền,,,,,"Ngoài ra, hội cũng ký thỏa thuận hợp tác với Trung tâm Pháp luật và Tác quyền (thuộc Hiệp hội Quyền sao chép Việt Nam) trong việc tổ chức nghiên cứu, tư vấn pháp luật và truyền thông quảng bá hoạt động sở hữu trí tuệ nói chung, quyền sao chép tác phẩm nói riêng."
+S108,ENT,ORG,Hiệp hội Quyền sao chép Việt Nam,,,,,
+S108,EVENT,PHOI_HOP,Hội Giáo dục và Đào tạo TPHCM,Trung tâm Pháp luật và Tác quyền,ký thỏa thuận hợp tác,,,
+S109,NONE,,,,,,,"Một lô hàng nông sản từ Tây Nguyên đến thị trường quốc tế có thể đi qua nhiều phương thức vận tải và nhiều chủ thể khác nhau, từ doanh nghiệp vận tải đường bộ, cảng biển, hãng tàu đến đại lý giao nhận."
+S110,ENT,PER,Nga,,,,,"Về lộ trình giá bán lẻ điện trong giờ cao điểm, thấp điểm, giờ bình thường và bù chéo, bà Nga đề nghị đánh giá tác động tổng hợp của các cơ chế giá dự kiến thay vì chỉ xem xét từng cơ chế riêng biệt."
+S110,EVENT,PHAT_BIEU,Nguyễn Thị Việt Nga,lộ trình giá bán lẻ điện,đề nghị,,,
+S111,NONE,,,,,,,Công tác quản lý đội tàu tiếp tục đạt nhiều kết quả tích cực.
+S112,ENT,ORG,Bộ Nội vụ,,,,,"Bộ Nội vụ khẩn trương rà soát, hoàn thiện hệ thống văn bản pháp luật; phối hợp xử lý dứt điểm các nhiệm vụ liên quan lấy mẫu hài cốt liệt sĩ, mẫu sinh phẩm thân nhân tiếp nhận trước tháng 7/2027; hoàn thiện cơ sở dữ liệu quốc gia về liệt sĩ, mộ liệt sĩ, thân nhân liệt sĩ bảo đảm ""đúng, đủ, sạch, sống"", hoàn thành quý II/2026..."
+S112,EVENT,CHI_DAO,~Phó Thủ tướng,Bộ Nội vụ,"rà soát văn bản, lấy mẫu hài cốt liệt sĩ",,,
+S113,EVENT,PHAT_BIEU,Quản Minh Cường,"đổi mới tư duy, cơ chế lãnh đạo văn hóa nghệ thuật",,,,"Ông nhấn mạnh, nếu không đổi mới tư duy và cơ chế lãnh đạo của Đảng từ sớm, từ xa, sẽ rất khó để các loại hình nghệ thuật, văn hóa bứt phá."
+S114,NONE,,,,,,,"Việc di chuyển đường dây điện 220kV cũng cần được các đơn vị liên quan phối hợp triển khai liên tục, bảo đảm tiến độ chung."
+S115,NONE,,,,,,,Kết quả phối hợp đạt nhiều kết quả tích cực
+S116,NONE,,,,,,,"Nguyên tắc là một tổ chức có thể đảm nhiệm nhiều việc, nhưng một việc chỉ do một tổ chức chủ trì và chịu trách nhiệm chính."
+S117,NONE,,,,,,,"Quy trình tiếp nhận, xử lý phản ánh, kiến nghị về văn bản quy phạm pháp luật"
+S118,ENT,ORG,Chính phủ,,,,,"Trong bối cảnh còn nhiều khó khăn, thách thức, thông điệp quan trọng được người đứng đầu Chính phủ nhấn mạnh là ""ngân sách nhà nước phải có trách nhiệm chia sẻ với nền kinh tế, người dân và doanh nghiệp""."
+S118,EVENT,PHAT_BIEU,Lê Minh Hưng,ngân sách nhà nước chia sẻ với nền kinh tế,,,,
+S119,NONE,,,,,,,"Tiếp tục sắp xếp tổ chức bộ máy tinh, gọn, mạnh, hiệu năng, hiệu lực, hiệu quả; nâng cao trách nhiệm người đứng đầu, siết chặt kỷ cương, kỷ luật hành chính, chấm dứt tình trạng né tránh, sợ trách nhiệm; hoàn thiện cơ chế đánh giá cán bộ, thay thế cán bộ, trọng dụng cán bộ có năng lực tốt."
+S120,NONE,,,,,,,"Về lâu dài, các địa phương phối hợp với ngành chức năng rà soát, đánh giá mức độ nguy hiểm, tham mưu phương án đầu tư xử lý các điểm sạt lở xung yếu, bảo đảm an toàn tính mạng và tài sản của người dân."
+S121,ENT,ORG,Bộ Giáo dục và Đào tạo,,,,,"Nhằm bảo vệ danh dự, nhân phẩm và sự an toàn của nhà giáo, Bộ Giáo dục và Đào tạo tập trung triển khai các giải pháp phòng ngừa, can thiệp kịp thời bạo lực học đường."
+S122,ENT,ORG,Ngân hàng Nhà nước,,,,,"Theo dõi, kiểm tra việc chấp hành quy định pháp luật về bảo hiểm tiền gửi của tổ chức tham gia bảo hiểm tiền gửi và kiến nghị Ngân hàng Nhà nước xử lý hành vi vi phạm quy định của pháp luật về bảo hiểm tiền gửi."
+S123,NONE,,,,,,,"Các đơn vị phải rèn luyện kỹ năng mềm, nâng cao tinh thần trách nhiệm và văn hóa công sở đối với đội ngũ công chức tiếp nhận hồ sơ tại bộ phận một cửa, xem sự hài lòng của người dân và doanh nghiệp là thước đo cao nhất trong thực thi công vụ."
+S124,NONE,,,,,,,"Cụ thể, ứng viên phải có phẩm chất, đạo đức nhà giáo, chấp hành pháp luật và các chuẩn mực liêm chính học thuật; có bằng tiến sĩ được cấp hoặc công nhận theo quy định của pháp luật Việt Nam, với chuyên môn phù hợp vị trí dự kiến bổ nhiệm."
+S125,NONE,,,,,,,"Trong quá trình đánh giá hồ sơ dự thầu, hồ sơ đề xuất, trường hợp thời gian đánh giá bị kéo dài dẫn đến hồ sơ dự thầu, hồ sơ đề xuất của nhà thầu hết hiệu lực, chủ đầu tư được quyền yêu cầu nhà thầu khôi phục hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất, bảo đảm dự thầu tương ứng."
+S126,NONE,,,,,,,"Trong đó, lưu ý khuyến khích người dân, doanh nghiệp chủ động chuyển sang sử dụng phương tiện giao thông xanh phù hợp với điều kiện kinh tế, xã hội và hạ tầng giao thông."
+S127,NONE,,,,,,,"Hôm 18/10, bà đăng video phát biểu trước giá sách và quốc kỳ Pháp, tập trung đề cập đến vụ bạo loạn tại Limoges."
+S128,NONE,,,,,,,"Trên cơ sở đó, hai bên nhất trí tiếp tục nâng tầm quan hệ song phương Việt Nam - Ấn Độ lên Đối tác Chiến lược Toàn diện Tăng cường trên tinh thần ""chia sẻ tầm nhìn, hội tụ chiến lược, hợp tác thực chất"", với mong muốn biến ý chí thành kết quả cụ thể."
+S129,ENT,ORG,Đảng ủy Cơ quan Hội Nhà văn Việt Nam,,,,,Đảng ủy Cơ quan Hội Nhà văn Việt Nam nhiệm kỳ 2025-2030 và Chi bộ Nhà xuất bản Hội Nhà văn nhiệm kỳ 2025-2027 bị thi hành kỷ luật bằng hình thức cảnh cáo.
+S129,ENT,ORG,Chi bộ Nhà xuất bản Hội Nhà văn,,,,,
+S129,EVENT,KY_LUAT,Ủy ban Kiểm tra Trung ương,Đảng ủy Cơ quan Hội Nhà văn Việt Nam,Cảnh cáo,,,
+S129,EVENT,KY_LUAT,Ủy ban Kiểm tra Trung ương,Chi bộ Nhà xuất bản Hội Nhà văn,Cảnh cáo,,,
+S130,NONE,,,,,,,"Hai bên tập trung đào tạo nhân lực y tế, ưu tiên các chuyên khoa tỉnh còn thiếu; chuyển giao kỹ thuật, phối hợp nghiên cứu khoa học, chuyển đổi số, khám, chữa bệnh và y tế dự phòng."
+S131,NONE,,,,,,,"Cùng với tuyên truyền trực tiếp, ứng dụng công nghệ thông tin, chuyển đổi số cũng là một trong những yêu cầu được đặt ra trong kế hoạch năm nay."
+S132,EVENT,PHAT_BIEU,~ông,Tổ quốc ghi công liệt sĩ,,,,"Tổ quốc ghi công, đồng bào, đồng chí ghi nhớ!"", ông nhấn mạnh."
+S133,NONE,,,,,,,"Trường hợp bắt buộc phải đầu tư mới, cần thực hiện đồng bộ, bảo đảm thiết bị có khả năng tích hợp với hệ thống trên các tuyến cao tốc liên quan."
+S134,NONE,,,,,,,"Trường hợp không đủ điều kiện cấp tài khoản định danh điện tử thì cơ quan quản lý định danh và xác thực điện tử thông báo bằng văn bản, tin nhắn hoặc qua tài khoản định danh điện tử của người thực hiện đăng ký."
+S135,ENT,ORG,Ban Chỉ huy Quân sự xã Đông Phước,,,,,"Theo báo cáo của Ban Chỉ huy Quân sự xã Đông Phước, vào năm 2006, khi thi công xây dựng trụ sở mới, lực lượng thợ xây đã phát hiện thêm khoảng 35 - 40 bộ hài cốt không rõ thông tin còn sót lại."
+S136,NONE,,,,,,,Muối không chỉ đến từ thói quen nêm nếm mà còn ẩn trong nhiều món ăn và thực phẩm chế biến sẵn.
+S137,NONE,,,,,,,"c) Tiếp tục chấn chỉnh, nâng cao chất lượng công tác đào tạo, sát hạch, cấp giấy phép lái xe; rà soát, hoàn thiện các tiêu chuẩn, điều kiện về cơ sở vật chất đối với các cơ sở đào tạo lái xe."
+S138,NONE,,,,,,,"""Con tôi không có va chạm, xích mích với nhóm học sinh hành hung mà chỉ có lời nói qua lại với một bạn trong nhóm đó rồi đã có xin lỗi nhưng vẫn bị đánh hội đồng"", chị L. nói."
+S139,NONE,,,,,,,"Đối với dự án chuẩn bị đầu tư, chuẩn bị dự án (sau đây gọi chung là dự án chuẩn bị đầu tư), Nghị định quy định:"
+S140,NONE,,,,,,,"Về thâm niên, ứng viên PGS phải có bằng tiến sĩ từ đủ 3 năm trở lên."
+S141,NONE,,,,,,,"5- Đa dạng, mở rộng các nguồn thu, bảo đảm bền vững và phát triển Quỹ bảo hiểm y tế để từng bước mở rộng phạm vi quyền lợi, triển khai các giải pháp nhằm giảm gánh nặng chi phí y tế cho người bệnh."
+S142,NONE,,,,,,,"Sự tin tưởng, tham gia và giám sát của nhân dân tạo nên sức mạnh để Nhà nước hoàn thành trọng trách."
+S143,NONE,,,,,,,"Đầu tư tư nhân chưa thực sự bứt phá, chiếm 53% tổng vốn đầu tư toàn xã hội nhưng chỉ tăng 14%, thấp nhất trong ba khu vực."
+S144,ENT,ORG,Chính phủ,,,,,"Tình hình mưa lũ hiện nay vẫn còn đang diễn biến phức tạp, các tỉnh, thành phố cần tập trung triển khai ứng phó theo đúng chỉ đạo của Thủ tướng Chính phủ tại các công điện."
+S145,NONE,,,,,,,"Mỗi xã, phường, đặc khu phân công một ủy viên ban thường vụ cấp ủy trực tiếp phụ trách."
+S146,NONE,,,,,,,"a) Được ưu tiên tuyển dụng vào viên chức, được hưởng phụ cấp tăng thêm bằng 150% mức lương theo hệ số lương hiện hưởng trong thời hạn 05 năm kể từ ngày có quyết định tuyển dụng; phụ cấp tăng thêm không dùng để tính đóng hưởng chế độ bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp;"
+S147,NONE,,,,,,,Lao động là người sau cai nghiện ma túy tại cơ sở sản xuất kinh doanh phải có tên trong danh sách theo Biểu mẫu kèm theo Quyết định này hoặc có Quyết định quản lý sau cai nghiện ma túy tại nơi cư trú với thời gian kể từ ngày ban hành Quyết định đến thời điểm cơ sở sản xuất kinh doanh đề nghị vay vốn không quá 10 năm.
+S148,ENT,ORG,Tiến Đạt,,,,,"Xuất phát điểm của Tiến Đạt là nhà thầu xây dựng, đến năm 2010 bắt đầu mở rộng sang mảng bất động sản."
+S149,ENT,PER_FOREIGN,Xanana Gusmão,,,,,"Thủ tướng Xanana Gusmão cảm ơn Việt Nam đã ủng hộ, đồng hành cùng Timor-Leste trong suốt quá trình Timor-Leste xin gia nhập ASEAN; nhấn mạnh Việt Nam không chỉ là người bạn tin cậy mà còn là đối tác phát triển hiệu quả và chặt chẽ của Timor-Leste."
+S149,ENT,ORG,ASEAN,,,,,
+S150,NONE,,,,,,,"Không dừng ở việc đầu tư từng công trình riêng lẻ, kế hoạch hướng đến xây dựng hệ thống kết cấu hạ tầng đồng bộ, hiện đại, có khả năng kết nối liên vùng và tạo sức lan tỏa giữa các khu vực, lĩnh vực kinh tế."

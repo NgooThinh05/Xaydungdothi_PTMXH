@@ -8,6 +8,7 @@ Hỗ trợ Dual-Backend tự động:
 from __future__ import annotations
 
 import csv
+from difflib import SequenceMatcher
 import json
 import os
 import re
@@ -47,36 +48,9 @@ GRAPH_DIR = ROOT / "data" / "processed" / "graph"
 VECTOR_DIR = ROOT / "data" / "vector_store"
 EMBED_MODEL_NAME = os.getenv("EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 
-COMMON_ALIASES: dict[str, str] = {
-    "thủ tướng": "Phạm Minh Chính",
-    "thủ tướng chính phủ": "Phạm Minh Chính",
-    "chính phủ": "Phạm Minh Chính",
-    "tổng bí thư": "Tô Lâm",
-    "chủ tịch quốc hội": "Trần Thanh Mẫn",
-    "quốc hội": "Trần Thanh Mẫn",
-    "bộ chính trị": "Tô Lâm",
-    "ban bí thư": "Trần Cẩm Tú",
-    "ủy ban kiểm tra trung ương": "Trần Cẩm Tú",
-    "ubkt trung ương": "Trần Cẩm Tú",
-    "ban tổ chức trung ương": "Lê Minh Hưng",
-    "ban tổ chức tw": "Lê Minh Hưng",
-    "bộ công an": "Lương Tam Quang",
-    "bộ quốc phòng": "Phan Văn Giang",
-    "bộ tài chính": "Hồ Đức Phớc",
-    "bộ xây dựng": "Nguyễn Thanh Nghị",
-    "bộ nội vụ": "Phạm Thị Thanh Trà",
-    "bộ gtvt": "Trần Hồng Minh",
-    "bộ giao thông vận tải": "Trần Hồng Minh",
-    "bộ giáo dục và đào tạo": "Nguyễn Kim Sơn",
-    "bộ ngoại giao": "Bùi Thanh Sơn",
-    "ủy ban nhân dân thành phố hồ chí minh": "Phan Văn Mãi",
-    "ubnd tphcm": "Phan Văn Mãi",
-    "ubnd tp.hcm": "Phan Văn Mãi",
-    "ubnd tp hcm": "Phan Văn Mãi",
-    "ủy ban nhân dân thành phố hà nội": "Trần Sỹ Thanh",
-    "ubnd hà nội": "Trần Sỹ Thanh",
-    "ubnd tp hà nội": "Trần Sỹ Thanh",
-}
+# Bảng alias động (được nạp tự động từ dữ liệu nhiệm kỳ đương nhiệm + config/org_mergers_2025.json khi khởi tạo GraphRAGEngine,
+# tuyệt đối không mã hóa cứng tên nhân sự cũ)
+COMMON_ALIASES: dict[str, str] = {}
 
 ABBREV_EXPAND = [
     (r"(?<!\w)tp\.?\s*hcm(?!\w)|(?<!\w)tp\.?\s*hồ chí minh(?!\w)|(?<!\w)tphcm(?!\w)", "thành phố hồ chí minh"),
@@ -186,7 +160,7 @@ class GraphRAGEngine:
 
         if GraphDatabase is not None:
             try:
-                drv = GraphDatabase.driver(self.uri, auth=self.auth)
+                drv = GraphDatabase.driver(self.uri, auth=self.auth, connection_timeout=2.0)
                 with drv.session() as s:
                     cnt = s.run("MATCH (n:Person) RETURN count(n) AS c").single()["c"]
                     if cnt > 0:
@@ -243,6 +217,16 @@ class GraphRAGEngine:
             parts = [x.strip() for x in (raw_cv or "").split(";") if x.strip()]
             if not parts:
                 return ""
+            cleaned_parts = []
+            for p_item in parts:
+                # Loại tiền tố chức danh đỉnh dư thừa khi vế sau đã ghi rõ vai trò phụ tá/thư ký
+                # (VD: "Tổng Bí thư · Trợ lý Tổng Bí thư..." -> "Trợ lý Tổng Bí thư...")
+                if " · " in p_item:
+                    head_p, tail_p = p_item.split(" · ", 1)
+                    if re.match(r"^(?:nguyên\s+|cựu\s+)?(?:trợ\s+lý|thư\s+ký|văn\s+phòng)\b", tail_p.strip(), re.IGNORECASE):
+                        p_item = tail_p.strip()
+                cleaned_parts.append(p_item)
+            parts = cleaned_parts
             if "đã nghỉ" in (status_str or "").lower() or "nguyên" in (status_str or "").lower():
                 parts = [
                     p if re.match(r"^(?:nguyên|cựu)\b", p, re.IGNORECASE) else f"Nguyên {p}"
@@ -586,6 +570,47 @@ class GraphRAGEngine:
         self.by_org_norm.update(extra_org_aliases)
         self.by_org_is_head.update(extra_org_is_head)
 
+        # Đồng bộ hóa động bảng sáp nhập bộ ngành & tỉnh thành 2025 (config/org_mergers_2025.json, provinces_2025.json)
+        # vào COMMON_ALIASES và by_org_norm dựa trên người đứng đầu đương nhiệm thực tế (0% gán cứng nhân sự lỗi thời)
+        COMMON_ALIASES.clear()
+        for k_dyn in (
+            "thủ tướng", "thủ tướng chính phủ", "chính phủ",
+            "tổng bí thư", "bộ chính trị", "chủ tịch nước",
+            "chủ tịch quốc hội", "quốc hội",
+            "ban bí thư", "thường trực ban bí thư",
+            "ủy ban kiểm tra trung ương", "ban tổ chức trung ương",
+            "ủy ban nhân dân thành phố hồ chí minh", "ủy ban nhân dân thành phố hà nội",
+        ):
+            if k_dyn in self.by_org_norm and self.by_org_is_head.get(k_dyn, False):
+                COMMON_ALIASES[k_dyn] = self.by_org_norm[k_dyn]["name"]
+        for on_k, ent_k in self.by_org_norm.items():
+            if self.by_org_is_head.get(on_k, False) and on_k.startswith(("bộ ", "ngân hàng nhà nước", "thanh tra chính phủ", "kiểm toán nhà nước")):
+                COMMON_ALIASES[on_k] = ent_k["name"]
+
+        mergers_path = ROOT / "config" / "org_mergers_2025.json"
+        if mergers_path.exists():
+            try:
+                m_cfg = json.loads(mergers_path.read_text(encoding="utf-8"))
+                old_to_new: dict[str, str] = {}
+                for item_m in m_cfg.get("mergers", []):
+                    old_n = norm_text(item_m.get("old", ""))
+                    new_n = norm_text(item_m.get("new", ""))
+                    if old_n and new_n:
+                        old_to_new[old_n] = new_n
+                        if new_n in self.by_org_norm and self.by_org_is_head.get(new_n, False):
+                            COMMON_ALIASES[old_n] = self.by_org_norm[new_n]["name"]
+                            if old_n.startswith("bộ "):
+                                COMMON_ALIASES[f"bộ trưởng {old_n}"] = self.by_org_norm[new_n]["name"]
+                for al_raw, target_org_raw in (m_cfg.get("aliases") or {}).items():
+                    al_n = expand_abbrev(norm_text(al_raw))
+                    tgt_n = norm_text(target_org_raw)
+                    resolved_n = old_to_new.get(tgt_n, tgt_n)
+                    if resolved_n in self.by_org_norm and self.by_org_is_head.get(resolved_n, False):
+                        COMMON_ALIASES[norm_text(al_raw)] = self.by_org_norm[resolved_n]["name"]
+                        COMMON_ALIASES[al_n] = self.by_org_norm[resolved_n]["name"]
+            except Exception:
+                pass
+
         for e in _read_csv(GRAPH_DIR / "edges.csv"):
             s, d = e["src"], e["dst"]
             if s in self.person_props and d in self.person_props and s != d:
@@ -817,13 +842,16 @@ class GraphRAGEngine:
                     break
                 start_pos = idx + 1
 
-        if allow_vector and not found and self.col_nodes is not None:
+        is_topic_style = any(
+            k in q_norm for k in ("nội dung:", "nội dung ", "sự kiện về", "chỉ đạo về", "liên quan trực tiếp tới", "chủ đề")
+        )
+        if allow_vector and not found and not is_topic_style and self.col_nodes is not None:
             emb = self._encode(question)
             if emb is not None:
                 for hit in self.col_nodes.query(emb, n_results=3):
                     sim = hit["score"]
                     mid = hit["id"]
-                    if sim >= 0.50 and mid in self.by_id and mid not in used_ids:
+                    if sim >= 0.56 and mid in self.by_id and mid not in used_ids:
                         found.append({**self.by_id[mid], "matched_text": hit["metadata"].get("name", ""), "match_method": f"vector({sim:.2f})"})
                         used_ids.add(mid)
 
@@ -880,6 +908,15 @@ class GraphRAGEngine:
                     return left, right
         return None
 
+    _HONOR_TITLE_PREFIX_RE = re.compile(
+        r"^(?:(?:đồng\s+chí|ông|bà|nguyên|cựu|quyền|tân|gs\.?\s*ts\.?|pgs\.?\s*ts\.?|ts\.?|"
+        r"tổng\s+bí\s+thư|chủ\s+tịch\s+nước|thủ\s+tướng(?:\s+chính\s+phủ)?|chủ\s+tịch\s+quốc\s+hội|"
+        r"phó\s+thủ\s+tướng(?:\s+thường\s+trực)?|phó\s+chủ\s+tịch(?:\s+quốc\s+hội|\s+nước|\s+ủy\s+ban\s+nhân\s+dân)?|"
+        r"thường\s+trực\s+ban\s+bí\s+thư|bộ\s+trưởng|thứ\s+trưởng|bí\s+thư|chủ\s+tịch|trưởng\s+ban|"
+        r"đại\s+tướng|thượng\s+tướng|trung\s+tướng|thiếu\s+tướng)\s+)+",
+        re.IGNORECASE,
+    )
+
     def _find_missing_pair_entities(self, question: str, anchors: list[dict]) -> list[str]:
         """Trả về danh sách tên thực thể bị thiếu trong câu hỏi cặp (A và B)."""
         pair = self._extract_pair_targets(question)
@@ -888,14 +925,33 @@ class GraphRAGEngine:
         left, right = pair
         lexical_anchors = [a for a in anchors if not str(a.get("match_method", "")).startswith("vector(")]
 
-        def _is_covered(part: str) -> bool:
-            p_norm = expand_abbrev(norm_text(part))
-            for a in lexical_anchors:
-                mt = expand_abbrev(norm_text(a.get("matched_text", "")))
-                nm = norm_text(a.get("name", ""))
-                if (mt and mt in p_norm) or (nm and nm in p_norm):
+        def _anchor_fully_covers(part: str, anchor: dict) -> bool:
+            p_norm = expand_abbrev(norm_text(part)).strip(" .,;:?!\"'“”()")
+            mt = expand_abbrev(norm_text(anchor.get("matched_text", ""))).strip()
+            nm = norm_text(anchor.get("name", "")).strip()
+            method = str(anchor.get("match_method", ""))
+            # Với cơ quan/chức danh alias (org_rep / org_leader), khớp theo cụm cơ quan là đủ
+            if method.startswith(("org_rep", "org_leader")):
+                return bool(mt and mt in p_norm)
+            # Với tên cá nhân (exact_person): yêu cầu khớp trọn tên sau khi bỏ kính ngữ/chức danh đứng trước,
+            # tránh việc tên 2 chữ có sẵn (VD: "Bùi Thanh") khớp nhầm vào tên giả dài hơn ("Bùi Thanh Ngoài Đồ Thị").
+            p_core = self._HONOR_TITLE_PREFIX_RE.sub("", p_norm).strip()
+            for cand in (mt, nm):
+                if not cand:
+                    continue
+                if p_norm == cand or p_core == cand:
                     return True
-            return self._has_lexical_entity(part)
+                # Cho phép phần dư chỉ là cụm chức vụ/cơ quan đứng sau dấu phẩy hoặc ngoặc (VD: "Tô Lâm (Tổng Bí thư)")
+                if p_core.startswith(cand) and re.fullmatch(r"\s*(?:[,(].*)?", p_core[len(cand):]):
+                    return True
+            return False
+
+        def _is_covered(part: str) -> bool:
+            for a in lexical_anchors:
+                if _anchor_fully_covers(part, a):
+                    return True
+            sub_anchors = self.link_entities(part, max_entities=1, allow_vector=False)
+            return any(_anchor_fully_covers(part, sa) for sa in sub_anchors)
 
         missing = [part for part in (left, right) if not _is_covered(part)]
         return missing
@@ -922,8 +978,18 @@ class GraphRAGEngine:
             return None
 
         has_current = any(k in q for k in ("hiện tại", "hiện nay", "đương nhiệm", "mới nhất", "bây giờ", "đang là", "đang giữ chức"))
+        m_span = re.search(
+            r"\b(?:giai\s+đoạn|nhiệm\s+kỳ|từ(?:\s+năm)?)\s+(20\d{2})\s*(?:[-–]|đến|tới)\s*(20\d{2})\b",
+            q,
+        )
         m_year = re.search(r"\bnăm\s+(20\d{2})\b", q)
-        target_year = m_year.group(1) if m_year else ("current" if has_current else "")
+        if m_span:
+            y1, y2 = int(m_span.group(1)), int(m_span.group(2))
+            target_year = str((y1 + y2) // 2)
+        elif m_year:
+            target_year = m_year.group(1)
+        else:
+            target_year = "current" if has_current else ""
         has_who = bool(re.search(r"\b(ai là|là ai|ai đang|ai giữ|người giữ chức|chức vụ)\b", q))
         is_standalone_candidate = (
             not target_year
@@ -1248,8 +1314,9 @@ class GraphRAGEngine:
         # Toán học / bài tập phổ thông / dịch thuật / sáng tác
         r"\b(?:giải\s+phương\s+trình|tính\s+tích\s+phân|đạo\s+hàm|bằng\s+mấy|"
         r"viết\s+thơ|làm\s+thơ|kể\s+chuyện\s+cười|viết\s+truyện|sáng\s+tác|dịch\s+sang\s+tiếng|dịch\s+câu|translate)\b|"
-        # Đời sống / giải trí / thời tiết / tài chính cá nhân không liên quan
+        # Đời sống / giải trí / thời tiết / du lịch / tài chính cá nhân không liên quan
         r"\b(?:thời\s+tiết|nhiệt\s+độ\s+hôm\s+nay|mấy\s+giờ\s+rồi|hôm\s+nay\s+là\s+thứ\s+mấy|"
+        r"du\s+lịch|lịch\s+trình\s+du\s+lịch|khách\s+sạn|vé\s+máy\s+bay|tour\s+du\s+lịch|đi\s+phượt|"
         r"nấu\s+ăn|công\s+thức\s+nấu|nấu\s+phở|món\s+ăn|bóng\s+đá|tỉ\s+số|world\s+cup|"
         r"giá\s+vàng|bitcoin|crypto|tử\s+vi|cung\s+hoàng\s+đạo|xem\s+bói)\b|"
         # Biểu thức tính toán thuần (vd: 1+1, 25*4)
@@ -1381,6 +1448,23 @@ class GraphRAGEngine:
             }
         return None
 
+    @staticmethod
+    def _is_single_person_career_query(question: str, anchors: list[dict]) -> bool:
+        """Nhận diện câu hỏi về chức vụ/lịch sử nhiệm kỳ của 1 nhân vật cụ thể (không phải truy vấn đường đi giữa 2 thực thể)."""
+        exact_persons = [a for a in anchors if a.get("match_method") == "exact_person"]
+        if len(exact_persons) != 1:
+            return False
+        q = norm_text(question)
+        pair_cues = ("giữa ", "mối liên hệ", "đường đi", "liên kết", "kết nối", "quan hệ ", "cùng tham dự", "phối hợp với")
+        if any(k in q for k in pair_cues):
+            return False
+        career_cues = (
+            "giữ chức", "chức vụ", "còn là", "giai đoạn nào", "thời gian nào",
+            "từ khi nào", "từ năm nào", "trước khi làm", "trước khi giữ", "đã thôi",
+            "nhiệm kỳ", "làm chánh án", "làm bộ trưởng", "làm chủ tịch", "làm bí thư", "làm thủ tướng",
+        )
+        return any(k in q for k in career_cues)
+
     def classify_intent(self, question: str, anchors: list[dict], rel_hints: list[str] | None = None) -> str:
         rel_list = rel_hints or []
         if self.is_out_of_scope(question, anchors, rel_list):
@@ -1391,6 +1475,8 @@ class GraphRAGEngine:
         names_person = any(a.get("match_method") == "exact_person" for a in anchors)
         if self._parse_temporal_office_query(question) is not None and (asks_who or not names_person):
             return "temporal_factoid"
+        if self._is_single_person_career_query(question, anchors) and not asks_who:
+            return "multi_hop_chain"
         if self._parse_event_filter_query(question, anchors, rel_list) is not None:
             return "event_filter"
         q = norm_text(question)
@@ -1837,17 +1923,26 @@ class GraphRAGEngine:
             for p_idx, pnodes in enumerate(raw_paths):
                 for idx, pid in enumerate(pnodes):
                     self._add_node(nodes_map, pid, hop=0 if idx in (0, len(pnodes) - 1) else idx)
+                is_direct_pair = len(pnodes) == 2
                 for idx in range(len(pnodes) - 1):
                     u, v = pnodes[idx], pnodes[idx + 1]
-                    cand_edges = sorted(
+                    all_pair_e = sorted(
                         self.pair_edges_mem.get((u, v), []),
                         key=lambda e: _edge_quality(e, rel_hints),
                         reverse=True,
-                    )[:2]
+                    )
+                    cand_edges = all_pair_e[:3] if is_direct_pair else all_pair_e[:2]
+                    if is_direct_pair:
+                        for st_e in all_pair_e:
+                            if st_e["rel"] in ("LANH_DAO_TRUC_TIEP", "CAP_PHO", "KE_NHIEM") and st_e not in cand_edges:
+                                cand_edges.append(st_e)
+                                break
                     for e_idx, er in enumerate(cand_edges):
                         self._add_edge(edges_map, er["src"], er["dst"], er["rel"], hop=idx + 1, props=er)
-                        if p_idx == 0 and e_idx == 0:
-                            best_path_edges.append(edges_map[(er["src"], er["rel"], er["dst"])])
+                        if p_idx == 0 and (e_idx == 0 or (is_direct_pair and er["rel"] in ("LANH_DAO_TRUC_TIEP", "CAP_PHO", "KE_NHIEM"))):
+                            e_obj_added = edges_map[(er["src"], er["rel"], er["dst"])]
+                            if e_obj_added not in best_path_edges:
+                                best_path_edges.append(e_obj_added)
                         sname = self.by_id[er["src"]]["name"]
                         dname = self.by_id[er["dst"]]["name"]
                         rel_vi = REL_VI.get(er["rel"], er["rel"])
@@ -2022,43 +2117,94 @@ class GraphRAGEngine:
                         "items": list(dict.fromkeys(hop2_items))[:7],
                     })
 
-        # --- CASE 3: Global Search trên các Cộng đồng Person ---
+        # --- CASE 3: Global Search trên các Cộng đồng Person HOẶC Truy vấn Chủ đề Ngữ nghĩa (Unanchored Semantic Event Topic) ---
         else:
-            if re.search(r"lớn nhất|quy mô|đông nhất|nhiều (?:nút|người|thành viên) nhất|lớn", norm_text(question)):
-                # câu hỏi về quy mô -> xếp theo kích thước cộng đồng, không theo độ tương đồng vector
-                all_comms = self._vector_search_communities(question, k=200)
-                comm_hits = sorted(all_comms, key=lambda c: -int(c.get("size") or 0))[:5]
-            else:
-                comm_hits = self._vector_search_communities(question, k=4)
-            comm_ids = [int(c["community_id"]) for c in comm_hits if "community_id" in c] or [0, 1, 2, 3]
-            cypher_used.append(
-                f"MATCH (n:Person) WHERE n.community_id IN {comm_ids} WITH n ORDER BY n.pagerank DESC LIMIT 14 ..."
+            q_low_g = norm_text(question)
+            asks_community_or_sna = any(kw in q_low_g for kw in self._GLOBAL_KWS)
+            sem_ev_hits = (
+                self._vector_search_events(question, k=6)
+                if (not asks_community_or_sna and self.col_events is not None)
+                else []
             )
-            hubs = [e["id"] for e in self.entity_catalog if e["community_id"] in comm_ids][:14]
-            hub_set = set(hubs)
-            g_count = 0
-            for hid in hubs:
-                self._add_node(nodes_map, hid, hop=0)
-                for r in self.adj_edges.get(hid, []):
-                    other = r["dst"] if r["src"] == hid else r["src"]
-                    if other in hub_set and other != hid:
-                        self._add_node(nodes_map, other, hop=1)
-                        self._add_edge(edges_map, r["src"], r["dst"], r["rel"], hop=1, props=r)
-                        if r.get("evidence"):
-                            push_evidence(r["rel"], r.get("event_date") or r.get("date") or "", r["evidence"], r.get("source", ""), extra=r.get("org_name", ""))
-                        g_count += 1
-                        if g_count >= 20:
-                            break
+            if sem_ev_hits and sem_ev_hits[0]["score"] >= 0.42:
+                cypher_used.append(
+                    "CALL vector.queryEvents($question, 6) YIELD agent_id, target_id, rel "
+                    "MATCH (a:Person {id: agent_id})-[r]-(b:Person {id: target_id}) RETURN a, r, b LIMIT 10"
+                )
+                sem_items: list[str] = []
+                for idx_ev, ve in enumerate(sem_ev_hits[:5]):
+                    if ve["score"] < 0.38 and idx_ev >= 2:
+                        break
+                    ag_id = str(ve.get("agent_id") or "")
+                    tg_id = str(ve.get("target_id") or "")
+                    hop_lvl = 0 if idx_ev == 0 else 1
+                    if ag_id in self.by_id:
+                        self._add_node(nodes_map, ag_id, hop=hop_lvl)
+                    if tg_id in self.by_id:
+                        self._add_node(nodes_map, tg_id, hop=hop_lvl if idx_ev == 0 else 1)
+                    if ag_id in self.by_id and tg_id in self.by_id and ag_id != tg_id:
+                        cands_e = self.pair_edges_mem.get((ag_id, tg_id), [])
+                        ev_rel = str(ve.get("event_type") or "SU_KIEN")
+                        best_e = next((ce for ce in cands_e if ce["rel"] == ev_rel), cands_e[0] if cands_e else None)
+                        if best_e is not None:
+                            self._add_edge(edges_map, best_e["src"], best_e["dst"], best_e["rel"], hop=1, props=best_e)
+                        ag_nm = self.by_id[ag_id]["name"]
+                        tg_nm = self.by_id[tg_id]["name"]
+                        rel_vi = REL_VI.get(ev_rel, ev_rel)
+                        dt_v = str(ve.get("event_date") or "")[:10]
+                        sem_items.append(
+                            f"**{ag_nm}** —[{rel_vi}]→ **{tg_nm}**"
+                            + (f" ({dt_v})" if dt_v else "")
+                        )
+                    push_evidence(
+                        ve.get("event_type", "SU_KIEN"),
+                        str(ve.get("event_date") or "")[:10],
+                        ve.get("evidence") or ve.get("document", ""),
+                        ve.get("url", ""),
+                        extra=f"{ve.get('agent_name','')} → {ve.get('target_name','')}",
+                    )
+                if sem_items:
+                    reasoning_steps.append({
+                        "hop": 1,
+                        "title": "Semantic Event-to-Graph Retrieval — Sự kiện & Lãnh đạo liên quan trực tiếp",
+                        "items": list(dict.fromkeys(sem_items))[:6],
+                    })
+            else:
+                if re.search(r"lớn nhất|quy mô|đông nhất|nhiều (?:nút|người|thành viên) nhất|lớn", q_low_g):
+                    # câu hỏi về quy mô -> xếp theo kích thước cộng đồng, không theo độ tương đồng vector
+                    all_comms = self._vector_search_communities(question, k=200)
+                    comm_hits = sorted(all_comms, key=lambda c: -int(c.get("size") or 0))[:5]
+                else:
+                    comm_hits = self._vector_search_communities(question, k=4)
+                comm_ids = [int(c["community_id"]) for c in comm_hits if "community_id" in c] or [0, 1, 2, 3]
+                cypher_used.append(
+                    f"MATCH (n:Person) WHERE n.community_id IN {comm_ids} WITH n ORDER BY n.pagerank DESC LIMIT 14 ..."
+                )
+                hubs = [e["id"] for e in self.entity_catalog if e["community_id"] in comm_ids][:14]
+                hub_set = set(hubs)
+                g_count = 0
+                for hid in hubs:
+                    self._add_node(nodes_map, hid, hop=0)
+                    for r in self.adj_edges.get(hid, []):
+                        other = r["dst"] if r["src"] == hid else r["src"]
+                        if other in hub_set and other != hid:
+                            self._add_node(nodes_map, other, hop=1)
+                            self._add_edge(edges_map, r["src"], r["dst"], r["rel"], hop=1, props=r)
+                            if r.get("evidence"):
+                                push_evidence(r["rel"], r.get("event_date") or r.get("date") or "", r["evidence"], r.get("source", ""), extra=r.get("org_name", ""))
+                            g_count += 1
+                            if g_count >= 20:
+                                break
 
-            if comm_hits:
-                reasoning_steps.append({
-                    "hop": 1,
-                    "title": "Global Search — Các cộng đồng Chính trị gia Louvain",
-                    "items": [
-                        f"**C{c['community_id']} — {c['name']}** ({c['size']} nút Person): Lãnh đạo trung tâm: *{c.get('top_persons','')}* · Cơ quan: *{c.get('top_orgs','')}*"
-                        for c in comm_hits
-                    ],
-                })
+                if comm_hits:
+                    reasoning_steps.append({
+                        "hop": 1,
+                        "title": "Global Search — Các cộng đồng Chính trị gia Louvain",
+                        "items": [
+                            f"**C{c['community_id']} — {c['name']}** ({c['size']} nút Person): Lãnh đạo trung tâm: *{c.get('top_persons','')}* · Cơ quan: *{c.get('top_orgs','')}*"
+                            for c in comm_hits
+                        ],
+                    })
 
         if mode == "global_summary" or (mode == "multi_hop_pair" and not evidences) or (mode != "multi_hop_pair" and len(evidences) < 2):
             ev_cap = 4 if mode == "global_summary" else 3
@@ -2145,10 +2291,11 @@ class GraphRAGEngine:
                     lines.append(f"- **Bước {idx}:** **{e['source_name']}** {rel_vi} **{e['target_name']}**{dt}.")
             else:
                 lines.append(f"**{a0}** và **{a1}** có liên kết trực tiếp:")
-                for e in best_edges[:3]:
+                for e in best_edges[:4]:
                     rel_vi = REL_VI.get(e["rel"], e["rel"])
+                    role_bit = f" ({e['role']})" if e.get("role") else ""
                     dt = f" ({e['date']})" if e.get("date") else ""
-                    lines.append(f"- **{e['source_name']}** {rel_vi} **{e['target_name']}**{dt}.")
+                    lines.append(f"- **{e['source_name']}** {rel_vi}{role_bit} **{e['target_name']}**{dt}.")
             return "\n".join(lines)
         elif mode == "event_filter":
             ef = ret.get("event_filter") or {}
@@ -2166,6 +2313,23 @@ class GraphRAGEngine:
             a = anchors[0]
             short_role = self._current_role_summary(a)
             lines.append(f"**{a['name']}**" + (f" ({short_role})" if short_role else "") + ":")
+            if self._is_single_person_career_query(question, anchors):
+                hist = (self.by_id.get(a["id"], {}) or {}).get("danh_sach_chuc_vu") or a.get("danh_sach_chuc_vu") or ""
+                if hist:
+                    cur_items, past_items = [], []
+                    for h_it in hist.split(" | ")[:8]:
+                        h_it = h_it.strip()
+                        if not h_it:
+                            continue
+                        if h_it.endswith("–nay)") or h_it.endswith("-nay)"):
+                            cur_items.append(h_it)
+                        else:
+                            past_items.append(h_it)
+                    if cur_items:
+                        lines.append("- **Đang đương nhiệm:** " + "; ".join(cur_items) + ".")
+                    if past_items:
+                        lines.append("- **Đã thôi giữ / Lịch sử nhiệm kỳ:** " + "; ".join(past_items) + ".")
+                    return "\n".join(lines)
         else:
             lines.append("**Kết quả truy xuất:**")
 
@@ -2256,7 +2420,7 @@ class GraphRAGEngine:
                         "items": [
                             f"Không tìm thấy trong đồ thị: {missing_fmt}",
                             *(
-                                [f"Đã khớp trong đồ thị: **{a['name']}**"]
+                                f"Đã khớp trong đồ thị: **{a['name']}**"
                                 for a in lexical_anchors
                             ),
                         ],
@@ -2273,6 +2437,8 @@ class GraphRAGEngine:
             anchors = []
         elif mode == "event_filter":
             anchors = [a for a in anchors if not str(a.get("match_method", "")).startswith("vector(")]
+        elif mode == "multi_hop_chain" and self._is_single_person_career_query(question, anchors):
+            anchors = [a for a in anchors if a.get("match_method") == "exact_person"][:1]
         ret = self.retrieve_multi_hop(question, mode, anchors, rel_hints, use_slm=use_slm)
         retrieval_ms = round((time.perf_counter() - t0) * 1000, 1)
 
@@ -2290,34 +2456,56 @@ class GraphRAGEngine:
             wants_sna = mode == "global_summary" or any(
                 k in q_low for k in ("pagerank", "k-core", "cộng đồng", "betweenness", "hạt nhân", "toàn mạng", "small-world")
             )
+            is_career_query = (
+                len(anchors) == 1
+                and mode != "global_summary"
+                and any(k in q_low for k in ("giữ chức", "chức vụ", "giai đoạn nào", "thời gian nào", "từ khi nào", "từ năm nào", "còn là", "trước khi làm"))
+                and not any(k in q_low for k in ("liên kết", "chỉ đạo", "phối hợp", "kỷ luật", "bổ nhiệm những"))
+            )
             ctx_lines = ["=== NHÂN VẬT LIÊN QUAN ==="]
             shown_node_ids: set[str] = set()
             for a in anchors:
                 shown_node_ids.add(a["id"])
-                short_role = (a.get("chuc_vu") or "").split(";")[0].strip()
+                cur_role = self._current_role_summary(a)
                 org = (a.get("co_quan") or "").strip()
-                info_bits = [b for b in (short_role, org) if b and b.lower() not in (short_role.lower() if b == org else "")]
+                info_bits = [b for b in (cur_role, org) if b and b.lower() not in (cur_role.lower() if b == org else "")]
                 if wants_sna:
                     info_bits.append(f"PR={a['pagerank']:.5f}, kCore={a['k_core']}, C{a['community_id']}: {a['community_name']}")
-                ctx_lines.append(f"- {a['name']}" + (f" ({' · '.join(info_bits)})" if info_bits else ""))
+                ctx_lines.append(f"- {a['name']}" + (f" (Chức vụ hiện tại: {' · '.join(info_bits)})" if info_bits else ""))
                 if mode != "multi_hop_pair":
                     hist = (self.by_id.get(a["id"], {}) or {}).get("danh_sach_chuc_vu") or a.get("danh_sach_chuc_vu") or ""
                     if hist:
-                        ctx_lines.append("  Lịch sử chức vụ: " + "; ".join(hist.split(" | ")[:6]))
+                        ctx_lines.append(f"  Lịch sử các nhiệm kỳ của {a['name']}:")
+                        for h_it in hist.split(" | ")[:8]:
+                            h_it = h_it.strip()
+                            if not h_it:
+                                continue
+                            m_p = re.search(
+                                r"^(.*?)\s*\((\d{4}(?:-\d{2}(?:-\d{2})?)?|\??)\s*[–-]\s*(\d{4}(?:-\d{2}(?:-\d{2})?)?|nay|\?)\)$",
+                                h_it,
+                            )
+                            if m_p:
+                                r_org, s_d, e_d = m_p.group(1).strip(), m_p.group(2).strip(), m_p.group(3).strip()
+                                if e_d == "nay":
+                                    ctx_lines.append(f"    + [ĐANG ĐƯƠNG NHIỆM HIỆN NAY] {r_org}: từ {s_d or '?'} đến nay")
+                                else:
+                                    ctx_lines.append(f"    + [ĐÃ THÔI GIỮ / ĐÃ KẾT THÚC] {r_org}: từ {s_d or '?'} đến {e_d}")
+                            else:
+                                ctx_lines.append(f"    + {h_it}")
 
             # Thêm nút trung gian trên đường đi (nếu có) để SLM hiểu rõ vai trò cầu nối
             if mode == "multi_hop_pair":
                 bridge_nodes = [n for n in ret["nodes"] if n["id"] not in shown_node_ids]
                 for bn in bridge_nodes[:3]:
-                    b_role = (bn.get("chuc_vu") or "").split(";")[0].strip() or bn.get("co_quan") or ""
-                    ctx_lines.append(f"- Nhân vật trung gian: {bn['name']}" + (f" ({b_role})" if b_role else ""))
+                    b_role = self._current_role_summary(bn) or bn.get("co_quan") or ""
+                    ctx_lines.append(f"- Nhân vật trung gian: {bn['name']}" + (f" (Chức vụ: {b_role})" if b_role else ""))
 
             if mode == "multi_hop_pair" and len(anchors) >= 2:
                 max_hop = max((s.get("hop", 1) for s in ret["reasoning_steps"]), default=0)
                 if max_hop == 0:
                     ctx_lines.append(f"\n=== KẾT QUẢ TÌM ĐƯỜNG ĐI ===\nKhông tìm thấy đường đi trong 3 bước giữa {anchors[0]['name']} và {anchors[1]['name']}.")
                 elif max_hop == 1:
-                    ctx_lines.append(f"\n=== KẾT QUẢ TÌM ĐƯỜNG ĐI (TRỰC TIẾP 1 BƯỚC) ===")
+                    ctx_lines.append("\n=== KẾT QUẢ TÌM ĐƯỜNG ĐI (TRỰC TIẾP 1 BƯỚC) ===")
                 else:
                     bridges_txt = ", ".join(n["name"] for n in ret["nodes"] if n["id"] not in shown_node_ids)[:120]
                     ctx_lines.append(
@@ -2327,17 +2515,18 @@ class GraphRAGEngine:
                 for e in (ret.get("best_path_edges") or ret["edges"][:5]):
                     rel_vi = REL_VI.get(e["rel"], e["rel"])
                     dt_part = f" ngày {e['date']}" if e.get("date") else ""
+                    role_part = f" ({e['role']})" if (e.get("role") and e["rel"] in ("LANH_DAO_TRUC_TIEP", "CAP_PHO", "KE_NHIEM", "BO_NHIEM")) else ""
                     if e.get("directed", True):
-                        ctx_lines.append(f"  * {e['source_name']} {rel_vi} {e['target_name']}{dt_part}.")
+                        ctx_lines.append(f"  * {e['source_name']} {rel_vi}{role_part} {e['target_name']}{dt_part}.")
                     else:
                         ctx_lines.append(f"  * {e['source_name']} và {e['target_name']} có quan hệ {rel_vi}{dt_part}.")
-            else:
+            elif not is_career_query:
                 ctx_lines.append("\n=== QUAN HỆ TRÊN ĐỒ THỊ (A → B: A tác động lên B) ===")
                 for step in ret["reasoning_steps"]:
                     for it in step["items"][:4]:
                         ctx_lines.append(f"  * {it[:200]}")
 
-            if ret["evidences"]:
+            if ret["evidences"] and not is_career_query:
                 ctx_lines.append("\n=== BẰNG CHỨNG BÁO CHÍ ===")
                 for ev in ret["evidences"][:3]:
                     dt_part = f" | {ev['date']}" if ev.get("date") else ""
@@ -2347,11 +2536,11 @@ class GraphRAGEngine:
                 "Bạn là trợ lý hỏi đáp về Mạng lưới Chính trị gia Việt Nam.\n"
                 "Yêu cầu bắt buộc:\n"
                 "1. Trả lời tiếng Việt thật ngắn gọn, chính xác, đi thẳng vào câu hỏi (tối đa 2–4 câu hoặc 3–4 gạch đầu dòng ngắn, dưới 100 từ).\n"
-                "2. Tuyệt đối chỉ dựa vào dữ kiện trong ngữ cảnh, KHÔNG bịa đặt hay suy đoán thêm. Giữ đúng chủ thể và đối tượng của từng hành động.\n"
+                "2. Tuyệt đối chỉ dựa vào dữ kiện trong ngữ cảnh, KHÔNG bịa đặt chức danh không có trong ngữ cảnh (ví dụ KHÔNG viết 'Bí thư Bộ Chính trị', phải giữ nguyên 'Tổng Bí thư' hoặc 'Ủy viên Bộ Chính trị'), KHÔNG gán nhầm chức vụ của người này sang người khác.\n"
                 "3. Nếu hai người kết nối gián tiếp qua nhân vật trung gian (2 bước trở lên), nêu rõ họ không có quan hệ trực tiếp mà kết nối qua nhân vật trung gian đó và nêu đúng từng hành động.\n"
                 "4. BỎ các phần không cần thiết: không ghi thông số kỹ thuật (PR, kCore, mã cộng đồng) trừ khi được hỏi; "
                 "không lặp khung 'Hop 1 -> Hop 2 -> Kết luận'; không chép nguyên văn câu báo dài.\n"
-                "5. Trong 'Lịch sử chức vụ', '(bắt đầu–nay)' là đương nhiệm; có ngày kết thúc hoặc '?' là đã thôi giữ."
+                "5. Với nhiệm kỳ ghi '[ĐÃ THÔI GIỮ / ĐÃ KẾT THÚC] ...: bắt đầu từ X đến Y', phải trả lời rõ giai đoạn từ X đến Y (đã kết thúc, KHÔNG nói là đương nhiệm đến nay)."
             )
             user_msg = f"Câu hỏi: {question}\n\n" + "\n".join(ctx_lines)
 
@@ -2365,22 +2554,54 @@ class GraphRAGEngine:
                     return True
                 return False
 
+            def _sanitize_slm_answer(txt: str) -> str:
+                # Sửa lỗi ghép nhầm chức danh không tồn tại "Bí thư Bộ Chính trị" của SLM 3B
+                txt = re.sub(r"(?<!Tổng\s)\bBí thư Bộ Chính trị\b", "Ủy viên Bộ Chính trị", txt)
+                # Khôi phục chính tả tên riêng thực thể trong subgraph khi SLM 3B trượt subword (VD: "Trần Spline Thanh" -> "Trần Sỹ Thanh", "Trần Cú Tú" -> "Trần Cẩm Tú")
+                valid_names = list({
+                    a["name"].strip() for a in anchors if a.get("name")
+                } | {
+                    n["name"].strip() for n in ret.get("nodes", []) if n.get("name")
+                })
+                by_tok_len: dict[int, list[tuple[str, list[str]]]] = defaultdict(list)
+                for vn in valid_names:
+                    vtoks = vn.split()
+                    if 2 <= len(vtoks) <= 5:
+                        by_tok_len[len(vtoks)].append((vn, vtoks))
+                for k_len, cand_list in by_tok_len.items():
+                    pat_cap = re.compile(r"\b([A-ZÀ-Ỹ][a-zA-Zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zA-Zà-ỹ]+){" + str(k_len - 1) + r"})\b")
+                    def _fix_span(m_sp: re.Match) -> str:
+                        span = m_sp.group(1)
+                        if span in valid_names:
+                            return span
+                        stoks = span.split()
+                        best_nm, best_r = span, 0.0
+                        for vn, vtoks in cand_list:
+                            if stoks[0].lower() == vtoks[0].lower() and stoks[-1].lower() == vtoks[-1].lower():
+                                ratio = SequenceMatcher(None, span.lower(), vn.lower()).ratio()
+                                if ratio >= 0.72 and ratio > best_r:
+                                    best_nm, best_r = vn, ratio
+                        return best_nm
+                    txt = pat_cap.sub(_fix_span, txt)
+                return txt
+
             answer = self.slm.generate(
                 sys_prompt + "\n6. CHỈ viết hoàn toàn bằng tiếng Việt, tuyệt đối không dùng chữ Hán hay ký tự ngoại lai.",
                 user_msg,
-                temperature=0.15,
+                temperature=0.0,
                 max_tokens=200,
             )
             if _is_corrupted_answer(answer):
                 answer = self.slm.generate(
                     sys_prompt + "\n6. CHỈ viết hoàn toàn bằng tiếng Việt chuẩn, không lặp từ, không dùng tiếng Trung.",
                     user_msg,
-                    temperature=0.35,
+                    temperature=0.25,
                     max_tokens=200,
                 )
             if _is_corrupted_answer(answer):
                 answer = None
             if answer:
+                answer = _sanitize_slm_answer(answer)
                 # Dọn các dòng lặp khung mẫu hoặc tiền tố thừa
                 answer = "\n".join(
                     ln for ln in answer.splitlines()

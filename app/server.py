@@ -30,6 +30,8 @@ NEWS_DOCS_PATH = ROOT / "data" / "interim" / "news_docs.jsonl"
 
 engine: GraphRAGEngine | None = None
 sna_summary_cache: dict[str, Any] = {}
+sna_robustness_cache: dict[str, Any] = {}
+sna_soctemp_cache: dict[str, Any] = {}
 comm_summaries_cache: list[dict[str, Any]] = []
 url_title_cache: dict[str, str] = {}
 
@@ -199,10 +201,16 @@ def _build_event_title(rel: str, ev: dict[str, Any], src_name: str, dst_name: st
 
 
 def _load_static_reports() -> None:
-    global sna_summary_cache, comm_summaries_cache
+    global sna_summary_cache, sna_robustness_cache, sna_soctemp_cache, comm_summaries_cache
     sna_file = REPORT_DIR / "sna_summary.json"
     if sna_file.exists():
         sna_summary_cache = json.loads(sna_file.read_text(encoding="utf-8"))
+    rob_file = REPORT_DIR / "eval_sna_robustness.json"
+    if rob_file.exists():
+        sna_robustness_cache = json.loads(rob_file.read_text(encoding="utf-8"))
+    st_file = REPORT_DIR / "eval_sociological_temporal.json"
+    if st_file.exists():
+        sna_soctemp_cache = json.loads(st_file.read_text(encoding="utf-8"))
     cs_file = REPORT_DIR / "community_summaries.json"
     if cs_file.exists():
         comm_summaries_cache = json.loads(cs_file.read_text(encoding="utf-8"))
@@ -304,9 +312,11 @@ def api_health():
         "events": engine.col_events.count() if (engine and engine.col_events) else 0,
         "communities": engine.col_communities.count() if (engine and engine.col_communities) else 0,
     }
+    neo_ok = bool(engine and engine.neo4j_online)
     return {
         "status": "ok",
-        "neo4j_connected": bool(engine),
+        "neo4j_connected": neo_ok,
+        "backend_mode": "neo4j_bolt" if neo_ok else "networkx_in_memory",
         "vector_store": vec_counts,
         "slm": slm_status,
     }
@@ -317,6 +327,8 @@ def api_overview():
     _load_static_reports()
     return {
         "sna": sna_summary_cache,
+        "robustness": sna_robustness_cache,
+        "sociological_temporal": sna_soctemp_cache,
         "communities": comm_summaries_cache[:15],
     }
 

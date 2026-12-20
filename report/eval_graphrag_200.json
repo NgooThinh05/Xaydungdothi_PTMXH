@@ -1,0 +1,138 @@
+[
+  {
+    "variant": "vector_only",
+    "n_total": 200,
+    "n_in_scope": 160,
+    "n_adversarial": 40,
+    "Recall_at_5": 0.2219,
+    "Subgraph_Recall": 0.2687,
+    "Precision_at_5": 0.0588,
+    "MRR": 0.1439,
+    "Subgraph_Coverage": 0.0,
+    "Evidence_Coverage": 1.0,
+    "Answer_Faithfulness": 1.0,
+    "Guardrail_Abstention_Acc": 0.0,
+    "Mean_Latency_ms": 92.2,
+    "P95_Latency_ms": 171.72,
+    "By_Category_Recall_at_5": {
+      "1. Entity & Bitemporal Profile": 0.05,
+      "2. Temporal & Succession": 0.35,
+      "3. Multi-Hop Path": 0.0625,
+      "4. Global, Filter & Semantic": 0.425
+    },
+    "By_Category_Subgraph_Recall": {
+      "1. Entity & Bitemporal Profile": 0.05,
+      "2. Temporal & Succession": 0.4125,
+      "3. Multi-Hop Path": 0.1125,
+      "4. Global, Filter & Semantic": 0.5
+    },
+    "By_Category_Recall": {
+      "1. Entity & Bitemporal Profile": 0.05,
+      "2. Temporal & Succession": 0.35,
+      "3. Multi-Hop Path": 0.0625,
+      "4. Global, Filter & Semantic": 0.425
+    }
+  },
+  {
+    "variant": "hybrid_no_routers_guards",
+    "n_total": 200,
+    "n_in_scope": 160,
+    "n_adversarial": 40,
+    "Recall_at_5": 0.8656,
+    "Subgraph_Recall": 0.8906,
+    "Precision_at_5": 0.4146,
+    "MRR": 0.7452,
+    "Subgraph_Coverage": 1.0,
+    "Evidence_Coverage": 0.9938,
+    "Answer_Faithfulness": 1.0,
+    "Guardrail_Abstention_Acc": 0.0,
+    "Mean_Latency_ms": 33.03,
+    "P95_Latency_ms": 51.72,
+    "By_Category_Recall_at_5": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.875,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.6
+    },
+    "By_Category_Subgraph_Recall": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.925,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.65
+    },
+    "By_Category_Recall": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.875,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.6
+    }
+  },
+  {
+    "variant": "graph_only_no_vec",
+    "n_total": 200,
+    "n_in_scope": 160,
+    "n_adversarial": 40,
+    "Recall_at_5": 0.9031,
+    "Subgraph_Recall": 0.9281,
+    "Precision_at_5": 0.6608,
+    "MRR": 0.7957,
+    "Subgraph_Coverage": 1.0,
+    "Evidence_Coverage": 0.85,
+    "Answer_Faithfulness": 1.0,
+    "Guardrail_Abstention_Acc": 1.0,
+    "Mean_Latency_ms": 42.87,
+    "P95_Latency_ms": 240.82,
+    "By_Category_Recall_at_5": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.95,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.675
+    },
+    "By_Category_Subgraph_Recall": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 1.0,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.725
+    },
+    "By_Category_Recall": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.95,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.675
+    }
+  },
+  {
+    "variant": "full_hybrid",
+    "n_total": 200,
+    "n_in_scope": 160,
+    "n_adversarial": 40,
+    "Recall_at_5": 0.9219,
+    "Subgraph_Recall": 0.9344,
+    "Precision_at_5": 0.6696,
+    "MRR": 0.8125,
+    "Subgraph_Coverage": 1.0,
+    "Evidence_Coverage": 0.9812,
+    "Answer_Faithfulness": 1.0,
+    "Guardrail_Abstention_Acc": 1.0,
+    "Mean_Latency_ms": 48.5,
+    "P95_Latency_ms": 215.73,
+    "By_Category_Recall_at_5": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.95,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.75
+    },
+    "By_Category_Subgraph_Recall": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 1.0,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.75
+    },
+    "By_Category_Recall": {
+      "1. Entity & Bitemporal Profile": 1.0,
+      "2. Temporal & Succession": 0.95,
+      "3. Multi-Hop Path": 0.9875,
+      "4. Global, Filter & Semantic": 0.75
+    }
+  }
+]

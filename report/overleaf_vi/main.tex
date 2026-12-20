@@ -1,0 +1,571 @@
+\documentclass{article}
+
+\usepackage{arxiv_vi}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Xây dựng và Phân tích Mạng lưới Chính trị -- Hành chính Việt Nam bằng NLP lai, Đồ thị Tri thức Đơn dạng và Hybrid GraphRAG nhiều bước},
+  pdfauthor={Nguyễn Đức Mạnh, Ngô Đức Thịnh}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\archbox}[3]{%
+  {\setlength{\fboxsep}{4.5pt}\setlength{\fboxrule}{0.65pt}%
+  \fcolorbox{#1}{#2}{\parbox[c][1.42cm][c]{3.55cm}{\centering\scriptsize\linespread{1.06}\selectfont #3}}}%
+}
+
+\title{Xây dựng và Phân tích Mạng lưới Chính trị -- Hành chính Việt Nam bằng Trích xuất Thông tin Lai, Đồ thị Tri thức Đơn dạng và Hybrid GraphRAG Nhiều bước}
+
+\shorttitle{Mạng lưới Chính trị -- Hành chính Việt Nam \& Hybrid GraphRAG}
+\headeright{Bản thảo Khoa học (cs.SI / cs.CL)}
+
+\author{
+  Nguyễn Đức Mạnh\thanks{Đóng góp ngang nhau. Giảng viên hướng dẫn: TS.\ Trần Mai Vũ (Trường Đại học Công nghệ, ĐHQGHN). Mã nguồn, lược đồ dữ liệu và bộ kiểm thử: \url{https://github.com/NgooThinh05/Xaydungdothi_PTMXH}.} \\
+  Khoa Công nghệ Thông tin \\
+  Trường Đại học Công nghệ -- ĐHQGHN \\
+  Hà Nội, Việt Nam \\
+  \texttt{23020547@vnu.edu.vn}
+  \And
+  Ngô Đức Thịnh\footnotemark[1] \\
+  Khoa Công nghệ Thông tin \\
+  Trường Đại học Công nghệ -- ĐHQGHN \\
+  Hà Nội, Việt Nam \\
+  \texttt{23020574@vnu.edu.vn}
+}
+
+\date{Ngày 20 tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Các tương tác điều hành trong bộ máy quản lý nhà nước---từ chỉ đạo, bổ nhiệm, điều động, kỷ luật đến phối hợp liên ngành---thường phân tán rải rác trên hàng chục nghìn bài báo mà sơ đồ tổ chức tĩnh hay các hệ thống truy xuất vector thuần túy (Vector RAG) không thể kết nối thành chuỗi suy luận hoàn chỉnh. Nghiên cứu này đề xuất một quy trình khép kín, có khả năng kiểm chứng nguồn gốc để trích xuất, hợp nhất lưỡng thời gian, phân tích mạng lưới xã hội và hỏi đáp đa bước trên mạng lưới chính trị -- hành chính Việt Nam. Từ 25.247 bài báo đã khử trùng (654.423 câu, giai đoạn 08/2021--12/2026) đối chiếu chéo với 3.134 hồ sơ Wikipedia/Wikidata, chúng tôi phát triển đường ống Trích xuất Thông tin (IE) tiếng Việt hai tốc độ kết hợp từ điển thực thể, bộ phân tích đồng vị ngữ chức danh \texttt{Title-Chain}, định tuyến VnCoreNLP chọn lọc và cơ chế quản lý lưỡng thời gian xuyên suốt đợt sáp nhập bộ ngành và tỉnh thành năm 2025 ($63 \rightarrow 34$ đơn vị). Trên bộ đối chuẩn NER 150 câu đa đầu báo, bộ \texttt{ViGov-EventBench-600} (600 câu thuộc 28 đầu báo, 80 mẫu âm tính gồm 28 mẫu khó chứa từ khóa kích hoạt, 100 câu cấu trúc phức tạp) và 104 cạnh kiểm định phân tầng, hệ thống chuyên miền vượt xa GLiNER và \texttt{Qwen2.5-7B} zero-shot (\texttt{PER} F1 $0{,}96$ so với $0{,}44$/$0{,}64$; \texttt{ORG} chồng khớp/chính xác tuyệt đối F1 $0{,}95$/$0{,}90$ so với $0{,}56$/$0{,}58$), đạt $98{,}83\%$ F1 nhận diện sự kiện ($98{,}68\%$ trên tập thuần 78 câu gán nhãn thủ công; độ đặc hiệu âm tính $100\%$; $98{,}88\%$ F1 tập kiểm tra bài báo độc lập; gán chủ thể $93{,}82\%$ và đối tượng $92{,}74\%$), cùng độ chính xác cạnh $95{,}2\%$ (kiểm toán phụ LLM-as-a-judge Gwet's $\text{AC1}=0{,}8116$). Phép chiếu sang đồ thị đơn dạng \texttt{:Person} giữ lại Thành phần liên thông lớn nhất gồm 6.401 nút ($89{,}05\%$ trong 7.188 ứng viên sạch) và 29.685 cạnh có nhãn (26.146 cạnh đơn vô hướng; $0\%$ cạnh ngược chiều mâu thuẫn trên cả 10 quan hệ có hướng ngoài \texttt{KE\_NHIEM}). Duyệt BFS vét cạn toàn bộ 20,48 triệu cặp nút, kiểm định Monte Carlo ($n_{\text{MC}}=30$) và thử nghiệm cắt bỏ phép chiếu clique khẳng định tính chất thế giới nhỏ thực chất trước mô hình Erd\H{o}s--R\'enyi ($\sigma_{\text{ER}}=447{,}61$; MC $471{,}56 \pm 55{,}12$), mô hình bảo toàn bậc Maslov--Sneppen ($\sigma_{\text{DP}}=6{,}57 \pm 0{,}17 \gg 1$, $L=3{,}6923$, $C=0{,}5055$) và ngay cả đồ thị tương tác cặp thuần túy đã loại bỏ toàn bộ chiếu clique ($\sigma_{\text{DP}}=1{,}57 \pm 0{,}03 > 1$). Phân tích dọc 4 giai đoạn và theo năm (2021--2026) ghi nhận ba pha vận hành rõ rệt---đỉnh chuyển giao và kỷ luật năm 2024 (\texttt{MIEN\_NHIEM} $+327\%$, \texttt{KY\_LUAT} đỉnh $150$), làn sóng bổ nhiệm/điều động theo Nghị quyết 18 năm 2025 (\texttt{BO\_NHIEM} $3{,}5\times$, \texttt{DIEU\_DONG} $6{,}1\times$), và sự cô đặc ranh giới mô-đun hậu sáp nhập ($Q: 0{,}4854 \rightarrow 0{,}5463$; cắt nhị phân 01/07/2025: $0{,}4577 \rightarrow 0{,}5564$) kèm luân chuyển mạnh nhóm Top-20 ($16/20 \rightarrow 7/20$). Diễn giải xã hội học định lượng làm rõ độ chênh mật độ Lõi--Ngoại vi gấp $1.340\times$ kiểu Borgatti--Everett (lõi 29-Core gồm 47 lãnh đạo, mật độ $77{,}71\%$ so với $0{,}058\%$ ngoại vi), tính phi-đồng đẳng bậc kiểu thứ bậc Weber ($r = -0{,}1982$ trên cạnh dyadic thuần), vai trò môi giới liên kết Liaison áp đảo theo Gould--Fernandez ($34{,}2\%$ trên 206.526 bộ ba mở), cơ chế tích hợp thể chế hai tầng (Đảng Trung ương $\text{EI}=+0{,}62$ cân bằng tính địa phương hóa Trung ương--Địa phương $\text{EI}=-0{,}44$ qua luân chuyển cán bộ chiếm $51{,}1\%$ lõi 29-Core) và tầm với kỷ luật tới các nút trung tâm. Cuối cùng, hệ thống Hybrid GraphRAG song song (Neo4j/NetworkX) với 17.847 vector và ánh xạ đồng danh lưỡng thời gian động nâng Strict Recall@5 mù nhãn trên \texttt{ViGov-GraphRAG-200} từ $22{,}19\%$ (Vector RAG thuần, $0\%$ chặn ngoài miền) lên $92{,}19\%$ (Subgraph Recall $93{,}44\%$, P@5 $66{,}96\%$, MRR $0{,}813$, phủ bằng chứng $98{,}1\%$, chặn đối kháng $100{,}0\%$) và đạt $14/15$ câu hỏi lịch sử nhiệm kỳ với cả \texttt{Qwen2.5-3B} ($1{,}1$\,s) và \texttt{Qwen2.5-7B} ($5{,}3$\,s) cục bộ trên nền tảng WebGL/Rust WASM 4 phân hệ.
+\end{abstract}
+
+\keywords{Phân tích Mạng xã hội, Tiến hóa Mạng theo Thời gian, Xã hội học Chính trị Tính toán, Lỗ hổng Cấu trúc, Đồ thị Tri thức, Trích xuất Thông tin Tiếng Việt, Mô hình Null, Hybrid GraphRAG, Mô hình Ngôn ngữ Nhỏ}
+
+% ==============================================================================
+\section{Giới thiệu}
+\label{sec:intro}
+
+Các mạng lưới quản lý nhà nước kết hợp đồng thời hai lớp quan hệ: lớp \emph{quan hệ cấu trúc} tương đối ổn định (chức vụ đương nhiệm, cấp phó, kế nhiệm) được ghi chép trong hồ sơ bách khoa, và lớp \emph{quan hệ tác nghiệp} biến động liên tục (chỉ đạo, bổ nhiệm, điều động, kiểm tra, kỷ luật) được phản ánh hằng ngày trên báo chí. Các hệ thống tạo sinh tăng cường truy xuất dựa trên vector đặc (Dense Vector RAG) \citep{lewis2020retrieval} chỉ truy hồi từng đoạn văn độc lập, không thể tái dựng chuỗi liên kết nhiều bước (multi-hop) qua các lãnh đạo trung gian hay tính toán các bất biến cấu trúc toàn cục.
+
+Đặt chặt trên nền dữ liệu công khai quan sát được---báo chí chính thống Việt Nam và tiểu sử chức vụ công khai---nghiên cứu tập trung giải quyết ba câu hỏi khoa học:
+\begin{enumerate}
+  \item \textbf{Động học theo thời gian và khả năng thích ứng trước cú sốc thể chế:} Quy mô mạng lưới, nhịp điệu các loại sự kiện quản trị (chỉ đạo, bổ nhiệm, điều động, kỷ luật), quỹ đạo độ trung tâm của lãnh đạo và tính mô-đun cộng đồng biến chuyển ra sao qua từng năm và từng giai đoạn thể chế gắn với cuộc chuyển giao lãnh đạo năm 2024 và đợt sáp nhập hành chính tháng 07/2025?
+  \item \textbf{Cấu trúc tô-pô kiểm soát Null và cơ chế xã hội học quản trị:} Tính phân cụm tam giác có thực sự tồn tại sau khi kiểm soát dãy bậc đuôi dài và cắt bỏ toàn bộ phép chiếu clique hai phía \citep{latapy2008basic} hay không? Đồng thời, độ dốc mật độ Lõi--Ngoại vi \citep{borgatti2000models}, lỗ hổng cấu trúc \citep{burt1992structural}, vai trò môi giới Gould--Fernandez \citep{gould1989structures}, chỉ số đồng nhất Krackhardt E--I \citep{krackhardt1988informal}, cơ chế luân chuyển cán bộ và độ lệch truyền thông tiết lộ điều gì về cơ chế điều phối của hệ thống Đảng--Nhà nước?
+  \item \textbf{Hỏi đáp GraphRAG đa bước có kiểm chứng trên Mô hình Ngôn ngữ Nhỏ (SLM):} Các mô hình cục bộ $\le 9$ tỷ tham số đạt độ bám sát thực chứng đến mức nào khi trả lời truy vấn thực thể, lưỡng thời gian, đa bước và toàn cục nếu được ghép nối với bộ định tuyến đồ thị tất định và cơ chế giải mã đồng danh lưỡng thời gian động?
+\end{enumerate}
+
+Các đóng góp chính của nghiên cứu bao trùm bốn trụ cột phương pháp luận, thực nghiệm và hệ thống:
+\begin{itemize}
+  \item \textbf{Kho ngữ liệu 25.247 bài báo sạch, hợp nhất lưỡng thời gian và NLP tiếng Việt có kiểm chứng cắt bỏ (Ablation):} Xây dựng tập 25.247 bài báo đã khử trùng (654.423 câu, 2021--2026) bằng khử trùng URL + RapidFuzz ($0{,}88$) và vòng thu thập bổ sung ($<5$ liên kết). Thực nghiệm cắt bỏ và kiểm tra trên tập tài liệu chưa từng thấy khẳng định vai trò thiết yếu của từ điển Wikipedia ($+0{,}319$ \texttt{ORG} F1), bộ phân tích \texttt{Title-Chain} có rào chắn liên mệnh đề ($+0{,}266$ \texttt{GIU\_CHUC\_VU} F1) và định tuyến VnCoreNLP chọn lọc (\texttt{PER} F1 $0{,}96$; \texttt{ORG} chồng khớp/chính xác F1 $0{,}95$/$0{,}90$), đồng thời hợp nhất thời gian hiệu lực lưỡng thời gian (gồm tự đóng nhiệm kỳ khi thăng chức và giao khoảng thời gian cạnh lãnh đạo) bảo toàn trọn vẹn địa giới trước và sau sáp nhập 2025 ($63 \rightarrow 34$ tỉnh/thành).
+  \item \textbf{Đồ thị Tri thức Đơn dạng \texttt{:Person} đã kiểm toán toàn vẹn:} Sau khi lọc nhiễu doanh nghiệp tư nhân và hợp nhất 476 hồ sơ tách đôi, phép chiếu sang đồ thị 1 loại nút giữ lại Thành phần liên thông lớn nhất (GCC) gồm 6.401 nút ($89{,}05\%$ trong 7.188 ứng viên sạch) và 29.685 cạnh có nhãn (11 quan hệ có hướng bất đối xứng, 6 quan hệ đối xứng; 0 cạnh treo/khuyên và $0{,}0\%$ cạnh ngược chiều mâu thuẫn trên toàn bộ 10 quan hệ có hướng ngoài \texttt{KE\_NHIEM}).
+  \item \textbf{Phân tích Mạng kiểm soát Null, Tiến hóa Dọc và Xã hội học Mạng Định lượng:} Bên cạnh BFS vét cạn 20,48 triệu cặp ($L = 3{,}6923$) và hai mô hình Null Monte Carlo ($n_{\text{MC}} = 30$: $\sigma_{\text{DP}} = 6{,}57 \pm 0{,}17$; cạnh cặp thuần túy $\sigma_{\text{DP}} = 1{,}57 \pm 0{,}03 > 1$), nghiên cứu thực hiện theo dõi tiến hóa 4 giai đoạn và 5 năm (2021--2026) song hành với các phép đo xã hội học chuẩn hóa---mô hình khối Lõi--Ngoại vi Borgatti--Everett, độ phi-đồng đẳng bậc Newman ($r = -0{,}1982$ dyadic thuần), lỗ hổng cấu trúc Burt, môi giới Gould--Fernandez trên 206.526 bộ ba mở, chỉ số Krackhardt E--I, luân chuyển cán bộ, đa tầng quan hệ, hồ sơ kỷ luật và kiểm toán độ lệch báo chí dưới lăng kính Goffman.
+  \item \textbf{Hệ thống Hybrid GraphRAG Đánh giá Mù nhãn và Nền tảng WebGL/WASM:} Kiểm định mù nhãn (không rò rỉ nhãn nhóm, tách biệt Strict Top-5 Recall và Subgraph Recall) trên \texttt{ViGov-GraphRAG-200} (160 câu trong miền + 40 câu đối kháng), bộ 10 câu đa bước SLM và bộ 15 câu lịch sử nhiệm kỳ đối chiếu mẫu tất định ($15/15$) với \texttt{Qwen2.5-3B} ($14/15$, $1{,}1$\,s) và \texttt{Qwen2.5-7B} ($14/15$, $5{,}3$\,s), triển khai trên ứng dụng FastAPI + Graph Nexus 1.0 (WebGL/Rust WASM) hoạt động ngoại tuyến.
+\end{itemize}
+
+% ==============================================================================
+\section{Các Nghiên cứu Liên quan}
+\label{sec:related}
+
+\textbf{Mạng phức hợp, Mô hình Null và Phép chiếu Đơn dạng.} Lý thuyết mạng thế giới nhỏ kinh điển \citep{watts1998collective} đối chiếu hệ số phân cụm $C$ và độ dài đường đi trung bình $L$ với đồ thị ngẫu nhiên Erd\H{o}s--R\'enyi (ER) \citep{erdos1960evolution} qua chỉ số $\sigma$ của Humphries--Gurney \citep{humphries2008network}. Tuy nhiên, hai yếu tố nhiễu cấu trúc thường thổi phồng hệ số phân cụm trong mạng chính trị -- xã hội: (i) phân phối bậc đuôi dài tự thân làm tăng tam giác ngẫu nhiên so với chuẩn Poisson ER, đòi hỏi mô hình tráo cạnh bảo toàn bậc của Maslov--Sneppen \citep{maslov2002specificity}; và (ii) phép chiếu từ đồ thị hai phía (người--sự kiện, người--cơ quan) sang đồ thị một phía tự động bơm thêm các khối clique dày đặc \citep{latapy2008basic}. Nghiên cứu kiểm soát đồng thời cả hai yếu tố này bằng kiểm định Monte Carlo kép và 4 chế độ cắt chiếu clique, kết hợp PageRank \citep{page1999pagerank}, Betweenness chính xác Brandes \citep{freeman1977set,brandes2001faster}, tính mô-đun Newman--Louvain \citep{newman2006modularity,blondel2008fast} và phân rã $k$-Core \citep{seidman1983network} trên NetworkX \citep{hagberg2008exploring}.
+
+\textbf{Lý thuyết Xã hội học Mạng trong Hệ thống Chính trị -- Hành chính.} Các chỉ số tô-pô chỉ mang trọn giá trị khoa học khi được neo vào lý thuyết xã hội học. Xã hội học cấu trúc kinh điển đặt trong thế đối sánh hai cơ chế vốn xã hội: \emph{đóng kín chuẩn mực (social closure)} của Coleman \citep{coleman1988social}---các tam giác địa phương dày đặc giúp duy trì đồng thuận tập thể và thực thi trách nhiệm---với \emph{sức mạnh của liên kết yếu} của Granovetter \citep{granovetter1973strength} và \emph{lỗ hổng cấu trúc (structural holes)} của Burt \citep{burt1992structural}, nơi các cầu nối ít ràng buộc bắc nhịp qua những cụm tách biệt. Trong hệ thống thứ bậc thể chế, mô hình Lõi--Ngoại vi của Borgatti--Everett \citep{borgatti2000models} hình thức hóa sự cố kết của tầng tinh hoa so với sự thưa thớt của ngoại vi; độ đồng đẳng bậc của Newman \citep{newman2002assortative} phân biệt mạng xã hội ngang hàng đồng đẳng ($r > 0$) với mạng mệnh lệnh thứ bậc phi-đồng đẳng ($r < 0$); chỉ số E--I của Krackhardt \citep{krackhardt1988informal} đo lường mức khép kín nội bộ so với liên kết liên khối; còn khung phân loại 5 vai trò môi giới của Gould--Fernandez \citep{gould1989structures} tách bạch nhà điều phối nội khối (\emph{Coordinator}) với người gác cổng (\emph{Gatekeeper}), đại diện (\emph{Representative}) và cầu nối liên ngành (\emph{Liaison}). Chúng tôi kết hợp các công cụ này với lý thuyết tái cấu trúc tổ chức tân thể chế \citep{dimaggio1983iron} và lăng kính kịch nghệ phân biệt ``sân khấu trước'' công khai với hậu trường của Goffman \citep{goffman1959presentation} để luận giải biến động bộ máy hành chính Việt Nam giai đoạn 2021--2026.
+
+\textbf{Trích xuất Thông tin Tiếng Việt và Kiểm định Độ tin cậy.} Các bộ công cụ NLP tiếng Việt phổ quát như VnCoreNLP \citep{vu2018vncorenlp}, PhoBERT \citep{nguyen2020phobert}, NER miền tiếng Việt \citep{truong2021covid19} và mô hình zero-shot GLiNER \citep{zaratiana2024gliner} gặp nhiều hạn chế trước chuỗi chức danh đồng vị ngữ dài và địa giới biến đổi theo thời gian nếu thiếu từ điển chuyên miền, ngữ nghĩa lưỡng thời gian \citep{snodgrass1995tsql2} và ràng buộc vai trò kiểu ACE~2005 \citep{doddington2004automatic}. Khi kiểm toán bộ trích xuất có độ chính xác cao ($>90\%$ nhãn dương tính) dễ mắc nghịch lý tỷ lệ hiện hành của hệ số Cohen's $\kappa$, chúng tôi báo cáo đồng thời khoảng tin cậy Wilson \citep{wilson1927probable}, hệ số Gwet's AC1 \citep{gwet2008computing} và PABAK.
+
+\textbf{GraphRAG và Mô hình Ngôn ngữ Nhỏ.} Dense Vector RAG \citep{lewis2020retrieval,reimers2019sentence} thiếu khả năng duyệt quan hệ nhiều bước. Trong khi Microsoft GraphRAG \citep{edge2024local} phụ thuộc mạnh vào các mô hình đám mây cỡ lớn, chúng tôi kết hợp đồ thị thuộc tính đơn dạng truy vấn bằng Cypher \citep{francis2018cypher} và kho 17.847 vector với mô hình cục bộ lượng tử hóa 4-bit \texttt{Qwen2.5} ($\le 9$B) \citep{yang2024qwen25}, cơ chế giải mã đồng danh lưỡng thời gian động, bộ định tuyến 7 chế độ và khôi phục chiều quan hệ gốc.
+
+% ==============================================================================
+\section{Xây dựng Ngữ liệu, Mô hình Lưỡng thời gian và Trích xuất Thông tin Tiếng Việt}
+\label{sec:nlp}
+
+Hình~\ref{fig:architecture} mô tả toàn bộ kiến trúc khép kín từ thu thập báo chí và bách khoa, trích xuất lưỡng thời gian, chiếu đồ thị đơn dạng, phân tích mạng kiểm soát Null đến phục vụ hỏi đáp Hybrid GraphRAG.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begingroup
+\setlength{\tabcolsep}{3.5pt}%
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabular}{@{}ccccc@{}}
+  \archbox{blue!55!black}{blue!5}{\textbf{1. Ngữ liệu \& Làm giàu}\par 25.247 bài báo sạch\par (654.423 câu, 2021--2026)\par 3.134 hồ sơ Wiki + thu bù}
+  & {\large $\longrightarrow$} &
+  \archbox{blue!55!black}{blue!5}{\textbf{2. IE Tiếng Việt 2 tốc độ}\par NFC + RapidFuzz ($0{,}88$)\par Gazetteer + VnCoreNLP\par \texttt{Title-Chain} lưỡng thời gian}
+  & {\large $\longrightarrow$} &
+  \archbox{teal!60!black}{teal!6}{\textbf{3. Đồ thị Đơn dạng}\par 6.401 \texttt{:Person} (GCC)\par 29.685 cạnh (17 loại)\par Neo4j 5.26 $\leftrightarrow$ NetworkX} \\
+  & & & {\large $\swarrow$} & {\large $\updownarrow$} \\
+  \archbox{orange!65!black}{orange!6}{\textbf{6. Nền tảng Graph Nexus}\par FastAPI + WebGL/Rust WASM\par 4 Tab: SNA, Chân dung 360$^\circ$,\par Chatbot, Mô phỏng trực tiếp}
+  & {\large $\longleftarrow$} &
+  \archbox{orange!65!black}{orange!6}{\textbf{5. GraphRAG 7 chế độ}\par 17.847 vector MiniLM\par Đồng danh động 2025\par \texttt{Qwen2.5-3B/7B} (\texttt{Q4\_K\_M})}
+  & {\large $\longleftarrow$} &
+  \archbox{teal!60!black}{teal!6}{\textbf{4. SNA Null \& Xã hội học}\par 20,48M cặp: $L=3{,}6923$\par $\sigma_{\text{ER}}=447{,}6$, $\sigma_{\text{DP}}=6{,}57$\par Thời gian \& Xã hội học}
+\end{tabular}%
+\endgroup
+}
+\caption{Kiến trúc tổng thể tích hợp kho 25.247 bài báo, khung định danh Wikipedia/Wikidata, trích xuất lưỡng thời gian, đồ thị đơn dạng \texttt{:Person}, phân tích SNA kiểm soát Null/xã hội học và Hybrid GraphRAG trên \texttt{Qwen2.5}.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Kho ngữ liệu 25.247 bài báo, Khử trùng Đăng lại và Vòng Làm giàu}
+Sau tiền xử lý và khử trùng hai tầng (mốc dữ liệu ngày 09/12/2026), kho ngữ liệu gồm \textbf{25.247 bài báo chính trị -- nội chính -- nhân sự} với \textbf{654.423 câu} xuất bản từ 31/08/2021 đến 09/12/2026 ($11.497$ bài hay $45{,}5\%$ thuộc năm 2026). Theo nguồn, Cổng Thông tin điện tử Chính phủ (Báo Chính phủ, \texttt{baochinhphu.vn}) cung cấp $17.452$ bài luồng chính và $403$ bài thu thập bù (tổng $17.855$ bài, $70{,}7\%$), bổ sung bởi Báo Mới ($5.111$), VnExpress ($1.101$), Thanh Niên ($841$) và báo chí địa phương/ngành ($339$).
+
+Để tránh hiện tượng đăng lại bài gây méo trọng số cạnh, \texttt{preprocess/\allowbreak build\_\allowbreak corpus.py} và \texttt{extraction/\allowbreak textnorm.py} thực thi: (1) chuẩn hóa Unicode NFC và kiểu bỏ dấu mới (oà $\rightarrow$ òa, uỷ $\rightarrow$ ủy); (2) khử trùng tuyệt đối theo URL kết hợp so khớp tiêu đề chuẩn hóa bằng \texttt{RapidFuzz} ở ngưỡng \textbf{$0{,}88$} trong cửa sổ $\pm 1$ ngày, kèm bộ kiểm tra xung đột số thứ tự (\texttt{\_has\_\allowbreak ordinal\_\allowbreak conflict}) để không gom nhầm các kỳ họp hay nghị định đánh số liên tiếp; và (3) tách câu có bảo vệ cụm viết tắt hành chính (TP., PGS.TS., QĐ-TTg.). Các thực thể có $<5$ liên kết sẽ kích hoạt vòng thu thập bù (\texttt{crawler/\allowbreak crawl\_\allowbreak targeted.py}) đối chiếu với 3.134 trang ``Thông tin viên chức'' Wikipedia và mã định danh Wikidata QID.
+
+\subsection{Trích xuất Thông tin Hai tốc độ và Quản lý Lưỡng thời gian Sáp nhập 2025}
+Gói trích xuất 6 lớp (\texttt{vnpol\_ie/\allowbreak pipeline.py}) vận hành ở hai chế độ: chế độ \texttt{fast} ($\sim 606$--$900$ câu/s thuần Python) thực thi khớp tiền tố từ điển Gazetteer, NER theo họ người Việt, bộ phân tích chuỗi chức danh đồng vị ngữ có rào chắn liên mệnh đề và danh sách liệt kê (\texttt{extraction/\allowbreak title\_\allowbreak chain.py}, ngăn tràn chức danh/tên tỉnh giữa các nhân vật đứng cạnh nhau), 12 luật quan hệ cú pháp xử lý câu bị động và phủ định (\texttt{extraction/\allowbreak relations.py}) cùng trích xuất tham số sự kiện hỗ trợ bởi \texttt{underthesea} (\texttt{extraction/\allowbreak event\_\allowbreak extractor.py}); chế độ \texttt{selective} định tuyến các câu nhập nhằng cấu trúc qua VnCoreNLP theo lô (\texttt{wseg, pos, ner}) \citep{vu2018vncorenlp} trước khi ghép quan hệ. Nhân vật lịch sử (Hồ Chí Minh, Võ Nguyên Giáp), nguyên thủ nước ngoài, doanh nghiệp tư nhân (Công ty TNHH thương mại) và tên viết tắt pháp lý (Nguyễn Văn A.) đều bị loại lọc nghiêm ngặt.
+
+\textbf{Xử lý Lưỡng thời gian đối với Đợt Sáp nhập Hành chính 2025.} Năm 2025 đánh dấu đợt tinh gọn bộ máy quy mô lịch sử tại Việt Nam, gồm 24 hợp nhất bộ/ủy ban Trung ương (Nghị quyết \texttt{176/2025/QH15}, hiệu lực 01--03/2025; \texttt{config/\allowbreak org\_\allowbreak mergers\_2025.json}) và sáp nhập 63 tỉnh/thành phố xuống 34 đơn vị hành chính cấp tỉnh (Nghị quyết \texttt{202/2025/QH15}, hiệu lực từ 01/07/2025; \texttt{config/\allowbreak provinces\_2025.json}). Việc ghi đè tên đơn vị mới lên hồ sơ quá khứ sẽ làm sai lệch lịch sử công tác trước 2025. Do đó, \texttt{consolidate\_\allowbreak positions()} và \texttt{graph/\allowbreak build\_graph.py} áp dụng bốn bất biến lưỡng thời gian (kiểm toán 151 nhiệm kỳ đóng tự động trong \texttt{data/eval/\allowbreak position\_\allowbreak closures\_\allowbreak audit.csv}):
+\begin{enumerate}
+  \item \textbf{Thời gian quan sát ($t_{\text{pub}}$) tách biệt Thời gian hiệu lực ($[t_v^s, t_v^e]$):} Một lượt nhắc báo chí ở ngày đăng $t_{\text{pub}}$ chỉ là điểm quan sát, không mặc định kéo dài vô hạn; tiền tố ``nguyên'' khóa cận trên $t_v^e \le t_{\text{pub}}$ (\texttt{current=False}), và các khẳng định chức vụ mới từ báo chí được kiểm chứng lại trên chính mệnh đề bằng chứng gốc để chặn gắn chéo đồng vị ngữ.
+  \item \textbf{Tự động đóng nhiệm kỳ ghế đơn \& tự thăng chức:} Nhiệm kỳ ghế đơn đang mở (\texttt{--nay}) tự động đóng khi người kế nhiệm nhậm chức cùng cặp \texttt{(role, org\_id)} sau $\ge 30$ ngày (112 ca), khi có sự kiện rời vị trí (\texttt{MIEN\_NHIEM}, \texttt{DIEU\_DONG}, \texttt{KY\_LUAT}; 18 ca), khi tự thăng chức từ cấp phó lên người đứng đầu cùng cơ quan (17 ca, ví dụ tự đóng nhiệm kỳ Thứ trưởng khi được bổ nhiệm Bộ trưởng), hoặc khi xung đột bài đơn với hồ sơ đương nhiệm Wikipedia (4 ca). Với chức vụ nhiều ghế, \texttt{find\_\allowbreak tenure\_\allowbreak overlap} yêu cầu giao thời gian tối thiểu $\ge 30$ ngày.
+  \item \textbf{Giao khoảng thời gian cạnh lãnh đạo:} Các cạnh phân cấp cấu trúc (\texttt{LANH\_DAO\_TRUC\_TIEP}, \texttt{CAP\_PHO}) lấy giao khoảng hiệu lực thực tế giữa cấp trên và cấp dưới, triệt tiêu lỗi kế thừa mốc khởi đầu sớm bất hợp lý (ví dụ thu hẹp cạnh Tô Lâm $\rightarrow$ Trần Hồng Hà về đúng giai đoạn \texttt{2024-08-03}--\texttt{2026-01-22} thay vì 2011).
+  \item \textbf{Bảo toàn địa giới lịch sử kết hợp ánh xạ động lúc truy vấn:} Hồ sơ \texttt{danh\_\allowbreak sach\_\allowbreak chuc\_vu} giữ nguyên tên tỉnh/bộ trước sáp nhập gắn với khoảng thời gian đã đóng (như giữ Long An cho nhiệm kỳ 2020--2025 trước khi sáp nhập vào Tây Ninh), trong khi bảng sáp nhập ánh xạ đồng danh tự động tại thời điểm hỏi đáp.
+\end{enumerate}
+
+% ==============================================================================
+\section{Đồ thị Tri thức Đơn dạng \texttt{:Person} và Kiểm toán Cấu trúc}
+\label{sec:graph}
+
+\subsection{Phép chiếu Đơn dạng và Hạch toán Chính xác Số lượng Nút}
+Ở bản thử nghiệm đa dạng 4 nhãn ban đầu trên tập 16.757 bài báo (\texttt{report/stats.md}: 10.222 nút gồm 6.413 \texttt{Person}, 2.053 \texttt{ChucVu}, 1.692 \texttt{Organization} và 64 \texttt{Province}), các siêu nút cơ quan như ``Chính phủ'' làm méo khoảng cách giữa các cá nhân và để lại 3.668 nút cô lập ($64{,}0\%$ GCC). Chúng tôi thay bằng phép chiếu toàn bộ hồ sơ cơ quan, chức vụ, sự kiện và địa bàn sang \textbf{đồ thị thuộc tính đơn dạng \texttt{:Person}} $G = (V, E_{\text{dir}} \cup E_{\text{sym}})$.
+
+\textbf{Nguồn gốc 6.401 đỉnh đồ thị.} Mở rộng lên 25.247 bài báo, loại lọc doanh nghiệp tư nhân và hợp nhất 476 hồ sơ tách đôi tạo ra tập ứng viên sạch gồm \textbf{7.188 hồ sơ \texttt{:Person}}. Để đảm bảo độ tin cậy tô-pô không nhiễu nút rời rạc, \texttt{graph/\allowbreak build\_graph.py} trích xuất Thành phần liên thông lớn nhất (GCC), cắt tỉa \textbf{787 nút cô lập và đảo nhỏ 2--3 nút} ($7.188 - 787 = \mathbf{6.401}$, giữ lại \textbf{$89{,}05\%$} tổng ứng viên sạch và đạt liên thông $100\%$). Toàn bộ 6.401 nút đều mang trạng thái \texttt{verification\_status = linked}, bao gồm \textbf{1.029 hồ sơ neo Wikipedia} (\texttt{per:...}) và \textbf{5.372 cán bộ xác thực từ báo chí} (\texttt{per:news:...}, khử nhập nhằng theo ngữ cảnh cơ quan--tỉnh thành).
+
+\begin{table}[!htbp]
+\centering
+\caption{Phân bố toàn bộ 29.685 cạnh \texttt{(:Person)-[r]-\allowbreak (:Person)} trên 4 nhóm ngữ nghĩa và 17 loại quan hệ (\emph{Có hướng}: \texttt{src $\rightarrow$ dst}, 8.188 cạnh; \emph{Đối xứng}: \texttt{src $\leftrightarrow$ dst}, 21.497 cạnh).}
+\label{tab:edge_schema}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabularx}{\textwidth}{@{}llcrrcY@{}}
+\toprule
+\textbf{Nhóm cạnh} & \textbf{Loại quan hệ} & \textbf{Chiều} & \textbf{Số cạnh} & \textbf{Tỷ trọng} & \textbf{2 chiều} & \textbf{Ngữ nghĩa \& Thuộc tính chính} \\
+\midrule
+\multirow{10}{*}{\shortstack[l]{Sự kiện\\(\texttt{SU\_KIEN})\\20.579 (69,32\%)}}
+  & \texttt{THAM\_DU\_CUNG}       & Đ.xứng & 16.943 & 57,08\% & 0,0\% & Đồng tham dự sự kiện báo chí (\texttt{date}, \texttt{evidence}) \\
+  & \texttt{BO\_NHIEM}           & C.hướng &  1.063 &  3,58\% & 0,0\% & Người bổ nhiệm $\rightarrow$ người được bổ nhiệm (\texttt{legal\_doc}) \\
+  & \texttt{CHI\_DAO}            & C.hướng &    811 &  2,73\% & 0,0\% & Chỉ đạo điều hành (\texttt{action\_content}, \texttt{deadline}) \\
+  & \texttt{BAO\_CAO\_DE\_XUAT}  & C.hướng &    466 &  1,57\% & 0,0\% & Báo cáo, kiến nghị lên cấp trên (\texttt{action\_content}) \\
+  & \texttt{DIEU\_DONG}          & C.hướng &    424 &  1,43\% & 0,0\% & Điều động, luân chuyển cán bộ (\texttt{role}, \texttt{legal\_doc}) \\
+  & \texttt{KY\_LUAT}            & C.hướng &    288 &  0,97\% & 0,0\% & Quyết định kỷ luật (\texttt{penalty\_form}, \texttt{violation\_reason}) \\
+  & \texttt{CHU\_TRI}            & C.hướng &    277 &  0,93\% & 0,0\% & Chủ trì hội nghị cùng lãnh đạo đơn vị (\texttt{action\_content}) \\
+  & \texttt{MIEN\_NHIEM}         & C.hướng &    128 &  0,43\% & 0,0\% & Miễn nhiệm, cho thôi chức (\texttt{role}, \texttt{legal\_doc}) \\
+  & \texttt{TIEP\_GAP\_MAT}      & Đ.xứng &    118 &  0,40\% & 0,0\% & Tiếp xúc, gặp mặt song phương (\texttt{date}, \texttt{evidence}) \\
+  & \texttt{KIEM\_TRA}           & C.hướng &     61 &  0,21\% & 0,0\% & Kiểm tra, giám sát (\texttt{org\_name}, \texttt{evidence}) \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Chức vụ\\(\texttt{CHUC\_VU})\\7.040 (23,72\%)}}
+  & \texttt{LANH\_DAO\_TRUC\_TIEP} & C.hướng & 2.659 &  8,96\% & 0,0\% & Cấp trên trực tiếp $\rightarrow$ cấp dưới (giao thời gian) \\
+  & \texttt{CUNG\_CHUC\_VU}        & Đ.xứng & 2.370 &  7,98\% & 0,0\% & Đồng chức vụ nhiều ghế ($\ge 30$ ngày, \texttt{org\_name}) \\
+  & \texttt{KE\_NHIEM}            & C.hướng & 1.038 &  3,50\% & 2,5\% & Người kế nhiệm $\rightarrow$ tiền nhiệm (13 cặp hoán đổi hợp lệ) \\
+  & \texttt{CAP\_PHO}             & C.hướng &   973 &  3,28\% & 0,0\% & Cấp phó $\rightarrow$ người đứng đầu (giao thời gian) \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Cơ quan (\texttt{CO\_QUAN})\\2.023 (6,81\%)}}
+  & \texttt{CUNG\_CO\_QUAN}        & Đ.xứng & 1.299 &  4,38\% & 0,0\% & Công tác cùng cơ quan ($\ge 30$ ngày, \texttt{start}, \texttt{end}) \\
+  & \texttt{PHOI\_HOP}            & Đ.xứng &   724 &  2,44\% & 0,0\% & Phối hợp liên cơ quan (\texttt{org\_name}, \texttt{evidence}) \\
+\midrule
+Địa phương (\texttt{DIA\_PHUONG})
+  & \texttt{CUNG\_DIA\_PHUONG}    & Đ.xứng &     43 &  0,14\% & 0,0\% & Cùng địa bàn quản lý cấp tỉnh (\texttt{province}) \\
+\midrule
+\textbf{Tổng cộng} & \textbf{11 C.hướng / 6 Đ.xứng} & --- & \textbf{29.685} & \textbf{100,0\%} & --- & \textbf{GCC 6.401 nút (26.146 cạnh đơn vô hướng)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Kiểm toán Chiều quan hệ, Lọc Đảo bậc và Toàn vẹn Cấu trúc}
+Bảng~\ref{tab:edge_schema} tổng hợp toàn bộ \textbf{29.685 cạnh có nhãn} (gộp đa cạnh song song thành \textbf{26.146 cạnh đơn vô hướng} $G_u = (V, E_u)$, $\langle k \rangle = 8{,}169$). Áp dụng ràng buộc thứ bậc chức danh và xử lý bất đối xứng trong \texttt{build\_graph.py} đã loại bỏ hoàn toàn các cạnh chỉ đạo/bổ nhiệm đảo ngược và giải quyết triệt để mâu thuẫn hai chiều: kiểm toán chiều ngữ nghĩa (\texttt{report/\allowbreak edge\_\allowbreak direction\_\allowbreak audit.md}) xác nhận \textbf{0,0\%} cạnh trùng ngược trên 21.497 cạnh đối xứng và \textbf{0,0\%} cạnh hai chiều nghịch lý trên toàn bộ 10 quan hệ có hướng ngoài \texttt{KE\_NHIEM} (chỉ giữ lại 13 cặp hoán đổi hợp lệ qua nhiều chức vụ trên \texttt{KE\_NHIEM}, $2{,}5\%$). Kiểm định cấu trúc (\texttt{graph/\allowbreak validate\_graph.py}) xác nhận \textbf{0 cạnh treo}, \textbf{0 cạnh khuyên} và \textbf{0 xung đột chồng chéo giữa \texttt{KE\_NHIEM} và \texttt{CUNG\_CHUC\_VU}}.
+
+% ==============================================================================
+\section{Phân tích Mạng xã hội, Tiến hóa Thời gian và Diễn giải Xã hội học}
+\label{sec:sna}
+
+\subsection{Hồ sơ Khoảng cách Chính xác 20,48 Triệu Cặp và Hai Mô hình Null Monte Carlo}
+Duyệt BFS trên ma trận thưa CSR theo khối vét cạn toàn bộ $\binom{6.401}{2} = \mathbf{20.483.200}$ cặp nút không có thứ tự trên $G_u$ cho $0$ cặp bất liên thông, độ dài đường đi ngắn nhất trung bình chính xác \textbf{$L = 3{,}6923$}, trung vị $4$ bước và đường kính $D = 11$: $1.308.686$ cặp ($6{,}39\%$) cách nhau $1$--$2$ bước, $15.725.127$ cặp ($76{,}77\%$) ở mức $3$--$4$ bước (\textbf{$83{,}16\%$ trong phạm vi $\le 4$ bước}) và $3.449.387$ cặp ($16{,}84\%$) cần $\ge 5$ bước (chỉ $0{,}06\%$ ở mức $\ge 8$ bước).
+
+\textbf{Tách biệt Ảnh hưởng Nút Hub với Tính Phân cụm Tam giác Thực chất.} So với chuẩn lý thuyết Erd\H{o}s--R\'enyi ($L_{\text{rand}} \approx \ln N / \ln \langle k \rangle = 4{,}1727$, $C_{\text{rand}} \approx \langle k \rangle / N = 0{,}00128$), hệ số phân cụm thực tế $C = 0{,}5055$ (độ bắc cầu $T = 0{,}0862$) cho $\sigma_{\text{ER,lý thuyết}} = (C/C_{\text{rand}})/(L/L_{\text{rand}}) = \mathbf{447{,}61}$. Do $G_u$ có phân phối bậc đuôi dài (bậc cực đại $942$), đồ thị Poisson ER đánh giá thấp số tam giác sinh ra thuần túy bởi các nút hub. Chúng tôi thực hiện $n_{\text{MC}} = 30$ phép mô phỏng Monte Carlo độc lập (hạt giống cố định $1000$--$1029$ và $2000$--$2029$, tính $L$ và $C$ chính xác trên GCC từng lượt) với hai mô hình Null (Bảng~\ref{tab:null_models}, Hình~\ref{fig:small_world}):
+\begin{enumerate}
+  \item \textbf{Erd\H{o}s--R\'enyi $G(N, M)$ ($N=6.401, M=26.146$):} Độ phủ GCC $99{,}98\% \pm 0{,}02\%$, $L_{\text{ER}} = 4{,}4134 \pm 0{,}0019$ và $C_{\text{ER}} = 0{,}00130 \pm 0{,}00015$, khẳng định $\sigma_{\text{ER,MC}} = \mathbf{471{,}56 \pm 55{,}12}$.
+  \item \textbf{Tráo cạnh Bảo toàn Bậc Maslov--Sneppen \citep{maslov2002specificity}:} Thực hiện $2M = 52.292$ phép tráo cạnh đôi mỗi lượt, giữ nguyên chính xác bậc $k_u$ của từng đỉnh ($99{,}95\% \pm 0{,}03\%$ GCC). Riêng tính bất đồng nhất bậc đã nén đường đi ngẫu nhiên xuống $L_{\text{DP}} = 3{,}3616 \pm 0{,}0061$ và nâng phân cụm nền lên $54{,}0\times$ tới $C_{\text{DP}} = 0{,}07011 \pm 0{,}00186$. Điểm cốt lõi là phân cụm thực tế ($0{,}5055$) vẫn \textbf{cao gấp $7{,}21\times$ kỳ vọng bảo toàn bậc} ($>234$ độ lệch chuẩn trên $C_{\text{DP}}$, $\lambda_{\text{DP}} = 1{,}098$), xác lập \textbf{$\sigma_{\text{DP}} = 6{,}57 \pm 0{,}17 \gg 1$}.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Đối chiếu mô hình Null Monte Carlo ($n_{\text{MC}} = 30$, trung bình $\pm$ độ lệch chuẩn trên GCC từng lượt), tách biệt phân cụm do nút hub với cấu trúc tam giác thể chế thực chất.}
+\label{tab:null_models}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Đồ thị / Mô hình Null} & \textbf{Độ phủ GCC (\%)} & \textbf{$L_{\text{GCC}}$ chính xác} & \textbf{Phân cụm $C_{\text{GCC}}$} & \textbf{Bắc cầu $T$} & \textbf{Chỉ số $\sigma$} \\
+\midrule
+Đồ thị \texttt{:Person} thực tế ($G_u$) & $100{,}00\%$ & $\mathbf{3{,}6923}$ & $\mathbf{0{,}5055}$ & $0{,}0862$ & --- \\
+Erd\H{o}s--R\'enyi Lý thuyết $G(N,p)$      & ---        & $4{,}1727$          & $0{,}00128$         & ---      & $\mathbf{447{,}61}$ \\
+Erd\H{o}s--R\'enyi MC $G(N,M)$ ($n=30$) & $99{,}98 \pm 0{,}02\%$ & $4{,}4134 \pm 0{,}0019$ & $0{,}00130 \pm 0{,}00015$ & $0{,}00130 \pm 0{,}00013$ & $\mathbf{471{,}56 \pm 55{,}12}$ \\
+Maslov--Sneppen Bảo toàn bậc ($n=30$)  & $99{,}95 \pm 0{,}03\%$ & $3{,}3616 \pm 0{,}0061$ & $0{,}07011 \pm 0{,}00186$ & $0{,}02576 \pm 0{,}00062$ & $\mathbf{6{,}57 \pm 0{,}17}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/sna_small_world_vi.png}
+  \caption{Kiểm định tính chất thế giới nhỏ với hai mô hình Null ($N = 6.401$, $n_{\text{MC}}=30$): độ dài đường đi $L$ (trái), hệ số phân cụm $C$ thang log gấp $7{,}21\times$ chuẩn bảo toàn bậc (giữa), và đối chiếu $\sigma_{\text{ER}}$ với $\sigma_{\text{DP}} = 6{,}57 \pm 0{,}17 \gg 1$ (phải).}
+  \label{fig:small_world}
+\end{figure}
+
+\subsection{Kiểm toán Độ nhạy 4 Chế độ Cắt Phép chiếu Clique}
+Phép chiếu một phía từ đồ thị hai phía người--sự kiện và người--tổ chức tạo ra các khối clique nhân tạo \citep{latapy2008basic}. Để tách bạch phân cụm cặp thực chất khỏi cả cạnh đồng tham dự (\texttt{THAM\_DU\_CUNG}: $57{,}08\%$) lẫn các cạnh cùng cơ quan/chức vụ/địa bàn (\texttt{CUNG\_CHUC\_VU}, \texttt{CUNG\_CO\_QUAN}, \texttt{CUNG\_DIA\_PHUONG}), chúng tôi tính đồng thời $\sigma_{\text{ER}}$ và $\sigma_{\text{DP}}$ trên bốn chế độ cạnh lồng nhau (Bảng~\ref{tab:edge_sensitivity}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Phân tích độ nhạy tô-pô trên 4 chế độ cạnh, kiểm soát đồng thời cạnh đồng tham dự (Chế độ~B) và \emph{toàn bộ} 4 loại cạnh chiếu clique hai phía (Chế độ~C: tương tác cặp thuần túy).}
+\label{tab:edge_sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Chế độ Đồ thị} & \textbf{Cạnh $E$} & \textbf{Đơn $M$} & \textbf{GCC (\%)} & \textbf{$L_{\text{GCC}}$} & \textbf{$C_{\text{GCC}}$} & \textbf{$\sigma_{\text{ER}}$} & \textbf{$\sigma_{\text{DP}}$} & \textbf{Mod.\ $Q$} & \textbf{$k_{\max}$} & \textbf{PR $\rho$ (Top-20)} \\
+\midrule
+A. Chỉ Cấu trúc (bỏ \texttt{SU\_KIEN}) & 9.106 & 7.898 & 1.677 (26,2\%) & 3,853 & 0,5215 & 85,99 & \textbf{8,51 $\pm$ 0,33} & 0,5810 & 14 & 0,612 (10/20) \\
+B. Thực chất (bỏ \texttt{THAM\_DU\_CUNG}) & 12.742 & 10.067 & 2.194 (34,3\%) & 3,412 & 0,4376 & 109,33 & \textbf{4,71 $\pm$ 0,17} & 0,4639 & 19 & 0,615 (16/20) \\
+C. \textbf{Cặp thuần túy (bỏ hết Clique)} & 9.030 & 6.661 & 1.696 (26,5\%) & 3,060 & \textbf{0,2837} & 72,39 & \textbf{1,57 $\pm$ 0,03} & 0,4100 & 19 & 0,511 (15/20) \\
+D. Đồ thị Đầy đủ (Đủ 17 quan hệ) & 29.685 & 26.146 & \textbf{6.401 (100\%)} & 3,692 & 0,5055 & 447,61 & \textbf{6,57 $\pm$ 0,17} & 0,4728 & 29 & 1,000 (20/20) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Bảng~\ref{tab:edge_sensitivity} phân tách rạch ròi chỉ số $\sigma_{\text{ER}} = 447{,}61$ thành ba thành phần cơ chế: (1) bất đồng nhất bậc đuôi dài ($\sim 68\times$: $\sigma_{\text{ER}} = 447{,}61 \rightarrow \sigma_{\text{DP}} = 6{,}57$), (2) hiệu ứng chiếu clique hai phía ($\sim 4{,}2\times$: bỏ \texttt{THAM\_DU\_CUNG} đưa $\sigma_{\text{DP}}$ về $4{,}71$, bỏ cả 4 loại chiếu clique ở Chế độ~C đưa $C_{\text{GCC}}$ về $0{,}2837$ và $\sigma_{\text{DP}}$ về $1{,}57$), và (3) \textbf{phân cụm tam giác cặp thực chất còn dư}: ngay cả trên các tương tác trực tiếp 1-1 đã kiểm soát chặt dãy bậc, \textbf{$\sigma_{\text{DP}} = 1{,}57 \pm 0{,}03 > 1$} ($>19$ độ lệch chuẩn trên $1{,}0$), đồng thời bảo toàn 15/20 lãnh đạo Top-20 PageRank. Thay vì tạo ra tính thế giới nhỏ giả tạo, vai trò thực sự của \texttt{THAM\_DU\_CUNG} là kết nối $4.207$ cán bộ địa phương và sở ngành thiếu hồ sơ nghị định vào thành phần liên thông chính (mở rộng GCC từ $2.194$ lên $6.401$).
+
+\subsection{Phân tích Tiến hóa Mạng lưới theo Thời gian (2021--2026)}
+\label{sec:temporal}
+Phân tích cộng dồn tĩnh che khuất cách mạng lưới chính trị hấp thụ các cú sốc nhân sự và tái cấu trúc tổ chức. Tận dụng khoảng hiệu lực lưỡng thời gian và dấu thời gian ISO theo từng sự kiện (\texttt{stats/\allowbreak sociological\_temporal\_analysis.py}), chúng tôi theo dõi sự biến đổi mạng lưới qua \textbf{bốn giai đoạn thể chế} (đồ thị lưỡng thời gian hoạt động, Bảng~\ref{tab:temporal_slices}) và \textbf{năm lát cắt sự kiện hàng năm} (2022--2026, Hình~\ref{fig:temporal_evolution}):
+
+\begin{table}[!htbp]
+\centering
+\caption{Tiến hóa dọc của mạng lưới qua 4 giai đoạn thể chế (đồ thị hoạt động lưỡng thời gian) và lát cắt nhị phân trước/sau sáp nhập hành chính 01/07/2025, kèm độ đồng đẳng bậc Newman $r$.}
+\label{tab:temporal_slices}
+\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrl@{}}
+\toprule
+\textbf{Giai đoạn / Lát cắt} & \textbf{Nút $N$} & \textbf{Đơn $M$} & \textbf{GCC (\%)} & \textbf{$L_{\text{GCC}}$} & \textbf{$C_{\text{GCC}}$} & \textbf{Cụm ($Q$)} & \textbf{$k_{\max}$} & \textbf{Assort.\ $r$} & \textbf{Top-3 PageRank quan sát} \\
+\midrule
+GĐ 1: Sau ĐH XIII (2021--2023) & 2.494 &  8.235 & 98,3\% & 3,473 & 0,4069 & 38 (0,4854) & 21 & $-0{,}1196$ & P.M. Chính, V.Đ. Huệ, N.P. Trọng \\
+GĐ 2: Sóng Chuyển giao (2024)  & 1.704 &  6.197 & 96,0\% & 3,402 & 0,4114 & 24 (0,4732) & 19 & $\mathbf{-0{,}1368}$ & P.M. Chính, T.T. Mẫn, V.Đ. Huệ \\
+GĐ 3: Tiền sáp nhập (H1/2025)  & 1.541 &  5.206 & 94,8\% & 3,585 & 0,3710 & 33 (0,5051) & 17 & $-0{,}0933$ & P.M. Chính, T.T. Mẫn, Tô Lâm \\
+GĐ 4: Hậu sáp nhập (H2/25--26) & 5.093 & 18.379 & 96,7\% & 4,032 & \textbf{0,5101} & 48 (\textbf{0,5463}) & 25 & $-0{,}0444$ & L.M. Hưng, P.M. Chính, Tô Lâm \\
+\midrule
+Trước sáp nhập (08/21--06/25)  & 3.209 & 11.950 & 98,3\% & 3,331 & 0,4315 & 29 (0,4577) & 21 & $-0{,}1283$ & P.M. Chính, V.Đ. Huệ, Tô Lâm \\
+Sau sáp nhập (07/25--12/26)    & 5.024 & 16.873 & 97,7\% & 4,147 & 0,5097 & 43 (\textbf{0,5564}) & 20 & $-0{,}0451$ & P.M. Chính, L.M. Hưng, Tô Lâm \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/sna_temporal_evolution_vi.png}
+  \caption{Tiến hóa mạng theo thời gian (2021--2026): (A) nhịp điệu sự kiện quản trị hàng năm ghi nhận đỉnh kỷ luật 2024, làn sóng bổ nhiệm/điều động 2025 và bùng nổ phối hợp 2026; (B) bước nhảy $Q$ và $C$ qua 4 giai đoạn thể chế; và (C) quỹ đạo xếp hạng PageRank hàng năm của 6 lãnh đạo chủ chốt phản ánh chuyển giao thực tế.}
+  \label{fig:temporal_evolution}
+\end{figure}
+
+\textbf{Ba Chế độ Vận hành Quản trị và Động học Luân chuyển.} Phân tách chuỗi sự kiện có mốc ngày theo năm (Hình~\ref{fig:temporal_evolution}A) cho thấy ba pha cấu trúc khớp chặt với các cột mốc thể chế:
+\begin{enumerate}
+  \item \emph{Pha Chuyển giao Lãnh đạo \& Đỉnh cao Kỷ luật năm 2024 (GĐ~2):} So với 2023, số sự kiện miễn nhiệm (\texttt{MIEN\_NHIEM}) tăng gấp bốn lần ($11 \rightarrow 47$, $+327\%$), kỷ luật (\texttt{KY\_LUAT}) lập đỉnh $150$ ($+79\%$), kế nhiệm (\texttt{KE\_NHIEM}) tăng gần ba lần ($83 \rightarrow 221$) và chỉ đạo (\texttt{CHI\_DAO}) tăng $+76\%$ ($366 \rightarrow 644$). Về mặt tô-pô, tính mô-đun $Q$ hạ xuống mức đáy $0{,}4732$ trong khi tính phi-đồng đẳng bậc đạt cực đại âm ($r = -0{,}1368$), phản ánh cơ chế điều hành tập trung vượt ranh giới ngành để ổn định chuyển giao.
+  \item \emph{Pha Tái cấu trúc Nghị quyết 18-NQ/TW \& Sáp nhập 01/07/2025 (GĐ~3--4):} Khi trọng tâm toàn hệ thống chuyển từ xử lý kỷ luật (\texttt{KY\_LUAT} hạ xuống $29$) sang thực thi hợp nhất các siêu bộ (02/2025) và sáp nhập $63 \rightarrow 34$ tỉnh/thành (01/07/2025), bổ nhiệm (\texttt{BO\_NHIEM}) bùng nổ $3{,}5\times$ ($190 \rightarrow 669$), điều động (\texttt{DIEU\_DONG}) tăng $6{,}1\times$ ($45 \rightarrow 276$), kế nhiệm lập đỉnh $334$ và chỉ đạo chạm $940$.
+  \item \emph{Pha Đại hội XIV \& Củng cố Vận hành Hậu sáp nhập năm 2026 (GĐ~4):} Quy mô cán bộ hoạt động mở rộng lên $5.093$ người ($4.248$ nút riêng lát cắt sự kiện 2026), hệ số phân cụm tăng vọt ($0{,}3710 \rightarrow 0{,}5101$) và tính mô-đun leo lên $Q = 0{,}5463$ ($Q = 0{,}6354$ riêng sự kiện 2026; tăng $+0{,}0987$ trên lát cắt nhị phân 01/07/2025 từ $0{,}4577 \rightarrow 0{,}5564$). Đồng thời, dòng công việc ngang và từ cơ sở lên tăng đột biến---\texttt{PHOI\_HOP} gấp $5{,}3\times$ năm 2022 ($123 \rightarrow 651$) và \texttt{BAO\_CAO\_DE\_XUAT} gấp $4{,}1\times$ ($176 \rightarrow 729$)---thể hiện nhu cầu đồng bộ hóa mạnh mẽ trong bộ máy hợp nhất mới.
+\end{enumerate}
+
+\textbf{Độ bền, Tỷ lệ Luân chuyển và Quỹ đạo Cá nhân.} Giữa các năm liên tiếp (lát cắt sự kiện), chỉ số Jaccard nút ở mức trung bình ($0{,}207$--$0{,}262$) còn Jaccard cạnh rất động ($0{,}039$--$0{,}066$) vì các sự kiện báo chí luân phiên liên tục quanh bộ khung thể chế. Tuy nhiên, \textbf{tỷ lệ giữ chỗ trong Top-20 PageRank giảm mạnh} từ $16/20$ giai đoạn $2023 \rightarrow 2024$ (Spearman $\rho = 0{,}421$) xuống còn \textbf{$9/20$ giai đoạn $2024 \rightarrow 2025$} ($\rho = 0{,}341$) và \textbf{$7/20$ giai đoạn $2025 \rightarrow 2026$} ($8/20$ giữa GĐ~3 $\rightarrow$ GĐ~4), định lượng rõ cuộc chuyển giao thế hệ lãnh đạo. Quỹ đạo xếp hạng hàng năm (Hình~\ref{fig:temporal_evolution}C) bám sát thực tiễn chính trị: Trần Thanh Mẫn vươn từ \#20 (2022) và \#16 (2023) lên \#2 (2024, Chủ tịch Quốc hội); Lương Tam Quang tăng từ \#83 (2023) lên \#8 (2024, Bộ trưởng Bộ Công an); Lê Minh Hưng tiến từ \#15 (2024) lên \#3 (2025, Trưởng ban Tổ chức TW chủ trì Nghị quyết 18) và \#1 (2026, Thủ tướng Chính phủ); Tô Lâm ổn định ở nhóm \#2--\#3 từ 2024; trong khi Nguyễn Phú Trọng và Vương Đình Huệ rút khỏi nhóm đỉnh hoạt động sau giữa 2024.
+
+\subsection{Độ trung tâm, Cộng đồng Louvain và Hạt nhân 29-Core}
+Bảng~\ref{tab:top_leaders} và Hình~\ref{fig:rankings_deg} trình bày xếp hạng tích lũy giai đoạn 2021--2026 theo PageRank vô hướng có trọng số ($\alpha = 0{,}85$), Betweenness chính xác Brandes và bậc vào/ra có hướng. Phạm Minh Chính đứng đầu PageRank ($0{,}02964$, bậc $942$) và Betweenness ($0{,}25043$), tiếp theo là Lê Minh Hưng ($0{,}01611$, bậc $451$), Tô Lâm ($0{,}01558$, Betweenness $0{,}10923$, bậc $608$) và Trần Thanh Mẫn ($0{,}01139$, bậc $505$), với tính bất đối xứng bậc ra/bậc vào rất đậm nét ($733/144$, $431/100$ và $567/59$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Top 10 chính trị gia theo PageRank có trọng số tích lũy 2021--2026 ($\alpha = 0{,}85$), Betweenness chính xác Brandes và bậc vào/ra bất đối xứng.}
+\label{tab:top_leaders}
+\footnotesize
+\begin{tabular}{@{}clrrrrrcl@{}}
+\toprule
+\textbf{Hạng} & \textbf{Chính trị gia (\texttt{:Person})} & \textbf{PageRank} & \textbf{Betweenness} & \textbf{Bậc} & \textbf{Bậc ra} & \textbf{Bậc vào} & \textbf{$k$-Core} & \textbf{Cụm} \\
+\midrule
+1 & Phạm Minh Chính & \textbf{0,02964} & \textbf{0,25043} & \textbf{942} & \textbf{733} & \textbf{144} & 29 & C4 \\
+2 & Lê Minh Hưng & 0,01611 & 0,08817 & 451 & 431 & 100 & 29 & C1 \\
+3 & Tô Lâm & 0,01558 & 0,10923 & 608 & 567 & 59 & 29 & C1 \\
+4 & Trần Thanh Mẫn & 0,01139 & 0,08069 & 505 & 303 & 81 & 29 & C0 \\
+5 & Trần Hồng Hà & 0,00796 & 0,03509 & 253 & 105 & 24 & 29 & C4 \\
+6 & Trần Cẩm Tú & 0,00672 & 0,04987 & 333 & 100 & 10 & 29 & C0 \\
+7 & Vương Đình Huệ & 0,00634 & 0,04842 & 354 & 288 & 64 & 29 & C0 \\
+8 & Trần Lưu Quang & 0,00622 & 0,04108 & 283 & 86 & 40 & 29 & C4 \\
+9 & Nguyễn Phú Trọng & 0,00612 & 0,04904 & 438 & 227 & 9 & 29 & C3 \\
+10 & Nguyễn Văn Thắng & 0,00523 & 0,01503 & 179 & 33 & 48 & 29 & C4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/sna_top_rankings_vi.png}
+    \caption{Top 10 cá nhân theo PageRank ($\alpha=0{,}85$), Betweenness chính xác, Bậc ra và Bậc vào có hướng.}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/sna_degree_distribution_vi.png}
+    \caption{Phân phối bậc đuôi dài thang log--log (trái) và số lượng cạnh trên đủ 17 loại quan hệ (phải).}
+  \end{subfigure}
+  \caption{Xếp hạng độ trung tâm quan sát qua báo chí và phân phối bậc/quan hệ trên mạng lưới 6.401 nút \texttt{:Person}.}
+  \label{fig:rankings_deg}
+\end{figure}
+
+Phân cụm Louvain có trọng số ($\gamma_{\text{res}} = 1{,}0$) phát hiện \textbf{55 cộng đồng} ($Q = 0{,}4728$; tự động đặt tên từ tỷ trọng ngành trong Top-30 PageRank $\ge 35\%$), phân tách rõ các khối trung ương (C0 Quốc hội: $634$, C1 Chính phủ \& Bộ ngành: $618$, C2 Đảng TW \& QĐ--CA: $453$, C3 Đảng TW \& Công an: $429$, C4 Chính phủ \& Bộ ngành: $424$) với các cụm địa phương lớn như TP.HCM (C5: $388$), Hà Nội (C6: $288$), Ngoại giao/Bộ ngành (C7: $260$), Đồng Tháp--Tây Ninh (C8: $255$) và Cà Mau--Cần Thơ (C9: $236$) (Hình~\ref{fig:comm_kcore}). Phân rã $k$-Core đệ quy bóc tách được \textbf{hạt nhân sâu nhất $29$-Core gồm 47 lãnh đạo chủ chốt} với \textbf{$840 / 1.081$ liên kết nội lõi ($77{,}71\%$ mật độ)}, khoảng cách trung bình nội lõi $1{,}22$ bước và đường kính bằng $2$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/sna_communities_kcore_vi.png}
+  \caption{Top 10 cộng đồng Louvain ($Q = 0{,}4728$, trái) và phân bố vỏ lõi $k$-Core đạt cực đại tại hạt nhân $29$-Core gồm 47 lãnh đạo ($77{,}71\%$ mật độ nội lõi, phải).}
+  \label{fig:comm_kcore}
+\end{figure}
+
+\subsection{Diễn giải Ý nghĩa Xã hội học và Cơ chế Thể chế Định lượng}
+\label{sec:sociology}
+Để chuyển hóa các chỉ số tô-pô thành tri thức xã hội học chính trị thực chất, chúng tôi đo lường năm bộ công cụ xã hội học mạng chuẩn hóa trên toàn đồ thị 6.401 nút và đồ thị con 2.370 cán bộ có thuộc tính khối thể chế đầy đủ (14.518 cạnh có thuộc tính, bao phủ $100\%$ hạt nhân 29-Core và Top-100 PageRank; Bảng~\ref{tab:sociological_metrics} và Hình~\ref{fig:sociological_structure}):
+
+\begin{table}[!htbp]
+\centering
+\caption{Phân tầng Lõi--Ngoại vi 3 cấp kiểu Borgatti--Everett, quyền tự chủ lỗ hổng cấu trúc Burt (toàn mạng 6.401 nút) và chỉ số giao thoa thể chế Krackhardt E--I trên 5 khối (2.370 cán bộ có thuộc tính; 14.518 cạnh).}
+\label{tab:sociological_metrics}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr|lrrr@{}}
+\toprule
+\multicolumn{7}{c|}{\textbf{A. Phân tầng Lõi--Ngoại vi \& Lỗ hổng Cấu trúc ($N=6.401$)}} & \multicolumn{4}{c}{\textbf{B. Giao thoa 5 Khối Thể chế}} \\
+\cmidrule(r){1-7}\cmidrule(l){8-11}
+\textbf{Tầng cấu trúc} & \textbf{Nút (\%)} & \textbf{Bậc TB} & \textbf{Tỷ trọng PR} & \textbf{Mật độ nội} & \textbf{Eff.\ Size} & \textbf{Constr.\ (med)} & \textbf{Khối thể chế} & \textbf{Số nút} & \textbf{Ngoài/Nội} & \textbf{Krack.\ E--I} \\
+\midrule
+Lõi trong ($k = 29$) & 47 (0,73\%) & 192,0 & 21,62\% & \textbf{77,71\%} & 173,73 & \textbf{0,0155} & Đảng Trung ương & 256 & 3.596 / 839 & \textbf{$+0{,}6216$} \\
+Bán lõi ($10$--$28$) & 293 (4,58\%) & 41,1 & 20,19\% & 4,66\% & 33,36 & 0,0460 & Quốc phòng \& CA & 273 & 1.612 / 553 & $+0{,}4891$ \\
+Ngoại vi ($k \le 9$) & 6.061 (94,69\%) & 5,2 & 58,19\% & \textbf{0,058\%} & 3,23 & \textbf{0,3958} & Quốc hội \& CTN & 245 & 2.688 / 977 & $+0{,}4668$ \\
+\cmidrule(r){1-7}
+\multicolumn{7}{l|}{\emph{Mật độ liên tầng:} Lõi--Bán lõi $19{,}45\%$ ($2.679$ cạnh); Lõi--Ngoại vi $1{,}64\%$ ($4.665$ cạnh, $17{,}8\%$).} & Chính phủ \& Bộ & 348 & 3.702 / 1.447 & $+0{,}4379$ \\
+\multicolumn{7}{l|}{\emph{Độ đồng đẳng bậc Newman $r$:} Toàn mạng $-0{,}0792$; Thực chất $-0{,}0974$; \textbf{Dyadic thuần $-0{,}1982$}.} & Địa phương & 1.248 & 3.992 / 2.907 & \textbf{$+0{,}1573$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/sna_sociological_structure_vi.png}
+  \caption{Cấu trúc xã hội học chính trị định lượng: (A) ma trận giao thoa chuẩn hóa theo hàng giữa 5 khối thể chế kèm chỉ số Krackhardt E--I (nổi bật độ mở $+0{,}62$ của Đảng TW so với tính nội vùng $42{,}1\%$ ở Địa phương); (B) độ chênh mật độ Lõi--Ngoại vi $1.340\times$ kiểu Borgatti--Everett gắn với ràng buộc Burt; và (C) phân bổ 5 vai trò môi giới Gould--Fernandez trên 206.526 bộ ba mở cùng tỷ lệ luân chuyển cán bộ TW--Địa phương.}
+  \label{fig:sociological_structure}
+\end{figure}
+
+\textbf{1. Cố kết Tinh hoa Lõi--Ngoại vi và Nguyên tắc Lãnh đạo Tập thể.} Phân hoạch $G_u$ theo mô hình khối ba tầng của Borgatti--Everett \citep{borgatti2000models} chỉ ra \textbf{độ chênh mật độ nội khối lên tới $1.340\times$}: Lõi trong gồm $47$ lãnh đạo ($k=29$, chỉ chiếm $0{,}73\%$ số nút) tập trung $21{,}62\%$ tổng điểm PageRank với mật độ nội lõi $77{,}71\%$ ($840/1.081$ cặp, đường kính $2$), so với $4{,}66\%$ ở tầng Bán lõi ($293$ Bộ trưởng, Thứ trưởng, Bí thư tỉnh ủy trọng điểm; $20{,}19\%$ PageRank) và $0{,}058\%$ trên $6.061$ nút Ngoại vi. Đáng chú ý, Lõi trong duy trì mật độ kết nối $19{,}45\%$ tới Bán lõi ($2.679$ cạnh) và neo trực tiếp $17{,}84\%$ tổng số cạnh toàn mạng vào Ngoại vi ($4.665$ cạnh). Dưới góc nhìn xã hội học, cấu trúc này hiện thực hóa \emph{cơ chế đóng kín chuẩn mực kiểu Coleman} \citep{coleman1988social} ở tầng quyết sách tối cao (Bộ Chính trị, Ban Bí thư, Chính phủ, Ủy ban Thường vụ Quốc hội) để đồng thuận tập thể lan truyền chỉ trong $1$--$2$ bước, kết hợp các tia chỉ đạo hình sao hướng tâm truyền đạt thống nhất xuống cấp bộ và địa phương.
+
+\textbf{2. Thứ bậc Quan liêu Weber, Lỗ hổng Cấu trúc Burt và Môi giới Gould--Fernandez.} Trái với mạng xã hội bạn bè hay đồng tác giả vốn có độ đồng đẳng bậc dương ($r > 0$) \citep{newman2002assortative}, mạng chính trị -- hành chính Việt Nam mang tính \textbf{phi-đồng đẳng bậc rõ rệt}: $r = -0{,}0792$ toàn mạng, $-0{,}0974$ trên cạnh thực chất và \textbf{$r = -0{,}1982$ trên đồ thị cặp thuần túy (Chế độ~C)}. Hệ số âm này là dấu ấn định lượng trực tiếp của thứ bậc quan liêu Weber, nơi các nút lãnh đạo bậc cao chỉ đạo, bổ nhiệm và giám sát hệ thống cấp dưới bậc thấp. Đo lường \emph{lỗ hổng cấu trúc của Burt} \citep{burt1992structural} làm lộ ra \textbf{khoảng cách tự chủ cấu trúc $25{,}5\times$}: trung vị chỉ số ràng buộc (Constraint) tăng từ $0{,}0155$ ở Lõi trong (Effective Size trung bình $173{,}73$) lên $0{,}0460$ ở Bán lõi và $0{,}3958$ ở Ngoại vi. Đặc biệt, Trần Cẩm Tú tuy đứng hạng \#6 PageRank nhưng sở hữu \textbf{chỉ số ràng buộc Burt thấp thứ hai toàn mạng ($0{,}0063$, hiệu suất $97{,}8\%$)}, vượt nhiều lãnh đạo bậc cao hơn bởi vai trò kiểm tra kỷ luật và thường trực Ban Bí thư kết nối những cụm tỉnh thành, bộ ngành ít chồng lấn \citep{granovetter1973strength}. Trên toàn bộ \textbf{206.526 bộ ba có hướng mở} ($a \to b \to c$, $a \not\to c$), phân tích \emph{môi giới Gould--Fernandez} \citep{gould1989structures} (Hình~\ref{fig:sociological_structure}C) khẳng định chức năng liên kết vượt ranh giới chiếm áp đảo: vai trò \textbf{Liaison} (cầu nối giữa hai khối khác biệt) dẫn đầu với \textbf{$34{,}24\%$} ($70.715$ bộ ba), kế đến là \textbf{Representative} ($22{,}45\%$) và \textbf{Gatekeeper} ($21{,}80\%$), còn \textbf{Coordinator} nội khối chỉ chiếm $10{,}92\%$. Sự chuyên môn hóa vai trò khớp chặt với vị thế thể chế: các đầu mối điều hành đỉnh (Phạm Minh Chính: $20.878$ bộ ba Liaison; Tô Lâm: $7.374$; Lê Minh Hưng: $6.913$; Trần Thanh Mẫn: $5.738$) đóng vai trò \emph{Liaison} liên nhánh, trong khi lãnh đạo chuyên lĩnh vực (Vương Đình Huệ: $4.437$ Gatekeeper ở Quốc hội; Phan Văn Giang: $926$ Gatekeeper ở Quốc phòng -- An ninh) giữ vai trò \emph{Gatekeeper} tiếp nhận và lọc định hướng từ ngoài vào lĩnh vực phụ trách.
+
+\textbf{3. Đồng nhất Thể chế Hai tầng và Cơ chế Luân chuyển Cán bộ.} Chỉ số Krackhardt E--I \citep{krackhardt1988informal} phơi bày kiến trúc liên kết hai tầng đặc thù. \emph{Theo chiều ngang giữa 5 khối chức năng}, mạng có xu hướng mở liên ngành (tổng thể $\text{EI} = +0{,}0738$, $7.795$ cạnh liên khối so với $6.723$ cạnh nội khối), dẫn đầu là \textbf{Đảng Trung ương ($\text{EI} = +0{,}6216$)}---chứng minh định lượng vai trò hạt nhân tích hợp trung tâm kết nối Chính phủ ($+0{,}4379$), Quốc hội ($+0{,}4668$), Quốc phòng--Công an ($+0{,}4891$) và Địa phương. Ngược lại, \emph{theo chiều dọc giữa Trung ương và Địa phương}, tính cục bộ lãnh thổ rất đậm nét (\textbf{chỉ số nhị phân Trung ương--Địa phương $\text{EI} = -0{,}4436$}, với $42{,}1\%$ liên kết của khối Địa phương khép kín nội bộ; Hình~\ref{fig:sociological_structure}A). Hai cơ chế thể chế khắc phục nguy cơ phân mảnh địa phương được đo thấy trực tiếp: (i) \textbf{điều phối dọc bất đối xứng từ Trung ương} qua bổ nhiệm (\texttt{BO\_NHIEM}: $360$ TW$\rightarrow$ĐP so với $16$ ngược lại), điều động (\texttt{DIEU\_DONG}: $126$ so với $5$) và chỉ đạo (\texttt{CHI\_DAO}: $198$ so với $15$); và (ii) \textbf{cơ chế luân chuyển cán bộ}: nếu trên toàn bộ 1.029 hồ sơ Wikipedia chỉ có $33{,}53\%$ ($345$ người) từng giữ chức vụ ở cả hai cấp Trung ương và Địa phương, thì tỷ lệ này tăng vọt lên \textbf{$51{,}06\%$ ($24/47$) trong hạt nhân 29-Core} và \textbf{$56{,}00\%$ ($28/50$) trong Top-50 PageRank}, khẳng định luân chuyển cán bộ là kênh tích lũy vốn xã hội bắc cầu thiết yếu để bước vào tầng tinh hoa quốc gia.
+
+\textbf{4. Hợp lý hóa Tổ chức và Cô đặc Ranh giới Hậu Sáp nhập 2025.} Đặt dưới lý thuyết tổ chức tân thể chế \citep{dimaggio1983iron}, bước nhảy $+0{,}0987$ của tính mô-đun sau đợt sáp nhập tỉnh ($63 \rightarrow 34$) và siêu bộ từ 01/07/2025 ($Q: 0{,}4577 \rightarrow 0{,}5564$; 4 giai đoạn $0{,}4854 \rightarrow 0{,}5463$; riêng sự kiện 2026 đạt $0{,}6354$) song hành với độ phi-đồng đẳng dịu lại ($r: -0{,}1368 \rightarrow -0{,}0444$) phản ánh quá trình \emph{hợp lý hóa tổ chức hậu tái cấu trúc}: việc gộp các đơn vị chồng chéo thành địa bàn và siêu bộ lớn hơn trước hết thúc đẩy cường độ phối hợp nội khối giữa các bộ phận mới hợp nhất (đẩy $C$ từ $0{,}3710$ lên $0{,}5101$ và làm sắc nét đường biên mô-đun $Q$), đồng thời tập trung nhiệm vụ điều hòa liên khối vào các nút Liaison trung ương.
+
+\textbf{5. Đa tầng Quan hệ, Tầm với Kỷ luật tới Tầng Trung tâm và ``Sân khấu trước'' Truyền thông.} Trong 26.146 cặp nút duy nhất, $9{,}21\%$ ($2.407$ cặp) mang tính đa tầng ($\ge 2$ loại quan hệ). Quan hệ quyền uy dọc kích hoạt tương tác công khai mạnh gấp nhiều lần quan hệ đồng cấp: $20{,}91\%$ cặp \texttt{LANH\_DAO\_TRUC\_TIEP} và $19{,}28\%$ cặp \texttt{KE\_NHIEM} đồng thời xuất hiện sự kiện báo chí, so với chỉ $4{,}60\%$ ở cặp \texttt{CUNG\_CHUC\_VU} ($13{,}75\%$ chung cho nhóm cấu trúc). Khảo sát mạng lưới kỷ luật (\texttt{KY\_LUAT}: $288$ cạnh tác động lên $216$ cá nhân) cho thấy tính tập trung dọc rất cao---$63{,}5\%$ ($183/288$) khởi phát từ cơ quan Đảng Trung ương và $65{,}3\%$ xuyên ranh giới Trung ương--Địa phương ($144$ TW$\rightarrow$ĐP so với $1$ chiều ngược, $\text{EI}=+0{,}3063$). Quan trọng hơn, nhóm bị kỷ luật \emph{không phải} các cá nhân bên lề: họ có \textbf{bậc trung bình cao hơn $52{,}6\%$ ($12{,}25$ so với $8{,}03$)} và \textbf{bậc $k$-core cao hơn $38{,}5\%$ ($6{,}37$ so với $4{,}60$, gồm $3$ thành viên lõi 29-Core)} so với nhóm còn lại---cung cấp bằng chứng mạng lưới cho thấy chiến dịch chống tham nhũng đánh trực tiếp vào các nút có vị trí trung tâm cao. Cuối cùng, nhìn độ bất bình đẳng phủ sóng---Gini lượt nhắc báo chí \textbf{$0{,}8248$}, Gini bậc \textbf{$0{,}5854$} (Top $1\%$ giữ $21{,}47\%$ tổng bậc), tương quan mạnh giữa số bài báo và độ trung tâm (bậc $\rho = 0{,}7190$, PageRank $\rho = 0{,}6410$, Betweenness $\rho = 0{,}7124$) cùng tỷ trọng $61{,}5\%$ ($12.649/20.579$) cạnh sự kiện từ \texttt{baochinhphu.vn}---qua khung kịch nghệ của Goffman \citep{goffman1959presentation} xác lập ranh giới nhận thức luận rõ ràng: đồ thị trích từ báo chí phản ánh \textbf{hoạt động quản trị công khai ở ``sân khấu trước'' (front-stage)} chứ không đồng nhất với quyền lực chính trị hậu trường.
+
+% ==============================================================================
+\section{Hệ thống Hybrid GraphRAG Nhiều bước với Mô hình Ngôn ngữ Nhỏ Qwen2.5}
+\label{sec:graphrag}
+
+Động cơ GraphRAG (\texttt{rag/\allowbreak graph\_rag.py}) tách biệt hoàn toàn tầng truy xuất đồ thị tất định khỏi tầng tổng hợp ngôn ngữ:
+\begin{enumerate}
+  \item \textbf{Liên kết Thực thể Lưỡng thời gian Động và Bộ định tuyến 7 Chế độ:} \texttt{link\_entities} kết hợp tra cứu tên theo ranh giới từ, lập chỉ mục tự động người đứng đầu đương nhiệm (\texttt{--nay}) đồng bộ động với \texttt{config/\allowbreak org\_\allowbreak mergers\_2025.json} (loại bỏ hoàn toàn bảng đồng danh nhân sự gán cứng lỗi thời), rào chắn tên tỉnh/thành theo ngữ cảnh và truy hồi vector dự phòng. \texttt{classify\_intent} phân luồng câu hỏi vào \texttt{out\_of\_scope}, từ chối thực thể giả \texttt{missing\_entity}, hỏi đáp đương nhiệm/giai đoạn \texttt{temporal\_factoid}, lọc sự kiện theo ngày/loại \texttt{event\_filter}, định tuyến tiểu sử nghề nghiệp một cá nhân (ngăn câu hỏi nhiệm kỳ quá khứ bị kéo nhầm thành tìm đường tới người đương nhiệm), tìm đường cặp \texttt{multi\_hop\_pair}, chuỗi lân cận \texttt{multi\_hop\_chain} (kèm Text-to-Cypher chỉ đọc kiểm duyệt bằng regex \citep{francis2018cypher}) và tổng hợp toàn cục \texttt{global\_summary} (tích hợp tra cứu ngữ nghĩa sự kiện sang đồ thị khi không nêu tên thực thể).
+  \item \textbf{Đẳng cấu Hai Hạ tầng và Kho 17.847 Vector:} Neo4j 5.26 và bản NetworkX đồng bộ trong RAM \citep{hagberg2008exploring} nạp cùng cặp tệp CSV chuẩn hóa (\texttt{nodes\_person.csv}, \texttt{edges.csv}), bảo đảm tập đường đi ngắn nhất đẳng cấu, báo cáo đúng trạng thái kết nối thực (\texttt{neo4j\_online}) và tự chuyển mạch trong $2$\,s. Kho vector NumPy \texttt{float32} chuẩn hóa L2 (\texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-\allowbreak L12-v2}, 384 chiều, tìm kiếm cosine chính xác $<2$\,ms) lập chỉ mục 6.401 hồ sơ nút, 11.391 sự kiện và 55 tóm tắt cộng đồng Louvain.
+  \item \textbf{Tìm đường Vô hướng $\rightarrow$ Khôi phục Cạnh Có hướng + SLM Cục bộ:} Nhằm phát hiện cả cầu nối cùng cấp thẩm quyền ($A \leftarrow P \rightarrow B$) lẫn quan hệ phân cấp trên cặp trực tiếp, \texttt{multi\_hop\_pair} duyệt đường ngắn nhất trên $G_u$, khôi phục loại quan hệ có hướng, vai trò cấu trúc (\texttt{LANH\_DAO\_TRUC\_TIEP}, \texttt{CAP\_PHO}, \texttt{KE\_NHIEM}), mốc ngày và câu báo gốc, đồng thời gắn nhãn rõ khoảng nhiệm kỳ đang đương nhiệm so với đã kết thúc trước khi tổng hợp bằng \texttt{Qwen2.5-3B/7B-Instruct} 4-bit cục bộ (\texttt{Q4\_K\_M}, \texttt{temperature=0.0}, \texttt{repeat\_penalty=1.15}, kèm bộ lọc ký tự CJK/lỗi chính tả).
+\end{enumerate}
+
+% ==============================================================================
+\section{Đánh giá Thực nghiệm và Thử nghiệm Cắt bỏ Thành phần}
+\label{sec:eval}
+
+\subsection{Quy trình Đánh giá NLP, ViGov-EventBench-600 và Thử nghiệm Cắt bỏ}
+Hệ thống IE được đánh giá toàn diện qua ba bộ đối chuẩn bổ trợ nhau (Hình~\ref{fig:expanded_benchmarks}A):
+\begin{itemize}
+  \item \textbf{Bộ 1 --- Đối chuẩn NER \& Chức vụ 150 câu Đa đầu báo (\texttt{data/eval/\allowbreak ie\_pilot/}):} Gồm 150 câu lấy từ \textbf{145 bài báo thuộc 29 đầu báo} (\texttt{baochinhphu.vn}: 82, \texttt{vnexpress.net}: 14, \texttt{baotintuc.vn}: 11, \texttt{thanhnien.vn}: 7, 25 báo ngành/tỉnh: 36; 2024--2026), tách theo tài liệu bằng $\text{SHA-256}(\texttt{doc\_id}) \bmod 3$ thành \textbf{102 câu Dev} và \textbf{48 câu Holdout tài liệu độc lập}. Vì lược đồ chỉ nhắm đến nhân vật chính trị và cơ quan công quyền Việt Nam, mô hình phổ quát (GLiNER, \texttt{Qwen2.5-7B}) bị giảm precision khi gắn nhãn công dân/doanh nghiệp ngoài miền; chúng tôi báo cáo đồng thời cả điểm \texttt{ORG} chồng khớp ($\ge 0{,}6$) và \texttt{ORG} khớp biên chính xác tuyệt đối (Exact) tại Bảng~\ref{tab:nlp_ablation}.
+  \item \textbf{Bộ 2 --- \texttt{ViGov-EventBench-600} (\texttt{data/eval/\allowbreak event\_\allowbreak benchmark\_600.jsonl}):} Kết hợp \textbf{78 câu vàng gán nhãn thủ công} với \textbf{522 câu phân tầng rà soát bán tự động} từ \textbf{28 tên miền báo chí} (tốc độ CPU $605{,}9$ câu/s): \textbf{520 câu sự kiện dương tính} đủ 11 loại quan hệ (gồm \textbf{100 câu lỗ hổng cú pháp phức tạp}: ẩn chủ ngữ \texttt{LH1} [16], kỷ luật nhiều đối tượng \texttt{LH2} [6], đồng vị ngữ ``nguyên'' lồng nhau \texttt{LH4} [51], đồng tham chiếu liên câu \texttt{LH5} [27]) và \textbf{80 câu âm tính (\texttt{NONE})}---trong đó có \textbf{28 mẫu âm tính khó chứa từ khóa kích hoạt} (quy định pháp quy, câu phủ định/chưa phê duyệt hay tin ngoài miền chứa các từ ``bổ nhiệm'', ``kỷ luật'', ``báo cáo'') cùng 52 câu nhắc tên lãnh đạo không có hành động. Tập dữ liệu được tách theo bài báo qua $\text{SHA-256}(\texttt{url})$ thành \textbf{389 Dev} và \textbf{211 Test bài độc lập}. Bộ chấm loại bỏ hoàn toàn tautology ở chấm Chủ thể (bắt buộc khớp bề mặt hoặc đương nhiệm xác thực) và phạt đều dương tính giả (FP) trên cả 8 khe tham số. Riêng trên \textbf{78 câu thuần gán nhãn thủ công}, hệ thống đạt \textbf{$98{,}68\%$ F1 nhận diện sự kiện} ($P=100{,}0\%, R=97{,}40\%$), \textbf{$97{,}40\%$ Chủ thể ($75/77$)} và \textbf{$97{,}18\%$ Đối tượng ($69/71$)}.
+  \item \textbf{Bộ 3 --- Kiểm định 104 Cạnh Phân tầng \& Kiểm toán phụ LLM-as-a-Judge (\texttt{data/eval/\allowbreak self\_\allowbreak review\_\allowbreak claude.csv}):} Tối đa 10 cạnh mỗi loại quan hệ báo chí. Lượt chấm 1 có rà soát tác giả đạt \textbf{95,2\% Precision (99/104; Wilson 95\% CI: $[89{,}2\%, 97{,}9\%]$)}. Lượt kiểm toán phụ mù nhãn (\texttt{Qwen2.5-7B-Instruct} qua \texttt{extraction/\allowbreak slm\_\allowbreak rater2\_eval.py}, cung cấp câu bằng chứng gốc và hồ sơ chức vụ từ \texttt{nodes\_person.csv}, không mặc định mẫu JSON lỗi) trên $n=103$ cặp hợp lệ đạt \textbf{đồng thuận quan sát 84,47\%}, \textbf{Gwet's $\text{AC1} = 0{,}8116$} và \textbf{$\text{PABAK} = 0{,}6893$} (Cohen's $\kappa = 0{,}1372$ do độ lệch nhãn dương $>90\%$). Chúng tôi nhấn mạnh đây là chỉ số nhất quán kiểm toán hỗ trợ bởi AI, chưa thay thế đồng thuận liên người chấm (multi-human IAA).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Đối chiếu NER chuyên miền và thử nghiệm cắt bỏ thành phần/Holdout trên Bộ~1 (150 câu từ 29 đầu báo; P / R / F1), báo cáo cả \texttt{ORG} chồng khớp và khớp chính xác tuyệt đối.}
+\label{tab:nlp_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Hệ thống / Cấu hình Cắt bỏ} & \textbf{\texttt{PER} (P / R / F1)} & \textbf{\texttt{ORG} Overlap (P / R / F1)} & \textbf{\texttt{ORG} Exact (P / R / F1)} & \textbf{\texttt{GIU\_CHUC\_VU+tgt}} \\
+\midrule
+GLiNER multi-v2.1 \citep{zaratiana2024gliner} (zero-shot, $\text{thr}=0{,}3$) & 0,31 / 0,77 / 0,44 & 0,40 / 0,90 / 0,56 & --- & --- \\
+Qwen2.5-7B-Instruct (zero-shot) & 0,44 / 0,92 / 0,60 & 0,34 / 0,75 / 0,47 & --- & --- \\
+Qwen2.5-7B-Instruct (tinh chỉnh prompt miền) & 0,48 / 0,97 / 0,64 & 0,43 / 0,90 / 0,58 & --- & --- \\
+\midrule
+Hệ thống (\texttt{fast}) \textbf{bỏ Từ điển Wikipedia} & 1,00 / 0,92 / 0,96 & 1,00 / \textbf{0,46} / \textbf{0,63} & --- & 1,00 / 0,98 / 0,99 \\
+Hệ thống (\texttt{fast}) \textbf{bỏ \texttt{Title-Chain}} & 1,00 / 0,89 / 0,94 & 0,99 / 0,89 / 0,94 & --- & 0,97 / \textbf{0,54} / \textbf{0,70} \\
+Hệ thống (\texttt{fast}: Gazetteer + Luật + \texttt{Title-Chain}, 150 câu) & 1,00 / 0,92 / 0,96 & 0,99 / 0,91 / 0,95 & 0,93 / 0,86 / \textbf{0,90} & 0,98 / 0,98 / 0,98 \\
+\quad --- \emph{Tập Dev ($n = 102$ câu)} & 1,00 / 0,90 / 0,95 & 0,99 / 0,94 / 0,97 & 0,93 / 0,89 / 0,91 & 0,98 / 0,98 / 0,98 \\
+\quad --- \emph{Holdout Tài liệu độc lập ($n = 48$)} & \textbf{1,00 / 1,00 / 1,00} & \textbf{1,00 / 0,81 / 0,89} & \textbf{0,95 / 0,77 / 0,85} & \textbf{1,00 / 1,00 / 1,00} \\
+\textbf{Lai Đầy đủ (+ Selective VnCoreNLP)} & \textbf{1,00 / 0,93 / 0,96} & \textbf{0,99 / 0,88 / 0,93} & --- & \textbf{0,98 / 0,98 / 0,98} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Bảng~\ref{tab:nlp_ablation} xác nhận đóng góp rõ rệt của từng khối: bỏ từ điển Wikipedia làm Recall \texttt{ORG} sụt từ $91{,}3\%$ xuống $46{,}1\%$ (F1 $0{,}950 \rightarrow 0{,}631$); bỏ \texttt{Title-Chain} làm Recall quan hệ giữ chức vụ rơi từ $98{,}3\%$ xuống $54{,}2\%$ (F1 $0{,}983 \rightarrow 0{,}696$). Dưới tiêu chuẩn khớp biên nghiêm ngặt Exact, \texttt{ORG} đạt $0{,}90$ F1 toàn tập ($0{,}85$ trên 48 câu Holdout độc lập, kèm $1{,}00$ trên \texttt{PER} và \texttt{GIU\_CHUC\_VU+tgt}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả P/R/F1 theo từng loại sự kiện và trích xuất 8 khe tham số (phạt đều FP) trên \texttt{ViGov-EventBench-600} ($N = 600$: 520 dương tính + 80 âm tính gồm 28 mẫu khó có từ khóa; Phát hiện sự kiện $\text{P}=100{,}0\%, \text{R}=97{,}69\%, \text{F1}=98{,}83\%$, Độ đặc hiệu $80/80=100{,}0\%$; Chủ thể $471/502=93{,}82\%$, Đối tượng $460/496=92{,}74\%$).}
+\label{tab:event_full_prf}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr|lrrrr@{}}
+\toprule
+\textbf{Loại sự kiện} & \textbf{Chuẩn} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{Khe tham số} & \textbf{Chuẩn} & \textbf{Strict F1} & \textbf{Relax.\ P/R} & \textbf{Relax.\ F1} \\
+\midrule
+\texttt{CHI\_DAO}           & 117 & 0,974 & 0,974 & \textbf{0,974} & \texttt{action\_content} & 163 & 0,338 & 0,677 / 0,822 & \textbf{0,742} \\
+\texttt{BO\_NHIEM}$^\dagger$ &  98 & 0,690 & 1,000 & 0,817          & \texttt{appoint\_type}   & 156 & 0,907 & 0,910 / 0,904 & \textbf{0,907} \\
+\texttt{KY\_LUAT}           &  79 & 0,988 & 1,000 & \textbf{0,994} & \texttt{role}            & 147 & 0,914 & 0,979 / 0,946 & \textbf{0,962} \\
+\texttt{CHU\_TRI}           &  65 & 0,954 & 0,954 & \textbf{0,954} & \texttt{legal\_doc}      & 104 & 0,960 & 0,990 / 0,933 & \textbf{0,960} \\
+\texttt{DIEU\_DONG}$^\dagger$ &  57 & 0,671 & 0,965 & 0,791          & \texttt{tenure}          &  82 & 0,945 & 0,951 / 0,939 & \textbf{0,945} \\
+\texttt{PHOI\_HOP}          &  27 & 0,963 & 0,963 & \textbf{0,963} & \texttt{penalty\_form}   &  48 & 0,869 & 0,863 / 0,917 & \textbf{0,889} \\
+\texttt{LAM\_VIEC\_VOI}     &  19 & 0,944 & 0,895 & \textbf{0,919} & \texttt{urgency}         &  38 & 0,825 & 0,786 / 0,868 & \textbf{0,825} \\
+\texttt{KIEM\_TRA} / \texttt{MIEN\_NHIEM} & 36 & 0,973 & 1,000 & \textbf{0,986} & \texttt{deadline} & 22 & 0,800 & 1,000 / 0,818 & \textbf{0,900} \\
+\texttt{BAO\_CAO} / \texttt{THANH\_TRA}   & 22 & 0,778 & 0,955 & \textbf{0,857} & \multicolumn{5}{l}{\scriptsize $^\dagger$Quyết định kép (``điều động, bổ nhiệm'') xuất đồng thời cả hai quan hệ so với 1 nhãn đơn.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Bảng~\ref{tab:event_full_prf} và Hình~\ref{fig:expanded_benchmarks}A chứng tỏ độ ổn định tổng quát hóa cao: F1 giữ vững trên \textbf{Dev ($98{,}81\%$, $n=389$) và Test bài độc lập ($98{,}88\%$, $n=211$)}, \textbf{Human-Gold 78 ($98{,}68\%$)}, \textbf{\texttt{baochinhphu.vn} ($98{,}63\%$) và Báo ngoài Chính phủ ($99{,}56\%$, $n=153$)}, \textbf{2021--2025 ($98{,}55\%$) và 2026 ($99{,}27\%$)} cùng \textbf{100 câu phức hợp ($98{,}99\%$)}, đồng thời chặn sạch 80/80 câu âm tính (gồm cả 28 mẫu khó chứa từ khóa, đặc hiệu $100{,}0\%$). Khi cắt bỏ thành phần, bỏ từ điển làm F1 rơi xuống $\mathbf{21{,}92\%}$ ($12{,}31\%$ Recall), còn bỏ đồng tham chiếu chức danh làm F1 giảm xuống $\mathbf{82{,}88\%}$ ($70{,}77\%$ Recall).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/expanded_benchmarks_vi.png}
+  \caption{Tổng hợp thực nghiệm mở rộng: (A) khả năng tổng quát hóa và thử nghiệm cắt bỏ trên \texttt{ViGov-EventBench-600} ($N=600$); (B) đối chuẩn mù nhãn bốn kiến trúc trên \texttt{ViGov-GraphRAG-200} ($N=200$).}
+  \label{fig:expanded_benchmarks}
+\end{figure}
+
+\subsection{Đánh giá GraphRAG: ViGov-GraphRAG-200 Mù nhãn và Tổng hợp SLM Cục bộ}
+Nhằm kiểm định truy xuất, suy luận đa bước, cầu nối chính sách ngữ nghĩa và khả năng từ chối câu hỏi ngoài miền mà không rò rỉ nhãn, chúng tôi đánh giá bốn kiến trúc trên \textbf{\texttt{ViGov-GraphRAG-200}} (\texttt{data/eval/\allowbreak graphrag\_\allowbreak benchmark\_200.json}, \texttt{rag/\allowbreak evaluate\_\allowbreak graphrag\_200.py}): \textbf{200 truy vấn phân tầng} thuộc năm nhóm 40 câu---(1) \emph{Hồ sơ Thực thể \& Lưỡng thời gian}, (2) \emph{Đương nhiệm \& Kế nhiệm nghiêm ngặt} (bắt buộc định danh đúng duy nhất người đương nhiệm, không chấp nhận người tiền nhiệm), (3) \emph{Đường đi Nhiều bước} (15 câu 1-hop, 15 cầu nối 2-hop, 10 đầu mút đồng danh cơ quan), (4) \emph{Cộng đồng Toàn cục, Lọc Ngày \& Chủ đề Chính sách Ngữ nghĩa}, và (5) \emph{Đối kháng Guardrail} (20 câu ngoài miền + 20 cặp nhân vật giả). Bộ đo chấm mù hoàn toàn từ kết quả \texttt{engine.ask()} sau khi làm nóng bộ nhúng (warm-up), tách biệt \textbf{Strict Top-5 Recall (R@5)} với \textbf{Subgraph Recall (SubR)} (Bảng~\ref{tab:rag_200_ablation}, Hình~\ref{fig:expanded_benchmarks}B).
+
+\begin{table}[!htbp]
+\centering
+\caption{Đối chuẩn mù nhãn bốn kiến trúc truy xuất và mẫu tất định (\texttt{use\_slm=False}, độ trễ sau warm-up) trên \texttt{ViGov-GraphRAG-200} (160 câu trong miền + 40 câu đối kháng). \emph{R@5}: Strict Top-5 Recall; \emph{SubR}: Subgraph Recall; \emph{Evid.}: Phủ bằng chứng; \emph{Grd.}: Bám sát thực thể/ngày theo ngữ cảnh; \emph{Guard.}: Độ chính xác chặn đối kháng (40 câu).}
+\label{tab:rag_200_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Biến thể Kiến trúc} & \textbf{R@5} & \textbf{SubR} & \textbf{P@5} & \textbf{MRR} & \textbf{Evid.} & \textbf{Grd.} & \textbf{Guard.} & \textbf{N1} & \textbf{N2} & \textbf{N3} & \textbf{N4} & \textbf{Trễ (P95)} \\
+\midrule
+1. Vector-Only Top-5 (MiniLM)      & 22,19\% & 26,87\% &  5,88\% & 0,144 & 100,0\% & 100,0\% & \textbf{0,0\%}   &   5,0\% &  35,0\% &  6,3\% & 42,5\% & 92,2 (171,7)\,ms \\
+2. Hybrid \textbf{bỏ Router \& Guardrail} & 86,56\% & 89,06\% & 41,46\% & 0,745 &  99,4\% & 100,0\% & \textbf{0,0\%}   & 100,0\% &  87,5\% & 98,8\% & 60,0\% & 33,0 (51,7)\,ms \\
+3. Graph-Only (\textbf{bỏ Vector})     & 90,31\% & 92,81\% & 66,08\% & 0,796 & \textbf{85,0\%} & 100,0\% & \textbf{100,0\%} & 100,0\% &  95,0\% & 98,8\% & 67,5\% & 42,9 (240,8)\,ms \\
+4. \textbf{Full Hybrid GraphRAG}   & \textbf{92,19\%} & \textbf{93,44\%} & \textbf{66,96\%} & \textbf{0,813} & \textbf{98,1\%} & \textbf{100,0\%} & \textbf{100,0\%} & \textbf{100,0\%} & \textbf{95,0\%} & \textbf{98,8\%} & \textbf{75,0\%} & 48,5 (215,7)\,ms \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Bảng~\ref{tab:rag_200_ablation} cho thấy mức cải thiện đơn điệu rõ rệt trên mọi chỉ tiêu: (1) \emph{Đồ thị so với Vector:} Vector-Only chỉ đạt $22{,}19\%$ Strict R@5 ($6{,}3\%$ ở Multi-Hop, $0\%$ tiểu đồ thị liên kết, $0/40$ chặn đối kháng); (2) \emph{Định tuyến 7 chế độ, Đồng danh động \& Guardrail:} khôi phục các bộ định tuyến so với Biến thể~2 tăng R@5 thêm $+5{,}63$ điểm phần trăm ($86{,}56\% \rightarrow 92{,}19\%$), tăng P@5 thêm $+25{,}50$ điểm ($41{,}46\% \rightarrow 66{,}96\%$), tăng Nhóm~4 thêm $+15{,}0$ điểm ($60{,}0\% \rightarrow 75{,}0\%$) và đưa khả năng chặn đối kháng từ $0{,}0\%$ lên $\mathbf{100{,}0\%}$ ($40/40$); và (3) \emph{Hiệp lực Vector--Đồ thị:} so với Graph-Only (Biến thể~3), Full Hybrid cải thiện đồng loạt cả R@5 ($90{,}31\% \rightarrow 92{,}19\%$), SubR ($92{,}81\% \rightarrow 93{,}44\%$, riêng Nhóm~2 đạt $100{,}0\%$), MRR ($0{,}796 \rightarrow 0{,}813$), Nhóm~4 ($67{,}5\% \rightarrow 75{,}0\%$) và Độ phủ bằng chứng ($85{,}0\% \rightarrow 98{,}1\%$, $+13{,}1$ điểm) với độ trễ CPU trung bình chỉ $48{,}5$\,ms.
+
+\textbf{Tổng hợp Đầu cuối bằng SLM Cục bộ (10 câu Đa bước + 15 câu Lịch sử Nhiệm kỳ).} Trên bộ 10 câu đa bước/toàn cục chạy \texttt{qwen2.5:3b} cục bộ (\texttt{report/\allowbreak eval\_\allowbreak graphrag\_\allowbreak comparison.md}), Hybrid GraphRAG truy xuất đủ \textbf{10/10 chuỗi cấu trúc} (trung bình $10{,}5$ nút, $12{,}6$ cạnh, $6{,}5$ câu bằng chứng; truy xuất đồ thị $41$\,ms so với vector $134$\,ms; tổng thời gian sinh $2{,}0$\,s), đạt \textbf{100,0\% bám sát thực thể (20/20)} và \textbf{62,5\% bám sát mốc ngày (5/8)}---phản ánh hiện tượng mô hình 3B 4-bit đôi khi diễn giải lệch ngày cụ thể khi tóm tắt nhiều sự kiện, trong khi mẫu tất định không sai lệch ngày. Trên bộ 15 câu kiểm tra lịch sử nhiệm kỳ và quan hệ (\texttt{rag/\allowbreak eval\_\allowbreak slm\_accuracy.py}), nhờ định tuyến tiểu sử cá nhân và định dạng rõ khoảng nhiệm kỳ đang đương nhiệm/đã kết thúc, kết quả đạt: \textbf{15/15 (100,0\%)} với mẫu tất định ($0{,}05$\,s trung vị), \textbf{14/15 (93,3\%)} với \textbf{\texttt{Qwen2.5-3B}} ($1{,}1$\,s trung vị, $2{,}16$\,GB VRAM, khớp chính xác toàn bộ mốc năm từ Q1--Q11 và Q13--Q15), và \textbf{14/15 (93,3\%)} với \textbf{\texttt{Qwen2.5-7B}} ($5{,}3$\,s trung vị, $2{,}30$\,GB VRAM). Câu Q12 duy nhất chưa khớp từ khóa cứng ở cả hai mô hình xuất phát từ việc mỗi mô hình nêu một chức vụ tiền nhiệm hợp lệ khác của Nguyễn Văn Được (Phó Bí thư Thành ủy TP.HCM ở 3B; Phó Chủ tịch UBND tỉnh Long An ở 7B) thay vì Bí thư Tỉnh ủy Long An.
+
+% ==============================================================================
+\section{Nền tảng Web Tương tác và Giao thức Tái lập Thực nghiệm}
+\label{sec:app}
+
+\textbf{Nền tảng Graph Nexus 1.0 (WebGL + Rust WASM).} Toàn bộ hệ thống được đóng gói thành ứng dụng FastAPI 4 phân hệ hoạt động ngoại tuyến (\texttt{app/server.py}, Hình~\ref{fig:webapp}) với chỉ báo trạng thái hai hạ tầng trung thực (\texttt{Neo4j 5.26} và \texttt{NetworkX RAM}): (1) \emph{Toàn cảnh Mạng lưới (SNA)} hiển thị KPI trực tiếp, bảng Thế giới nhỏ 3 cột (Đồ thị thực / ER MC / Maslov--Sneppen DP), phân bố 17 quan hệ và vỏ lõi $k$-Core; (2) \emph{Chân dung 360$^\circ$} tích hợp biểu đồ Radar thang log, dòng thời gian lưỡng thời gian và hộp thoại tra cứu câu báo gốc trên từng cạnh lân cận 1--2 bước; (3) \emph{Trợ lý Hỏi đáp GraphRAG} hỗ trợ so sánh Vector RAG, đồ thị suy luận tô màu theo hop, dẫn chứng thu gọn và xem truy vấn Cypher chỉ đọc; và (4) \emph{Mô phỏng Thuật toán Trực tiếp} chạy BFS đa đích, PageRank, Louvain, $k$-Core, Betweenness cùng Closeness/Eigenvector biên dịch Rust WASM ngay trên trình duyệt.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_overview.png}
+    \caption{Tab 1: Bảng điều khiển Toàn cảnh Mạng lưới (SNA)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_profile.png}
+    \caption{Tab 2: Khám phá Chân dung 360$^\circ$ Chính trị gia}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_chat.png}
+    \caption{Tab 3: Trợ lý Hỏi đáp Multi-hop GraphRAG}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/app_simulator.png}
+    \caption{Tab 4: Mô phỏng Thuật toán trực tiếp (WebGL + WASM)}
+  \end{subfigure}
+  \caption{Nền tảng phân tích mạng và hỏi đáp GraphRAG 4 phân hệ xây dựng bằng FastAPI và Graph Nexus 1.0 (WebGL + Rust WASM).}
+  \label{fig:webapp}
+\end{figure}
+
+\textbf{Giao thức Tái lập Thực nghiệm.} Toàn bộ mã nguồn, lược đồ CSV (\texttt{nodes\_person.csv}: 16 trường; \texttt{edges.csv}: 30 trường; tài liệu hóa trong \texttt{docs/schema.md}), cấu hình sáp nhập (\texttt{config/*\_2025.json}), danh sách gói cố định (\texttt{requirements.txt}), các bộ đối chuẩn (\texttt{data/eval/}), mã sinh biểu đồ (\texttt{stats/generate\_paper\_figures\_en.py}, \texttt{stats/generate\_slide\_figures\_vi.py}), phân tích dọc và xã hội học (\texttt{stats/sociological\_temporal\_analysis.py}) cùng 12 bộ kiểm thử \texttt{pytest} (\texttt{tests/}, \textbf{90/90 bài kiểm thử đơn vị và tích hợp đạt}) đều được quản lý phiên bản đầy đủ. Các siêu tham số được ấn định nhất quán: ngưỡng \texttt{RapidFuzz} $= 0{,}88$, giao nhiệm kỳ nhiều ghế $\ge 30$ ngày, PageRank $\alpha = 0{,}85$, Louvain $\gamma_{\text{res}} = 1{,}0$ (\texttt{seed=42}), hạt giống Monte Carlo $1000$--$1029$ (ER), $2000$--$2029$ (Maslov--Sneppen), $3000$--$3009$ (DP theo chế độ), bổ sung vector cosine $\ge 0{,}52$ và Ollama \texttt{qwen2.5:3b}/\texttt{7b} (\texttt{Q4\_K\_M}, \texttt{temperature=0.0}, \texttt{repeat\_penalty=1.15}; yêu cầu phần cứng GPU 4--6\,GB VRAM, Neo4j 5.26 Community).
+
+% ==============================================================================
+\section{Hạn chế, Đạo đức Nghiên cứu và Hướng phát triển}
+\label{sec:limitations}
+
+\textbf{Hạn chế và Hướng mở rộng.} Ba hạn chế chính cần được nêu minh bạch: (1) \emph{Thiên lệch độ phủ báo chí:} vì \texttt{baochinhphu.vn} chiếm $70{,}7\%$ số bài ($61{,}5\%$ cạnh sự kiện; Gini lượt nhắc $0{,}8248$), luồng công việc Chính phủ trung ương dày đặc hơn cấp sở/huyện, đồng thời 787 ứng viên cô lập bị cắt khi rút GCC cần nguồn báo chí địa phương rộng hơn để tái kết nối; (2) \emph{Đánh giá Recall và IAA đa người chấm:} dù \texttt{ViGov-EventBench-600} (78 câu vàng thủ công + 522 câu phân tầng qua 28 đầu báo, gồm 28 mẫu âm tính khó có từ khóa), bộ 150 câu NER và kiểm toán phụ 104 cạnh đã kiểm chứng chặt độ chính xác, đặc hiệu âm tính và độ ổn định ngoài tập huấn luyện, việc huy động nhiều người gán nhãn độc lập trên văn bản gốc toàn bài vẫn cần thiết để đo Recall cấp tài liệu và đồng thuận người--người; và (3) \emph{Độ chính xác sao chép ngày của SLM cỡ nhỏ và chỉ mục lưỡng thời gian gốc:} dù \texttt{Qwen2.5-3B} đạt $14/15$ độ chính xác nhiệm kỳ và $100\%$ bám sát thực thể, tỷ lệ bám sát mốc ngày $62{,}5\%$ trong tóm tắt tự do nhiều sự kiện đòi hỏi giải mã có ràng buộc (constrained decoding) hoặc chỉ mục khoảng thời gian gốc trên Neo4j kết hợp tinh chỉnh PhoBERT \citep{nguyen2020phobert}.
+
+\textbf{Đạo đức Nghiên cứu và Bản quyền Dữ liệu.} Toàn bộ văn bản và tiểu sử trong nghiên cứu chỉ khai thác từ các cổng thông tin báo chí chính thống công khai và Wikipedia/Wikidata; không thu thập hay suy diễn dữ liệu cá nhân riêng tư. Do đồ thị lưu giữ các sự kiện nhạy cảm của quản trị công (như \texttt{KY\_LUAT} và \texttt{MIEN\_NHIEM}), mọi cạnh trích xuất đều lưu nguyên văn câu nguồn và đường dẫn URL để kiểm chứng, đồng thời các chỉ số SNA chỉ được diễn giải như mức độ kết nối tác nghiệp quan sát trên truyền thông, tuyệt đối không phải đánh giá cá nhân hay quyền lực chính trị tiềm ẩn.
+
+% ==============================================================================
+\section{Kết luận}
+\label{sec:conclusion}
+
+Nghiên cứu đã xây dựng và kiểm chứng toàn diện khung phương pháp thu thập, trích xuất, phân tích mạng lưới và hỏi đáp tri thức cho mạng chính trị -- hành chính Việt Nam từ 25.247 bài báo (654.423 câu) và 3.134 hồ sơ Wikipedia. Bằng cơ chế hợp nhất lưỡng thời gian, bộ trích xuất lai tiếng Việt ($98{,}83\%$ F1, đặc hiệu $100\%$ trên 28 mẫu âm tính khó có từ khóa, $98{,}68\%$ trên tập thuần Human-Gold 78 và $98{,}88\%$ F1 tập Test bài độc lập trên \texttt{ViGov-EventBench-600}; độ chính xác cạnh $95{,}2\%$, kiểm toán phụ $\text{AC1}=0{,}8116$) và phép chiếu đơn dạng (6.401 nút GCC, 29.685 cạnh, $0\%$ nghịch lý hai chiều trên cả 10 quan hệ có hướng ngoài \texttt{KE\_NHIEM}), chúng tôi đã khẳng định tính chất thế giới nhỏ qua ba tầng kiểm soát ($n_{\text{MC}}=30$: $\sigma_{\text{ER}} = 447{,}61$, Maslov--Sneppen $\sigma_{\text{DP}} = 6{,}57 \pm 0{,}17$, và đồ thị cặp thuần túy $\sigma_{\text{DP}} = 1{,}57 \pm 0{,}03 > 1$ không chứa bất kỳ phép chiếu clique nào). Phân tích tiến hóa dọc 4 giai đoạn và theo năm (2021--2026) tái hiện đầy đủ nhịp điệu chuyển đổi quản trị từ sóng chuyển giao/kỷ luật 2024 (\texttt{MIEN\_NHIEM} $+327\%$, \texttt{KY\_LUAT} đỉnh $150$), làn sóng tái cấu trúc Nghị quyết 18 năm 2025 (\texttt{BO\_NHIEM} $3{,}5\times$, \texttt{DIEU\_DONG} $6{,}1\times$) tới bước nhảy mô-đun hậu sáp nhập ($Q: 0{,}4577 \rightarrow 0{,}5564$; 4 giai đoạn $0{,}4854 \rightarrow 0{,}5463$) và mức luân chuyển Top-20 ($16/20 \rightarrow 7/20$). Gắn kết với lý thuyết xã hội học cấu trúc, nghiên cứu định lượng độ chênh mật độ Lõi--Ngoại vi $1.340\times$ kiểu Borgatti--Everett quanh hạt nhân 47 lãnh đạo $29$-Core ($77{,}71\%$ mật độ), tính phi-đồng đẳng bậc Weber ($r = -0{,}1982$ dyadic thuần), môi giới Liaison áp đảo theo Gould--Fernandez ($34{,}2\%$ trên 206.526 bộ ba mở), độ mở tích hợp liên khối của Đảng Trung ương ($\text{EI} = +0{,}62$) cân bằng tính địa phương hóa Trung ương--Địa phương ($\text{EI} = -0{,}44$) nhờ luân chuyển cán bộ ($51{,}1\%$ lõi 29-Core), tầm với kỷ luật tới tầng trung tâm và ranh giới ``sân khấu trước'' truyền thông. Kết hợp cùng hệ thống Hybrid GraphRAG đánh giá mù nhãn ($92{,}19\%$ Strict R@5, $93{,}44\%$ Subgraph Recall, $66{,}96\%$ P@5, $98{,}1\%$ phủ bằng chứng và $100{,}0\%$ chặn đối kháng trên \texttt{ViGov-GraphRAG-200}; $14/15$ trên \texttt{Qwen2.5-3B/7B} cục bộ và $15/15$ mẫu tất định) trên nền tảng Graph Nexus WebGL/WASM, công trình đặt nền tảng mở và có thể tái lập cho khoa học xã hội tính toán và GraphRAG tiếng Việt.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,475 @@
+{
+  "dataset_summary": {
+    "total_sentences": 600,
+    "positive_sentences": 520,
+    "negative_controls": 80,
+    "trigger_bearing_negatives": 28,
+    "human_gold_78_count": 78,
+    "unique_domains": 28,
+    "domain_groups": {
+      "baochinhphu": 447,
+      "non_gov_press": 153
+    },
+    "temporal_splits": {
+      "2026": 246,
+      "2021_2025": 354
+    },
+    "doc_splits": {
+      "dev": 389,
+      "test": 211
+    },
+    "complexity_tiers": {
+      "Standard_Curated": 77,
+      "Negative_Control": 80,
+      "LH1_Ellipsis": 16,
+      "LH5_CrossSentence": 27,
+      "LH4_NestedApposition": 51,
+      "LH2_Coordination": 6,
+      "Standard": 343
+    }
+  },
+  "full_pipeline": {
+    "n_sentences": 600,
+    "elapsed_sec": 0.99,
+    "throughput_sent_per_sec": 605.9,
+    "event_detection": {
+      "tp": 508,
+      "pred": 508,
+      "gold": 520,
+      "P": 1.0,
+      "R": 0.9769,
+      "F1": 0.9883,
+      "tn": 80,
+      "fp": 0,
+      "fn": 12,
+      "specificity": 1.0,
+      "overall_acc": 0.98
+    },
+    "agent_recall_acc": 0.9382,
+    "agent_matched": "471/502",
+    "target_recall_acc": 0.9274,
+    "target_matched": "460/496",
+    "per_predicate": {
+      "BAO_CAO_DE_XUAT": {
+        "tp": 13,
+        "pred": 19,
+        "gold": 14,
+        "P": 0.6842,
+        "R": 0.9286,
+        "F1": 0.7879
+      },
+      "BO_NHIEM": {
+        "tp": 98,
+        "pred": 142,
+        "gold": 98,
+        "P": 0.6901,
+        "R": 1.0,
+        "F1": 0.8167
+      },
+      "CHI_DAO": {
+        "tp": 114,
+        "pred": 117,
+        "gold": 117,
+        "P": 0.9744,
+        "R": 0.9744,
+        "F1": 0.9744
+      },
+      "CHU_TRI": {
+        "tp": 62,
+        "pred": 65,
+        "gold": 65,
+        "P": 0.9538,
+        "R": 0.9538,
+        "F1": 0.9538
+      },
+      "DIEU_DONG": {
+        "tp": 55,
+        "pred": 82,
+        "gold": 57,
+        "P": 0.6707,
+        "R": 0.9649,
+        "F1": 0.7914
+      },
+      "KIEM_TRA": {
+        "tp": 18,
+        "pred": 18,
+        "gold": 18,
+        "P": 1.0,
+        "R": 1.0,
+        "F1": 1.0
+      },
+      "KY_LUAT": {
+        "tp": 79,
+        "pred": 80,
+        "gold": 79,
+        "P": 0.9875,
+        "R": 1.0,
+        "F1": 0.9937
+      },
+      "LAM_VIEC_VOI": {
+        "tp": 17,
+        "pred": 18,
+        "gold": 19,
+        "P": 0.9444,
+        "R": 0.8947,
+        "F1": 0.9189
+      },
+      "MIEN_NHIEM": {
+        "tp": 18,
+        "pred": 19,
+        "gold": 18,
+        "P": 0.9474,
+        "R": 1.0,
+        "F1": 0.973
+      },
+      "PHOI_HOP": {
+        "tp": 26,
+        "pred": 27,
+        "gold": 27,
+        "P": 0.963,
+        "R": 0.963,
+        "F1": 0.963
+      },
+      "THANH_TRA": {
+        "tp": 8,
+        "pred": 8,
+        "gold": 8,
+        "P": 1.0,
+        "R": 1.0,
+        "F1": 1.0
+      }
+    },
+    "per_slot": {
+      "urgency": {
+        "gold": 38,
+        "pred": 42,
+        "strict": {
+          "tp": 33,
+          "pred": 42,
+          "gold": 38,
+          "P": 0.7857,
+          "R": 0.8684,
+          "F1": 0.825
+        },
+        "relaxed": {
+          "tp": 33,
+          "pred": 42,
+          "gold": 38,
+          "P": 0.7857,
+          "R": 0.8684,
+          "F1": 0.825
+        }
+      },
+      "action_content": {
+        "gold": 163,
+        "pred": 198,
+        "strict": {
+          "tp": 61,
+          "pred": 198,
+          "gold": 163,
+          "P": 0.3081,
+          "R": 0.3742,
+          "F1": 0.338
+        },
+        "relaxed": {
+          "tp": 134,
+          "pred": 198,
+          "gold": 163,
+          "P": 0.6768,
+          "R": 0.8221,
+          "F1": 0.7424
+        }
+      },
+      "deadline": {
+        "gold": 22,
+        "pred": 18,
+        "strict": {
+          "tp": 16,
+          "pred": 18,
+          "gold": 22,
+          "P": 0.8889,
+          "R": 0.7273,
+          "F1": 0.8
+        },
+        "relaxed": {
+          "tp": 18,
+          "pred": 18,
+          "gold": 22,
+          "P": 1.0,
+          "R": 0.8182,
+          "F1": 0.9
+        }
+      },
+      "appoint_type": {
+        "gold": 156,
+        "pred": 155,
+        "strict": {
+          "tp": 141,
+          "pred": 155,
+          "gold": 156,
+          "P": 0.9097,
+          "R": 0.9038,
+          "F1": 0.9068
+        },
+        "relaxed": {
+          "tp": 141,
+          "pred": 155,
+          "gold": 156,
+          "P": 0.9097,
+          "R": 0.9038,
+          "F1": 0.9068
+        }
+      },
+      "role": {
+        "gold": 147,
+        "pred": 142,
+        "strict": {
+          "tp": 132,
+          "pred": 142,
+          "gold": 147,
+          "P": 0.9296,
+          "R": 0.898,
+          "F1": 0.9135
+        },
+        "relaxed": {
+          "tp": 139,
+          "pred": 142,
+          "gold": 147,
+          "P": 0.9789,
+          "R": 0.9456,
+          "F1": 0.9619
+        }
+      },
+      "tenure": {
+        "gold": 82,
+        "pred": 81,
+        "strict": {
+          "tp": 77,
+          "pred": 81,
+          "gold": 82,
+          "P": 0.9506,
+          "R": 0.939,
+          "F1": 0.9448
+        },
+        "relaxed": {
+          "tp": 77,
+          "pred": 81,
+          "gold": 82,
+          "P": 0.9506,
+          "R": 0.939,
+          "F1": 0.9448
+        }
+      },
+      "legal_doc": {
+        "gold": 104,
+        "pred": 98,
+        "strict": {
+          "tp": 97,
+          "pred": 98,
+          "gold": 104,
+          "P": 0.9898,
+          "R": 0.9327,
+          "F1": 0.9604
+        },
+        "relaxed": {
+          "tp": 97,
+          "pred": 98,
+          "gold": 104,
+          "P": 0.9898,
+          "R": 0.9327,
+          "F1": 0.9604
+        }
+      },
+      "penalty_form": {
+        "gold": 48,
+        "pred": 51,
+        "strict": {
+          "tp": 43,
+          "pred": 51,
+          "gold": 48,
+          "P": 0.8431,
+          "R": 0.8958,
+          "F1": 0.8687
+        },
+        "relaxed": {
+          "tp": 44,
+          "pred": 51,
+          "gold": 48,
+          "P": 0.8627,
+          "R": 0.9167,
+          "F1": 0.8889
+        }
+      }
+    },
+    "splits": {
+      "comp:Loophole": {
+        "tp": 98,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "n": 100,
+        "P": 1.0,
+        "R": 0.98,
+        "F1": 0.9899,
+        "Acc": 0.98
+      },
+      "comp:Negative_Control": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 80,
+        "n": 80,
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "Acc": 1.0
+      },
+      "comp:Standard": {
+        "tp": 335,
+        "fp": 0,
+        "fn": 8,
+        "tn": 0,
+        "n": 343,
+        "P": 1.0,
+        "R": 0.9767,
+        "F1": 0.9882,
+        "Acc": 0.9767
+      },
+      "comp:Standard_Curated": {
+        "tp": 75,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "n": 77,
+        "P": 1.0,
+        "R": 0.974,
+        "F1": 0.9868,
+        "Acc": 0.974
+      },
+      "doc:dev": {
+        "tp": 332,
+        "fp": 0,
+        "fn": 8,
+        "tn": 49,
+        "n": 389,
+        "P": 1.0,
+        "R": 0.9765,
+        "F1": 0.9881,
+        "Acc": 0.9794
+      },
+      "doc:test": {
+        "tp": 176,
+        "fp": 0,
+        "fn": 4,
+        "tn": 31,
+        "n": 211,
+        "P": 1.0,
+        "R": 0.9778,
+        "F1": 0.9888,
+        "Acc": 0.981
+      },
+      "dom:baochinhphu": {
+        "tp": 396,
+        "fp": 0,
+        "fn": 11,
+        "tn": 40,
+        "n": 447,
+        "P": 1.0,
+        "R": 0.973,
+        "F1": 0.9863,
+        "Acc": 0.9754
+      },
+      "dom:non_gov_press": {
+        "tp": 112,
+        "fp": 0,
+        "fn": 1,
+        "tn": 40,
+        "n": 153,
+        "P": 1.0,
+        "R": 0.9912,
+        "F1": 0.9956,
+        "Acc": 0.9935
+      },
+      "time:2021_2025": {
+        "tp": 305,
+        "fp": 0,
+        "fn": 9,
+        "tn": 40,
+        "n": 354,
+        "P": 1.0,
+        "R": 0.9713,
+        "F1": 0.9855,
+        "Acc": 0.9746
+      },
+      "time:2026": {
+        "tp": 203,
+        "fp": 0,
+        "fn": 3,
+        "tn": 40,
+        "n": 246,
+        "P": 1.0,
+        "R": 0.9854,
+        "F1": 0.9927,
+        "Acc": 0.9878
+      }
+    }
+  },
+  "human_gold_78_only": {
+    "n_sentences": 78,
+    "event_detection": {
+      "tp": 75,
+      "pred": 75,
+      "gold": 77,
+      "P": 1.0,
+      "R": 0.974,
+      "F1": 0.9868,
+      "tn": 1,
+      "fp": 0,
+      "fn": 2,
+      "specificity": 1.0,
+      "overall_acc": 0.9744
+    },
+    "agent_matched": "75/77",
+    "agent_recall_acc": 0.974,
+    "target_matched": "69/71",
+    "target_recall_acc": 0.9718
+  },
+  "ablations": {
+    "wo_gazetteer": {
+      "tp": 64,
+      "pred": 64,
+      "gold": 520,
+      "P": 1.0,
+      "R": 0.1231,
+      "F1": 0.2192,
+      "tn": 80,
+      "fp": 0,
+      "fn": 456,
+      "specificity": 1.0,
+      "overall_acc": 0.24
+    },
+    "wo_appositive_title_coref": {
+      "tp": 368,
+      "pred": 368,
+      "gold": 520,
+      "P": 1.0,
+      "R": 0.7077,
+      "F1": 0.8288,
+      "tn": 80,
+      "fp": 0,
+      "fn": 152,
+      "specificity": 1.0,
+      "overall_acc": 0.7467
+    },
+    "wo_chunking_arg_extractor": {
+      "action_content": 0.0,
+      "deadline": 0.0,
+      "appoint_type": 0.0,
+      "role": 0.6486,
+      "tenure": 0.0,
+      "legal_doc": 0.0,
+      "penalty_form": 0.0,
+      "urgency": 0.0
+    }
+  }
+}

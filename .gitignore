@@ -7,6 +7,7 @@ data/raw/
 data/interim/
 *.jsonl
 !data/samples/*.jsonl
+!data/eval/*.jsonl
 logs/
 node_modules/
 viz/node_modules/

@@ -132,9 +132,7 @@ Lê Văn Sử,MERGED,per:news:le_van_su,per:news:le_van_su__ca_mau,news_bare_to_
 Lê Văn Thành,MERGED,per:news:le_van_thanh,per:le_van_thanh_chinh_khach,news_bare_to_wiki_context_match
 Lê Văn Thành,KEPT_SEPARATE,per:le_van_thanh_ha_tay,per:le_van_thanh_chinh_khach,distinct_wikipedia_homonyms
 Lê Văn Trung,MERGED,per:news:le_van_trung,per:news:le_van_trung__da_nang,news_bare_to_news_with_prov
-Lê Văn Tuấn,MERGED,per:news:le_van_tuan,per:news:le_van_tuan__ninh_binh,news_bare_to_news_with_prov
 Lê Văn Ánh,MERGED,per:news:le_van_anh,per:news:le_van_anh__quang_ninh,news_bare_to_news_with_prov
-Lê Xuân Lợi,MERGED,per:news:le_xuan_loi,per:news:le_xuan_loi__bac_ninh,news_bare_to_news_with_prov
 Lê Đức Giang,MERGED,per:news:le_duc_giang,per:news:le_duc_giang__thanh_hoa,news_bare_to_news_with_prov
 Lê Đức Tiến,MERGED,per:news:le_duc_tien,per:news:le_duc_tien__quang_tri,news_bare_to_news_with_prov
 Lò Minh Hùng,MERGED,per:news:lo_minh_hung,per:news:lo_minh_hung__son_la,news_bare_to_news_with_prov
@@ -250,7 +248,7 @@ Nguyễn Phước Thiện,MERGED,per:news:nguyen_phuoc_thien,per:news:nguyen_phu
 Nguyễn Phạm Duy Trang,MERGED,per:news:nguyen_pham_duy_trang,per:news:nguyen_pham_duy_trang__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
 Nguyễn Quang Phúc,MERGED,per:news:nguyen_quang_phuc,per:news:nguyen_quang_phuc__hai_phong,news_bare_to_news_with_prov
 Nguyễn Quốc Tuấn,MERGED,per:news:nguyen_quoc_tuan,per:news:nguyen_quoc_tuan__ha_tinh,news_bare_to_news_with_prov
-Nguyễn Quốc Đoàn,MERGED,per:news:nguyen_quoc_doan__tuyen_quang,per:nguyen_quoc_doan,news_prov_to_wiki_org_match
+Nguyễn Quốc Đoàn,MERGED,per:news:nguyen_quoc_doan__tuyen_quang,per:nguyen_quoc_doan,news_prov_to_unique_wiki_central_or_prov
 Nguyễn Quỳnh Nga,MERGED,per:news:nguyen_quynh_nga,per:news:nguyen_quynh_nga__khanh_hoa,news_bare_to_news_with_prov
 Nguyễn Quỳnh Thiện,MERGED,per:news:nguyen_quynh_thien,per:news:nguyen_quynh_thien__vinh_long,news_bare_to_news_with_prov
 Nguyễn Sinh Nhật Tân,MERGED,per:news:nguyen_sinh_nhat_tan,per:news:nguyen_sinh_nhat_tan__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
@@ -259,6 +257,7 @@ Nguyễn Thanh Bình,MERGED,per:news:nguyen_thanh_binh,per:nguyen_thanh_binh_an_
 Nguyễn Thanh Bình,KEPT_SEPARATE,per:news:nguyen_thanh_binh__ninh_binh,per:nguyen_thanh_binh_ha_tinh|per:nguyen_thanh_binh_tra_vinh|per:nguyen_thanh_binh_an_giang,distinct_homonym_different_prov_or_org
 Nguyễn Thanh Bình,KEPT_SEPARATE,per:news:nguyen_thanh_binh__thai_nguyen,per:nguyen_thanh_binh_ha_tinh|per:nguyen_thanh_binh_tra_vinh|per:nguyen_thanh_binh_an_giang,distinct_homonym_different_prov_or_org
 Nguyễn Thanh Bình,KEPT_SEPARATE,per:nguyen_thanh_binh_ha_tinh,per:nguyen_thanh_binh_tra_vinh|per:nguyen_thanh_binh_an_giang,distinct_wikipedia_homonyms
+Nguyễn Thanh Hùng,MERGED,per:news:nguyen_thanh_hung,per:news:nguyen_thanh_hung__dong_thap,news_bare_to_news_with_prov
 Nguyễn Thanh Hải,MERGED,per:news:nguyen_thanh_hai__tay_ninh,per:nguyen_thanh_hai_tay_ninh,news_prov_to_wiki_org_match
 Nguyễn Thanh Hải,KEPT_SEPARATE,per:nguyen_thanh_hai_nu_chinh_khach,per:nguyen_thanh_hai_tay_ninh,distinct_wikipedia_homonyms
 Nguyễn Thanh Hồng,MERGED,per:news:nguyen_thanh_hong__da_nang,per:nguyen_thanh_hong,news_prov_to_unique_wiki_central_or_prov
@@ -290,7 +289,6 @@ Nguyễn Thị Anh Thi,MERGED,per:news:nguyen_thi_anh_thi,per:news:nguyen_thi_an
 Nguyễn Thị Bé Mười,MERGED,per:news:nguyen_thi_be_muoi,per:news:nguyen_thi_be_muoi__vinh_long,news_bare_to_news_with_prov
 Nguyễn Thị Bích Ngọc,KEPT_SEPARATE,per:nguyen_thi_bich_ngoc,per:nguyen_thi_bich_ngoc_chinh_khach_sinh_1971,distinct_wikipedia_homonyms
 Nguyễn Thị Bích Thảo,MERGED,per:news:nguyen_thi_bich_thao,per:news:nguyen_thi_bich_thao__hue,news_bare_to_news_with_prov
-Nguyễn Thị Hoàng,MERGED,per:news:nguyen_thi_hoang,per:news:nguyen_thi_hoang__dong_nai,news_bare_to_news_with_prov
 Nguyễn Thị Hạnh,MERGED,per:news:nguyen_thi_hanh,per:news:nguyen_thi_hanh__quang_ninh,news_bare_to_news_with_prov
 Nguyễn Thị Hồng Hạnh,MERGED,per:news:nguyen_thi_hong_hanh,per:news:nguyen_thi_hong_hanh__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
 Nguyễn Thị Hồng Thắm,MERGED,per:news:nguyen_thi_hong_tham,per:news:nguyen_thi_hong_tham__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
@@ -304,7 +302,6 @@ Nguyễn Thị Nguyệt,MERGED,per:news:nguyen_thi_nguyet,per:news:nguyen_thi_ng
 Nguyễn Thị Ngọc Dung,MERGED,per:news:nguyen_thi_ngoc_dung,per:news:nguyen_thi_ngoc_dung__vinh_long,news_bare_to_news_with_prov
 Nguyễn Thị Ngọc Yến,MERGED,per:news:nguyen_thi_ngoc_yen,per:news:nguyen_thi_ngoc_yen__ba_ria_vung_tau,news_bare_to_news_with_prov
 Nguyễn Thị Ngọc Điệp,MERGED,per:news:nguyen_thi_ngoc_diep,per:news:nguyen_thi_ngoc_diep__can_tho,news_bare_to_news_with_prov
-Nguyễn Thị Phương Thảo,MERGED,per:news:nguyen_thi_phuong_thao,per:news:nguyen_thi_phuong_thao__lam_dong,news_bare_to_news_with_prov
 Nguyễn Thị Quyên,MERGED,per:news:nguyen_thi_quyen,per:news:nguyen_thi_quyen__ha_tinh,news_bare_to_news_with_prov
 Nguyễn Thị Thanh Lịch,MERGED,per:news:nguyen_thi_thanh_lich,per:news:nguyen_thi_thanh_lich__gia_lai,news_bare_to_news_with_prov
 Nguyễn Thị Thanh Thúy,MERGED,per:news:nguyen_thi_thanh_thuy,per:news:nguyen_thi_thanh_thuy__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
@@ -315,6 +312,7 @@ Nguyễn Thị Thu Lan,MERGED,per:news:nguyen_thi_thu_lan,per:news:nguyen_thi_th
 Nguyễn Thị Thu Thủy,KEPT_SEPARATE,per:nguyen_thi_thu_thuy_tay_ninh,per:nguyen_thi_thu_thuy_binh_dinh,distinct_wikipedia_homonyms
 Nguyễn Thị Thùy Linh,MERGED,per:news:nguyen_thi_thuy_linh,per:news:nguyen_thi_thuy_linh__can_tho,news_bare_to_news_with_prov
 Nguyễn Thị Thúy,MERGED,per:news:nguyen_thi_thuy,per:news:nguyen_thi_thuy__quang_ninh,news_bare_to_news_with_prov
+Nguyễn Tiến Hưng,MERGED,per:news:nguyen_tien_hung,per:news:nguyen_tien_hung__ha_noi,news_bare_to_news_with_prov
 Nguyễn Tiến Nam,MERGED,per:news:nguyen_tien_nam__hue,per:nguyen_tien_nam,news_prov_to_unique_wiki_central_or_prov
 Nguyễn Tiến Nhường,MERGED,per:news:nguyen_tien_nhuong,per:news:nguyen_tien_nhuong__bac_ninh,news_bare_to_news_with_prov
 Nguyễn Tiến Tăng,MERGED,per:news:nguyen_tien_tang,per:news:nguyen_tien_tang__kon_tum,news_bare_to_news_with_prov
@@ -365,7 +363,6 @@ Nguyễn Văn Vũ,MERGED,per:news:nguyen_van_vu,per:news:nguyen_van_vu__thanh_ph
 Nguyễn Văn Yên,MERGED,per:news:nguyen_van_yen,per:news:nguyen_van_yen__lam_dong,news_bare_to_news_with_prov
 Nguyễn Văn Út,MERGED,per:news:nguyen_van_ut__tay_ninh,per:nguyen_van_ut,news_prov_to_wiki_org_match
 Nguyễn Văn Đoạt,MERGED,per:news:nguyen_van_doat,per:news:nguyen_van_doat__dien_bien,news_bare_to_news_with_prov
-Nguyễn Văn Được,MERGED,per:news:nguyen_van_duoc,per:nguyen_van_duoc_chinh_tri_gia,news_bare_to_wiki_context_match
 Nguyễn Văn Được,KEPT_SEPARATE,per:nguyen_van_duoc,per:nguyen_van_duoc_chinh_tri_gia,distinct_wikipedia_homonyms
 Nguyễn Văn Đệ,MERGED,per:news:nguyen_van_de,per:news:nguyen_van_de__nghe_an,news_bare_to_news_with_prov
 Nguyễn Xuân Hải,MERGED,per:news:nguyen_xuan_hai,per:news:nguyen_xuan_hai__hung_yen,news_bare_to_news_with_prov
@@ -392,7 +389,7 @@ Ngô Lê Văn,MERGED,per:news:ngo_le_van,per:ngo_le_van,news_bare_to_wiki_contex
 Ngô Thị Kim Yến,MERGED,per:news:ngo_thi_kim_yen,per:news:ngo_thi_kim_yen__da_nang,news_bare_to_news_with_prov
 Ngô Vũ Thăng,MERGED,per:news:ngo_vu_thang,per:news:ngo_vu_thang__ca_mau,news_bare_to_news_with_prov
 Ngô Xuân Thắng,MERGED,per:news:ngo_xuan_thang,per:news:ngo_xuan_thang__da_nang,news_bare_to_news_with_prov
-Ngô Đông Hải,MERGED,per:news:ngo_dong_hai__thai_binh,per:ngo_dong_hai,news_prov_to_wiki_org_match
+Ngô Đông Hải,MERGED,per:news:ngo_dong_hai__thai_binh,per:ngo_dong_hai,news_prov_to_unique_wiki_central_or_prov
 Phan Diễn,MERGED,per:news:phan_dien__da_nang,per:phan_dien,news_prov_to_unique_wiki_central_or_prov
 Phan Dương Cường,MERGED,per:news:phan_duong_cuong,per:news:phan_duong_cuong__lam_dong,news_bare_to_news_with_prov
 Phan Huy Văn,MERGED,per:news:phan_huy_van,per:news:phan_huy_van__thanh_pho_ho_chi_minh,news_bare_to_news_with_prov
@@ -490,7 +487,6 @@ Trịnh Hoàng Tuấn Anh,MERGED,per:news:trinh_hoang_tuan_anh,per:news:trinh_ho
 Trịnh Minh Hoàng,MERGED,per:news:trinh_minh_hoang,per:news:trinh_minh_hoang__khanh_hoa,news_bare_to_news_with_prov
 Trịnh Mạnh Linh,MERGED,per:news:trinh_manh_linh,per:news:trinh_manh_linh__hue,news_bare_to_news_with_prov
 Trịnh Thanh Sang,MERGED,per:news:trinh_thanh_sang,per:news:trinh_thanh_sang__ca_mau,news_bare_to_news_with_prov
-Trịnh Thị Minh Thanh,MERGED,per:news:trinh_thi_minh_thanh,per:news:trinh_thi_minh_thanh__quang_ninh,news_bare_to_news_with_prov
 Trịnh Trường Huy,MERGED,per:news:trinh_truong_huy,per:news:trinh_truong_huy__cao_bang,news_bare_to_news_with_prov
 Tô Anh Dũng,KEPT_SEPARATE,per:news:to_anh_dung__thanh_hoa,per:to_anh_dung|per:to_anh_dung_sinh_nam_1978,distinct_homonym_different_prov_or_org
 Tô Anh Dũng,KEPT_SEPARATE,per:to_anh_dung,per:to_anh_dung_sinh_nam_1978,distinct_wikipedia_homonyms

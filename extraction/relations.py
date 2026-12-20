@@ -66,7 +66,7 @@ class Rule:
 
 GAP_SHORT = r"\s*(?:cho |các |đối với |với |ngay |đồng chí |ông |bà |trực tiếp |lãnh đạo )*\s*"
 RULES = [
-    Rule("CHU_TRI", r"chủ trì", (P,), (O,), obj_win=90,
+    Rule("CHU_TRI", r"chủ trì", (P, O), (O,), obj_win=90,
          obj_gap=r"(?:(?!;|\. |, |nghị quyết|Nghị quyết|quyết định|chỉ thị|kết luận của).)*", neg_after=r"^,|^\s*(?:và|,)", neg_before=r"(?:giao|đơn vị|cơ quan|là|được)\s*$"),
     Rule("CHI_DAO", r"chỉ đạo|yêu cầu|đề nghị|giao", (P, O), (O, P), subj_win=45, obj_win=40, obj_gap=GAP_SHORT,
          neg_before=r"(?:Ban|sự|theo|Theo|phát biểu|Phát biểu|dự và|lãnh đạo,|lãnh đạo và|được|đã được|bàn|ngoại|Ngoại|Đoàn|Tổ|chuyển|trao|"
@@ -121,7 +121,7 @@ for r in RULES:
 
 MEETING_RE = re.compile(r"\s*(?:(?:buổi|cuộc|phiên) )?(?:họp|hội nghị|Hội nghị|phiên họp|Phiên họp|cuộc họp|buổi làm việc|hội thảo|"
                         r"Hội thảo|tọa đàm|Tọa đàm|đối thoại|giao ban|phiên thảo luận|Phiên thảo luận|lễ|Lễ|"
-                        r"buổi tiếp|cuộc làm việc|hội nghị trực tuyến)")
+                        r"buổi tiếp|cuộc làm việc|hội nghị trực tuyến|gặp mặt)")
 PASSIVE_RE = re.compile(r"(?:được|bị|vừa được|vừa bị|đã được|đã bị|sẽ được|sẽ bị)\s*(?:Bộ Chính trị |Ban Bí thư |Thủ tướng )?$")
 AGENT_RE = re.compile(r"^\s*(?:[^,;]{0,60}?)\b(?:bởi|do)\s*$")
 DISCIPLINARY_ORG_RE = re.compile(
@@ -221,6 +221,8 @@ def extract_sentence(s: str, ms: list[Mention]):
                     if rule.rel in NO_INTERVENE and any(o is not m and not o.absorbed and m_end <= o.start and o.end <= ta
                                                          for o in ms):
                         continue
+                    if rule.rel == "CHU_TRI" and m.kind == O and m.via != "title":
+                        continue
                     if rule.rel == "PHOI_HOP" and m.via == "title":
                         continue
                     if rule.rel == "CHI_DAO" and m.kind == O and m.via != "title" and m.id not in {
@@ -238,16 +240,19 @@ def extract_sentence(s: str, ms: list[Mention]):
                     if rule.gap_re.fullmatch(gap):
                         obj = m
                     break
-                if obj is None and rule.rel == "CHU_TRI" and subj.kind == P and subj.roles \
-                        and MEETING_RE.match(s[tb:tb + 40]):
-                    # "X, Chủ tịch UBND tỉnh Y chủ trì cuộc họp ..." -> cơ quan của người chủ trì (ưu tiên chức vụ cụ thể)
-                    GENERIC = {"org:ban_chap_hanh_trung_uong_dang", "org:bo_chinh_tri", "org:ban_bi_thu", "org:quoc_hoi"}
-                    spec = [o for _, o in subj.roles if o not in GENERIC]
-                    if spec:
-                        obj = Mention(O, -1, -1, "", spec[0], conf=0.8, via="self_org")
+                if obj is None and rule.rel == "CHU_TRI" and MEETING_RE.match(s[tb:tb + 40]):
+                    if subj.kind == P and subj.roles:
+                        # "X, Chủ tịch UBND tỉnh Y chủ trì cuộc họp ..." -> cơ quan của người chủ trì (ưu tiên chức vụ cụ thể)
+                        GENERIC = {"org:ban_chap_hanh_trung_uong_dang", "org:bo_chinh_tri", "org:ban_bi_thu", "org:quoc_hoi"}
+                        spec = [o for _, o in subj.roles if o not in GENERIC]
+                        if spec:
+                            obj = Mention(O, -1, -1, "", spec[0], conf=0.8, via="self_org")
+                    elif subj.kind == O and subj.via == "title":
+                        # "Thủ tướng Chính phủ đã chủ trì cuộc họp..." -> đối tượng chính là cơ quan gắn với chức danh
+                        obj = Mention(O, -1, -1, "", subj.id, conf=0.8, via="self_org")
                 if obj is None:
                     continue
-            if subj.id == obj.id:
+            if subj.id == obj.id and not (rule.rel == "CHU_TRI" and obj.via == "self_org"):
                 continue
             if rule.rel == "THANH_TRA" and not re.search(r"thanh_tra|kiem_toan|uy_ban_kiem_tra", subj.id):
                 continue

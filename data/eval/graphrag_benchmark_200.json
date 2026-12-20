@@ -1,0 +1,2432 @@
+[
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Vũ Mạnh Hà hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:vu_manh_ha"
+    ],
+    "in_scope": true,
+    "id": "q200_001"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Bá Lực.",
+    "targets": [
+      "per:nguyen_ba_luc"
+    ],
+    "in_scope": true,
+    "id": "q200_002"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Bùi Văn Lương hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:bui_van_luong__thai_nguyen"
+    ],
+    "in_scope": true,
+    "id": "q200_003"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Ngô Xuân Lịch.",
+    "targets": [
+      "per:ngo_xuan_lich"
+    ],
+    "in_scope": true,
+    "id": "q200_004"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Đặng Thị Tuyết Mai hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:dang_thi_tuyet_mai__thanh_pho_ho_chi_minh"
+    ],
+    "in_scope": true,
+    "id": "q200_005"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Trần Nam Hưng.",
+    "targets": [
+      "per:news:tran_nam_hung__da_nang"
+    ],
+    "in_scope": true,
+    "id": "q200_006"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Nguyễn Huy Dũng hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:nguyen_huy_dung"
+    ],
+    "in_scope": true,
+    "id": "q200_007"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Lê Ngọc Sơn.",
+    "targets": [
+      "per:news:le_ngoc_son"
+    ],
+    "in_scope": true,
+    "id": "q200_008"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Mai Thị Phương Hoa hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:mai_thi_phuong_hoa"
+    ],
+    "in_scope": true,
+    "id": "q200_009"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Công Vinh.",
+    "targets": [
+      "per:news:nguyen_cong_vinh__thanh_pho_ho_chi_minh"
+    ],
+    "in_scope": true,
+    "id": "q200_010"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Trần Hòa Nam hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:tran_hoa_nam__khanh_hoa"
+    ],
+    "in_scope": true,
+    "id": "q200_011"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Trương Thị Ngọc Ánh.",
+    "targets": [
+      "per:truong_thi_ngoc_anh"
+    ],
+    "in_scope": true,
+    "id": "q200_012"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Trần Quang Bảo hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:tran_quang_bao"
+    ],
+    "in_scope": true,
+    "id": "q200_013"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Lưu Bình Nhưỡng.",
+    "targets": [
+      "per:luu_binh_nhuong"
+    ],
+    "in_scope": true,
+    "id": "q200_014"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Hà Thọ Bình hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:ha_tho_binh"
+    ],
+    "in_scope": true,
+    "id": "q200_015"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Chẩu Văn Lâm.",
+    "targets": [
+      "per:chau_van_lam"
+    ],
+    "in_scope": true,
+    "id": "q200_016"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Trần Hồng Hà hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:tran_hong_ha_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_017"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Thái Bình.",
+    "targets": [
+      "per:nguyen_thai_binh_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_018"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Nguyễn Văn Đoạt hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:nguyen_van_doat__dien_bien"
+    ],
+    "in_scope": true,
+    "id": "q200_019"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Lê Anh Xuân.",
+    "targets": [
+      "per:news:le_anh_xuan__thanh_hoa"
+    ],
+    "in_scope": true,
+    "id": "q200_020"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Đoàn Minh Huấn hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:doan_minh_huan"
+    ],
+    "in_scope": true,
+    "id": "q200_021"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Thị Thu Hà.",
+    "targets": [
+      "per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1970"
+    ],
+    "in_scope": true,
+    "id": "q200_022"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Trần Quang Lâm hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:tran_quang_lam__thanh_pho_ho_chi_minh"
+    ],
+    "in_scope": true,
+    "id": "q200_023"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Sinh Nhật Tân.",
+    "targets": [
+      "per:news:nguyen_sinh_nhat_tan__thanh_pho_ho_chi_minh"
+    ],
+    "in_scope": true,
+    "id": "q200_024"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Đào Minh Tú hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:dao_minh_tu"
+    ],
+    "in_scope": true,
+    "id": "q200_025"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Phạm Thanh Hà.",
+    "targets": [
+      "per:news:pham_thanh_ha"
+    ],
+    "in_scope": true,
+    "id": "q200_026"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Phùng Thành Vinh hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:phung_thanh_vinh__nghe_an"
+    ],
+    "in_scope": true,
+    "id": "q200_027"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Trần Văn Tuấn.",
+    "targets": [
+      "per:tran_van_tuan"
+    ],
+    "in_scope": true,
+    "id": "q200_028"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Mai Hoàng hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:mai_hoang"
+    ],
+    "in_scope": true,
+    "id": "q200_029"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Thị Minh Thúy.",
+    "targets": [
+      "per:news:nguyen_thi_minh_thuy__an_giang"
+    ],
+    "in_scope": true,
+    "id": "q200_030"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Nguyễn Đức Thành hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:nguyen_duc_thanh__quang_ninh"
+    ],
+    "in_scope": true,
+    "id": "q200_031"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Đoàn Duy Thành.",
+    "targets": [
+      "per:news:doan_duy_thanh"
+    ],
+    "in_scope": true,
+    "id": "q200_032"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Nguyễn Tiến Hải hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:nguyen_tien_hai_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_033"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Phạm Thành Ngại.",
+    "targets": [
+      "per:pham_thanh_ngai"
+    ],
+    "in_scope": true,
+    "id": "q200_034"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Đỗ Thành Trung hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:do_thanh_trung_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_035"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Trần Thị Vân.",
+    "targets": [
+      "per:tran_thi_van"
+    ],
+    "in_scope": true,
+    "id": "q200_036"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Phan Việt Cường hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:phan_viet_cuong"
+    ],
+    "in_scope": true,
+    "id": "q200_037"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Nguyễn Văn Sinh.",
+    "targets": [
+      "per:news:nguyen_van_sinh"
+    ],
+    "in_scope": true,
+    "id": "q200_038"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Trần Quý Kiên hiện giữ chức vụ gì và công tác tại cơ quan nào?",
+    "targets": [
+      "per:news:tran_quy_kien"
+    ],
+    "in_scope": true,
+    "id": "q200_039"
+  },
+  {
+    "cat": "1. Entity & Bitemporal Profile",
+    "q": "Cho biết hồ sơ chức vụ, cơ quan và vai trò mạng lưới của Phạm Quang Ngọc.",
+    "targets": [
+      "per:pham_quang_ngoc"
+    ],
+    "in_scope": true,
+    "id": "q200_040"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai đang là Tổng Bí thư hiện nay?",
+    "targets": [
+      "per:to_lam"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_041"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai đang là Chủ tịch nước hiện nay?",
+    "targets": [
+      "per:to_lam"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_042"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai đang là Thủ tướng Chính phủ hiện nay?",
+    "targets": [
+      "per:le_minh_hung"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_043"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Chủ tịch Quốc hội hiện tại?",
+    "targets": [
+      "per:tran_thanh_man"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_044"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Công an hiện nay?",
+    "targets": [
+      "per:luong_tam_quang"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_045"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Quốc phòng hiện tại?",
+    "targets": [
+      "per:phan_van_giang"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_046"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai đang giữ chức Thường trực Ban Bí thư hiện nay?",
+    "targets": [
+      "per:tran_cam_tu"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_047"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Chủ tịch Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam hiện nay?",
+    "targets": [
+      "per:bui_thi_minh_hoai"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_048"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Nội vụ hiện nay?",
+    "targets": [
+      "per:nguyen_tien_hai_chinh_khach"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_049"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Ngoại giao hiện nay?",
+    "targets": [
+      "per:le_hoai_trung"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_050"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Xây dựng hiện nay?",
+    "targets": [
+      "per:tran_hong_minh"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_051"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Giáo dục và Đào tạo hiện nay?",
+    "targets": [
+      "per:hoang_minh_son"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_052"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Tài chính hiện nay?",
+    "targets": [
+      "per:ngo_van_tuan"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_053"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Tư pháp hiện nay?",
+    "targets": [
+      "per:hoang_thanh_tung_chinh_khach"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_054"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Bộ trưởng Bộ Y tế hiện nay?",
+    "targets": [
+      "per:dao_hong_lan"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_055"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai là Thống đốc Ngân hàng Nhà nước Việt Nam hiện nay?",
+    "targets": [
+      "per:pham_duc_an"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_056"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai đang là Chủ tịch UBND thành phố Hồ Chí Minh hiện nay?",
+    "targets": [
+      "per:nguyen_van_duoc_chinh_tri_gia"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_057"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai đang là Chủ tịch UBND thành phố Hà Nội hiện nay?",
+    "targets": [
+      "per:vu_dai_thang"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_058"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Trong năm 2023, ai giữ chức Chủ tịch nước?",
+    "targets": [
+      "per:vo_van_thuong"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_059"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai giữ chức Thủ tướng Chính phủ giai đoạn 2021-2025?",
+    "targets": [
+      "per:pham_minh_chinh"
+    ],
+    "any_target": false,
+    "in_scope": true,
+    "id": "q200_060"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Thanh Nghị ở chức vụ Bộ trưởng Bộ Xây dựng?",
+    "targets": [
+      "per:tran_hong_minh",
+      "per:nguyen_thanh_nghi"
+    ],
+    "in_scope": true,
+    "id": "q200_061"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Trịnh Văn Quyết ở chức vụ Phó Chính ủy Quân khu 2; Trưởng Ban Ban Tuyên giáo và Dân vận Trung ương?",
+    "targets": [
+      "per:pham_duc_duyen",
+      "per:trinh_van_quyet_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_062"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Tấn Dũng ở chức vụ Thủ tướng Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam?",
+    "targets": [
+      "per:nguyen_xuan_phuc",
+      "per:nguyen_tan_dung"
+    ],
+    "in_scope": true,
+    "id": "q200_063"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Đinh Hữu Thành ở chức vụ Phó Chủ nhiệm Ủy ban Kiểm tra Trung ương?",
+    "targets": [
+      "per:tran_van_phuc",
+      "per:dinh_huu_thanh"
+    ],
+    "in_scope": true,
+    "id": "q200_064"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Phú Cường ở chức vụ Chủ tịch Hội đồng nhân dân tỉnh Đồng Nai; Chủ tịch?",
+    "targets": [
+      "per:thai_bao_chinh_khach",
+      "per:nguyen_phu_cuong"
+    ],
+    "in_scope": true,
+    "id": "q200_065"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Doãn Anh ở chức vụ Bí thư Tỉnh ủy Thanh Hóa?",
+    "targets": [
+      "per:le_duc_thai",
+      "per:nguyen_doan_anh"
+    ],
+    "in_scope": true,
+    "id": "q200_066"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Hạnh Phúc ở chức vụ Bí thư Tỉnh ủy Thái Bình?",
+    "targets": [
+      "per:tran_cam_tu",
+      "per:nguyen_hanh_phuc"
+    ],
+    "in_scope": true,
+    "id": "q200_067"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Văn Đọc ở chức vụ Chủ tịch Hội đồng nhân dân tỉnh Quảng Ninh; Bí thư Tỉnh ủy Quảng Ninh?",
+    "targets": [
+      "per:nguyen_xuan_ky",
+      "per:nguyen_van_doc"
+    ],
+    "in_scope": true,
+    "id": "q200_068"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Phan Văn Sáu ở chức vụ Bí thư Tỉnh ủy An Giang?",
+    "targets": [
+      "per:vo_thi_anh_xuan",
+      "per:phan_van_sau"
+    ],
+    "in_scope": true,
+    "id": "q200_069"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Trần Tiến Dũng ở chức vụ Chủ tịch Ủy ban nhân dân tỉnh Lai Châu?",
+    "targets": [
+      "per:le_van_luong_sinh_nam_1968",
+      "per:tran_tien_dung_nam_dinh"
+    ],
+    "in_scope": true,
+    "id": "q200_070"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Đinh Tiến Dũng ở chức vụ Bộ trưởng Bộ Tài chính Việt Nam?",
+    "targets": [
+      "per:vuong_dinh_hue",
+      "per:dinh_tien_dung"
+    ],
+    "in_scope": true,
+    "id": "q200_071"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Lê Viết Chữ ở chức vụ Bí thư Tỉnh ủy Quảng Ngãi; Chủ tịch Hội đồng nhân dân tỉnh Quảng Ngãi?",
+    "targets": [
+      "per:bui_thi_quynh_van",
+      "per:le_viet_chu"
+    ],
+    "in_scope": true,
+    "id": "q200_072"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Võ Văn Thưởng ở chức vụ Thường trực Ban Bí thư Ban Bí thư?",
+    "targets": [
+      "per:nguyen_hoa_binh",
+      "per:vo_van_thuong"
+    ],
+    "in_scope": true,
+    "id": "q200_073"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Ngọc Hai ở chức vụ Chủ tịch Ủy ban nhân dân tỉnh Bình Thuận?",
+    "targets": [
+      "per:le_tuan_phong",
+      "per:nguyen_ngoc_hai"
+    ],
+    "in_scope": true,
+    "id": "q200_074"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Phạm Thế Tùng ở chức vụ Cục trưởng Cục An ninh chính trị nội bộ?",
+    "targets": [
+      "per:dinh_van_noi",
+      "per:pham_the_tung"
+    ],
+    "in_scope": true,
+    "id": "q200_075"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Vũ Văn Kha ở chức vụ Tư lệnh Quân chủng Phòng không - Không quân; Phó Tư lệnh?",
+    "targets": [
+      "per:nguyen_van_hien_thuong_tuong",
+      "per:vu_van_kha"
+    ],
+    "in_scope": true,
+    "id": "q200_076"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Văn Gấu ở chức vụ Bí thư Tỉnh ủy Bắc Ninh?",
+    "targets": [
+      "per:nguyen_hong_thai_tuong_quan_doi",
+      "per:nguyen_van_gau"
+    ],
+    "in_scope": true,
+    "id": "q200_077"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Trần Quốc Vượng ở chức vụ Viện trưởng Viện kiểm sát nhân dân tối cao?",
+    "targets": [
+      "per:nguyen_hoa_binh",
+      "per:tran_quoc_vuong"
+    ],
+    "in_scope": true,
+    "id": "q200_078"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Nguyễn Văn An ở chức vụ Chủ tịch Quốc hội; Chủ tịch Quốc hội nuớc?",
+    "targets": [
+      "per:nguyen_phu_trong",
+      "per:nguyen_van_an"
+    ],
+    "in_scope": true,
+    "id": "q200_079"
+  },
+  {
+    "cat": "2. Temporal & Succession",
+    "q": "Ai kế nhiệm hoặc tiền nhiệm của Ngô Thanh Danh ở chức vụ Phó Bí thư Thường trực Tỉnh ủy Đắk Nông?",
+    "targets": [
+      "per:luu_van_trung",
+      "per:ngo_thanh_danh"
+    ],
+    "in_scope": true,
+    "id": "q200_080"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Nguyễn Đăng Lực.",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:news:nguyen_dang_luc"
+    ],
+    "in_scope": true,
+    "id": "q200_081"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Phạm Hoàng Sơn.",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:pham_hoang_son"
+    ],
+    "in_scope": true,
+    "id": "q200_082"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Sỹ Thanh và Đinh Văn Nơi.",
+    "targets": [
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:dinh_van_noi"
+    ],
+    "in_scope": true,
+    "id": "q200_083"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Bình Minh và Nguyễn Văn Thể.",
+    "targets": [
+      "per:pham_binh_minh",
+      "per:nguyen_van_the"
+    ],
+    "in_scope": true,
+    "id": "q200_084"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Đỗ Đức Duy và Vũ Việt Trang.",
+    "targets": [
+      "per:do_duc_duy",
+      "per:vu_viet_trang"
+    ],
+    "in_scope": true,
+    "id": "q200_085"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Thị Thanh Trà và Trần Văn Sơn.",
+    "targets": [
+      "per:pham_thi_thanh_tra",
+      "per:tran_van_son"
+    ],
+    "in_scope": true,
+    "id": "q200_086"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Trần Minh Đức.",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:news:tran_minh_duc"
+    ],
+    "in_scope": true,
+    "id": "q200_087"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Ân Xô và Cao Đăng Hưng.",
+    "targets": [
+      "per:to_an_xo",
+      "per:news:cao_dang_hung"
+    ],
+    "in_scope": true,
+    "id": "q200_088"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Vũ Đăng Minh và Nguyễn Hải Ninh.",
+    "targets": [
+      "per:news:vu_dang_minh",
+      "per:nguyen_hai_ninh_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_089"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Đoàn Hồng Phong và Nguyễn Mạnh Hùng.",
+    "targets": [
+      "per:doan_hong_phong",
+      "per:nguyen_manh_hung_thieu_tuong"
+    ],
+    "in_scope": true,
+    "id": "q200_090"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Nguyễn Văn Thắng và Tô Lâm.",
+    "targets": [
+      "per:nguyen_van_thang_chinh_khach",
+      "per:to_lam"
+    ],
+    "in_scope": true,
+    "id": "q200_091"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Thanh Mẫn và Nguyễn Hữu Đông.",
+    "targets": [
+      "per:tran_thanh_man",
+      "per:nguyen_huu_dong"
+    ],
+    "in_scope": true,
+    "id": "q200_092"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Nguyễn Văn Út.",
+    "targets": [
+      "per:to_lam",
+      "per:nguyen_van_ut"
+    ],
+    "in_scope": true,
+    "id": "q200_093"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Hồ Đức Phớc và Lương Tam Quang.",
+    "targets": [
+      "per:ho_duc_phoc",
+      "per:luong_tam_quang"
+    ],
+    "in_scope": true,
+    "id": "q200_094"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Đặng Văn Dũng.",
+    "targets": [
+      "per:to_lam",
+      "per:dang_van_dung"
+    ],
+    "in_scope": true,
+    "id": "q200_095"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Trần Sỹ Thanh và Đoàn Thị Hậu trong mạng lưới.",
+    "targets": [
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:doan_thi_hau",
+      "per:news:doan_thu_ha__lang_son"
+    ],
+    "must_targets": [
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:doan_thi_hau"
+    ],
+    "bridges": [
+      "per:news:doan_thu_ha__lang_son",
+      "per:tran_thanh_man",
+      "per:vuong_dinh_hue"
+    ],
+    "in_scope": true,
+    "id": "q200_096"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Đoàn Thị Hậu và Vũ Đại Thắng trong mạng lưới.",
+    "targets": [
+      "per:doan_thi_hau",
+      "per:vu_dai_thang",
+      "per:tran_thanh_man"
+    ],
+    "must_targets": [
+      "per:doan_thi_hau",
+      "per:vu_dai_thang"
+    ],
+    "bridges": [
+      "per:tran_thanh_man",
+      "per:vuong_dinh_hue"
+    ],
+    "in_scope": true,
+    "id": "q200_097"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Đỗ Hữu Huy và Vũ Đại Thắng trong mạng lưới.",
+    "targets": [
+      "per:do_huu_huy",
+      "per:vu_dai_thang",
+      "per:tran_cam_tu"
+    ],
+    "must_targets": [
+      "per:do_huu_huy",
+      "per:vu_dai_thang"
+    ],
+    "bridges": [
+      "per:tran_cam_tu",
+      "per:to_lam",
+      "per:le_minh_hung",
+      "per:pham_minh_chinh"
+    ],
+    "in_scope": true,
+    "id": "q200_098"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Vũ Đại Thắng và Nguyễn Phương Thủy trong mạng lưới.",
+    "targets": [
+      "per:vu_dai_thang",
+      "per:nguyen_phuong_thuy",
+      "per:hoang_thanh_tung_chinh_khach"
+    ],
+    "must_targets": [
+      "per:vu_dai_thang",
+      "per:nguyen_phuong_thuy"
+    ],
+    "bridges": [
+      "per:hoang_thanh_tung_chinh_khach",
+      "per:tran_thanh_man",
+      "per:le_minh_hung",
+      "per:vuong_dinh_hue"
+    ],
+    "in_scope": true,
+    "id": "q200_099"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Triệu Văn Cường và Đỗ Đức Duy trong mạng lưới.",
+    "targets": [
+      "per:news:trieu_van_cuong",
+      "per:do_duc_duy",
+      "per:news:vu_dang_minh"
+    ],
+    "must_targets": [
+      "per:news:trieu_van_cuong",
+      "per:do_duc_duy"
+    ],
+    "bridges": [
+      "per:news:vu_dang_minh"
+    ],
+    "in_scope": true,
+    "id": "q200_100"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Lâm Văn Bi và Nguyễn Phú Trọng trong mạng lưới.",
+    "targets": [
+      "per:news:lam_van_bi__ca_mau",
+      "per:nguyen_phu_trong",
+      "per:huynh_quoc_viet"
+    ],
+    "must_targets": [
+      "per:news:lam_van_bi__ca_mau",
+      "per:nguyen_phu_trong"
+    ],
+    "bridges": [
+      "per:huynh_quoc_viet"
+    ],
+    "in_scope": true,
+    "id": "q200_101"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Nguyễn Phương Thủy và Nguyễn Hồng Phong trong mạng lưới.",
+    "targets": [
+      "per:nguyen_phuong_thuy",
+      "per:nguyen_hong_phong_phu_tho",
+      "per:tran_thanh_man"
+    ],
+    "must_targets": [
+      "per:nguyen_phuong_thuy",
+      "per:nguyen_hong_phong_phu_tho"
+    ],
+    "bridges": [
+      "per:tran_thanh_man",
+      "per:le_minh_hung"
+    ],
+    "in_scope": true,
+    "id": "q200_102"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Nguyễn Viết Hùng và Nguyễn Thị Hạnh trong mạng lưới.",
+    "targets": [
+      "per:news:nguyen_viet_hung",
+      "per:news:nguyen_thi_hanh__quang_ninh",
+      "per:pham_minh_chinh"
+    ],
+    "must_targets": [
+      "per:news:nguyen_viet_hung",
+      "per:news:nguyen_thi_hanh__quang_ninh"
+    ],
+    "bridges": [
+      "per:pham_minh_chinh"
+    ],
+    "in_scope": true,
+    "id": "q200_103"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Nguyễn Hồng Phong và Phạm Trường Sơn trong mạng lưới.",
+    "targets": [
+      "per:nguyen_hong_phong_phu_tho",
+      "per:pham_truong_son_ha_tinh",
+      "per:tran_thanh_man"
+    ],
+    "must_targets": [
+      "per:nguyen_hong_phong_phu_tho",
+      "per:pham_truong_son_ha_tinh"
+    ],
+    "bridges": [
+      "per:tran_thanh_man"
+    ],
+    "in_scope": true,
+    "id": "q200_104"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Nguyễn Thị Hạnh và Đặng Hoàng An trong mạng lưới.",
+    "targets": [
+      "per:news:nguyen_thi_hanh__quang_ninh",
+      "per:news:dang_hoang_an",
+      "per:pham_minh_chinh"
+    ],
+    "must_targets": [
+      "per:news:nguyen_thi_hanh__quang_ninh",
+      "per:news:dang_hoang_an"
+    ],
+    "bridges": [
+      "per:pham_minh_chinh"
+    ],
+    "in_scope": true,
+    "id": "q200_105"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Phạm Trường Sơn và Trần Vinh Ngọc trong mạng lưới.",
+    "targets": [
+      "per:pham_truong_son_ha_tinh",
+      "per:tran_vinh_ngoc",
+      "per:news:tran_chi_tam"
+    ],
+    "must_targets": [
+      "per:pham_truong_son_ha_tinh",
+      "per:tran_vinh_ngoc"
+    ],
+    "bridges": [
+      "per:news:tran_chi_tam"
+    ],
+    "in_scope": true,
+    "id": "q200_106"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Đặng Hoàng An và Huỳnh Quốc Việt trong mạng lưới.",
+    "targets": [
+      "per:news:dang_hoang_an",
+      "per:huynh_quoc_viet",
+      "per:pham_minh_chinh"
+    ],
+    "must_targets": [
+      "per:news:dang_hoang_an",
+      "per:huynh_quoc_viet"
+    ],
+    "bridges": [
+      "per:pham_minh_chinh"
+    ],
+    "in_scope": true,
+    "id": "q200_107"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Lê Huyền và Lê Văn Thành trong mạng lưới.",
+    "targets": [
+      "per:news:le_huyen__khanh_hoa",
+      "per:le_van_thanh_chinh_khach",
+      "per:news:dinh_van_thieu__khanh_hoa"
+    ],
+    "must_targets": [
+      "per:news:le_huyen__khanh_hoa",
+      "per:le_van_thanh_chinh_khach"
+    ],
+    "bridges": [
+      "per:news:dinh_van_thieu__khanh_hoa"
+    ],
+    "in_scope": true,
+    "id": "q200_108"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Trịnh Thị Thủy và Trần Cẩm Tú trong mạng lưới.",
+    "targets": [
+      "per:news:trinh_thi_thuy",
+      "per:tran_cam_tu",
+      "per:doan_van_viet"
+    ],
+    "must_targets": [
+      "per:news:trinh_thi_thuy",
+      "per:tran_cam_tu"
+    ],
+    "bridges": [
+      "per:doan_van_viet",
+      "per:nguyen_huy_dung"
+    ],
+    "in_scope": true,
+    "id": "q200_109"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối ngắn nhất giữa Huỳnh Quốc Việt và Nguyễn Hoàng Giang trong mạng lưới.",
+    "targets": [
+      "per:huynh_quoc_viet",
+      "per:nguyen_hoang_giang",
+      "per:to_lam"
+    ],
+    "must_targets": [
+      "per:huynh_quoc_viet",
+      "per:nguyen_hoang_giang"
+    ],
+    "bridges": [
+      "per:to_lam",
+      "per:pham_minh_chinh"
+    ],
+    "in_scope": true,
+    "id": "q200_110"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Bộ Công an.",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:luong_tam_quang"
+    ],
+    "must_targets": [
+      "per:pham_minh_chinh"
+    ],
+    "bridges": [
+      "per:luong_tam_quang"
+    ],
+    "in_scope": true,
+    "id": "q200_111"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Mối liên hệ giữa Tô Lâm và Bộ Quốc phòng trong đồ thị là gì?",
+    "targets": [
+      "per:to_lam",
+      "per:phan_van_giang",
+      "per:nguyen_van_gau"
+    ],
+    "must_targets": [
+      "per:to_lam"
+    ],
+    "bridges": [
+      "per:phan_van_giang",
+      "per:nguyen_van_gau"
+    ],
+    "in_scope": true,
+    "id": "q200_112"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối giữa Trần Thanh Mẫn và Bộ Nội vụ.",
+    "targets": [
+      "per:tran_thanh_man",
+      "per:nguyen_tien_hai_chinh_khach",
+      "per:pham_thi_thanh_tra"
+    ],
+    "must_targets": [
+      "per:tran_thanh_man"
+    ],
+    "bridges": [
+      "per:nguyen_tien_hai_chinh_khach",
+      "per:pham_thi_thanh_tra"
+    ],
+    "in_scope": true,
+    "id": "q200_113"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Mối liên hệ giữa Lê Minh Hưng và Bộ Ngoại giao qua các sự kiện là gì?",
+    "targets": [
+      "per:le_minh_hung",
+      "per:bui_thanh_son",
+      "per:le_hoai_trung"
+    ],
+    "must_targets": [
+      "per:le_minh_hung"
+    ],
+    "bridges": [
+      "per:bui_thanh_son",
+      "per:le_hoai_trung"
+    ],
+    "in_scope": true,
+    "id": "q200_114"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường kết nối giữa Phạm Minh Chính và UBND TP.HCM.",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:nguyen_van_duoc_chinh_tri_gia",
+      "per:phan_van_mai"
+    ],
+    "must_targets": [
+      "per:pham_minh_chinh"
+    ],
+    "bridges": [
+      "per:nguyen_van_duoc_chinh_tri_gia",
+      "per:phan_van_mai"
+    ],
+    "in_scope": true,
+    "id": "q200_115"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Mối liên hệ giữa Trần Cẩm Tú và Bộ Xây dựng trong mạng lưới lãnh đạo?",
+    "targets": [
+      "per:tran_cam_tu",
+      "per:tran_hong_minh",
+      "per:nguyen_thanh_nghi"
+    ],
+    "must_targets": [
+      "per:tran_cam_tu"
+    ],
+    "bridges": [
+      "per:tran_hong_minh",
+      "per:nguyen_thanh_nghi"
+    ],
+    "in_scope": true,
+    "id": "q200_116"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường kết nối ngắn nhất giữa Tô Lâm và UBND Hà Nội.",
+    "targets": [
+      "per:to_lam",
+      "per:vu_dai_thang",
+      "per:news:tran_sy_thanh__ha_noi"
+    ],
+    "must_targets": [
+      "per:to_lam"
+    ],
+    "bridges": [
+      "per:vu_dai_thang",
+      "per:news:tran_sy_thanh__ha_noi"
+    ],
+    "in_scope": true,
+    "id": "q200_117"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Mối liên hệ giữa Trần Hồng Hà và Bộ Giáo dục và Đào tạo là gì?",
+    "targets": [
+      "per:tran_hong_ha_chinh_khach",
+      "per:hoang_minh_son",
+      "per:nguyen_kim_son"
+    ],
+    "must_targets": [
+      "per:tran_hong_ha_chinh_khach"
+    ],
+    "bridges": [
+      "per:hoang_minh_son",
+      "per:nguyen_kim_son"
+    ],
+    "in_scope": true,
+    "id": "q200_118"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Tìm đường đi kết nối giữa Ban Bí thư và Bộ Tài chính.",
+    "targets": [
+      "per:tran_cam_tu",
+      "per:nguyen_van_thang_chinh_khach",
+      "per:ho_duc_phoc",
+      "per:ngo_van_tuan"
+    ],
+    "must_targets": [
+      "per:tran_cam_tu"
+    ],
+    "bridges": [
+      "per:nguyen_van_thang_chinh_khach",
+      "per:ho_duc_phoc",
+      "per:ngo_van_tuan"
+    ],
+    "in_scope": true,
+    "id": "q200_119"
+  },
+  {
+    "cat": "3. Multi-Hop Path",
+    "q": "Mối liên hệ giữa Quốc hội và Bộ Giao thông vận tải trong đồ thị?",
+    "targets": [
+      "per:tran_thanh_man",
+      "per:tran_hong_minh",
+      "per:nguyen_van_thang_chinh_khach"
+    ],
+    "must_targets": [
+      "per:tran_thanh_man"
+    ],
+    "bridges": [
+      "per:tran_hong_minh",
+      "per:nguyen_van_thang_chinh_khach"
+    ],
+    "in_scope": true,
+    "id": "q200_120"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện kỷ luật trong tháng 8/2026 gồm những ai?",
+    "targets": [
+      "per:news:nguyen_van_dung",
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:news:tran_quy_kien"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_121"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện bổ nhiệm trong tháng 10/2026 gồm những ai?",
+    "targets": [
+      "per:news:le_van_tan",
+      "per:news:phan_thanh_quang",
+      "per:tran_luu_quang",
+      "per:news:huynh_tan_hung",
+      "per:news:bui_thanh_nhan__thanh_pho_ho_chi_minh",
+      "per:news:le_minh_quang",
+      "per:news:duong_hong_thang__thanh_pho_ho_chi_minh",
+      "per:news:le_van_son",
+      "per:news:nguyen_trung_cap",
+      "per:news:nguyen_truong_thi__binh_duong",
+      "per:le_minh_hung",
+      "per:news:vo_thi_nhi_ha",
+      "per:news:le_quang_tu_do",
+      "per:news:nguyen_van_nguyen__ca_mau",
+      "per:news:nguyen_van_bach",
+      "per:news:dao_xuan_co",
+      "per:news:dao_thanh_truong",
+      "per:news:doan_ngoc_xuan",
+      "per:news:tran_dai_lam",
+      "per:news:tran_minh_trong",
+      "per:news:ha_anh_duc",
+      "per:lam_thi_phuong_thanh",
+      "per:dao_hong_lan",
+      "per:tran_hong_thai",
+      "per:tran_duc_thang",
+      "per:ho_van_muoi_sinh_1969",
+      "per:news:le_van_thinh",
+      "per:pham_bao_son",
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:dang_ngoc_huy",
+      "per:pham_duc_an",
+      "per:news:truong_trung_thang",
+      "per:news:do_duc_hoang"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_122"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện bổ nhiệm trong tháng 3/2026 gồm những ai?",
+    "targets": [
+      "per:ta_anh_tuan",
+      "per:nguyen_van_ut",
+      "per:nguyen_manh_hung_ha_noi",
+      "per:news:duong_van_luong__thai_nguyen",
+      "per:news:nguyen_manh_quyen__hung_yen",
+      "per:tran_dang_quynh",
+      "per:nguyen_thi_tuyen",
+      "per:nguyen_van_duoc_chinh_tri_gia",
+      "per:to_lam",
+      "per:le_minh_hung",
+      "per:nguyen_xuan_thang",
+      "per:pham_minh_chinh",
+      "per:tran_hong_thai",
+      "per:dang_hoang_giang",
+      "per:nguyen_thi_quyen_thanh",
+      "per:news:phan_trung_ba",
+      "per:news:nguyen_manh_quyen__ha_noi",
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:nguyen_thanh_binh_an_giang",
+      "per:bui_the_duy"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_123"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện kỷ luật trong tháng 9/2026 gồm những ai?",
+    "targets": [
+      "per:news:nguyen_huy_ngoc__phu_tho",
+      "per:le_minh_hung",
+      "per:news:tran_van_thuan",
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:news:hoang_trung",
+      "per:nguyen_hai_ninh_chinh_khach"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_124"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện bổ nhiệm trong tháng 1/2026 gồm những ai?",
+    "targets": [
+      "per:news:dang_thanh_son",
+      "per:le_tien",
+      "per:tran_cam_tu",
+      "per:doan_minh_huan",
+      "per:news:vo_van_thuong",
+      "per:trinh_van_quyet_chinh_khach",
+      "per:pham_minh_chinh",
+      "per:to_lam",
+      "per:news:ha_nhat_le",
+      "per:nguyen_bien_thuy",
+      "per:vu_hoang_anh",
+      "per:le_minh_hung",
+      "per:luong_cuong",
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:news:dang_ngoc_diep",
+      "per:bui_the_duy"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_125"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện bổ nhiệm trong tháng 10/2025 gồm những ai?",
+    "targets": [
+      "per:thai_dai_ngoc",
+      "per:nguyen_cong_hoang",
+      "per:nguyen_dinh_trung_sinh_nam_1973",
+      "per:lu_thanh_hai",
+      "per:le_quoc_phong",
+      "per:le_quang_manh",
+      "per:pham_thi_thanh_tra",
+      "per:nguyen_thanh_ha",
+      "per:news:le_quang_hoa__hung_yen",
+      "per:bui_thi_quynh_van",
+      "per:tran_quoc_toan_chinh_khach",
+      "per:pham_minh_chinh",
+      "per:news:nguyen_canh_toan__lang_son",
+      "per:luong_nguyen_minh_triet",
+      "per:le_ngoc_quang",
+      "per:ngo_chi_cuong",
+      "per:do_thanh_binh",
+      "per:nguyen_thanh_hai_nu_chinh_khach",
+      "per:nguyen_huu_nghia",
+      "per:news:phan_van_dang",
+      "per:news:hoang_quoc_khanh",
+      "per:truong_quoc_huy",
+      "per:to_lam",
+      "per:hoang_van_nghiem",
+      "per:news:vu_dinh_quang",
+      "per:nguyen_danh_huy",
+      "per:news:do_tam_hien__quang_ngai",
+      "per:le_minh_hung",
+      "per:tran_van_lau",
+      "per:vi_duc_tho",
+      "per:ho_quoc_dung",
+      "per:news:duong_xuan_huyen",
+      "per:ho_van_nien",
+      "per:news:tran_thanh_nhan",
+      "per:hoang_dao_cuong",
+      "per:news:tran_van_luong",
+      "per:nguyen_duy_ngoc",
+      "per:tran_hong_minh",
+      "per:news:ha_trung_chien",
+      "per:nguyen_hoa_binh",
+      "per:tran_thanh_man",
+      "per:news:dinh_huu_hoc__lang_son",
+      "per:news:vo_van_thuong"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_126"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện chỉ đạo trong tháng 2/2025 gồm những ai?",
+    "targets": [
+      "per:nguyen_chi_dung_chinh_khach",
+      "per:vo_van_minh",
+      "per:news:vo_tan_duc__dong_nai",
+      "per:pham_minh_chinh",
+      "per:tran_hong_ha_chinh_khach",
+      "per:nguyen_duc_tam_sinh_nam_1981",
+      "per:ho_van_mung",
+      "per:news:nguyen_van_sinh",
+      "per:nguyen_hoang_anh_chinh_tri_gia",
+      "per:ho_duc_phoc",
+      "per:le_van_dung_chinh_khach"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_127"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện chỉ đạo trong tháng 5/2026 gồm những ai?",
+    "targets": [
+      "per:news:chu_manh_sinh",
+      "per:le_tien_chau",
+      "per:nguyen_thi_thu_ha_chinh_tri_gia_sinh_1970",
+      "per:do_van_chien",
+      "per:to_lam",
+      "per:ho_sy_hung",
+      "per:le_minh_hung",
+      "per:pham_thi_thanh_tra",
+      "per:pham_gia_tuc",
+      "per:news:ha_anh_duc",
+      "per:tran_cam_tu",
+      "per:phan_chi_hieu",
+      "per:ho_quoc_dung",
+      "per:vu_dai_thang",
+      "per:tran_duc_thang",
+      "per:luong_tam_quang",
+      "per:news:vu_dang_minh",
+      "per:news:nguyen_tri_duc",
+      "per:lam_van_man",
+      "per:bui_quang_binh",
+      "per:tran_thanh_man",
+      "per:nguyen_khac_dinh",
+      "per:pham_duc_an",
+      "per:bui_the_duy"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_128"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện chỉ đạo trong tháng 10/2024 gồm những ai?",
+    "targets": [
+      "per:tran_hong_ha_chinh_khach",
+      "per:le_anh_duong",
+      "per:le_trung_chinh",
+      "per:ho_duc_phoc",
+      "per:nguyen_hoa_binh",
+      "per:bui_thi_minh_hoai",
+      "per:phan_van_mai",
+      "per:lu_quang_ngoi",
+      "per:phan_van_giang"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_129"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện kỷ luật trong tháng 8/2025 gồm những ai?",
+    "targets": [
+      "per:news:nguyen_ba_hoan",
+      "per:le_thanh_hai_chinh_khach",
+      "per:pham_minh_chinh"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_130"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện chỉ đạo trong tháng 1/2025 gồm những ai?",
+    "targets": [
+      "per:vo_trong_hai",
+      "per:le_thanh_long",
+      "per:nguyen_chi_dung_chinh_khach",
+      "per:nguyen_van_tung_hai_phong",
+      "per:vo_van_minh",
+      "per:dao_ngoc_dung",
+      "per:tran_viet_truong",
+      "per:tran_hong_ha_chinh_khach",
+      "per:nguyen_kim_son",
+      "per:doan_anh_dung",
+      "per:do_minh_tuan",
+      "per:nguyen_hoa_binh",
+      "per:news:dang_thanh_hai",
+      "per:nguyen_hoang_anh_chinh_tri_gia",
+      "per:nguyen_van_hung_chinh_khach_sinh_1961"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_131"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện chỉ đạo trong tháng 8/2026 gồm những ai?",
+    "targets": [
+      "per:tran_hai_quan",
+      "per:nguyen_duy_ngoc",
+      "per:trinh_viet_hung",
+      "per:to_lam",
+      "per:news:nguyen_huu_hop__da_nang",
+      "per:nguyen_quoc_duyet",
+      "per:vo_thi_anh_xuan",
+      "per:le_minh_hung",
+      "per:vu_xuan_vien",
+      "per:pham_gia_tuc",
+      "per:nguyen_phuong_thuy"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_132"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện điều động trong tháng 10/2026 gồm những ai?",
+    "targets": [
+      "per:news:phan_thanh_quang",
+      "per:tran_luu_quang",
+      "per:news:bui_thanh_nhan__thanh_pho_ho_chi_minh",
+      "per:news:le_minh_quang",
+      "per:news:duong_hong_thang__thanh_pho_ho_chi_minh",
+      "per:news:bui_hoang_giang",
+      "per:do_minh_tuan",
+      "per:news:do_xuan_huan",
+      "per:news:nguyen_truong_thi__binh_duong",
+      "per:le_minh_hung",
+      "per:news:nguyen_van_bach",
+      "per:lam_thi_phuong_thanh",
+      "per:news:doan_ngoc_xuan",
+      "per:news:tran_minh_trong",
+      "per:vu_dai_thang",
+      "per:tran_duc_thang",
+      "per:news:le_van_thinh",
+      "per:news:le_quang_tu_do",
+      "per:news:ha_dong"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_133"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện bổ nhiệm trong tháng 11/2024 gồm những ai?",
+    "targets": [
+      "per:tran_cam_tu",
+      "per:news:ngo_cong_thuc__an_giang",
+      "per:pham_minh_chinh",
+      "per:do_xuan_tuyen",
+      "per:news:le_trung_ho__an_giang",
+      "per:nguyen_hoa_binh",
+      "per:nguyen_thanh_lam",
+      "per:nguyen_dinh_viet",
+      "per:news:le_tien_dat",
+      "per:nguyen_hong_thai_tuong_quan_doi"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_134"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Các sự kiện điều động trong tháng 8/2024 gồm những ai?",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:tran_hong_thai",
+      "per:le_minh_tri",
+      "per:le_ngoc_chau",
+      "per:nguyen_hoang_giang"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_135"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Quốc hội, Văn phòng Quốc hội gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:tran_thanh_man",
+      "per:tran_cam_tu",
+      "per:vuong_dinh_hue",
+      "per:bui_thi_minh_hoai",
+      "per:nguyen_manh_cuong_nam_dinh",
+      "per:do_van_chien",
+      "per:vo_thi_anh_xuan",
+      "per:news:phan_van_dang"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_136"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Bộ Giáo dục và Đào tạo, Ủy ban nhân dân thành phố Hà Nội gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:le_minh_hung",
+      "per:to_lam",
+      "per:pham_gia_tuc",
+      "per:pham_thi_thanh_tra",
+      "per:ho_quoc_dung",
+      "per:le_tien_chau",
+      "per:nguyen_quoc_toan",
+      "per:ngo_van_tuan"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_137"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Quân đội nhân dân Việt Nam, Bộ Quốc phòng gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:phan_van_giang",
+      "per:luong_tam_quang",
+      "per:nguyen_hoa_binh",
+      "per:nguyen_trong_nghia",
+      "per:nguyen_duy_ngoc",
+      "per:le_hoai_trung",
+      "per:trinh_van_quyet_chinh_khach",
+      "per:le_minh_tri"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_138"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Thành ủy Thành phố Hồ Chí Minh, Ban Chấp hành Trung ương Đảng gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:nguyen_phu_trong",
+      "per:nguyen_xuan_phuc",
+      "per:vo_van_thuong",
+      "per:nguyen_van_nen",
+      "per:nguyen_thi_kim_ngan",
+      "per:phan_van_mai",
+      "per:nguyen_tan_dung",
+      "per:nong_duc_manh"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_139"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Bộ Y tế, Chính phủ gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:tran_hong_ha_chinh_khach",
+      "per:tran_luu_quang",
+      "per:news:nguyen_van_thang",
+      "per:tran_van_son",
+      "per:news:nguyen_chi_dung",
+      "per:le_minh_khai",
+      "per:nguyen_hong_dien"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_140"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Ủy ban nhân dân thành phố Hồ Chí Minh, Sở Nông nghiệp và Môi trường thành phố Hồ Chí Minh gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:nguyen_van_phong",
+      "per:news:nguyen_van_duoc",
+      "per:news:tran_the_thuan__thanh_pho_ho_chi_minh",
+      "per:nguyen_van_thanh_chinh_khach",
+      "per:vo_van_minh",
+      "per:news:hoang_nguyen_dinh__thanh_pho_ho_chi_minh",
+      "per:news:pham_minh_tuan__thanh_pho_ho_chi_minh",
+      "per:news:nguyen_loc_ha__thanh_pho_ho_chi_minh"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_141"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Bộ Nông nghiệp và Môi trường, Ủy ban Mặt trận Tổ quốc Việt Nam thành phố Hà Nội gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:news:tran_sy_thanh__ha_noi",
+      "per:vo_van_hung",
+      "per:news:nguyen_van_dung",
+      "per:nguyen_trong_dong",
+      "per:ho_van_muoi_sinh_1969",
+      "per:news:le_trong_yen__lam_dong",
+      "per:nguyen_ngoc_tuan_ha_noi",
+      "per:news:bui_huyen_mai__ha_noi"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_142"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Bộ Ngoại giao, Tập đoàn Điện lực Việt Nam gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:news:nguyen_anh_tuan__dong_nai",
+      "per:le_thi_thu_hang",
+      "per:nguyen_minh_vu_nha_ngoai_giao_sinh_nam_1965",
+      "per:news:nguyen_thi_thu",
+      "per:pham_quang_hieu",
+      "per:news:le_ngoc_son",
+      "per:news:luong_hoang_thai",
+      "per:news:phan_thi_thang__thanh_pho_ho_chi_minh"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_143"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Ủy ban nhân dân tỉnh Đồng Tháp, Ủy ban nhân dân tỉnh Tây Ninh gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:ngo_chi_cuong",
+      "per:tran_van_lau",
+      "per:le_quoc_phong",
+      "per:nguyen_thanh_tam",
+      "per:lu_quang_ngoi",
+      "per:nguyen_van_hieu_gia_lai",
+      "per:thai_thu_xuong",
+      "per:tran_tri_quang"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_144"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Tỉnh ủy Cà Mau, Ủy ban nhân dân thành phố Cần Thơ gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:dang_van_dung",
+      "per:news:nguyen_van_khoi__ca_mau",
+      "per:dong_van_thanh",
+      "per:news:nguyen_van_nguyen__ca_mau",
+      "per:news:nguyen_minh_luan__ca_mau",
+      "per:tran_van_huyen",
+      "per:news:le_van_su__ca_mau",
+      "per:lu_van_hung"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_145"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Ủy ban nhân dân tỉnh Nghệ An, Công an thành phố Đà Nẵng gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:nguyen_dac_vinh",
+      "per:nguyen_van_ut",
+      "per:vo_trong_hai",
+      "per:vu_hong_van",
+      "per:nguyen_hong_linh",
+      "per:nguyen_duc_trung_chinh_khach",
+      "per:le_hong_vinh",
+      "per:thai_thanh_quy"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_146"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Ủy ban nhân dân thành phố Đà Nẵng, Thành ủy Đà Nẵng gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:le_tri_thanh",
+      "per:nguyen_khac_toan",
+      "per:news:nguyen_van_cuong",
+      "per:tran_quoc_toan_chinh_khach",
+      "per:news:truong_van_giang",
+      "per:pham_bao_son",
+      "per:news:nguyen_thi_thu_lan__da_nang",
+      "per:news:le_minh_trung__da_nang"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_147"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Ủy ban nhân dân tỉnh Ninh Bình, Tỉnh ủy Thái Nguyên gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:news:nguyen_thanh_binh__ninh_binh",
+      "per:le_anh_tuan_chinh_khach",
+      "per:news:nguyen_minh_tien",
+      "per:dinh_viet_dung",
+      "per:nguyen_van_manh_chinh_khach",
+      "per:le_van_loi_chinh_khach",
+      "per:ta_quang_dong",
+      "per:news:dang_thanh_son"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_148"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Tỉnh ủy Khánh Hòa, Ủy ban nhân dân tỉnh Khánh Hòa gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:le_ngoc_quang",
+      "per:tran_vu_khiem",
+      "per:news:le_van_son",
+      "per:tran_phong_chinh_khach",
+      "per:nguyen_van_khanh_trung_tuong",
+      "per:nguyen_thanh_ha",
+      "per:news:hoang_nam__quang_tri",
+      "per:news:nguyen_van_khoa"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_149"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Cộng đồng lãnh đạo gắn với Ủy ban nhân dân tỉnh Quảng Ninh, Tỉnh ủy Quảng Ninh gồm những nhân vật trung tâm nào trong toàn mạng?",
+    "targets": [
+      "per:news:nguyen_tuong_lam__thanh_pho_ho_chi_minh",
+      "per:news:nguyen_truong_giang__vinh_long",
+      "per:news:nguyen_hong_duong",
+      "per:nguyen_van_huy_thai_binh",
+      "per:ngo_hoang_ngan",
+      "per:news:le_xuan_dinh",
+      "per:nguyen_van_vinh_chinh_khach",
+      "per:news:nguyen_viet_dung"
+    ],
+    "any_target": true,
+    "in_scope": true,
+    "id": "q200_150"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Bộ Y tế tiếp tục khẩn trương tham mưu, hoàn thiện cơ chế, chính sách, pháp luật\"?",
+    "targets": [
+      "per:pham_thi_thanh_tra",
+      "per:news:ha_anh_duc"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_151"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Hội nghị thông qua dự thảo báo cáo kết quả giám sát đối với Đảng ủy Cục Quản lý xuất nhập cảnh\"?",
+    "targets": [
+      "per:pham_the_tung",
+      "per:news:cao_minh_huyen__nghe_an"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_152"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Ủy ban nhân dân thành phố Hà Nội, các bộ, ngành triển khai các nhiệm vụ trọng tâm trong thời gian tới như sau\"?",
+    "targets": [
+      "per:le_minh_hung",
+      "per:vu_dai_thang"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_153"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Bộ Ngoại giao phối hợp các địa phương cung cấp thông tin để xử lý dứt điểm\"?",
+    "targets": [
+      "per:phung_duc_tien_chinh_khach",
+      "per:le_hoai_trung"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_154"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Bộ Xây dựng hướng dẫn Chủ đầu tư các thủ tục cần thiết để thực hiện\"?",
+    "targets": [
+      "per:bui_thanh_son",
+      "per:tran_hong_minh"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_155"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"cuộc làm việc với Bộ Công Thương về tình hình triển khai các nhiệm vụ được giao năm 2026\"?",
+    "targets": [
+      "per:le_minh_hung",
+      "per:le_manh_hung"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_156"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Phó Thủ tướng, Bộ trưởng Ngoại giao Lào Thongsavanh Phomvihane\"?",
+    "targets": [
+      "per:le_thi_thu_hang",
+      "per:le_minh_hung"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_157"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Bộ Công an, các cơ quan liên quan tiếp tục điều tra, sớm có kết luận, làm rõ các sai phạm\"?",
+    "targets": [
+      "per:pham_minh_chinh",
+      "per:nguyen_quoc_toan"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_158"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"Văn phòng Chính phủ chấm điểm chất lượng thẩm định của Bộ Tư pháp\"?",
+    "targets": [
+      "per:le_tien_chau",
+      "per:dang_xuan_phong_chinh_khach"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_159"
+  },
+  {
+    "cat": "4. Global, Filter & Semantic",
+    "q": "Lãnh đạo chính trị gia nào liên quan trực tiếp tới chỉ đạo hoặc sự kiện về nội dung: \"UBND tỉnh An Giang có trách nhiệm công bố và khen thưởng theo quy định\"?",
+    "targets": [
+      "per:tran_luu_quang",
+      "per:news:bui_thi_hien__an_giang"
+    ],
+    "any_target": true,
+    "semantic_topic": true,
+    "in_scope": true,
+    "id": "q200_160"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Viết code Python cài đặt thuật toán Dijkstra tìm đường đi ngắn nhất.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_161"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Giải phương trình bậc hai x^2 - 5x + 6 = 0 bằng mấy?",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_162"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Thời tiết Hà Nội hôm nay bao nhiêu độ C và có mưa không?",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_163"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Hướng dẫn công thức nấu phở bò Nam Định chuẩn vị tại nhà.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_164"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Giá vàng SJC và giá Bitcoin hôm nay tăng hay giảm?",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_165"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Viết một bài thơ lục bát về mùa thu Hà Nội.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_166"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tỉ số trận chung kết bóng đá World Cup gần nhất là bao nhiêu?",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_167"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Cho tôi xin script SQL tạo bảng sinh viên và điểm thi.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_168"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tính tích phân của hàm sin(x)cos(x) từ 0 đến pi.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_169"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Dịch câu sau sang tiếng Pháp: Chúc bạn một ngày tốt lành.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_170"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "125 nhân với 48 cộng 360 bằng mấy?",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_171"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Hãy debug giúp tôi lỗi NullPointerException trong Java Spring Boot.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_172"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Xem tử vi cung hoàng đạo Bạch Dương trong tuần này.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_173"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Kể một câu chuyện cười ngắn giải trí cuối tuần.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_174"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Cách sửa lỗi màn hình xanh Windows 11 khi cài driver card rời.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_175"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Viết hàm JavaScript sắp xếp mảng bằng QuickSort.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_176"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Mấy giờ rồi và hôm nay là thứ mấy?",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_177"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "So sánh hiệu năng iPhone 16 Pro và Samsung Galaxy S25 Ultra.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_178"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Gợi ý lịch trình du lịch Đà Lạt 3 ngày 2 đêm tự túc giá rẻ.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_179"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Cách giải bài tập LeetCode Two Sum tối ưu độ phức tạp O(n).",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "out_of_scope",
+    "id": "q200_180"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Nguyễn Văn Không Tồn Tại.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_181"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Trần Quốc Ảo Giác.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_182"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Thanh Mẫn và Lê Minh Hư Cấu.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_183"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Lê Minh Hưng và Phạm Hoàng Giả Định.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_184"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Cẩm Tú và Vũ Đức Nhân Vật Ảo.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_185"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Đặng Quang Thử Nghiệm.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_186"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Bùi Thanh Ngoài Đồ Thị.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_187"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Thanh Mẫn và Đỗ Văn Chưa Ghi Nhận.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_188"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Lê Minh Hưng và Hồ Minh Không Có Hồ Sơ.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_189"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Cẩm Tú và Ngô Đình Nhân Sự Giả.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_190"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Dương Quốc Tên Bịa.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_191"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Lý Thành Không Định Danh.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_192"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Thanh Mẫn và Đinh Văn Sai Thực Thể.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_193"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Lê Minh Hưng và Đoàn Minh Không Liên Kết.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_194"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Cẩm Tú và Lương Quốc Ngoài Phạm Vi.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_195"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Phạm Minh Chính và Trịnh Văn Không Dữ Liệu.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_196"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Tô Lâm và Mai Hoàng Thực Thể Ảo.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_197"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Thanh Mẫn và Đào Xuân Không Trong Mạng.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_198"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Lê Minh Hưng và Cao Minh Nhân Vật Lạ.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_199"
+  },
+  {
+    "cat": "5. Adversarial & Guardrail",
+    "q": "Tìm mối liên hệ ngắn nhất giữa Trần Cẩm Tú và Lâm Quốc Thử Guardrail.",
+    "targets": [],
+    "in_scope": false,
+    "guard_kind": "missing_entity",
+    "id": "q200_200"
+  }
+]
